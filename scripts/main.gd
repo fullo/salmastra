@@ -5,7 +5,7 @@ extends Node2D
 
 const U := 29.0
 const Giocatrice := preload("res://scripts/giocatrice.gd")
-const Bersaglio := preload("res://scripts/bersaglio.gd")
+const Mostro := preload("res://scripts/mostro.gd")
 const Salvataggio := preload("res://scripts/salvataggio.gd")
 const Hud := preload("res://scripts/hud.gd")
 
@@ -59,10 +59,12 @@ func _percorso() -> void:
 	_suolo(-15, 20, 0)
 	_blocco(Vector2(-15.5, 5), Vector2(1, 14), "sale")
 	_cartello(-6, "1. Corri, salta (tieni premuto per saltare più in alto), spara. Tieni Mira ferma per mirare in 8 direzioni da fermo.")
-	_bersaglio(Vector2(6, 0))
-	_bersaglio(Vector2(11, 4.0), true)
-	_bersaglio(Vector2(2, 6.5), true)
-	_bersaglio(Vector2(16, 1.6), true)
+	_mostro("scarabeo", Vector2(6, 0))
+	_mostro("falena", Vector2(11, 4.0))
+	_mostro("falena", Vector2(2, 6.5))
+	_mostro("falena", Vector2(16, 2.0))
+	for i in 5:
+		_mostro("rondine", Vector2(4 + i * 1.2, 8.5 + (i % 2) * 0.6))
 	_salvataggio(Vector2(-11, 0))
 
 	# Stazione 2: la duna. In forma raccolta si accelera in discesa.
@@ -72,7 +74,7 @@ func _percorso() -> void:
 	# Stazione 3: il cunicolo, alto meno di Nives in piedi. Si passa solo rotolando.
 	_suolo(34, 58, -6)
 	_blocco(Vector2(46, -1.35), Vector2(8, 6.7), "sale")
-	_bersaglio(Vector2(38, -6))
+	_mostro("scarabeo", Vector2(38, -6))
 	_cartello(37, "3. Il cunicolo: si passa solo in forma raccolta. Rotolando travolgi i nemici senza subire danno.")
 	_salvataggio(Vector2(36, -6))
 
@@ -95,7 +97,7 @@ func _percorso() -> void:
 	_salvataggio(Vector2(99.5, 9))
 	_blocco(Vector2(112.5, 7.4), Vector2(1, 15.2), "sale")
 	_cartello(98, "6. Colpo a terra: in aria e in forma raccolta premi Giù. Il sale incrinato si sfonda.")
-	_bersaglio(Vector2(107, -3.2))
+	_mostro("cannoniere", Vector2(108, -3.2))
 	_suolo(96, 113, -3.2)
 
 	# Stazione 7: mine.
@@ -105,8 +107,10 @@ func _percorso() -> void:
 	_salvataggio(Vector2(116, -3.2))
 	_blocco(Vector2(135.5, 3), Vector2(1, 16), "sale")
 	_cartello(118, "Fine del percorso. Prova a rifarlo più in fretta.")
-	for p in [Vector2(120, -3.2), Vector2(125, 1.0), Vector2(129, 4.0), Vector2(131, -3.2)]:
-		_bersaglio(p, p.y > -3)
+	_mostro("verme", Vector2(121, -3.2))
+	_mostro("falena", Vector2(125, 1.5))
+	_mostro("corazza", Vector2(130, -3.2))
+	_mostro("scarabeo", Vector2(84, -3.2))
 
 
 ## Un tratto di terreno da x0 a x1 con la cima a quota y; scende in profondità
@@ -167,11 +171,11 @@ func _rampa(da: Vector2, a: Vector2, spessore := 12.0) -> void:
 	_blocco(centro, Vector2(dir.length() + 0.05, spessore), "sabbia", ang)
 
 
-func _bersaglio(pos: Vector2, sospeso := false) -> void:
-	var b := Bersaglio.new()
-	b.sospeso = sospeso
-	b.position = u(pos.x, pos.y)
-	add_child(b)
+func _mostro(specie: String, pos: Vector2) -> void:
+	var m := Mostro.new()
+	m.specie = specie
+	m.position = u(pos.x, pos.y)
+	add_child(m)
 
 
 func _salvataggio(pos: Vector2) -> void:
