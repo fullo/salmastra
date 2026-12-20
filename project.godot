@@ -1,0 +1,33 @@
+; Salmastra: prototipo di movimento
+config_version=5
+
+[application]
+
+config/name="Salmastra (prototipo di movimento)"
+config/description="Run-and-gun esplorativo 2,5D: Nives corre, salta, spara in 8 direzioni e rotola."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+Comandi="*res://scripts/comandi.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[layer_names]
+
+3d_physics/layer_1="mondo"
+3d_physics/layer_2="giocatrice"
+3d_physics/layer_3="bersagli"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=1
