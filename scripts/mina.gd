@@ -35,21 +35,7 @@ func esplodi() -> void:
 	var nives := get_tree().get_first_node_in_group("giocatrice")
 	if nives:
 		nives.onda_urto(global_position, raggio)
-	# Lampo dell'esplosione, solo visivo.
-	var luce := OmniLight3D.new()
-	luce.light_color = Colori.AMBRA
-	luce.light_energy = 6.0
-	luce.omni_range = raggio * 2.0
-	add_child(luce)
-	var palla := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = raggio
-	sm.height = raggio * 2.0
-	palla.mesh = sm
-	palla.material_override = Colori.materiale(Colori.AMBRA, 3.0, 0.35)
-	add_child(palla)
+	Effetti.esplosione(get_parent(), global_position, Colori.AMBRA, 1.3)
+	Effetti.scuoti(0.7)
 	_mesh.visible = false
-	var tw := create_tween()
-	tw.tween_property(palla, "scale", Vector3.ONE * 0.1, 0.3).from(Vector3.ONE)
-	tw.parallel().tween_property(luce, "light_energy", 0.0, 0.3)
-	tw.tween_callback(queue_free)
+	queue_free()

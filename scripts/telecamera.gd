@@ -28,4 +28,10 @@ func _physics_process(delta: float) -> void:
 	_distanza = lerpf(_distanza, distanza_base + distanza_extra * veloce, delta * 1.5)
 	var meta: Vector3 = bersaglio.global_position + Vector3(_anticipo_attuale, 3.2, _distanza)
 	global_position = global_position.lerp(meta, clampf(delta * morbidezza, 0.0, 1.0))
+	h_offset = 0.0
+	v_offset = 0.0
+	if Effetti.scossa > 0.0:
+		h_offset = randf_range(-1, 1) * Effetti.scossa * 0.4
+		v_offset = randf_range(-1, 1) * Effetti.scossa * 0.4
+		Effetti.scossa = maxf(Effetti.scossa - delta * 2.0, 0.0)
 	look_at(global_position + Vector3(0, -0.13, -1), Vector3.UP)  # leggermente dall'alto, per vedere il suolo

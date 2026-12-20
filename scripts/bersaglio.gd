@@ -25,26 +25,37 @@ func _ready() -> void:
 	f.shape = b
 	f.position.y = altezza * 0.5
 	add_child(f)
+	# Creatura di sale: guscio bianco a placche, nucleo di cristallo viola che pulsa.
 	_mesh = MeshInstance3D.new()
-	var bm := BoxMesh.new() if not sospeso else null
-	if sospeso:
-		var pm := PrismMesh.new()
-		pm.size = Vector3(0.9, altezza, 0.9)
-		_mesh.mesh = pm
-	else:
-		bm.size = Vector3(0.9, altezza, 0.9)
-		_mesh.mesh = bm
+	var nucleo := SphereMesh.new()
+	nucleo.radius = 0.32
+	nucleo.height = 0.64
+	_mesh.mesh = nucleo
 	_mat = Colori.materiale(Colori.VIOLA, 0.6)
-	_mesh.material_override = _mat
+	_mesh.material_override = Materiali.cristallo(3.0)
 	_mesh.position.y = altezza * 0.5
 	add_child(_mesh)
-	var cresta := MeshInstance3D.new()
-	var cm := BoxMesh.new()
-	cm.size = Vector3(0.95, 0.15, 0.95)
-	cresta.mesh = cm
-	cresta.material_override = Colori.materiale(Colori.SALE)
-	cresta.position.y = altezza
-	add_child(cresta)
+	var guscio := Materiali.sale()
+	for k in 5:
+		var placca := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		pm.size = Vector3(0.5, altezza * 0.75, 0.5)
+		placca.mesh = pm
+		placca.material_override = guscio
+		var a := k * TAU / 5.0
+		placca.position = Vector3(cos(a) * 0.32, altezza * 0.45, sin(a) * 0.32)
+		placca.rotation = Vector3(sin(a) * 0.5, 0, -cos(a) * 0.5)
+		add_child(placca)
+	if sospeso:
+		for k in 2:  # ali di cristallo
+			var ala := MeshInstance3D.new()
+			var am := PrismMesh.new()
+			am.size = Vector3(0.9, 0.15, 0.5)
+			ala.mesh = am
+			ala.material_override = Materiali.cristallo(2.0)
+			ala.position = Vector3(0.55 if k == 0 else -0.55, altezza * 0.65, 0)
+			ala.rotation.z = -0.4 if k == 0 else 0.4
+			add_child(ala)
 	body_entered.connect(_su_corpo)
 	_origine = position
 
@@ -55,7 +66,7 @@ func _physics_process(delta: float) -> void:
 		position.y = _origine.y + sin(_t * 2.0) * 0.25
 	if _lampo > 0.0:
 		_lampo -= delta
-		_mat.albedo_color = Colori.SALE if _lampo > 0.0 else Colori.VIOLA
+		_mesh.scale = Vector3.ONE * (1.4 if _lampo > 0.0 else 1.0)
 	# Contatto continuo: se Nives resta dentro l'area, continua a contare.
 	if attivo:
 		for b in get_overlapping_bodies():
@@ -78,6 +89,7 @@ func colpisci(danno: int) -> void:
 
 func _abbatti() -> void:
 	attivo = false
+	Effetti.esplosione(get_parent(), global_position + Vector3(0, 0.6, 0), Colori.VIOLA, 0.9)
 	visible = false
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
