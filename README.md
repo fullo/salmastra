@@ -22,7 +22,8 @@ Salmastra è un run-and-gun esplorativo originale in 2D, in pixel art. Questo pr
 | Mira ferma (resta ferma e mira) | L oppure C | dorsale destro |
 | Rotolare (tieni premuto, rilascia per rialzarti) | K, Maiusc oppure X | B |
 | Colpo a terra (in aria, in forma raccolta) | Giù | giù |
-| Mina (in forma raccolta) | J oppure Z | X |
+| Mina in forma raccolta | J oppure Z | X |
+| Mina posata in piedi, nel punto preciso | Giù + J | giù + X |
 | Ricominciare dall'ultima lanterna | R | Start |
 
 ## Che cosa c'è nella zona di prova
@@ -44,7 +45,7 @@ Le lanterne sono i punti di salvataggio: passandoci si accendono, e cadendo si r
 Il riferimento di stile è `docs/riferimento-stile.png`: un tramonto sul mare prosciugato, in pixel art.
 
 - **Nives** usa gli sprite generati a partire dal suo design (tavole originali in `assets/nives/originali/`). Lo script `tools/ritaglia_sprite.py` toglie lo sfondo verde, ritaglia i fotogrammi, li porta alla scala del gioco con i piedi allineati e scrive una striscia PNG per animazione più `assets/nives/animazioni.json`. Per rifarlo dopo aver cambiato le tavole: `python3 tools/ritaglia_sprite.py`.
-- **Animazioni collegate**: ferma, corsa, corsa sparando, salto, balzo in aria, scivolata sul muro, salto dal muro, mira in 5 pose, sparo, colpita, trasformazione in sfera, rotolamento (più veloce quanto più va veloce), colpo a terra. Le pose di "lascia mina" in piedi sono ritagliate ma non ancora usate, perché nel gioco la mina si lascia in forma raccolta.
+- **Animazioni collegate**: ferma, corsa, corsa sparando, salto, balzo in aria, scivolata sul muro, salto dal muro, mira in 5 pose, sparo, colpita, trasformazione in sfera, rotolamento (più veloce quanto più va veloce), colpo a terra. Anche "lascia mina": in piedi, Giù + Sparo posa la mina davanti ai piedi.
 - **Creature della Salina**: Scarabeo di sale, Falena lanterna, Rondini di polvere, Cristallo cannoniere, Verme delle dune e Corazza vuota, dalle tavole in `assets/mostri/originali/` (ritagliate con `tools/ritaglia_mostri.py`). Per ora hanno un comportamento minimo (pattuglia, volo, ciclo del verme, raffica del cannoniere) e si possono abbattere; quello vero arriverà con il livello.
 - **Terreno**: scogliere di sabbia compatta a blocchi con crepe scure e crosta di sale che cola dal bordo (`shaders/roccia.gdshader`); il sale incrinato ha crepe viola.
 - **Sfondo** a piani di parallasse disegnati in codice (`scripts/sfondo.gd`): cielo a bande con sole pallido (`shaders/cielo.gdshader`), mese e il faro spento, dune con scheletri di navi, relitti arrugginiti con verderame e cristalli viola, detriti scuri in primo piano.

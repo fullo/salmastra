@@ -63,6 +63,7 @@ var _t_impatto := 0.0
 var _t_colpita := 0.0
 var _mira_ferma := false
 var _era_a_terra := true
+var _t_posa := 0.0
 
 var _forma_piedi: CollisionShape2D
 var _forma_sfera: CollisionShape2D
@@ -121,7 +122,7 @@ func _physics_process(delta: float) -> void:
 	if _blocco_input > 0.0:
 		ix = 0.0
 		_blocco_input -= delta
-	for t in ["_ricarica", "_invulnerabile", "_salto_in_memoria", "_t_balzo", "_t_salto_muro", "_t_trasforma", "_t_impatto", "_t_colpita"]:
+	for t in ["_t_posa", "_ricarica", "_invulnerabile", "_salto_in_memoria", "_t_balzo", "_t_salto_muro", "_t_trasforma", "_t_impatto", "_t_colpita"]:
 		set(t, get(t) - delta)
 	if Input.is_action_just_pressed("salto"):
 		_salto_in_memoria = memoria_salto
@@ -209,8 +210,15 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 		mira = Vector2(verso, 0)
 	if mira.x != 0.0:
 		verso = 1 if mira.x > 0 else -1
-	if Input.is_action_pressed("sparo") and _ricarica <= 0.0:
+	# Giù + Sparo a terra (senza Mira ferma): posa una mina davanti ai piedi, nel punto preciso.
+	var posa := a_terra and not _mira_ferma and iy < -0.5
+	if posa and Input.is_action_just_pressed("sparo"):
+		if _lascia_mina(Vector2(verso * 0.6 * U, -8)):
+			_t_posa = 0.3
+	elif not posa and Input.is_action_pressed("sparo") and _ricarica <= 0.0 and _t_posa <= 0.0:
 		_spara()
+	if _t_posa > 0.0:
+		velocity.x = 0.0
 
 	move_and_slide()
 
@@ -306,7 +314,7 @@ func _fisica_raccolta(delta: float, ix: float) -> void:
 
 	_era_a_terra = a_terra
 	if Input.is_action_just_pressed("sparo"):
-		_lascia_mina()
+		_lascia_mina(Vector2(0, -8))
 
 	var vx_prima := velocity.x
 	move_and_slide()
@@ -333,14 +341,15 @@ func _atterraggio_colpo() -> void:
 	velocity.y = 0.0
 
 
-func _lascia_mina() -> void:
+func _lascia_mina(scarto: Vector2) -> bool:
 	_mine = _mine.filter(func(m): return is_instance_valid(m))
 	if _mine.size() >= mine_max:
-		return
+		return false
 	var m := Mina.new()
 	get_parent().add_child(m)
-	m.global_position = global_position + Vector2(0, -8)
+	m.global_position = global_position + scarto
 	_mine.append(m)
+	return true
 
 
 # --- Danni, contatti, ripartenza ----------------------------------------------
@@ -428,6 +437,8 @@ func _scegli_animazione() -> void:
 	var sparando := Input.is_action_pressed("sparo")
 	if _t_colpita > 0.0:
 		_mostra("colpita", 0)
+	elif _t_posa > 0.0:
+		_mostra("lascia_mina")
 	elif a_terra:
 		if absf(velocity.x) > 0.8 * U:
 			_mostra("corsa_spara" if sparando else "corsa")
