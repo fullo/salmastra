@@ -1,10 +1,23 @@
 # Salmastra: prototipo di movimento
 
-Salmastra è un run-and-gun esplorativo originale in 2,5D: modelli 3D visti di lato, con il movimento limitato a un piano. Questo primo prototipo serve a provare **solo il movimento** di Nives in una piccola zona di prova. Grafica e modelli sono segnaposto.
+Salmastra è un run-and-gun esplorativo originale in 2,5D: modelli 3D visti di lato, con il movimento limitato a un piano. Questo primo prototipo serve a provare **solo il movimento** di Nives in una piccola zona di prova. La grafica è una prima direzione visiva, fatta tutta in codice e shader: modelli ancora semplici, ma con luce, materiali e profondità definitivi nello spirito.
 
 Le decisioni di design sono nel documento dei concept (protagonista, livello 1, boss).
 
 ![Zona di prova](docs/zona-di-prova.jpg)
+
+## Direzione visiva
+
+L'impatto nasce dal mondo di Salmastra: un mare prosciugato al tramonto.
+
+- **Cielo** a gradiente a bande (viola, cremisi, arancio) con un sole basso velato di polvere (`shaders/cielo.gdshader`).
+- **Terreno** a strati di sabbia ocra con vene scure e crosta di sale in superficie; il sale incrinato ha crepe che brillano di viola (`shaders/roccia.gdshader`).
+- **Relitti** in lamiera di bronzo con pannelli, rivetti, ruggine e verderame (`shaders/metallo.gdshader`).
+- **Cristalli viola** con luce interna che pulsa (`shaders/cristallo.gdshader`).
+- **Quattro piani di profondità**: scafi incagliati e cristalli vicini, scheletri di grandi navi, dune e mese di sale lontane, il faro spento all'orizzonte. Davanti alla telecamera passano catene e cristalli scuri.
+- **Effetti**: sabbia trasportata dal vento, bagliore su lanterne e colpi, scintille, esplosioni con schegge, sale che si sbriciola, scossa della telecamera.
+
+![Rotolamento](docs/rotolamento.jpg)
 
 ## Come provarlo
 

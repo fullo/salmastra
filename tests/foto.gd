@@ -11,7 +11,7 @@ func _initialize():
 	for p in punti:
 		n.global_position = p
 		n.velocity = Vector3.ZERO
-		if k == 1: Input.action_press("rotola")
+		if k == 1: Input.action_press("rotola"); Input.action_press("sparo")
 		if k == 2: Input.action_release("rotola")
 		if k == 4: Input.action_press("sparo"); Input.action_press("su"); Input.action_press("destra")
 		for i in 90: await physics_frame

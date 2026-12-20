@@ -61,6 +61,9 @@ var _corpo: Node3D
 var _sfera: Node3D
 var _cannone: Node3D
 var _lanterna: OmniLight3D
+var _vampa: OmniLight3D
+var _scia: CPUParticles3D
+var _vampa_t := 0.0
 
 
 func _ready() -> void:
@@ -90,31 +93,75 @@ func _costruisci() -> void:
 	_forma_sfera.disabled = true
 	add_child(_forma_sfera)
 
-	# Segnaposto in piedi: corpo di bronzo, mantello sabbia, visiera ambra.
+	# Nives in piedi: corazza a scaglie di bronzo, mantello da sabbia, visiera ambra.
+	var bronzo := Materiali.metallo(0.25)
+	var stoffa := Colori.materiale(Color(0.22, 0.2, 0.26))
 	_corpo = Node3D.new()
 	add_child(_corpo)
-	_mesh(_corpo, _capsula(0.38, 1.3), Colori.BRONZO, Vector3(0, 0.75, 0))
-	_mesh(_corpo, _scatola(Vector3(0.5, 0.45, 0.5)), Colori.BRONZO.darkened(0.2), Vector3(0, 1.55, 0))
-	_mesh(_corpo, _scatola(Vector3(0.12, 0.1, 0.42)), Colori.AMBRA, Vector3(0.24, 1.58, 0), 3.0)
-	_mesh(_corpo, _scatola(Vector3(0.12, 0.9, 0.7)), Colori.SABBIA_SCURA, Vector3(-0.3, 1.0, 0))
+	_mesh_mat(_corpo, _capsula(0.13, 0.75), stoffa, Vector3(0.1, 0.38, 0.12))  # gambe
+	_mesh_mat(_corpo, _capsula(0.13, 0.75), stoffa, Vector3(-0.08, 0.38, -0.12))
+	_mesh_mat(_corpo, _scatola(Vector3(0.3, 0.18, 0.22)), bronzo, Vector3(0.14, 0.08, 0.12))  # stivali
+	_mesh_mat(_corpo, _scatola(Vector3(0.3, 0.18, 0.22)), bronzo, Vector3(-0.04, 0.08, -0.12))
+	_mesh_mat(_corpo, _capsula(0.3, 0.85), bronzo, Vector3(0, 1.05, 0))  # busto
+	for k in 4:  # scaglie sovrapposte sulla schiena
+		var sc := _mesh_mat(_corpo, _scatola(Vector3(0.16, 0.34, 0.62 - k * 0.06)), bronzo, Vector3(-0.27 + k * 0.02, 1.35 - k * 0.2, 0))
+		sc.rotation.z = 0.35
+	_mesh_mat(_corpo, _scatola(Vector3(0.36, 0.5, 0.75)), bronzo, Vector3(0.0, 1.38, 0)).rotation.z = 0.1  # spallacci
+	var casco := _mesh_mat(_corpo, _capsula(0.2, 0.62), bronzo, Vector3(0.04, 1.72, 0))  # casco allungato
+	casco.rotation.z = -1.2
+	_mesh(_corpo, _scatola(Vector3(0.1, 0.07, 0.34)), Colori.AMBRA, Vector3(0.28, 1.74, 0), 5.0)  # visiera
+	var mantello := _mesh_mat(_corpo, _scatola(Vector3(0.08, 0.95, 0.66)), Colori.materiale(Color(0.45, 0.28, 0.2)), Vector3(-0.36, 1.0, 0))
+	mantello.rotation.z = -0.18
 	_cannone = Node3D.new()
-	_cannone.position = Vector3(0, 1.2, 0)
+	_cannone.position = Vector3(0.05, 1.2, 0.32)
 	_corpo.add_child(_cannone)
-	_mesh(_cannone, _scatola(Vector3(0.8, 0.18, 0.18)), Colori.BRONZO.lightened(0.2), Vector3(0.45, 0, 0))
+	_mesh_mat(_cannone, _scatola(Vector3(0.75, 0.2, 0.2)), bronzo, Vector3(0.4, 0, 0))
+	_mesh_mat(_cannone, _scatola(Vector3(0.22, 0.3, 0.26)), bronzo, Vector3(0.1, 0, 0))
+	_mesh(_cannone, _scatola(Vector3(0.08, 0.12, 0.12)), Colori.AMBRA, Vector3(0.8, 0, 0), 4.0)
+	_vampa = OmniLight3D.new()
+	_vampa.light_color = Colori.AMBRA
+	_vampa.omni_range = 4.0
+	_vampa.light_energy = 0.0
+	_vampa.position = Vector3(1.0, 0, 0)
+	_cannone.add_child(_vampa)
 
-	# Segnaposto in forma raccolta: sfera di scaglie con fascia luminosa.
+	# Forma raccolta: sfera di scaglie a spirale, con la luce della visiera tra le fessure.
 	_sfera = Node3D.new()
 	_sfera.position.y = RAGGIO_SFERA
 	_sfera.visible = false
 	add_child(_sfera)
 	var sm := SphereMesh.new()
-	sm.radius = RAGGIO_SFERA
-	sm.height = RAGGIO_SFERA * 2
-	sm.radial_segments = 12
-	sm.rings = 6
-	_mesh(_sfera, sm, Colori.BRONZO)
-	_mesh(_sfera, _scatola(Vector3(0.95, 0.1, 0.5)), Colori.AMBRA, Vector3.ZERO, 3.0)
-	_mesh(_sfera, _scatola(Vector3(0.1, 0.95, 0.5)), Colori.BRONZO.darkened(0.35))
+	sm.radius = RAGGIO_SFERA * 0.92
+	sm.height = RAGGIO_SFERA * 1.84
+	_mesh(_sfera, sm, Colori.AMBRA, Vector3.ZERO, 3.0)  # nucleo luminoso
+	for k in 8:  # anelli di scaglie
+		var anello := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = RAGGIO_SFERA * 0.55
+		tm.outer_radius = RAGGIO_SFERA
+		tm.rings = 16
+		tm.material = bronzo
+		anello.mesh = tm
+		anello.rotation = Vector3(k * PI / 8.0, 0, PI * 0.5)
+		anello.scale = Vector3(1, 0.55, 1)
+		_sfera.add_child(anello)
+	_scia = CPUParticles3D.new()
+	_scia.amount = 40
+	_scia.lifetime = 0.35
+	_scia.emitting = false
+	_scia.local_coords = false
+	_scia.gravity = Vector3.ZERO
+	_scia.initial_velocity_min = 0.0
+	_scia.initial_velocity_max = 0.5
+	_scia.scale_amount_min = 0.5
+	_scia.scale_amount_max = 1.0
+	var sq := SphereMesh.new()
+	sq.radius = 0.12
+	sq.height = 0.24
+	sq.material = _materiale_luce(Colori.AMBRA, 2.5, 0.5)
+	_scia.mesh = sq
+	_scia.position.y = RAGGIO_SFERA
+	add_child(_scia)
 
 	_lanterna = OmniLight3D.new()
 	_lanterna.light_color = Colori.AMBRA
@@ -235,6 +282,7 @@ func _direzione_8(x: float, y: float) -> Vector2:
 ## Rosa di schegge, livello 1: un ventaglio di 3 colpi.
 func _spara() -> void:
 	_ricarica = cadenza
+	_vampa_t = 0.05
 	var origine := global_position + Vector3(0, 1.2, 0) + Vector3(mira.x, mira.y, 0) * 0.8
 	for gradi in [-8.0, 0.0, 8.0]:
 		var d := mira.rotated(deg_to_rad(gradi))
@@ -338,6 +386,8 @@ func _atterraggio_colpo() -> void:
 		if c and c.is_in_group("fragile"):
 			sfonda(c)
 	onda_urto(global_position, 2.5)
+	Effetti.esplosione(get_parent(), global_position + Vector3(0, 0.2, 0), Colori.SABBIA, 1.2)
+	Effetti.scuoti(0.5)
 	velocity.y = 0.0
 
 
@@ -374,6 +424,7 @@ func _distanza_da_blocco(blocco: Node3D, p: Vector3) -> float:
 func sfonda(blocco: Node) -> void:
 	if blocco.is_in_group("fragile"):
 		blocco.remove_from_group("fragile")
+		Effetti.crollo(blocco.get_parent(), blocco)
 		blocco.queue_free()
 
 
@@ -415,6 +466,9 @@ func _aggiorna_aspetto(delta: float) -> void:
 	_cannone.rotation.z = atan2(mira.y, absf(mira.x)) if mira.x != 0.0 else signf(mira.y) * PI * 0.5
 	if raccolta:
 		_sfera.rotate_z(-velocity.x / RAGGIO_SFERA * delta)
+	_scia.emitting = raccolta and absf(velocity.x) > 10.0
+	_vampa_t -= delta
+	_vampa.light_energy = 4.0 if _vampa_t > 0.0 else 0.0
 	var lampeggia := _invulnerabile > 0.0 and int(_invulnerabile * 12.0) % 2 == 0
 	_corpo.visible = _corpo.visible and not lampeggia
 	_sfera.visible = _sfera.visible and not lampeggia
@@ -427,6 +481,24 @@ func _mesh(padre: Node3D, m: Mesh, c: Color, pos := Vector3.ZERO, emissione := 0
 	mi.position = pos
 	padre.add_child(mi)
 	return mi
+
+
+func _mesh_mat(padre: Node3D, m: Mesh, mat: Material, pos := Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = m
+	mi.material_override = mat
+	mi.position = pos
+	padre.add_child(mi)
+	return mi
+
+
+func _materiale_luce(c: Color, energia: float, alfa := 1.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(c * energia, alfa)
+	if alfa < 1.0:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return m
 
 
 func _capsula(r: float, h: float) -> CapsuleMesh:

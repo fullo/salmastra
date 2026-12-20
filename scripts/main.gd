@@ -33,31 +33,51 @@ func _ready() -> void:
 # --- Ambiente: cielo color rame, luce calda, foschia di polvere --------------------
 
 func _ambiente() -> void:
-	var cielo_mat := ProceduralSkyMaterial.new()
-	cielo_mat.sky_top_color = Color(0.55, 0.3, 0.2)
-	cielo_mat.sky_horizon_color = Colori.RAME.lightened(0.35)
-	cielo_mat.ground_horizon_color = Colori.SABBIA
-	cielo_mat.ground_bottom_color = Colori.SABBIA_SCURA
+	var cielo_mat := ShaderMaterial.new()
+	cielo_mat.shader = load("res://shaders/cielo.gdshader")
 	var cielo := Sky.new()
 	cielo.sky_material = cielo_mat
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = cielo
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.3
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.55, 0.32, 0.4)  # ombre violacee, in contrasto con il sole arancio
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 0.95
+	env.adjustment_enabled = true
+	env.adjustment_saturation = 1.2
+	env.adjustment_contrast = 1.08
+	# Foschia di polvere: i piani lontani si sciolgono nel colore dell'orizzonte.
 	env.fog_enabled = true
-	env.fog_light_color = Colori.RAME.lightened(0.3)
-	env.fog_density = 0.008
+	env.fog_light_color = Color(0.95, 0.55, 0.32)
+	env.fog_density = 0.007
+	env.fog_sky_affect = 0.0
+	env.fog_height = -4.0
+	env.fog_height_density = 0.04
+	# Bagliore: lanterne, cristalli, proiettili ed esplosioni.
+	env.glow_enabled = true
+	env.glow_intensity = 0.9
+	env.glow_bloom = 0.05
+	env.glow_hdr_threshold = 0.9
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+	# Sole basso e radente davanti alla telecamera, quasi controluce.
 	var sole := DirectionalLight3D.new()
-	sole.light_color = Color(1.0, 0.85, 0.65)
-	sole.light_energy = 0.85
+	sole.light_color = Color(1.0, 0.72, 0.45)
+	sole.light_energy = 1.25
 	sole.shadow_enabled = true
-	sole.rotation_degrees = Vector3(-50, -30, 0)
+	sole.directional_shadow_max_distance = 60.0
+	sole.rotation_degrees = Vector3(-22, 160, 0)
 	add_child(sole)
+	# Luce di taglio fredda da dietro la telecamera, per staccare le figure dallo sfondo.
+	var taglio := DirectionalLight3D.new()
+	taglio.light_color = Color(0.55, 0.55, 1.0)
+	taglio.light_energy = 0.45
+	taglio.rotation_degrees = Vector3(-35, -15, 0)
+	add_child(taglio)
 
 
 # --- Percorso di prova ---------------------------------------------------------
@@ -134,11 +154,19 @@ func _blocco(pos: Vector3, misura: Vector3, colore := Colori.SABBIA, angolo := 0
 	var mesh := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = misura
-	bm.material = Colori.materiale(colore)
+	bm.material = _materiale_per(colore)
 	mesh.mesh = bm
 	corpo.add_child(mesh)
 	add_child(corpo)
 	return corpo
+
+
+func _materiale_per(colore: Color) -> Material:
+	if colore == Colori.SALE:
+		return Materiali.sale()
+	if colore == Colori.SALE_FRAGILE:
+		return Materiali.sale_incrinato()
+	return Materiali.sabbia()
 
 
 ## Piano inclinato la cui superficie va da `da` ad `a` (coordinate X, Y).
@@ -182,34 +210,185 @@ func _cartello(pos: Vector3, testo: String) -> void:
 	add_child(l)
 
 
-# --- Piani di profondità: relitti, pareti di sale, il faro spento --------------
+# --- Piani di profondità: relitti, scheletri di navi, cristalli, il faro spento ---
 
 func _sfondo() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	# piano 3: scafi e pareti di sale vicine
-	for i in 9:
-		var x := -10.0 + i * 17.0 + rng.randf_range(-3, 3)
-		var h := rng.randf_range(4, 9)
-		_decoro(Vector3(x, -6 + h * 0.5, -9), Vector3(rng.randf_range(5, 9), h, 3), Colori.LEGNO.lerp(Colori.SALE, rng.randf() * 0.4), rng.randf_range(-0.25, 0.25))
-	# piano 2: pianura di sale con relitti lontani
-	for i in 7:
-		var x := -20.0 + i * 28.0 + rng.randf_range(-5, 5)
-		_decoro(Vector3(x, -8, -32), Vector3(rng.randf_range(8, 14), rng.randf_range(4, 7), 4), Colori.SALE.darkened(0.15), rng.randf_range(-0.3, 0.3))
-	_decoro(Vector3(60, -12, -40), Vector3(400, 4, 60), Colori.SALE.darkened(0.1))
-	# il faro spento all'orizzonte
-	var faro := MeshInstance3D.new()
+	var sabbia := Materiali.sabbia()
+	var sale := Materiali.sale()
+
+	# Piano 3 (z -10): scafi incagliati, coste di sale e cristalli vicini.
+	for i in 8:
+		var x := -6.0 + i * 20.0 + rng.randf_range(-4, 4)
+		_scafo(Vector3(x, -7.0 + rng.randf_range(-1, 1), -11), rng.randf_range(0.8, 1.3), rng.randf_range(-0.35, 0.35), rng)
+	for i in 14:
+		var x := -12.0 + i * 11.0 + rng.randf_range(-3, 3)
+		_grappolo_cristalli(Vector3(x, -6.5 + rng.randf_range(-1, 2), -6.5 + rng.randf_range(-1.5, 1)), rng.randf_range(0.6, 1.4), rng)
+	for i in 10:
+		var x := -10.0 + i * 16.0 + rng.randf_range(-3, 3)
+		var h := rng.randf_range(5, 12)
+		_decoro_mat(Vector3(x, -9 + h * 0.5, -16), Vector3(rng.randf_range(2, 4), h, 3), sale, rng.randf_range(-0.1, 0.1))
+
+	# Piano 2 (z -40): scheletri di grandi navi, le costole contro il cielo.
+	for i in 5:
+		_scheletro(Vector3(-10 + i * 38.0 + rng.randf_range(-6, 6), -6, -42), rng.randf_range(1.3, 2.0), rng)
+	_decoro_mat(Vector3(60, -14, -45), Vector3(500, 10, 40), sabbia)
+
+	# Piano 1 (z -110): dune lontane e mesa di sale.
+	for i in 16:
+		var x := -80.0 + i * 22.0 + rng.randf_range(-8, 8)
+		var h := rng.randf_range(8, 26)
+		_decoro_mat(Vector3(x, -12 + h * 0.5, -110), Vector3(rng.randf_range(14, 30), h, 10), sabbia, rng.randf_range(-0.05, 0.05))
+
+	# Il faro spento all'orizzonte, controluce.
+	_faro(Vector3(170, -10, -95))
+
+	# Primo piano (z +5): catene e cristalli scuri che passano davanti alla telecamera.
+	for i in 6:
+		var x := 6.0 + i * 24.0 + rng.randf_range(-4, 4)
+		_decoro_mat(Vector3(x, -8, 5.0), Vector3(0.35, 10, 0.35), Materiali.metallo(0.9), rng.randf_range(-0.25, 0.25))
+		_grappolo_cristalli(Vector3(x + 3, -6.5, 5.5), 1.6, rng)
+
+	# Sabbia trasportata dal vento, sempre intorno alla telecamera.
+	var vento := CPUParticles3D.new()
+	vento.amount = 260
+	vento.lifetime = 2.5
+	vento.preprocess = 2.5
+	vento.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	vento.emission_box_extents = Vector3(30, 12, 8)
+	vento.direction = Vector3(-1, -0.08, 0)
+	vento.spread = 6.0
+	vento.gravity = Vector3.ZERO
+	vento.initial_velocity_min = 14.0
+	vento.initial_velocity_max = 24.0
+	vento.scale_amount_min = 0.5
+	vento.scale_amount_max = 1.4
+	var granello := QuadMesh.new()
+	granello.size = Vector2(0.35, 0.03)
+	var gm := StandardMaterial3D.new()
+	gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	gm.albedo_color = Color(1.0, 0.85, 0.6, 0.55)
+	gm.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
+	granello.material = gm
+	vento.mesh = granello
+	vento.local_coords = false
+	vento.name = "Vento"
+	add_child(vento)
+
+
+## Uno scafo incagliato, inclinato nella sabbia: chiglia, fianco a pannelli, cristalli sopra.
+func _scafo(pos: Vector3, scala: float, inclinazione: float, rng: RandomNumberGenerator) -> void:
+	var nave := Node3D.new()
+	nave.position = pos
+	nave.rotation.z = inclinazione
+	nave.scale = Vector3.ONE * scala
+	add_child(nave)
+	var lam := Materiali.metallo(rng.randf_range(0.3, 0.8))
+	_parte(nave, Vector3(0, 2.0, 0), Vector3(12, 4, 3), lam)
+	_parte(nave, Vector3(6.6, 2.6, 0), Vector3(2.5, 3.2, 2.6), lam, 0.0, 0.5)  # prua
+	_parte(nave, Vector3(-2, 4.6, 0), Vector3(5, 1.4, 2.4), lam)  # cassero
+	_parte(nave, Vector3(-1.2, 7.5, 0), Vector3(0.3, 6, 0.3), lam, 0.15)  # albero spezzato
+	for k in 5:
+		_parte(nave, Vector3(-5 + k * 2.4, 2.8, 1.55), Vector3(0.4, 0.4, 0.1), Materiali.cristallo(1.2))  # oblò con riflessi
+	_grappolo_cristalli(pos + Vector3(rng.randf_range(-3, 3), 4.0 * scala, 0.5), 0.8, rng)
+
+
+## Le costole di una grande nave, ad arco, come lo scheletro di un animale.
+func _scheletro(pos: Vector3, scala: float, rng: RandomNumberGenerator) -> void:
+	var lam := Materiali.metallo(0.85)
+	var lunghezza := 26.0 * scala
+	_parte(self, pos + Vector3(0, 0.5, 0), Vector3(lunghezza, 1.0 * scala, 1.2), lam, rng.randf_range(-0.04, 0.04))
+	var costole := 9
+	for c in costole:
+		var cx := pos.x - lunghezza * 0.45 + c * lunghezza * 0.9 / (costole - 1)
+		var altezza := scala * (7.0 + 3.0 * sin(PI * c / (costole - 1)))
+		var spezzata := rng.randf() < 0.3
+		var segmenti := 6 if not spezzata else 3
+		for sgm in segmenti:
+			var t := float(sgm) / 6.0
+			var ang := lerpf(0.0, PI * 0.42, t)
+			var lung := altezza / 6.0 * 1.15
+			var px := cx - sin(ang) * altezza * 0.35 * t
+			var py := pos.y + 1.0 + altezza * t
+			_parte(self, Vector3(px, py, pos.z), Vector3(0.45 * scala, lung, 0.6), lam, ang * 0.6)
+
+
+func _grappolo_cristalli(pos: Vector3, scala: float, rng: RandomNumberGenerator) -> void:
+	var mat := Materiali.cristallo(rng.randf_range(1.6, 2.8))
+	for k in rng.randi_range(3, 6):
+		var m := MeshInstance3D.new()
+		var pr := PrismMesh.new()
+		var h := rng.randf_range(0.8, 2.2) * scala
+		pr.size = Vector3(0.45 * scala, h, 0.45 * scala)
+		pr.material = mat
+		m.mesh = pr
+		m.position = pos + Vector3(rng.randf_range(-0.6, 0.6) * scala, h * 0.5, rng.randf_range(-0.3, 0.3))
+		m.rotation = Vector3(0, rng.randf_range(0, TAU), rng.randf_range(-0.5, 0.5))
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(m)
+
+
+func _faro(pos: Vector3) -> void:
+	var mat := Colori.materiale(Color(0.16, 0.08, 0.1))
+	var torre := MeshInstance3D.new()
 	var cil := CylinderMesh.new()
-	cil.top_radius = 2.2
-	cil.bottom_radius = 3.5
-	cil.height = 40
-	cil.material = Colori.materiale(Colori.BRONZO.darkened(0.3))
-	faro.mesh = cil
-	faro.position = Vector3(150, 8, -90)
-	add_child(faro)
-	# primo piano: sartiame spezzato, davanti alla scena
-	for i in 4:
-		_decoro(Vector3(8 + i * 38.0, -4, 4.5), Vector3(0.12, 7, 0.12), Colori.LEGNO.darkened(0.4), rng.randf_range(-0.15, 0.15))
+	cil.top_radius = 2.6
+	cil.bottom_radius = 4.5
+	cil.height = 52
+	cil.material = mat
+	torre.mesh = cil
+	torre.position = pos + Vector3(0, 26, 0)
+	add_child(torre)
+	var lanterna := MeshInstance3D.new()
+	var lc := CylinderMesh.new()
+	lc.top_radius = 2.0
+	lc.bottom_radius = 3.2
+	lc.height = 5
+	lc.material = mat
+	lanterna.mesh = lc
+	lanterna.position = pos + Vector3(0, 54.5, 0)
+	add_child(lanterna)
+	# la grande lente manca: al suo posto un vuoto che lascia passare il cielo
+	var anello := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 2.2
+	tm.outer_radius = 3.0
+	tm.material = mat
+	anello.mesh = tm
+	anello.position = pos + Vector3(0, 57.5, 0)
+	add_child(anello)
+
+
+func _parte(padre: Node3D, pos: Vector3, misura: Vector3, mat: Material, ang := 0.0, conico := 0.0) -> void:
+	var m := MeshInstance3D.new()
+	if conico > 0.0:
+		var pr := PrismMesh.new()
+		pr.size = misura
+		pr.left_to_right = 0.0
+		pr.material = mat
+		m.mesh = pr
+		m.rotation.z = -PI * 0.5
+	else:
+		var bm := BoxMesh.new()
+		bm.size = misura
+		bm.material = mat
+		m.mesh = bm
+		m.rotation.z = ang
+	m.position = pos
+	padre.add_child(m)
+
+
+func _decoro_mat(pos: Vector3, misura: Vector3, mat: Material, angolo := 0.0) -> void:
+	var m := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = misura
+	bm.material = mat
+	m.mesh = bm
+	m.position = pos
+	m.rotation.z = angolo
+	add_child(m)
 
 
 func _decoro(pos: Vector3, misura: Vector3, colore: Color, angolo := 0.0) -> void:
