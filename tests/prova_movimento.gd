@@ -156,6 +156,17 @@ func _prove() -> void:
 	Input.action_release("rotola")
 	_verifica("la mina apre il muro incrinato", get_nodes_in_group("fragile").size() < fragili, fragili)
 
+	# Mina posata in piedi (Giù + Sparo a terra) contro il muro incrinato
+	await _metti(Vector2(110.8, -3.15))
+	nives.verso = 1
+	var muri := get_nodes_in_group("fragile").size()
+	Input.action_press("giu"); await _attendi(2)
+	Input.action_press("sparo"); await _attendi(2); Input.action_release("sparo")
+	Input.action_release("giu")
+	var mine_posate = nives._mine.size()
+	await _attendi(150)
+	_verifica("in piedi Giù + Sparo posa una mina", mine_posate == 1, mine_posate)
+
 	# Rimbalzo sulla parete a piena velocità
 	await _metti(Vector2(-4, 0.05))
 	Input.action_press("rotola"); Input.action_press("sinistra")

@@ -28,7 +28,7 @@ func _ready() -> void:
 	_consiglio.add_theme_constant_override("outline_size", 3)
 	add_child(_consiglio)
 	var aiuto := Label.new()
-	aiuto.text = "A/D corri  W/S mira  Spazio salta  J spara/mina  K rotola  L mira ferma  R ricomincia"
+	aiuto.text = "A/D corri  W/S mira  Spazio salta  J spara  S+J mina  K rotola  L mira ferma  R ricomincia"
 	aiuto.anchor_top = 1.0
 	aiuto.anchor_bottom = 1.0
 	aiuto.offset_top = -18
