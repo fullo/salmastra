@@ -47,8 +47,8 @@ func _prove() -> void:
 	await _metti(Vector2(1, 0.05))
 	nives.verso = 1
 	var prima = nives.bersagli_abbattuti
-	await _tieni(["sparo"], 40)
-	_verifica("sparo abbatte il bersaglio davanti", nives.bersagli_abbattuti > prima, nives.bersagli_abbattuti)
+	await _tieni(["sparo"], 100)
+	_verifica("sparo abbatte lo scarabeo davanti (anche se si chiude)", nives.bersagli_abbattuti > prima, nives.bersagli_abbattuti)
 
 	# Mira in 8 direzioni (in diagonale verso l'alto)
 	await _metti(Vector2(1, 0.05))

@@ -409,7 +409,10 @@ func _lascia_mina(scarto: Vector2) -> bool:
 func onda_urto(centro: Vector2, raggio: float) -> void:
 	for b in get_tree().get_nodes_in_group("bersaglio"):
 		if b.global_position.distance_to(centro) < raggio + 0.8 * U:
-			b.colpisci(5)
+			if b.has_method("urto"):
+				b.urto(5)
+			else:
+				b.colpisci(5)
 	for f in get_tree().get_nodes_in_group("fragile"):
 		if _distanza_da_blocco(f, centro) < raggio:
 			sfonda(f)
@@ -448,7 +451,7 @@ func ferisci(quanto: float, da: Vector2) -> void:
 	if lato == 0.0:
 		lato = -verso
 	if raccolta:
-		_alzati_se_puoi()
+		call_deferred("_alzati_se_puoi")
 	velocity = Vector2(lato * 8.0 * U, -8.0 * U)
 	_blocco_input = 0.25
 	Partita.danno(quanto)
