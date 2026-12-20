@@ -16,23 +16,24 @@ static func _shader(nome: String, parametri := {}) -> ShaderMaterial:
 	return m
 
 
-static func sabbia() -> ShaderMaterial:
-	return _shader("roccia")
+static func sabbia(mezza_altezza := 1.0, crosta := 1.0) -> ShaderMaterial:
+	return _shader("roccia", {"mezza_altezza": mezza_altezza, "crosta": crosta})
 
 
-static func sale() -> ShaderMaterial:
+static func sale(mezza_altezza := 1.0) -> ShaderMaterial:
 	return _shader("roccia", {
-		"col_a": Color(0.80, 0.70, 0.60), "col_b": Color(0.92, 0.84, 0.74),
-		"col_scuro": Color(0.45, 0.36, 0.40), "scala_strati": 4.0})
+		"col_chiaro": Color(0.86, 0.80, 0.70), "col_medio": Color(0.74, 0.66, 0.56),
+		"col_scuro": Color(0.55, 0.47, 0.40), "col_crepa": Color(0.32, 0.24, 0.2),
+		"mezza_altezza": mezza_altezza, "cella": 0.9})
 
 
-static func sale_incrinato() -> ShaderMaterial:
+static func sale_incrinato(mezza_altezza := 1.0) -> ShaderMaterial:
 	return _shader("roccia", {
-		"col_a": Color(0.80, 0.68, 0.62), "col_b": Color(0.92, 0.82, 0.74),
-		"col_scuro": Color(0.4, 0.25, 0.35), "crepe": 1.0})
+		"col_chiaro": Color(0.84, 0.72, 0.62), "col_medio": Color(0.72, 0.6, 0.52),
+		"mezza_altezza": mezza_altezza, "crepe": 1.0, "cella": 0.7})
 
 
-static func metallo(usura := 0.5) -> ShaderMaterial:
+static func metallo(usura := 0.7) -> ShaderMaterial:
 	return _shader("metallo", {"usura": usura})
 
 

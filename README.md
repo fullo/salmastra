@@ -8,14 +8,16 @@ Le decisioni di design sono nel documento dei concept (protagonista, livello 1, 
 
 ## Direzione visiva
 
+Il riferimento di stile è `docs/riferimento-stile.png`.
+
 L'impatto nasce dal mondo di Salmastra: un mare prosciugato al tramonto.
 
 - **Cielo** a gradiente a bande (viola, cremisi, arancio) con un sole basso velato di polvere (`shaders/cielo.gdshader`).
-- **Terreno** a strati di sabbia ocra con vene scure e crosta di sale in superficie; il sale incrinato ha crepe che brillano di viola (`shaders/roccia.gdshader`).
+- **Terreno** a grossi blocchi di sabbia compatta con crepe scure e crosta di sale che cola dai bordi; il sale incrinato ha crepe che brillano di viola (`shaders/roccia.gdshader`).
 - **Relitti** in lamiera di bronzo con pannelli, rivetti, ruggine e verderame (`shaders/metallo.gdshader`).
 - **Cristalli viola** con luce interna che pulsa (`shaders/cristallo.gdshader`).
 - **Quattro piani di profondità**: scafi incagliati e cristalli vicini, scheletri di grandi navi, dune e mese di sale lontane, il faro spento all'orizzonte. Davanti alla telecamera passano catene e cristalli scuri.
-- **Aspetto a 16 bit**: il gioco è disegnato a 480x270 e ingrandito a pixel interi; un filtro finale aggiunge contorni scuri, tavolozza limitata e retinatura ordinata (`shaders/sedici_bit.gdshader`). Le indicazioni delle stazioni compaiono in alto.
+- **Aspetto a 16 bit**: il gioco è disegnato a 384x216 e ingrandito a pixel interi; un filtro finale aggiunge contorni scuri, tavolozza limitata e retinatura ordinata (`shaders/sedici_bit.gdshader`). Le indicazioni delle stazioni compaiono in alto.
 - **Effetti**: sabbia trasportata dal vento, bagliore su lanterne e colpi, scintille, esplosioni con schegge, sale che si sbriciola, scossa della telecamera.
 
 ![Rotolamento](docs/rotolamento.jpg)

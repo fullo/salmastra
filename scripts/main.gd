@@ -54,23 +54,23 @@ func _ambiente() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = cielo
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.55, 0.32, 0.4)  # ombre violacee, in contrasto con il sole arancio
-	env.ambient_light_energy = 0.55
+	env.ambient_light_color = Color(0.62, 0.45, 0.42)  # ombre calde, appena violacee
+	env.ambient_light_energy = 0.75
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 0.95
+	env.tonemap_exposure = 0.85
 	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.2
+	env.adjustment_saturation = 0.95
 	env.adjustment_contrast = 1.08
 	# Foschia di polvere: i piani lontani si sciolgono nel colore dell'orizzonte.
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.95, 0.55, 0.32)
-	env.fog_density = 0.007
+	env.fog_light_color = Color(0.72, 0.46, 0.42)
+	env.fog_density = 0.005
 	env.fog_sky_affect = 0.0
 	env.fog_height = -4.0
 	env.fog_height_density = 0.04
 	# Bagliore: lanterne, cristalli, proiettili ed esplosioni.
 	env.glow_enabled = true
-	env.glow_intensity = 0.9
+	env.glow_intensity = 0.6
 	env.glow_bloom = 0.05
 	env.glow_hdr_threshold = 0.9
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
@@ -79,16 +79,16 @@ func _ambiente() -> void:
 	add_child(we)
 	# Sole basso e radente davanti alla telecamera, quasi controluce.
 	var sole := DirectionalLight3D.new()
-	sole.light_color = Color(1.0, 0.72, 0.45)
-	sole.light_energy = 1.25
+	sole.light_color = Color(1.0, 0.82, 0.6)
+	sole.light_energy = 0.8
 	sole.shadow_enabled = true
 	sole.directional_shadow_max_distance = 60.0
-	sole.rotation_degrees = Vector3(-22, 160, 0)
+	sole.rotation_degrees = Vector3(-40, -20, 0)  # da davanti a sinistra, come nel riferimento
 	add_child(sole)
 	# Luce di taglio fredda da dietro la telecamera, per staccare le figure dallo sfondo.
 	var taglio := DirectionalLight3D.new()
 	taglio.light_color = Color(0.55, 0.55, 1.0)
-	taglio.light_energy = 0.45
+	taglio.light_energy = 0.2
 	taglio.rotation_degrees = Vector3(-35, -15, 0)
 	add_child(taglio)
 
@@ -167,19 +167,21 @@ func _blocco(pos: Vector3, misura: Vector3, colore := Colori.SABBIA, angolo := 0
 	var mesh := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = misura
-	bm.material = _materiale_per(colore)
+	bm.material = _materiale_per(colore, misura.y * 0.5)
 	mesh.mesh = bm
 	corpo.add_child(mesh)
 	add_child(corpo)
 	return corpo
 
 
-func _materiale_per(colore: Color) -> Material:
+func _materiale_per(colore: Color, mezza: float) -> Material:
 	if colore == Colori.SALE:
-		return Materiali.sale()
+		return Materiali.sale(mezza)
 	if colore == Colori.SALE_FRAGILE:
-		return Materiali.sale_incrinato()
-	return Materiali.sabbia()
+		return Materiali.sale_incrinato(mezza)
+	if colore == Colori.SABBIA_SCURA:
+		return Materiali.sabbia(mezza, 0.0)
+	return Materiali.sabbia(mezza)
 
 
 ## Piano inclinato la cui superficie va da `da` ad `a` (coordinate X, Y).
@@ -225,8 +227,9 @@ func _cartello(pos: Vector3, testo: String) -> void:
 func _sfondo() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	var sabbia := Materiali.sabbia()
-	var sale := Materiali.sale()
+	var sabbia := Materiali.sabbia(5.0, 0.0)
+	var lontano := Colori.materiale(Color(0.34, 0.2, 0.2))  # mese lontane, color malva scuro
+	var sale := Materiali.sabbia(4.0)
 
 	# Piano 3 (z -10): scafi incagliati, coste di sale e cristalli vicini.
 	for i in 8:
@@ -249,7 +252,9 @@ func _sfondo() -> void:
 	for i in 16:
 		var x := -80.0 + i * 22.0 + rng.randf_range(-8, 8)
 		var h := rng.randf_range(8, 26)
-		_decoro_mat(Vector3(x, -12 + h * 0.5, -110), Vector3(rng.randf_range(14, 30), h, 10), sabbia, rng.randf_range(-0.05, 0.05))
+		var w := rng.randf_range(14, 30)
+		_decoro_mat(Vector3(x, -12 + h * 0.5, -110), Vector3(w, h, 10), lontano)
+		_decoro_mat(Vector3(x + rng.randf_range(-3, 3), -12 + h + 1.5, -110), Vector3(w * 0.55, 3, 10), lontano)  # gradino della mesa
 
 	# Il faro spento all'orizzonte, controluce.
 	_faro(Vector3(170, -10, -95))
