@@ -17,7 +17,7 @@ func _initialize():
 		for i in 90: await physics_frame
 		print(k, " ", n.global_position, " cam ", root.get_viewport().get_camera_3d().global_position)
 		var img: Image = root.get_viewport().get_texture().get_image()
-		img.resize(img.get_width() * 3, img.get_height() * 3, Image.INTERPOLATE_NEAREST)
+		img.resize(img.get_width() * 4, img.get_height() * 4, Image.INTERPOLATE_NEAREST)
 		img.save_jpg("/tmp/foto_%d.jpg" % k, 0.9)
 		k += 1
 	quit()

@@ -17,12 +17,12 @@ func _ready() -> void:
 	_consiglio = Label.new()
 	_consiglio.anchor_left = 0.0
 	_consiglio.anchor_right = 1.0
-	_consiglio.offset_top = 30
+	_consiglio.offset_top = 26
 	_consiglio.offset_left = 40
 	_consiglio.offset_right = -40
 	_consiglio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_consiglio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_consiglio.add_theme_font_size_override("font_size", 8)
+	_consiglio.add_theme_font_size_override("font_size", 7)
 	_consiglio.add_theme_color_override("font_color", Color(1.0, 0.9, 0.7))
 	_consiglio.add_theme_color_override("font_outline_color", Color(0.15, 0.05, 0.1))
 	_consiglio.add_theme_constant_override("outline_size", 3)

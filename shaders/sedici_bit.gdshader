@@ -3,11 +3,11 @@ shader_type canvas_item;
 // Il gioco è già disegnato a 480x270 e ingrandito a pixel interi.
 
 uniform sampler2D schermo : hint_screen_texture, filter_nearest;
-uniform float livelli = 7.0;        // gradini per canale di colore
-uniform float retino = 0.85;        // forza della retinatura
-uniform float contorno = 0.55;      // quanto scuriscono i bordi
+uniform float livelli = 10.0;        // gradini per canale di colore
+uniform float retino = 0.5;        // forza della retinatura
+uniform float contorno = 0.7;      // quanto scuriscono i bordi
 uniform float soglia_bordo = 0.09;
-uniform vec3 ombra : source_color = vec3(0.16, 0.05, 0.14);  // colore dei contorni
+uniform vec3 ombra : source_color = vec3(0.17, 0.09, 0.06);  // colore dei contorni
 
 float lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
 

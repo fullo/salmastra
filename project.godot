@@ -14,10 +14,10 @@ Comandi="*res://scripts/comandi.gd"
 
 [display]
 
-window/size/viewport_width=480
-window/size/viewport_height=270
-window/size/window_width_override=1440
-window/size/window_height_override=810
+window/size/viewport_width=384
+window/size/viewport_height=216
+window/size/window_width_override=1536
+window/size/window_height_override=864
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
