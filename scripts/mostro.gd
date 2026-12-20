@@ -13,6 +13,9 @@ var vita_max := 4
 var vita := 4
 var attivo := true
 var sospeso := false  # compatibilità con i vecchi bersagli
+var ricompare := false  # solo nella zona di prova
+var premio := ""  # premio lasciato quando viene abbattuto
+var danno_contatto := 15.0
 var _sprite: AnimatedSprite2D
 var _dati: Dictionary
 var _origine := Vector2.ZERO
@@ -24,6 +27,8 @@ var _attesa := 0.0
 const VITA := {"scarabeo": 4, "falena": 2, "cannoniere": 6, "verme": 8, "rondine": 1, "corazza": 10}
 const RIPOSO := {"scarabeo": "camminata", "falena": "volo", "cannoniere": "attesa", "verme": "preavviso", "rondine": "volo", "corazza": "camminata"}
 const COLPITO := {"scarabeo": "colpito", "falena": "colpita", "cannoniere": "colpito", "verme": "colpito", "corazza": "parata"}
+const PUNTI := {"scarabeo": 100, "falena": 150, "cannoniere": 400, "verme": 600, "rondine": 50, "corazza": 800}
+const DANNO := {"scarabeo": 12.0, "falena": 10.0, "cannoniere": 15.0, "verme": 25.0, "rondine": 8.0, "corazza": 20.0}
 const FINE := {"scarabeo": "distruzione", "falena": "scoppio", "cannoniere": "distruzione", "verme": "distruzione", "rondine": "distruzione", "corazza": "scudo_strappato"}
 
 
@@ -34,6 +39,7 @@ func _ready() -> void:
 	_dati = _carica()[specie]
 	vita_max = VITA.get(specie, 4)
 	vita = vita_max
+	danno_contatto = DANNO.get(specie, 15.0)
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
@@ -156,10 +162,23 @@ func _abbatti() -> void:
 	var nives := get_tree().get_first_node_in_group("giocatrice")
 	if nives:
 		nives.bersagli_abbattuti += 1
+	Partita.punti(PUNTI.get(specie, 100))
+	Effetti.testo(get_parent(), global_position + Vector2(0, -20), str(PUNTI.get(specie, 100)))
+	Suoni.suona("abbattuto")
+	if premio != "":
+		var p: Node2D = load("res://scripts/premio.gd").new()
+		p.tipo = premio
+		p.position = position + Vector2(0, -16)
+		get_parent().add_child.call_deferred(p)
+		p.lancia.call_deferred()
+		premio = ""
 	_sprite.visible = true
 	_anima(FINE[specie])
 	await _sprite.animation_finished
 	visible = false
+	if not ricompare:
+		queue_free()
+		return
 	await get_tree().create_timer(3.0).timeout
 	vita = vita_max
 	attivo = true

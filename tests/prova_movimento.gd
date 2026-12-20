@@ -5,10 +5,13 @@ extends SceneTree
 
 var nives: CharacterBody2D
 var falliti := 0
+var Partita: Node:
+	get:
+		return root.get_node("/root/Partita")
 
 
 func _initialize() -> void:
-	var main: Node = load("res://scenes/main.tscn").instantiate()
+	var main: Node = load("res://scenes/palestra.tscn").instantiate()
 	root.add_child(main)
 	await _attendi(5)
 	nives = main.nives
@@ -185,6 +188,86 @@ func _prove() -> void:
 	prima = nives.bersagli_abbattuti
 	await _tieni(["rotola", "destra"], 30)
 	_verifica("rotolando si abbatte il bersaglio senza danno", nives.bersagli_abbattuti > prima and nives.colpi_subiti == colpi, [nives.bersagli_abbattuti, nives.colpi_subiti])
+
+	await _prove_regole()
+
+
+## Regole di gioco: casse e premi, armi, energia, vite, Lampo, fine partita.
+func _prove_regole() -> void:
+	Partita.nuova_partita()
+	var livello = nives.get_parent()
+
+	# Cassa: tre colpi la aprono, il premio cambia arma
+	await _metti(Vector2(-13, 0.05))
+	nives.verso = 1
+	var cassa = load("res://scripts/cassa.gd").new()
+	cassa.contenuto = "dischi"
+	cassa.position = Vector2(-10.5 * U, -1.0 * U)
+	livello.add_child(cassa)
+	var punti0 = Partita.punteggio
+	await _tieni(["sparo"], 30)
+	_verifica("la cassa si apre sparandole", not is_instance_valid(cassa) and Partita.punteggio > punti0, Partita.punteggio)
+	await _attendi(30)
+	await _tieni(["destra"], 30)
+	_verifica("il premio della cassa dà i Dischi", Partita.arma == "dischi", Partita.arma)
+	Partita.potenzia("dischi")
+	_verifica("un secondo premio uguale alza il livello", Partita.livelli_armi["dischi"] == 2, Partita.livelli_armi)
+
+	# Dischi rimbalzanti
+	await _metti(Vector2(-13, 0.05))
+	nives.verso = 1
+	Input.action_press("sparo"); await _attendi(2)
+	var dischi = 0
+	for n in livello.get_children():
+		if n is CharacterBody2D and n != nives:
+			dischi += 1
+	Input.action_release("sparo")
+	_verifica("al livello 2 escono due dischi", dischi == 2, dischi)
+
+	# Fascio della lanterna: consuma la carica
+	Partita.arma = "fascio"
+	await _metti(Vector2(-13, 0.05))
+	var carica = Partita.lanterna
+	await _tieni(["sparo"], 40)
+	_verifica("il Fascio consuma la lanterna", Partita.lanterna < carica - 10.0, Partita.lanterna)
+	Partita.cambia_arma()
+	_verifica("Q passa all'arma successiva", Partita.arma == "dischi", Partita.arma)
+	Partita.arma = "rosa"
+
+	# Energia e vite
+	await _metti(Vector2(-13, 0.05))
+	var e0 = Partita.energia
+	nives.ferisci(30.0, nives.global_position + Vector2(20, 0))
+	_verifica("un colpo toglie energia", is_equal_approx(Partita.energia, e0 - 30.0), Partita.energia)
+	await _attendi(80)
+	await _metti(Vector2(-13, 0.05))
+	var vite0 = Partita.vite
+	nives.global_position = Vector2(-5 * U, 0)
+	Partita.danno(500.0)
+	await _attendi(2)
+	_verifica("finita l'energia si perde una vita e si torna alla lanterna", Partita.vite == vite0 - 1 and absf(P().x + 13.0) < 0.5 and Partita.energia == Partita.ENERGIA_MAX, [Partita.vite, P()])
+
+	# Lampo del faro: abbatte le creature deboli sullo schermo
+	await _metti(Vector2(2, 0.05))
+	await _attendi(200)  # le creature abbattute prima ricompaiono
+	var lampi = Partita.lampi
+	var prima = nives.bersagli_abbattuti
+	nives.lampo_del_faro()
+	await _attendi(5)
+	_verifica("il Lampo consuma una carica e abbatte le creature vicine", Partita.lampi == lampi - 1 and nives.bersagli_abbattuti > prima, [Partita.lampi, nives.bersagli_abbattuti - prima])
+
+	# Fine partita e Continua
+	await _attendi(80)
+	Partita.vite = 1
+	Partita.danno(500.0)
+	_verifica("senza vite la partita finisce", Partita.stato == Partita.Stato.FINE, Partita.stato)
+	Partita.continua()
+	_verifica("Continua riparte con le vite piene", Partita.in_gioco() and Partita.vite == Partita.VITE_INIZIALI, Partita.vite)
+
+	# Vita extra ogni 50000 punti
+	var v = Partita.vite
+	Partita.punti(50000)
+	_verifica("vita extra a 50000 punti", Partita.vite == v + 1, Partita.vite)
 
 
 # --- Utilità ---

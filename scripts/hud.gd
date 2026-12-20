@@ -1,56 +1,149 @@
 extends CanvasLayer
-## Indicazioni a schermo: stato di Nives e comandi.
+## Interfaccia di gioco: energia, vite, punteggio, tempo, arma e livello, cariche del Lampo,
+## carica della lanterna, frammenti della lente. In basso le indicazioni (cartelli) e,
+## nella zona di prova, i comandi.
 
 var nives: Node
 var cartelli: Array = []
-var _stato: Label
+var mostra_aiuto := true
+var _pannello: Control
 var _consiglio: Label
+var _punteggio: Label
+var _tempo: Label
+var _arma: Label
+var _avviso: Label
+var _t_avviso := 0.0
+var _aiuto: Label
+var _boss_nome := ""
+var boss: Node = null  # se presente, in basso compare la sua barra dell'energia
+
+
+func _etichetta(dim: int, colore := Color(1.0, 0.93, 0.8)) -> Label:
+	var l := Label.new()
+	l.add_theme_font_size_override("font_size", dim)
+	l.add_theme_color_override("font_color", colore)
+	l.add_theme_color_override("font_outline_color", Color(0.13, 0.05, 0.09))
+	l.add_theme_constant_override("outline_size", 3)
+	return l
 
 
 func _ready() -> void:
-	_stato = Label.new()
-	_stato.position = Vector2(8, 4)
-	_stato.add_theme_font_size_override("font_size", 11)
-	_stato.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.05))
-	_stato.add_theme_constant_override("outline_size", 3)
-	add_child(_stato)
-	_consiglio = Label.new()
-	_consiglio.anchor_left = 0.0
+	_pannello = Control.new()
+	_pannello.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_pannello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pannello.draw.connect(_disegna)
+	add_child(_pannello)
+	_punteggio = _etichetta(11)
+	_punteggio.position = Vector2(250, 1)
+	_punteggio.size = Vector2(140, 14)
+	_punteggio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_punteggio)
+	_tempo = _etichetta(9, Color(1.0, 0.85, 0.6))
+	_tempo.position = Vector2(250, 14)
+	_tempo.size = Vector2(140, 12)
+	_tempo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_tempo)
+	_arma = _etichetta(9)
+	_arma.position = Vector2(440, 1)
+	_arma.size = Vector2(194, 12)
+	_arma.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(_arma)
+	_consiglio = _etichetta(10, Color(1.0, 0.9, 0.7))
 	_consiglio.anchor_right = 1.0
-	_consiglio.offset_top = 36
+	_consiglio.offset_top = 40
 	_consiglio.offset_left = 40
 	_consiglio.offset_right = -40
 	_consiglio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_consiglio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_consiglio.add_theme_font_size_override("font_size", 10)
-	_consiglio.add_theme_color_override("font_color", Color(1.0, 0.9, 0.7))
-	_consiglio.add_theme_color_override("font_outline_color", Color(0.15, 0.05, 0.1))
-	_consiglio.add_theme_constant_override("outline_size", 3)
 	add_child(_consiglio)
-	var aiuto := Label.new()
-	aiuto.text = "A/D corri  W/S mira  Spazio salta  J spara  S+J mina  K rotola  L mira ferma  R ricomincia"
-	aiuto.anchor_top = 1.0
-	aiuto.anchor_bottom = 1.0
-	aiuto.offset_top = -18
-	aiuto.offset_left = 6
-	aiuto.add_theme_font_size_override("font_size", 10)
-	aiuto.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.05))
-	aiuto.add_theme_constant_override("outline_size", 3)
-	add_child(aiuto)
+	_avviso = _etichetta(16, Color(1.0, 0.85, 0.55))
+	_avviso.anchor_right = 1.0
+	_avviso.offset_top = 120
+	_avviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_avviso)
+	_aiuto = _etichetta(9)
+	_aiuto.text = "A/D corri  W/S mira  Spazio salta  J spara  S+J mina  K rotola  L mira ferma  Q arma  E Lampo  Esc pausa"
+	_aiuto.anchor_top = 1.0
+	_aiuto.anchor_bottom = 1.0
+	_aiuto.offset_top = -16
+	_aiuto.offset_left = 6
+	add_child(_aiuto)
 
 
-func _process(_delta: float) -> void:
-	if nives == null:
-		return
-	var testo := ""
-	for c in cartelli:
-		if nives.global_position.x >= c[0]:
-			testo = c[1]
-	_consiglio.text = testo
-	var forma := "in piedi"
-	if nives.raccolta:
-		forma = "colpo a terra" if nives.colpo_a_terra else "forma raccolta"
-	elif nives.scivola:
-		forma = "scivolata sulla parete"
-	_stato.text = "SALMASTRA  ·  %s  ·  vel %.0f\nabbattuti %d  colpi %d  fps %d" % [
-		forma, absf(nives.velocity.x), nives.bersagli_abbattuti, nives.colpi_subiti, Engine.get_frames_per_second()]
+## Scritta grande al centro per qualche secondo (nome della zona, avvisi).
+func avviso(testo: String, durata := 3.0) -> void:
+	_avviso.text = testo
+	_t_avviso = durata
+
+
+func _process(delta: float) -> void:
+	_aiuto.visible = mostra_aiuto
+	_t_avviso -= delta
+	_avviso.modulate.a = clampf(_t_avviso, 0.0, 1.0)
+	if nives != null:
+		var testo := ""
+		for c in cartelli:
+			if nives.global_position.x >= c[0]:
+				testo = c[1]
+		_consiglio.text = testo
+	_punteggio.text = "%07d" % Partita.punteggio
+	var s := int(ceil(Partita.tempo))
+	_tempo.text = "TEMPO %d:%02d" % [s / 60, s % 60]
+	_tempo.add_theme_color_override("font_color", Color(1.0, 0.4, 0.3) if s < 60 and s % 2 == 0 else Color(1.0, 0.85, 0.6))
+	_arma.text = "%s %s" % [Partita.NOMI_ARMI[Partita.arma], "I".repeat(Partita.livelli_armi[Partita.arma])]
+	_pannello.queue_redraw()
+
+
+func _barra(r: Rect2, quota: float, pieno: Color, vuoto: Color, tacche := 0) -> void:
+	var c := _pannello
+	c.draw_rect(r.grow(1), Color(0.13, 0.05, 0.09))
+	c.draw_rect(r, vuoto)
+	var w := floorf(r.size.x * clampf(quota, 0.0, 1.0))
+	c.draw_rect(Rect2(r.position, Vector2(w, r.size.y)), pieno)
+	c.draw_rect(Rect2(r.position, Vector2(w, 1)), pieno.lightened(0.4))
+	if tacche > 0:
+		for i in range(1, tacche):
+			var x := r.position.x + roundf(r.size.x * i / tacche)
+			c.draw_rect(Rect2(x, r.position.y, 1, r.size.y), Color(0.13, 0.05, 0.09, 0.6))
+
+
+func _disegna() -> void:
+	var c := _pannello
+	# fascia scura in alto
+	c.draw_rect(Rect2(0, 0, 640, 28), Color(0.12, 0.04, 0.1, 0.55))
+	c.draw_rect(Rect2(0, 28, 640, 1), Color(0.95, 0.6, 0.35, 0.5))
+	# energia
+	var e := Partita.energia / Partita.ENERGIA_MAX
+	var col_e := Color(0.95, 0.75, 0.35) if e > 0.3 else Color(1.0, 0.35, 0.25)
+	_barra(Rect2(8, 5, 96, 7), e, col_e, Color(0.3, 0.12, 0.14), 10)
+	# vite: scaglie
+	for i in mini(Partita.vite, 9):
+		var x := 8 + i * 11
+		c.draw_colored_polygon(PackedVector2Array([Vector2(x, 16), Vector2(x + 9, 16), Vector2(x + 8, 21), Vector2(x + 4.5, 25), Vector2(x + 1, 21)]), Color(0.13, 0.05, 0.09))
+		c.draw_colored_polygon(PackedVector2Array([Vector2(x + 1, 17), Vector2(x + 8, 17), Vector2(x + 7, 21), Vector2(x + 4.5, 23), Vector2(x + 2, 21)]), Color(1.0, 0.78, 0.35))
+		c.draw_rect(Rect2(x + 2, 18, 2, 3), Color(1.0, 0.95, 0.7))
+	if Partita.vite > 9:
+		c.draw_string(ThemeDB.fallback_font, Vector2(110, 24), "+%d" % (Partita.vite - 9), HORIZONTAL_ALIGNMENT_LEFT, -1, 8)
+	# frammenti della lente
+	for i in 5:
+		var preso := i < Partita.frammenti_lente
+		var p := Vector2(130 + i * 9, 20)
+		c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -4), p + Vector2(3, 0), p + Vector2(0, 4), p + Vector2(-3, 0)]), Color(0.7, 0.95, 1.0) if preso else Color(0.3, 0.25, 0.32))
+	# livello dell'arma
+	var liv: int = Partita.livelli_armi[Partita.arma]
+	for i in 3:
+		var r := Rect2(604 + i * 10, 15, 8, 4)
+		c.draw_rect(r.grow(1), Color(0.13, 0.05, 0.09))
+		c.draw_rect(r, Color(1.0, 0.6, 0.35) if i < liv else Color(0.3, 0.2, 0.22))
+	# lanterna (il Fascio e le miniere buie la consumano)
+	_barra(Rect2(536, 15, 60, 4), Partita.lanterna / Partita.lanterna_max, Color(1.0, 0.88, 0.5), Color(0.3, 0.22, 0.16))
+	# cariche del Lampo
+	for i in Partita.lampi:
+		var p := Vector2(526 - i * 10, 17)
+		c.draw_circle(p, 4.0, Color(0.13, 0.05, 0.09))
+		c.draw_circle(p, 3.0, Color(1.0, 0.96, 0.8))
+	# barra del boss
+	if boss != null and is_instance_valid(boss) and boss.get("vita_max"):
+		var q: float = float(boss.vita) / float(boss.vita_max)
+		_barra(Rect2(170, 338, 300, 6), q, Color(0.95, 0.45, 0.35), Color(0.25, 0.1, 0.12))
+		c.draw_string(ThemeDB.fallback_font, Vector2(170, 334), boss.get("nome_boss") if boss.get("nome_boss") else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 0.9, 0.75))

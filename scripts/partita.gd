@@ -1,0 +1,142 @@
+extends Node
+## Stato della partita: vite, energia, punteggio, tempo, armi, Lampo e punto di salvataggio.
+## È un nodo globale (autoload "Partita"), così il livello, Nives e l'interfaccia lo condividono.
+
+signal cambiato
+signal vita_persa
+signal fine_partita
+signal livello_superato
+
+enum Stato { TITOLO, GIOCO, PAUSA, FINE, VINTO }
+
+const VITE_INIZIALI := 3
+const ENERGIA_MAX := 100.0
+const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare
+const SOGLIA_VITA_EXTRA := 50000
+const CARICHE_LAMPO := 2
+const LANTERNA_MAX := 100.0
+const ARMI := ["rosa", "fascio", "dischi"]
+const NOMI_ARMI := {"rosa": "Rosa di schegge", "fascio": "Fascio della lanterna", "dischi": "Dischi rimbalzanti"}
+
+var stato := Stato.TITOLO
+var salta_titolo := false  # le prove automatiche partono direttamente in gioco
+var vite := VITE_INIZIALI
+var energia := ENERGIA_MAX
+var punteggio := 0
+var tempo := TEMPO_LIMITE
+var arma := "rosa"
+var livelli_armi := {"rosa": 1, "fascio": 1, "dischi": 1}
+var lampi := CARICHE_LAMPO
+var lanterna := LANTERNA_MAX
+var lanterna_max := LANTERNA_MAX
+var frammenti_lente := 0
+var segreti_trovati := 0
+var _prossima_vita_extra := SOGLIA_VITA_EXTRA
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func nuova_partita() -> void:
+	vite = VITE_INIZIALI
+	energia = ENERGIA_MAX
+	punteggio = 0
+	tempo = TEMPO_LIMITE
+	arma = "rosa"
+	livelli_armi = {"rosa": 1, "fascio": 1, "dischi": 1}
+	lampi = CARICHE_LAMPO
+	lanterna_max = LANTERNA_MAX
+	lanterna = lanterna_max
+	frammenti_lente = 0
+	segreti_trovati = 0
+	_prossima_vita_extra = SOGLIA_VITA_EXTRA
+	stato = Stato.GIOCO
+	cambiato.emit()
+
+
+## Dopo la fine della partita si riparte dall'ultima lanterna con le vite piene (come in un metroidvania).
+func continua() -> void:
+	vite = VITE_INIZIALI
+	energia = ENERGIA_MAX
+	lampi = CARICHE_LAMPO
+	punteggio = 0
+	_prossima_vita_extra = SOGLIA_VITA_EXTRA
+	tempo = maxf(tempo, 300.0)
+	stato = Stato.GIOCO
+	cambiato.emit()
+
+
+func in_gioco() -> bool:
+	return stato == Stato.GIOCO
+
+
+func _process(delta: float) -> void:
+	if stato != Stato.GIOCO:
+		return
+	tempo -= delta
+	if tempo <= 0.0:
+		tempo = 0.0
+		danno(ENERGIA_MAX * 2.0)
+		tempo = 120.0
+
+
+func punti(n: int) -> void:
+	punteggio += n
+	while punteggio >= _prossima_vita_extra:
+		vite += 1
+		_prossima_vita_extra += SOGLIA_VITA_EXTRA
+	cambiato.emit()
+
+
+## Ritorna true se il colpo ha fatto perdere una vita.
+func danno(quanto: float) -> bool:
+	if stato != Stato.GIOCO:
+		return false
+	energia -= quanto
+	if energia > 0.0:
+		cambiato.emit()
+		return false
+	vite -= 1
+	energia = ENERGIA_MAX
+	lampi = CARICHE_LAMPO
+	if vite <= 0:
+		vite = 0
+		stato = Stato.FINE
+		fine_partita.emit()
+	else:
+		vita_persa.emit()
+	cambiato.emit()
+	return true
+
+
+func cura(quanto: float) -> void:
+	energia = minf(energia + quanto, ENERGIA_MAX)
+	cambiato.emit()
+
+
+func cambia_arma() -> void:
+	arma = ARMI[(ARMI.find(arma) + 1) % ARMI.size()]
+	cambiato.emit()
+
+
+func potenzia(nome: String) -> void:
+	if arma == nome:
+		livelli_armi[nome] = mini(livelli_armi[nome] + 1, 3)
+	arma = nome
+	cambiato.emit()
+
+
+func usa_lampo() -> bool:
+	if lampi <= 0:
+		return false
+	lampi -= 1
+	cambiato.emit()
+	return true
+
+
+func vinci() -> void:
+	punti(int(tempo) * 50)
+	stato = Stato.VINTO
+	livello_superato.emit()
+	cambiato.emit()

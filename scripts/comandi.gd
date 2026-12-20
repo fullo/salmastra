@@ -12,6 +12,9 @@ const TASTI := {
 	"rotola": [KEY_K, KEY_SHIFT, KEY_X],
 	"mira_ferma": [KEY_L, KEY_C],
 	"ricomincia": [KEY_R],
+	"cambia_arma": [KEY_Q, KEY_TAB],
+	"lampo": [KEY_E, KEY_V],
+	"pausa": [KEY_ESCAPE, KEY_P, KEY_ENTER],
 }
 
 const PULSANTI := {
@@ -19,7 +22,9 @@ const PULSANTI := {
 	"sparo": [JOY_BUTTON_X],
 	"rotola": [JOY_BUTTON_B],
 	"mira_ferma": [JOY_BUTTON_RIGHT_SHOULDER],
-	"ricomincia": [JOY_BUTTON_START],
+	"pausa": [JOY_BUTTON_START],
+	"cambia_arma": [JOY_BUTTON_LEFT_SHOULDER],
+	"lampo": [JOY_BUTTON_Y],
 	"sinistra": [JOY_BUTTON_DPAD_LEFT],
 	"destra": [JOY_BUTTON_DPAD_RIGHT],
 	"su": [JOY_BUTTON_DPAD_UP],
