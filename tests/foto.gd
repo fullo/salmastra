@@ -16,6 +16,8 @@ func _initialize():
 		if k == 4: Input.action_press("sparo"); Input.action_press("su"); Input.action_press("destra")
 		for i in 90: await physics_frame
 		print(k, " ", n.global_position, " cam ", root.get_viewport().get_camera_3d().global_position)
-		root.get_viewport().get_texture().get_image().save_jpg("/tmp/foto_%d.jpg" % k, 0.8)
+		var img: Image = root.get_viewport().get_texture().get_image()
+		img.resize(img.get_width() * 3, img.get_height() * 3, Image.INTERPOLATE_NEAREST)
+		img.save_jpg("/tmp/foto_%d.jpg" % k, 0.9)
 		k += 1
 	quit()

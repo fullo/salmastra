@@ -25,8 +25,21 @@ func _ready() -> void:
 	var cam := Telecamera.new()
 	cam.bersaglio = nives
 	add_child(cam)
+	# Filtro finale a 16 bit sopra la scena, sotto le scritte.
+	var filtro_strato := CanvasLayer.new()
+	filtro_strato.layer = 0
+	var filtro := ColorRect.new()
+	filtro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	filtro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fm := ShaderMaterial.new()
+	fm.shader = load("res://shaders/sedici_bit.gdshader")
+	filtro.material = fm
+	filtro_strato.add_child(filtro)
+	add_child(filtro_strato)
 	var hud := Hud.new()
+	hud.layer = 2
 	hud.nives = nives
+	hud.cartelli = cartelli
 	add_child(hud)
 
 
@@ -198,16 +211,13 @@ func _salvataggio(pos: Vector3) -> void:
 	s.global_position = pos
 
 
+## Le indicazioni delle stazioni compaiono in alto quando Nives ci arriva
+## (a 480x270 le scritte nel mondo 3D non si leggerebbero).
+var cartelli: Array = []
+
+
 func _cartello(pos: Vector3, testo: String) -> void:
-	var l := Label3D.new()
-	l.text = testo
-	l.position = pos + Vector3(0, 0, -2.2)
-	l.font_size = 40
-	l.pixel_size = 0.01
-	l.modulate = Colori.SALE
-	l.outline_modulate = Color(0.2, 0.12, 0.08)
-	l.outline_size = 10
-	add_child(l)
+	cartelli.append([pos.x - 4.0, testo.replace("\n", " ")])
 
 
 # --- Piani di profondità: relitti, scheletri di navi, cristalli, il faro spento ---
