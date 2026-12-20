@@ -4,20 +4,21 @@ extends SceneTree
 func _initialize():
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
-	for i in 10: await process_frame
+	for i in 10: await physics_frame
 	var n = main.nives
-	var punti = [Vector3(2,0.05,0), Vector3(44,-5.95,0), Vector3(66,-3,0), Vector3(95,4,0), Vector3(118,-3.15,0)]
+	var punti = [Vector2(3, 0.05), Vector2(44, -5.95), Vector2(66, -3), Vector2(95, 4), Vector2(118, -3.15)]
 	var k = 0
 	for p in punti:
-		n.global_position = p
-		n.velocity = Vector3.ZERO
-		if k == 1: Input.action_press("rotola"); Input.action_press("sparo")
+		n.global_position = Vector2(p.x * 29, -p.y * 29)
+		n.velocity = Vector2.ZERO
+		Input.action_release("sparo"); Input.action_release("su"); Input.action_release("destra")
+		if k == 0: Input.action_press("sparo")
+		if k == 1: Input.action_press("rotola")
 		if k == 2: Input.action_release("rotola")
 		if k == 4: Input.action_press("sparo"); Input.action_press("su"); Input.action_press("destra")
-		for i in 90: await physics_frame
-		print(k, " ", n.global_position, " cam ", root.get_viewport().get_camera_3d().global_position)
+		for i in 50: await physics_frame
 		var img: Image = root.get_viewport().get_texture().get_image()
-		img.resize(img.get_width() * 4, img.get_height() * 4, Image.INTERPOLATE_NEAREST)
+		img.resize(img.get_width() * 2, img.get_height() * 2, Image.INTERPOLATE_NEAREST)
 		img.save_jpg("/tmp/foto_%d.jpg" % k, 0.9)
 		k += 1
 	quit()

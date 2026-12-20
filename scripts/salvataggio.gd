@@ -1,49 +1,47 @@
-extends Area3D
-## Punto di salvataggio: una piccola lanterna. Passandoci si accende e diventa il punto di ripartenza.
+extends Area2D
+## Punto di salvataggio: una piccola lanterna su un palo. Passandoci si accende.
 
-var _luce: OmniLight3D
-var _fiamma: MeshInstance3D
 var acceso := false
+var _t := 0.0
 
 
 func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 2
-	var f := CollisionShape3D.new()
-	var b := BoxShape3D.new()
-	b.size = Vector3(1.5, 3, 2)
+	var f := CollisionShape2D.new()
+	var b := RectangleShape2D.new()
+	b.size = Vector2(40, 80)
 	f.shape = b
-	f.position.y = 1.5
+	f.position.y = -40
 	add_child(f)
-	var palo := MeshInstance3D.new()
-	var pm := CylinderMesh.new()
-	pm.top_radius = 0.06
-	pm.bottom_radius = 0.08
-	pm.height = 1.6
-	palo.mesh = pm
-	palo.material_override = Colori.materiale(Colori.LEGNO)
-	palo.position = Vector3(0, 0.8, -1.2)
-	add_child(palo)
-	_fiamma = MeshInstance3D.new()
-	var fm := BoxMesh.new()
-	fm.size = Vector3(0.3, 0.35, 0.3)
-	_fiamma.mesh = fm
-	_fiamma.material_override = Colori.materiale(Colori.SALE.darkened(0.4))
-	_fiamma.position = Vector3(0, 1.75, -1.2)
-	add_child(_fiamma)
-	_luce = OmniLight3D.new()
-	_luce.light_color = Colori.AMBRA
-	_luce.omni_range = 4.0
-	_luce.light_energy = 0.0
-	_luce.position = Vector3(0, 1.8, -0.8)
-	add_child(_luce)
 	body_entered.connect(_su_corpo)
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	if acceso:
+		queue_redraw()
+
+
+func _draw() -> void:
+	var legno := Color(0.36, 0.24, 0.16)
+	var bordo := Color(0.18, 0.1, 0.08)
+	draw_rect(Rect2(-2, -44, 4, 44), bordo)
+	draw_rect(Rect2(-1, -44, 2, 44), legno)
+	draw_rect(Rect2(-6, -48, 12, 3), bordo)
+	draw_rect(Rect2(-5, -58, 10, 11), bordo)
+	var vetro := Color(1.0, 0.75, 0.3) if acceso else Color(0.4, 0.36, 0.38)
+	draw_rect(Rect2(-4, -57, 8, 9), vetro)
+	draw_rect(Rect2(-6, -61, 12, 3), bordo)
+	if acceso:
+		var f := 0.85 + 0.15 * sin(_t * 9.0)
+		draw_circle(Vector2(0, -52), 16 * f, Color(1.0, 0.7, 0.3, 0.18))
+		draw_circle(Vector2(0, -52), 9 * f, Color(1.0, 0.8, 0.4, 0.25))
 
 
 func _su_corpo(corpo: Node) -> void:
 	if corpo.is_in_group("giocatrice"):
-		corpo.punto_ripartenza = global_position + Vector3(0, 0.05, 0)
+		corpo.punto_ripartenza = global_position + Vector2(0, -2)
 		if not acceso:
 			acceso = true
-			_fiamma.material_override = Colori.materiale(Colori.AMBRA, 4.0)
-			_luce.light_energy = 2.0
+			queue_redraw()

@@ -1,0 +1,122 @@
+{
+ "ferma": {
+  "fotogrammi": 1,
+  "larghezza": 48,
+  "altezza": 52,
+  "fps": 1,
+  "ciclo": true,
+  "sfera": false
+ },
+ "ferma_mira": {
+  "fotogrammi": 1,
+  "larghezza": 52,
+  "altezza": 52,
+  "fps": 1,
+  "ciclo": true,
+  "sfera": false
+ },
+ "corsa": {
+  "fotogrammi": 8,
+  "larghezza": 54,
+  "altezza": 48,
+  "fps": 14,
+  "ciclo": true,
+  "sfera": false
+ },
+ "salto": {
+  "fotogrammi": 4,
+  "larghezza": 56,
+  "altezza": 49,
+  "fps": 8,
+  "ciclo": false,
+  "sfera": false
+ },
+ "balzo": {
+  "fotogrammi": 3,
+  "larghezza": 72,
+  "altezza": 50,
+  "fps": 14,
+  "ciclo": false,
+  "sfera": false
+ },
+ "muro": {
+  "fotogrammi": 2,
+  "larghezza": 60,
+  "altezza": 55,
+  "fps": 6,
+  "ciclo": true,
+  "sfera": false
+ },
+ "salto_muro": {
+  "fotogrammi": 3,
+  "larghezza": 60,
+  "altezza": 49,
+  "fps": 12,
+  "ciclo": false,
+  "sfera": false
+ },
+ "mira": {
+  "fotogrammi": 5,
+  "larghezza": 54,
+  "altezza": 63,
+  "fps": 1,
+  "ciclo": false,
+  "sfera": false
+ },
+ "spara": {
+  "fotogrammi": 3,
+  "larghezza": 92,
+  "altezza": 50,
+  "fps": 18,
+  "ciclo": true,
+  "sfera": false
+ },
+ "corsa_spara": {
+  "fotogrammi": 8,
+  "larghezza": 70,
+  "altezza": 48,
+  "fps": 14,
+  "ciclo": true,
+  "sfera": false
+ },
+ "colpita": {
+  "fotogrammi": 2,
+  "larghezza": 60,
+  "altezza": 51,
+  "fps": 8,
+  "ciclo": false,
+  "sfera": false
+ },
+ "raccolta": {
+  "fotogrammi": 5,
+  "larghezza": 58,
+  "altezza": 46,
+  "fps": 24,
+  "ciclo": false,
+  "sfera": false
+ },
+ "rotola": {
+  "fotogrammi": 8,
+  "larghezza": 38,
+  "altezza": 34,
+  "fps": 16,
+  "ciclo": true,
+  "sfera": true
+ },
+ "colpo": {
+  "fotogrammi": 3,
+  "larghezza": 56,
+  "altezza": 42,
+  "fps": 12,
+  "ciclo": false,
+  "sfera": true
+ },
+ "lascia_mina": {
+  "fotogrammi": 3,
+  "larghezza": 82,
+  "altezza": 48,
+  "fps": 10,
+  "ciclo": false,
+  "sfera": false
+ }
+}
