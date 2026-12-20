@@ -1,10 +1,19 @@
 extends Area2D
 ## Creature della Salina, animate con le strisce di assets/mostri (rivolte a sinistra).
-## Per ora hanno un comportamento minimo, giusto per vederle muoversi nella zona di prova:
-## si abbattono sparando, rotolandoci contro o con mine e colpo a terra, e ricompaiono dopo 3 secondi.
-## Toccarle in piedi fa male.
+##   Scarabeo di sale: cammina, si chiude nella corazza quando è colpito (chiuso è immune);
+##     travolto rotolando o dal colpo a terra si ribalta.
+##   Falena lanterna: vola lenta, attratta dal Fascio; vicina si lancia in picchiata.
+##     Se scoppia accanto a un'altra creatura la danneggia.
+##   Cristallo cannoniere: torretta che mira e spara raffiche di cristalli.
+##   Verme delle dune: sotto la sabbia; quando Nives passa, la sabbia si gonfia e poi morde.
+##     Si colpisce solo quando è fuori.
+##   Rondini di polvere: arrivano a stormi (vedi stormo.gd), passano in picchiata e se ne vanno.
+##   Corazza vuota: con lo scudo para i colpi davanti e lancia onde di sale col colpo di scudo;
+##     il colpo a terra o una mina vicina le strappano lo scudo (anche troppi colpi parati).
+##     Senza scudo è più veloce, tira pugni e lancia dardi di cristallo.
 
 const U := 29.0
+const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 static var _manifesto := {}
 static var _cache := {}
 
@@ -12,28 +21,37 @@ static var _cache := {}
 var vita_max := 4
 var vita := 4
 var attivo := true
-var sospeso := false  # compatibilità con i vecchi bersagli
+var sospeso := false
 var ricompare := false  # solo nella zona di prova
 var premio := ""  # premio lasciato quando viene abbattuto
 var danno_contatto := 15.0
+var stormo := false  # rondine che fa parte di un'ondata
+var raggio_azione := 13.0  # in unità: oltre questa distanza da Nives la creatura aspetta
+var con_scudo := true
+
 var _sprite: AnimatedSprite2D
+var _forma: CollisionShape2D
 var _dati: Dictionary
 var _origine := Vector2.ZERO
 var _t := 0.0
 var _dir := -1.0
 var _stato := ""
 var _attesa := 0.0
+var _ricarica := 0.0
+var _colpi_parati := 0
+var _vel := Vector2.ZERO
+var _esposto := true
+var _nives: Node2D
 
-const VITA := {"scarabeo": 4, "falena": 2, "cannoniere": 6, "verme": 8, "rondine": 1, "corazza": 10}
-const RIPOSO := {"scarabeo": "camminata", "falena": "volo", "cannoniere": "attesa", "verme": "preavviso", "rondine": "volo", "corazza": "camminata"}
-const COLPITO := {"scarabeo": "colpito", "falena": "colpita", "cannoniere": "colpito", "verme": "colpito", "corazza": "parata"}
-const PUNTI := {"scarabeo": 100, "falena": 150, "cannoniere": 400, "verme": 600, "rondine": 50, "corazza": 800}
+const VITA := {"scarabeo": 3, "falena": 2, "cannoniere": 7, "verme": 9, "rondine": 1, "corazza": 16}
+const PUNTI := {"scarabeo": 100, "falena": 150, "cannoniere": 400, "verme": 600, "rondine": 50, "corazza": 1500}
 const DANNO := {"scarabeo": 12.0, "falena": 10.0, "cannoniere": 15.0, "verme": 25.0, "rondine": 8.0, "corazza": 20.0}
-const FINE := {"scarabeo": "distruzione", "falena": "scoppio", "cannoniere": "distruzione", "verme": "distruzione", "rondine": "distruzione", "corazza": "scudo_strappato"}
+const RIPOSO := {"scarabeo": "camminata", "falena": "volo", "cannoniere": "attesa", "verme": "preavviso", "rondine": "volo", "corazza": "camminata"}
 
 
 func _ready() -> void:
 	add_to_group("bersaglio")
+	add_to_group("creatura")
 	collision_layer = 4
 	collision_mask = 2
 	_dati = _carica()[specie]
@@ -47,16 +65,23 @@ func _ready() -> void:
 	var h: float = _dati["frame_h"]
 	var a_terra: bool = _dati["pivot"] == "bottom-center"
 	_sprite.position.y = -h * 0.5 if a_terra else 0.0
-	var f := CollisionShape2D.new()
+	_forma = CollisionShape2D.new()
 	var r := RectangleShape2D.new()
-	r.size = Vector2(w * 0.6, h * 0.7)
-	f.shape = r
-	f.position.y = -h * 0.35 if a_terra else 0.0
-	add_child(f)
+	match specie:
+		"verme": r.size = Vector2(52, 70)
+		"corazza": r.size = Vector2(34, 56)
+		"rondine": r.size = Vector2(16, 12)
+		_: r.size = Vector2(w * 0.6, h * 0.7)
+	_forma.shape = r
+	_forma.position.y = -r.size.y * 0.5 if a_terra else 0.0
+	add_child(_forma)
 	body_entered.connect(_su_corpo)
 	_origine = position
 	_t = randf() * 6.0
-	_anima(RIPOSO[specie])
+	if specie == "verme":
+		_nascondi_verme(randf_range(0.2, 1.0))
+	else:
+		_anima(RIPOSO[specie] if specie != "corazza" else "attesa")
 
 
 static func _carica() -> Dictionary:
@@ -90,81 +115,400 @@ func _anima(nome: String) -> void:
 	_sprite.play(nome)
 
 
+func _finita() -> bool:
+	return not _sprite.is_playing()
+
+
+func _verso_nives() -> Vector2:
+	return _nives.global_position + Vector2(0, -1.0 * U) - global_position
+
+
 func _physics_process(delta: float) -> void:
 	_t += delta
 	if not attivo:
 		return
+	if _nives == null or not is_instance_valid(_nives):
+		_nives = get_tree().get_first_node_in_group("giocatrice")
+		if _nives == null:
+			return
+	_ricarica -= delta
+	_attesa -= delta
+	var lontano := absf(_nives.global_position.x - global_position.x) > raggio_azione * U or absf(_nives.global_position.y - global_position.y) > 9.0 * U
+	if lontano and not stormo:
+		return
 	match specie:
-		"scarabeo", "corazza":
-			# avanti e indietro di poco intorno al punto di partenza
-			if _stato == RIPOSO[specie]:
-				var vel := 0.9 * U if specie == "scarabeo" else 0.6 * U
-				position.x += _dir * vel * delta
-				if absf(position.x - _origine.x) > 1.5 * U:
-					_dir = -_dir
-					position.x = _origine.x + signf(position.x - _origine.x) * 1.5 * U
-		"falena":
-			position = _origine + Vector2(sin(_t * 0.9) * 1.2 * U, sin(_t * 2.0) * 0.3 * U)
-			_dir = signf(cos(_t * 0.9)) if cos(_t * 0.9) != 0.0 else _dir
-		"rondine":
-			position = _origine + Vector2(sin(_t * 1.3) * 3.0 * U, sin(_t * 2.6) * 0.6 * U)
-			_dir = signf(cos(_t * 1.3)) if cos(_t * 1.3) != 0.0 else _dir
-		"verme":
-			# ciclo: preavviso, uscita, morso, rientro, pausa
-			if not _sprite.is_playing():
-				var prossimo := {"preavviso": "uscita", "uscita": "morso", "morso": "rientro", "rientro": ""}
-				var p: String = prossimo.get(_stato, "")
-				if p == "":
-					_attesa = 1.5
-					_stato = "pausa"
-					_sprite.visible = false
-				else:
-					_anima(p)
-			if _stato == "pausa":
-				_attesa -= delta
-				if _attesa <= 0.0:
-					_sprite.visible = true
-					_anima("preavviso")
-		"cannoniere":
-			if not _sprite.is_playing() or _stato == "attesa":
-				if _stato == "attesa" and fmod(_t, 4.0) < delta:
-					_anima("raffica")
-				elif _stato != "attesa" and not _sprite.is_playing():
-					_anima("attesa")
+		"scarabeo": _scarabeo(delta)
+		"falena": _falena(delta)
+		"cannoniere": _cannoniere(delta)
+		"verme": _verme(delta)
+		"rondine": _rondine(delta)
+		"corazza": _corazza(delta)
 	_sprite.flip_h = _dir > 0.0
-	if _stato in COLPITO.values() and not _sprite.is_playing():
-		_anima(RIPOSO[specie])
-	for b in get_overlapping_bodies():
-		_su_corpo(b)
+	if specie == "verme":
+		_forma.position.x = _dir * 14.0
+	if _esposto:
+		for b in get_overlapping_bodies():
+			_su_corpo(b)
 
+
+# --- Camminatori: si girano davanti ai muri e ai bordi ------------------------
+
+func _cammina(vel: float, delta: float) -> void:
+	var spazio := get_world_2d().direct_space_state
+	var davanti := global_position + Vector2(_dir * 14.0, -6.0)
+	var suolo := PhysicsRayQueryParameters2D.create(davanti, davanti + Vector2(0, 20), 1)
+	var muro := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -12), global_position + Vector2(_dir * 20.0, -12), 1)
+	if spazio.intersect_ray(suolo).is_empty() or not spazio.intersect_ray(muro).is_empty():
+		_dir = -_dir
+		return
+	position.x += _dir * vel * delta
+
+
+func _scarabeo(delta: float) -> void:
+	match _stato:
+		"camminata":
+			_cammina(1.1 * U, delta)
+			if fmod(_t, 5.0) < delta:
+				_anima("attesa")
+				_attesa = 1.0
+		"attesa":
+			if _attesa <= 0.0:
+				_dir = signf(_verso_nives().x)
+				_anima("camminata")
+		"chiusura", "parata":
+			if _finita() and _attesa <= 0.0:
+				_anima("camminata")
+		"ribaltato":
+			if _attesa <= 0.0:
+				_anima("camminata")
+		"colpito":
+			if _finita():
+				_anima("chiusura")
+				_attesa = 0.8
+
+
+func _falena(delta: float) -> void:
+	var fascio_acceso: bool = _nives.get("_fascio") != null and _nives._fascio.visible
+	var d := _verso_nives()
+	match _stato:
+		"volo", "attratta":
+			var meta: Vector2
+			if fascio_acceso and d.length() < 11.0 * U:
+				# attratta dalla luce: va verso la punta del fascio
+				if _stato != "attratta":
+					_anima("attratta")
+				var f: Node2D = _nives._fascio
+				meta = f.global_position + Vector2.RIGHT.rotated(f.angolo) * minf(f.lunghezza, 5.0 * U) - global_position
+				_vel = _vel.lerp(meta.normalized() * 4.5 * U, delta * 2.0)
+				_cerca_altre_creature()
+			else:
+				if _stato != "volo":
+					_anima("volo")
+				meta = _origine + Vector2(sin(_t * 0.7) * 2.0 * U, sin(_t * 1.8) * 0.5 * U) - position
+				_vel = _vel.lerp(meta * 1.5, delta * 2.0)
+				if d.length() < 4.5 * U and _ricarica <= 0.0:
+					_anima("picchiata")
+					_vel = d.normalized() * 9.0 * U
+					_ricarica = 3.0
+			position += _vel * delta
+			_dir = signf(_vel.x) if absf(_vel.x) > 2.0 else _dir
+		"picchiata":
+			position += _vel * delta
+			_vel *= 1.0 - delta * 1.2
+			if _finita() and _vel.length() < 3.0 * U:
+				_anima("volo")
+		"colpita":
+			if _finita():
+				_anima("volo")
+
+
+## Attratta dal Fascio, la falena può scontrarsi con un'altra creatura e scoppiarle addosso.
+func _cerca_altre_creature() -> void:
+	for c in get_tree().get_nodes_in_group("creatura"):
+		if c != self and c.attivo and c.specie != "falena" and c.global_position.distance_to(global_position) < 1.2 * U:
+			colpisci(vita)
+			return
+
+
+func _cannoniere(_delta: float) -> void:
+	var d := _verso_nives()
+	_dir = 1.0 if d.x > 0.0 else -1.0
+	match _stato:
+		"attesa":
+			if _ricarica <= 0.0 and d.length() < 12.0 * U:
+				_anima("mira")
+				_sprite.pause()
+				_attesa = 0.6
+		"mira":
+			# il fotogramma della mira segue l'altezza di Nives (da orizzontale a quasi verticale)
+			var alto := clampf(-d.y / maxf(absf(d.x), 1.0), 0.0, 2.0)
+			_sprite.frame = int(roundf(alto * 2.0))
+			if _attesa <= 0.0:
+				_anima("raffica")
+				_attesa = 0.0
+				_spari = 0
+		"raffica":
+			if _sprite.frame >= 1 + _spari * 2 and _spari < 3:
+				_spari += 1
+				var p := ProiettileNemico.new()
+				p.aspetto = "cristallo"
+				p.velocita = d.normalized() * 9.0 * U
+				p.danno = 12.0
+				p.position = position + Vector2(_dir * 22.0, -26.0)
+				get_parent().add_child(p)
+			if _finita():
+				_anima("attesa")
+				_ricarica = 2.2
+		"colpito":
+			if _finita():
+				_anima("attesa")
+
+var _spari := 0
+
+
+func _nascondi_verme(pausa: float) -> void:
+	_stato = "sotto"
+	_esposto = false
+	_sprite.visible = false
+	_attesa = pausa
+
+
+func _verme(_delta: float) -> void:
+	var dx := _nives.global_position.x - global_position.x
+	match _stato:
+		"sotto":
+			if _attesa <= 0.0 and absf(dx) < 4.5 * U and absf(_nives.global_position.y - global_position.y) < 2.0 * U:
+				_sprite.visible = true
+				_dir = signf(dx) if dx != 0.0 else _dir
+				_anima("preavviso")
+				Suoni.suona("sabbia", -4.0)
+		"preavviso":
+			# il rigonfiamento della sabbia segue i passi di Nives (se lei si ferma, si ferma anche lui),
+			# ma non si allontana troppo dalla tana
+			var meta := clampf(_nives.global_position.x, _origine.x - 3.0 * U, _origine.x + 3.0 * U)
+			if absf(_nives.velocity.x) > 0.5 * U:
+				position.x = move_toward(position.x, meta, 5.0 * U * get_physics_process_delta_time())
+			if _finita():
+				_esposto = true
+				_anima("uscita")
+				Suoni.suona("morso")
+		"uscita":
+			if _finita():
+				_anima("morso")
+		"morso", "colpito":
+			if _finita():
+				_anima("rientro")
+		"rientro":
+			if _sprite.frame >= 2:
+				_esposto = false
+			if _finita():
+				_nascondi_verme(1.6)
+
+
+func _rondine(delta: float) -> void:
+	if not stormo:
+		# rondine solitaria (zona di prova): gira intorno al suo punto
+		position = _origine + Vector2(sin(_t * 1.3) * 3.0 * U, sin(_t * 2.6) * 0.6 * U)
+		_dir = signf(cos(_t * 1.3)) if cos(_t * 1.3) != 0.0 else _dir
+		return
+	var d := _verso_nives()
+	match _stato:
+		"volo":
+			# avanza verso Nives ondeggiando; vicina, si lancia
+			var meta := Vector2(signf(d.x) * 7.0 * U, d.y - 2.0 * U + sin(_t * 4.0) * 0.8 * U)
+			_vel = _vel.lerp(meta, delta * 1.5)
+			if absf(d.x) < 4.0 * U and _ricarica <= 0.0:
+				_anima("picchiata")
+				_vel = d.normalized() * 11.0 * U
+				_ricarica = 99.0
+		"picchiata":
+			if _finita():
+				_anima("virata")
+		"virata":
+			_vel = _vel.lerp(Vector2(_vel.x, -5.0 * U), delta * 2.0)
+	position += _vel * delta
+	_dir = signf(_vel.x) if absf(_vel.x) > 2.0 else _dir
+	if d.length() > 26.0 * U:
+		queue_free()
+
+
+func _corazza(delta: float) -> void:
+	var d := _verso_nives()
+	if _stato in ["camminata", "attesa", "senza_scudo_camminata", "senza_scudo_attesa"]:
+		_dir = 1.0 if d.x > 0.0 else -1.0
+	if con_scudo:
+		match _stato:
+			"attesa", "camminata":
+				if absf(d.x) < 2.6 * U or (_ricarica <= 0.0 and absf(d.x) < 10.0 * U):
+					_anima("colpo_di_scudo")
+					_spari = 0
+				elif absf(d.x) > 1.5 * U:
+					if _stato != "camminata":
+						_anima("camminata")
+					_cammina(0.7 * U, delta)
+			"colpo_di_scudo":
+				if _sprite.frame >= 3 and _spari == 0:
+					_spari = 1
+					var o := ProiettileNemico.new()
+					o.aspetto = "onda"
+					o.raso_terra = true
+					o.velocita = Vector2(_dir * 8.0 * U, 0)
+					o.danno = 18.0
+					o.durata = 2.2
+					o.position = position + Vector2(_dir * 30.0, 0)
+					get_parent().add_child(o)
+					Effetti.scuoti(0.3)
+				if _finita():
+					_anima("attesa")
+					_ricarica = 3.0
+			"parata":
+				if _finita():
+					_anima("camminata")
+			"scudo_strappato":
+				if _finita():
+					con_scudo = false
+					_anima("senza_scudo_attesa")
+					_attesa = 1.2
+	else:
+		match _stato:
+			"senza_scudo_attesa":
+				if _attesa <= 0.0:
+					_anima("senza_scudo_camminata")
+			"senza_scudo_camminata":
+				if absf(d.x) < 2.2 * U:
+					_anima("senza_scudo_pugno")
+				elif _ricarica <= 0.0 and absf(d.x) < 9.0 * U:
+					_lancia_dardo(d)
+					_ricarica = 2.4
+				else:
+					_cammina(1.5 * U, delta)
+			"senza_scudo_pugno":
+				if _sprite.frame == 3:
+					position.x += _dir * 2.5 * U * delta
+				if _finita():
+					_anima("senza_scudo_attesa")
+					_attesa = 0.5
+			"senza_scudo_colpito":
+				if _finita():
+					_anima("senza_scudo_camminata")
+
+
+func _lancia_dardo(d: Vector2) -> void:
+	for i in 3:
+		var p := ProiettileNemico.new()
+		p.aspetto = "dardo"
+		p.velocita = d.normalized().rotated(deg_to_rad((i - 1) * 12.0)) * 10.0 * U
+		p.danno = 14.0
+		p.position = position + Vector2(_dir * 10.0, -36.0)
+		get_parent().add_child(p)
+
+
+# --- Contatti e danni ------------------------------------------------------------
 
 func _su_corpo(corpo: Node) -> void:
-	if attivo and corpo.has_method("tocca_nemico"):
-		if specie == "verme" and _stato in ["preavviso", "pausa"]:
-			return  # sotto la sabbia non morde
+	if attivo and _esposto and corpo.has_method("tocca_nemico"):
 		corpo.tocca_nemico(self)
 
 
+## Da che lato arriva il colpo? Si usa la posizione di Nives (i colpi partono da lei).
+func _da_davanti() -> bool:
+	if _nives == null:
+		return true
+	return signf(_nives.global_position.x - global_position.x) == _dir
+
+
 func colpisci(danno: int) -> void:
-	if not attivo:
+	if not attivo or not _esposto:
 		return
+	match specie:
+		"scarabeo":
+			if _stato in ["chiusura", "parata"]:
+				# il guscio chiuso para, ma sotto i colpi si incrina e lo scarabeo si ribalta
+				_colpi_parati += 1
+				Suoni.suona("parata", -4.0)
+				if _colpi_parati >= 5:
+					_colpi_parati = 0
+					_anima("ribaltato")
+					_attesa = 1.5
+				else:
+					_anima("parata")
+				return
+		"corazza":
+			if con_scudo and _stato != "scudo_strappato" and _da_davanti():
+				_colpi_parati += 1
+				Suoni.suona("parata", -4.0)
+				if _colpi_parati >= 30:
+					_strappa_scudo()
+				elif _stato != "colpo_di_scudo":
+					_anima("parata")
+				return
 	vita -= danno
+	_lampeggia()
 	if vita <= 0:
 		_abbatti()
-	elif COLPITO.has(specie) and specie != "verme":
-		_anima(COLPITO[specie])
+		return
+	match specie:
+		"scarabeo":
+			_anima("colpito")
+		"falena":
+			_anima("colpita")
+		"cannoniere":
+			if _stato == "attesa":
+				_anima("colpito")
+		"verme":
+			if _stato == "morso":
+				_anima("colpito")
+		"corazza":
+			if not con_scudo and _stato != "senza_scudo_pugno":
+				_anima("senza_scudo_colpito")
+
+
+## Colpo a terra e mine: ribaltano lo scarabeo e strappano lo scudo alla Corazza.
+func urto(danno: int) -> void:
+	if not attivo:
+		return
+	if specie == "corazza" and con_scudo:
+		_strappa_scudo()
+		return
+	if specie == "scarabeo":
+		_anima("ribaltato")
+		_attesa = 2.0
+		vita -= danno
+		if vita <= 0:
+			_abbatti()
+		return
+	colpisci(danno)
+
+
+func _strappa_scudo() -> void:
+	if _stato == "scudo_strappato":
+		return
+	_anima("scudo_strappato")
+	Suoni.suona("scudo")
+	Effetti.scuoti(0.4)
+	Effetti.testo(get_parent(), global_position + Vector2(0, -70), "Scudo strappato!")
+
+
+func _lampeggia() -> void:
+	_sprite.modulate = Color(2.2, 2.0, 2.0)
+	var tw := create_tween()
+	tw.tween_property(_sprite, "modulate", Color.WHITE, 0.12)
 
 
 func _abbatti() -> void:
 	attivo = false
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
-	var nives := get_tree().get_first_node_in_group("giocatrice")
-	if nives:
-		nives.bersagli_abbattuti += 1
+	if _nives:
+		_nives.bersagli_abbattuti += 1
 	Partita.punti(PUNTI.get(specie, 100))
 	Effetti.testo(get_parent(), global_position + Vector2(0, -20), str(PUNTI.get(specie, 100)))
 	Suoni.suona("abbattuto")
+	if specie == "falena":
+		# scoppio di luce: ferisce le creature vicine
+		for c in get_tree().get_nodes_in_group("creatura"):
+			if c != self and c.attivo and c.global_position.distance_to(global_position) < 1.8 * U:
+				c.colpisci(4)
 	if premio != "":
 		var p: Node2D = load("res://scripts/premio.gd").new()
 		p.tipo = premio
@@ -173,7 +517,9 @@ func _abbatti() -> void:
 		p.lancia.call_deferred()
 		premio = ""
 	_sprite.visible = true
-	_anima(FINE[specie])
+	_sprite.modulate = Color.WHITE
+	var fine := {"scarabeo": "distruzione", "falena": "scoppio", "cannoniere": "distruzione", "verme": "distruzione", "rondine": "distruzione", "corazza": "crollo"}
+	_anima(fine[specie])
 	await _sprite.animation_finished
 	visible = false
 	if not ricompare:
@@ -181,8 +527,14 @@ func _abbatti() -> void:
 		return
 	await get_tree().create_timer(3.0).timeout
 	vita = vita_max
+	con_scudo = true
+	_colpi_parati = 0
+	position = _origine
 	attivo = true
 	visible = true
 	monitoring = true
 	monitorable = true
-	_anima(RIPOSO[specie])
+	if specie == "verme":
+		_nascondi_verme(1.0)
+	else:
+		_anima(RIPOSO[specie])
