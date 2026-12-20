@@ -6,6 +6,8 @@ extends CharacterBody2D
 const U := 29.0
 const Proiettile := preload("res://scripts/proiettile.gd")
 const Mina := preload("res://scripts/mina.gd")
+const Disco := preload("res://scripts/disco.gd")
+const Fascio := preload("res://scripts/fascio.gd")
 
 # --- In piedi ---
 @export var velocita_corsa := 7.5 * U
@@ -34,6 +36,7 @@ const Mina := preload("res://scripts/mina.gd")
 @export var velocita_colpo := 30.0 * U
 @export var mine_max := 3
 
+var limite_caduta := 25.0 * U
 const RAGGIO_SFERA := 16.0
 const ALTEZZA := 52.0
 
@@ -69,6 +72,7 @@ var _forma_piedi: CollisionShape2D
 var _forma_sfera: CollisionShape2D
 var _sprite: AnimatedSprite2D
 var _misure := {}
+var _fascio: Node2D
 
 
 func _ready() -> void:
@@ -91,6 +95,10 @@ func _ready() -> void:
 	_forma_sfera.position.y = -RAGGIO_SFERA
 	_forma_sfera.disabled = true
 	add_child(_forma_sfera)
+	_fascio = Fascio.new()
+	_fascio.nives = self
+	add_child(_fascio)
+	Partita.vita_persa.connect(_su_vita_persa)
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _carica_animazioni()
 	add_child(_sprite)
@@ -126,6 +134,10 @@ func _physics_process(delta: float) -> void:
 		set(t, get(t) - delta)
 	if Input.is_action_just_pressed("salto"):
 		_salto_in_memoria = memoria_salto
+	if Input.is_action_just_pressed("cambia_arma"):
+		Partita.cambia_arma()
+	if Input.is_action_just_pressed("lampo"):
+		lampo_del_faro()
 
 	var vuole_rotolare := Input.is_action_pressed("rotola")
 	if vuole_rotolare and not raccolta:
@@ -138,8 +150,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		_fisica_in_piedi(delta, ix, iy)
 
-	if Input.is_action_just_pressed("ricomincia") or global_position.y > 25.0 * U:
-		riparti()
+	if global_position.y > limite_caduta:
+		# caduta nel vuoto: si perde un po' di energia e si torna all'ultima lanterna
+		if not Partita.danno(25.0):
+			riparti()
+	_fascio.attivo = not raccolta and Partita.arma == "fascio" and Input.is_action_pressed("sparo") and Partita.lanterna > 0.0 and _t_posa <= 0.0
 	_scegli_animazione()
 
 
@@ -215,7 +230,7 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	if posa and Input.is_action_just_pressed("sparo"):
 		if _lascia_mina(Vector2(verso * 0.6 * U, -8)):
 			_t_posa = 0.3
-	elif not posa and Input.is_action_pressed("sparo") and _ricarica <= 0.0 and _t_posa <= 0.0:
+	elif not posa and Input.is_action_pressed("sparo") and _ricarica <= 0.0 and _t_posa <= 0.0 and Partita.arma != "fascio":
 		_spara()
 	if _t_posa > 0.0:
 		velocity.x = 0.0
@@ -229,16 +244,52 @@ func _direzione_8(x: float, y: float) -> Vector2:
 	return Vector2(sx, sy).normalized()
 
 
-## Rosa di schegge, livello 1: un ventaglio di 3 colpi.
+## Punto da cui escono i colpi, nella direzione di mira.
+func bocca() -> Vector2:
+	return global_position + Vector2(0, -1.0 * U) + Vector2(mira.x, -mira.y) * 0.9 * U
+
+
 func _spara() -> void:
-	_ricarica = cadenza
 	var dir := Vector2(mira.x, -mira.y)
-	var origine := global_position + Vector2(0, -1.0 * U) + dir * 0.9 * U
-	for gradi in [-8.0, 0.0, 8.0]:
-		var p := Proiettile.new()
-		p.direzione = dir.rotated(deg_to_rad(gradi))
-		get_parent().add_child(p)
-		p.global_position = origine
+	var livello: int = Partita.livelli_armi[Partita.arma]
+	match Partita.arma:
+		"rosa":
+			# Rosa di schegge: ventaglio di 3, 5 o 7 colpi secondo il livello
+			_ricarica = cadenza
+			var n := 1 + livello * 2
+			for i in n:
+				var gradi := (i - (n - 1) * 0.5) * 8.0
+				var p := Proiettile.new()
+				p.direzione = dir.rotated(deg_to_rad(gradi))
+				get_parent().add_child(p)
+				p.global_position = bocca()
+		"dischi":
+			# Dischi rimbalzanti: 1, 2 o 3 dischi che rimbalzano su pareti e soffitti
+			_ricarica = 0.28
+			for i in livello:
+				var d := Disco.new()
+				d.direzione = dir.rotated(deg_to_rad((i - (livello - 1) * 0.5) * 10.0))
+				d.livello = livello
+				get_parent().add_child(d)
+				d.global_position = bocca()
+		"fascio":
+			pass  # il Fascio è continuo, lo gestisce il suo nodo
+
+
+## Lampo del faro: luce che ripulisce lo schermo da proiettili e nemici piccoli.
+func lampo_del_faro() -> void:
+	if not Partita.usa_lampo():
+		return
+	var cam := get_viewport().get_camera_2d()
+	var centro := cam.get_screen_center_position() if cam else global_position
+	var area := Rect2(centro - Vector2(330, 190), Vector2(660, 380))
+	for b in get_tree().get_nodes_in_group("bersaglio"):
+		if area.has_point(b.global_position):
+			b.colpisci(8)
+	for p in get_tree().get_nodes_in_group("proiettile_nemico"):
+		p.queue_free()
+	Effetti.lampo_schermo(get_parent())
+	Effetti.scuoti(0.8)
 
 
 # --- Forma raccolta ------------------------------------------------------------
@@ -383,21 +434,40 @@ func tocca_nemico(nemico: Node2D) -> void:
 	if raccolta:
 		nemico.colpisci(10)  # immunità al contatto: in forma raccolta il danno lo subisce il nemico
 		return
+	ferisci(nemico.get("danno_contatto") if nemico.get("danno_contatto") != null else 15.0, nemico.global_position)
+
+
+## Colpo subito da un nemico o da un proiettile: energia, spinta indietro, un attimo di invulnerabilità.
+func ferisci(quanto: float, da: Vector2) -> void:
 	if _invulnerabile > 0.0:
 		return
 	_invulnerabile = 1.0
 	_t_colpita = 0.3
 	colpi_subiti += 1
-	var lato := signf(global_position.x - nemico.global_position.x)
+	var lato := signf(global_position.x - da.x)
 	if lato == 0.0:
 		lato = -verso
+	if raccolta:
+		_alzati_se_puoi()
 	velocity = Vector2(lato * 8.0 * U, -8.0 * U)
 	_blocco_input = 0.25
+	Partita.danno(quanto)
+
+
+func _alzati_se_puoi() -> void:
+	if puo_alzarsi():
+		_alzati()
+
+
+func _su_vita_persa() -> void:
+	riparti()
+	_invulnerabile = 2.0
 
 
 func riparti() -> void:
 	if raccolta:
 		_alzati()
+	Effetti.scossa = 0.0
 	global_position = punto_ripartenza
 	velocity = Vector2.ZERO
 	velocita_rotola = 0.0

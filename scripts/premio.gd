@@ -1,0 +1,164 @@
+extends Area2D
+## Premi raccolti da Nives toccandoli: potenziamenti delle armi, energia, cariche del Lampo,
+## vite, cristalli di sale (punti), frammenti della lente e olio per la lanterna.
+## Disegnati in pixel art direttamente nel codice.
+
+const U := 29.0
+
+@export var tipo := "punti"
+var _t := 0.0
+var _vel := Vector2.ZERO
+var _in_volo := false
+var _quota := 0.0
+
+const COLORI := {
+	"rosa": Color(1.0, 0.55, 0.35), "fascio": Color(1.0, 0.92, 0.55), "dischi": Color(0.45, 0.9, 0.75),
+	"energia": Color(0.55, 0.8, 1.0), "lampo": Color(1.0, 0.98, 0.85), "vita": Color(1.0, 0.78, 0.3),
+	"punti": Color(0.8, 0.65, 1.0), "lente": Color(0.7, 0.95, 1.0), "lanterna": Color(1.0, 0.7, 0.3),
+}
+const PUNTI := {"punti": 500, "lente": 2000, "vita": 1000}
+
+
+func _ready() -> void:
+	collision_layer = 0
+	collision_mask = 2
+	add_to_group("premio")
+	var f := CollisionShape2D.new()
+	var c := CircleShape2D.new()
+	c.radius = 12.0
+	f.shape = c
+	add_child(f)
+	body_entered.connect(_su_corpo)
+	z_index = 1
+
+
+## Uscita da una cassa: un piccolo balzo, poi resta sospeso dove si ferma.
+func lancia() -> void:
+	_vel = Vector2(randf_range(-1.5, 1.5) * U, -7.0 * U)
+	_in_volo = true
+	_quota = position.y
+
+
+func _physics_process(delta: float) -> void:
+	_t += delta
+	if _in_volo:
+		_vel.y += 30.0 * U * delta
+		position += _vel * delta
+		if _vel.y > 0.0 and position.y >= _quota - 0.4 * U:
+			_in_volo = false
+	queue_redraw()
+	for b in get_overlapping_bodies():
+		_su_corpo(b)
+
+
+func _su_corpo(corpo: Node) -> void:
+	if not corpo.is_in_group("giocatrice") or is_queued_for_deletion():
+		return
+	match tipo:
+		"rosa", "fascio", "dischi":
+			Partita.potenzia(tipo)
+		"energia":
+			Partita.cura(40.0)
+		"lampo":
+			Partita.lampi = mini(Partita.lampi + 1, 5)
+		"vita":
+			Partita.vite += 1
+		"lente":
+			Partita.frammenti_lente += 1
+		"lanterna":
+			Partita.lanterna_max += 25.0
+			Partita.lanterna = Partita.lanterna_max
+	Partita.punti(PUNTI.get(tipo, 100))
+	Suoni.suona("premio")
+	Effetti.scintille(get_parent(), global_position, COLORI.get(tipo, Color.WHITE))
+	Effetti.testo(get_parent(), global_position + Vector2(0, -12), _nome())
+	queue_free()
+
+
+func _nome() -> String:
+	match tipo:
+		"rosa", "fascio", "dischi":
+			return Partita.NOMI_ARMI[tipo] + " " + "I".repeat(Partita.livelli_armi[tipo])
+		"energia": return "Energia"
+		"lampo": return "Lampo +1"
+		"vita": return "Vita +1"
+		"lente": return "Frammento di lente %d/5" % Partita.frammenti_lente
+		"lanterna": return "Lanterna più capiente"
+	return "+%d" % PUNTI.get(tipo, 100)
+
+
+func _px(x: int, y: int, w: int, h: int, c: Color) -> void:
+	draw_rect(Rect2(x, y, w, h), c)
+
+
+func _draw() -> void:
+	var oy := roundf(sin(_t * 3.0) * 2.0)
+	draw_set_transform(Vector2(0, oy))
+	var c: Color = COLORI.get(tipo, Color.WHITE)
+	var bordo := Color(0.16, 0.08, 0.1)
+	var scuro := c.darkened(0.45)
+	var chiaro := c.lightened(0.5)
+	# alone che pulsa
+	var a := 0.18 + 0.08 * sin(_t * 6.0)
+	draw_circle(Vector2.ZERO, 13.0, Color(c.r, c.g, c.b, a))
+	match tipo:
+		"rosa", "fascio", "dischi":
+			# gemma tagliata con il segno dell'arma
+			var gemma := PackedVector2Array([Vector2(0, -10), Vector2(8, -3), Vector2(8, 3), Vector2(0, 10), Vector2(-8, 3), Vector2(-8, -3)])
+			draw_colored_polygon(gemma, bordo)
+			var dentro := PackedVector2Array([Vector2(0, -8), Vector2(6, -2), Vector2(6, 2), Vector2(0, 8), Vector2(-6, 2), Vector2(-6, -2)])
+			draw_colored_polygon(dentro, c)
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -8), Vector2(6, -2), Vector2(0, 0), Vector2(-6, -2)]), chiaro)
+			if tipo == "rosa":
+				for d in [Vector2(-3, 1), Vector2(0, 3), Vector2(3, 1)]:
+					_px(int(d.x) - 1, int(d.y) - 1, 2, 2, bordo)
+			elif tipo == "fascio":
+				_px(-1, -3, 2, 8, bordo)
+			else:
+				draw_arc(Vector2(0, 2), 3.0, 0, TAU, 8, bordo, 1.5)
+		"energia":
+			# borraccia d'acqua dolce
+			_px(-5, -6, 10, 14, bordo)
+			_px(-4, -5, 8, 12, c)
+			_px(-4, -5, 3, 12, chiaro)
+			_px(-2, -10, 4, 5, bordo)
+			_px(-1, -9, 2, 3, Color(0.6, 0.42, 0.3))
+			_px(-4, 1, 8, 2, scuro)
+		"lampo":
+			# piccola lente del faro con i raggi
+			draw_circle(Vector2.ZERO, 7.0, bordo)
+			draw_circle(Vector2.ZERO, 5.5, c)
+			draw_arc(Vector2.ZERO, 3.0, 0, TAU, 10, Color(0.85, 0.7, 0.4), 1.0)
+			for i in 8:
+				var d := Vector2.RIGHT.rotated(i * TAU / 8.0 + _t)
+				draw_line(d * 8.0, d * 11.0, chiaro, 1.5)
+		"vita":
+			# scaglia d'oro della corazza
+			var s := PackedVector2Array([Vector2(-8, -6), Vector2(8, -6), Vector2(6, 4), Vector2(0, 10), Vector2(-6, 4)])
+			draw_colored_polygon(s, bordo)
+			draw_colored_polygon(PackedVector2Array([Vector2(-6, -4), Vector2(6, -4), Vector2(4, 3), Vector2(0, 7), Vector2(-4, 3)]), c)
+			_px(-4, -3, 3, 6, chiaro)
+			_px(-1, -6, 2, 12, scuro)
+		"punti":
+			# cristallo di sale viola
+			draw_colored_polygon(PackedVector2Array([Vector2(-3, -10), Vector2(3, -10), Vector2(5, 6), Vector2(-5, 6)]), bordo)
+			draw_colored_polygon(PackedVector2Array([Vector2(-2, -8), Vector2(2, -8), Vector2(3, 5), Vector2(-3, 5)]), c)
+			_px(-2, -8, 2, 12, chiaro)
+			draw_colored_polygon(PackedVector2Array([Vector2(-8, -2), Vector2(-5, -4), Vector2(-3, 6), Vector2(-7, 6)]), scuro)
+		"lente":
+			# frammento curvo della grande lente, che brilla
+			var f := PackedVector2Array([Vector2(-8, -8), Vector2(4, -10), Vector2(9, 4), Vector2(-2, 9)])
+			draw_colored_polygon(f, bordo)
+			draw_colored_polygon(PackedVector2Array([Vector2(-6, -6), Vector2(3, -8), Vector2(7, 3), Vector2(-2, 7)]), c)
+			draw_line(Vector2(-4, -4), Vector2(5, 2), chiaro, 1.5)
+			draw_line(Vector2(-3, 1), Vector2(1, 4), chiaro, 1.0)
+			var b := 0.5 + 0.5 * sin(_t * 8.0)
+			draw_circle(Vector2(3, -6), 1.5 + b, Color(1, 1, 1, 0.8))
+		"lanterna":
+			# ampolla d'olio
+			_px(-6, -2, 12, 10, bordo)
+			_px(-5, -1, 10, 8, c)
+			_px(-5, 3, 10, 4, scuro)
+			_px(-3, -1, 2, 4, chiaro)
+			_px(-2, -8, 4, 6, bordo)
+			_px(-1, -7, 2, 5, Color(0.8, 0.7, 0.55))

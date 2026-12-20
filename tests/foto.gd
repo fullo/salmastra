@@ -2,7 +2,7 @@ extends SceneTree
 ## Scatta 5 foto della zona di prova in /tmp (serve una scheda video o xvfb):
 ##   godot --path . --fixed-fps 60 -s tests/foto.gd
 func _initialize():
-	var main = load("res://scenes/main.tscn").instantiate()
+	var main = load("res://scenes/palestra.tscn").instantiate()
 	root.add_child(main)
 	for i in 10: await physics_frame
 	var n = main.nives

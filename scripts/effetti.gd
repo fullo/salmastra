@@ -59,6 +59,39 @@ static func crollo(padre: Node, blocco: Node2D) -> void:
 	scuoti(0.6)
 
 
+## Lampo del faro: lo schermo diventa bianco-ambra per un istante.
+static func lampo_schermo(padre: Node) -> void:
+	var strato := CanvasLayer.new()
+	strato.layer = 6
+	var r := ColorRect.new()
+	r.size = Vector2(640, 360)
+	r.color = Color(1.0, 0.92, 0.7, 0.9)
+	strato.add_child(r)
+	padre.add_child(strato)
+	var tw := r.create_tween()
+	tw.tween_property(r, "color:a", 0.0, 0.5)
+	tw.tween_callback(strato.queue_free)
+
+
+## Scritta che sale e svanisce (punti, nome del premio).
+static func testo(padre: Node, pos: Vector2, scritta: String, colore := Color(1.0, 0.95, 0.75)) -> void:
+	var l := Label.new()
+	l.text = scritta
+	l.add_theme_font_size_override("font_size", 8)
+	l.add_theme_color_override("font_color", colore)
+	l.add_theme_color_override("font_outline_color", Color(0.15, 0.06, 0.08))
+	l.add_theme_constant_override("outline_size", 3)
+	l.z_index = 20
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(160, 12)
+	padre.add_child(l)
+	l.global_position = pos - Vector2(80, 6)
+	var tw := l.create_tween()
+	tw.tween_property(l, "position:y", l.position.y - 22.0, 0.9)
+	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.4)
+	tw.tween_callback(l.queue_free)
+
+
 ## Cerchio di luce che si allarga e svanisce.
 class Lampo extends Node2D:
 	var raggio := 30.0
