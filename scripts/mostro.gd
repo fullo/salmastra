@@ -28,6 +28,10 @@ var danno_contatto := 15.0
 var stormo := false  # rondine che fa parte di un'ondata
 var raggio_azione := 13.0  # in unità: oltre questa distanza da Nives la creatura aspetta
 var con_scudo := true
+var sentinella := false  # boss intermedio del livello 1: una Corazza gigante incrostata di sale
+var nome_boss := ""
+var _scudo_t := 0.0
+var _evocati := false
 var boss: Node = null  # falene evocate dal Paguro: senza il Fascio tornano alla sua lente
 
 var _sprite: AnimatedSprite2D
@@ -59,6 +63,14 @@ func _ready() -> void:
 	vita_max = VITA.get(specie, 4)
 	vita = vita_max
 	danno_contatto = DANNO.get(specie, 15.0)
+	if sentinella:
+		vita_max = 60
+		vita = vita_max
+		danno_contatto = 25.0
+		raggio_azione = 30.0
+		nome_boss = "La Sentinella di Sale"
+		scale = Vector2(2.0, 2.0)
+		modulate = Color(1.0, 0.95, 0.93)
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
@@ -379,7 +391,8 @@ func _corazza(delta: float) -> void:
 					o.velocita = Vector2(_dir * 8.0 * U, 0)
 					o.danno = 18.0
 					o.durata = 2.2
-					o.position = position + Vector2(_dir * 30.0, 0)
+					o.position = position + Vector2(_dir * 30.0 * scale.x, 0)
+					o.scale = scale
 					get_parent().add_child(o)
 					Effetti.scuoti(0.3)
 				if _finita():
@@ -392,8 +405,18 @@ func _corazza(delta: float) -> void:
 				if _finita():
 					con_scudo = false
 					_anima("ns_stordita")
-					_attesa = 1.5
+					_attesa = 3.0 if sentinella else 1.5
+					_scudo_t = 7.0
 	else:
+		# la Sentinella ricompone lo scudo col sale dopo qualche secondo
+		_scudo_t -= delta
+		if sentinella and _scudo_t <= 0.0 and _stato in ["ns_attesa", "ns_camminata"]:
+			con_scudo = true
+			_colpi_parati = 0
+			_anima("attesa")
+			Suoni.suona("scudo", -6.0, 0.7)
+			Effetti.testo(get_parent(), global_position + Vector2(0, -130), "Lo scudo si ricompone")
+			return
 		match _stato:
 			"ns_attesa", "ns_stordita":
 				if _attesa <= 0.0:
@@ -416,7 +439,8 @@ func _corazza(delta: float) -> void:
 					o.velocita = Vector2(_dir * 7.0 * U, 0)
 					o.danno = 15.0
 					o.durata = 1.0
-					o.position = position + Vector2(_dir * 20.0, 0)
+					o.position = position + Vector2(_dir * 20.0 * scale.x, 0)
+					o.scale = scale
 					get_parent().add_child(o)
 					Effetti.scuoti(0.3)
 				if _finita():
@@ -433,7 +457,7 @@ func _lancia_dardo(d: Vector2) -> void:
 		p.aspetto = "dardo"
 		p.velocita = d.normalized().rotated(deg_to_rad((i - 1) * 12.0)) * 10.0 * U
 		p.danno = 14.0
-		p.position = position + Vector2(_dir * 10.0, -36.0)
+		p.position = position + Vector2(_dir * 10.0, -36.0) * scale.x
 		get_parent().add_child(p)
 
 
@@ -471,13 +495,21 @@ func colpisci(danno: int) -> void:
 			if con_scudo and _stato != "scudo_strappato" and _da_davanti():
 				_colpi_parati += 1
 				Suoni.suona("parata", -4.0)
-				if _colpi_parati >= 30:
+				if _colpi_parati >= 30 and not sentinella:
 					_strappa_scudo()
 				elif _stato != "colpo_di_scudo":
 					_anima("parata")
 				return
 	vita -= danno
 	Suoni.suona("colpo_boss", -12.0, 1.6)
+	if sentinella and not _evocati and vita < vita_max / 2:
+		# a metà energia chiama due scarabei di sale dai lati
+		_evocati = true
+		for lato in [-1.0, 1.0]:
+			var sc: Node2D = get_script().new()
+			sc.specie = "scarabeo"
+			sc.position = position + Vector2(lato * 7.0 * U, 0)
+			get_parent().add_child.call_deferred(sc)
 	_lampeggia()
 	if vita <= 0:
 		_abbatti()
