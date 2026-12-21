@@ -42,6 +42,15 @@ var _forma: CollisionShape2D
 var _colpo: Area2D  # il cavo del rocchetto
 var _nives: Node2D
 var _sprite: AnimatedSprite2D
+# manutentore: il corpo pende dalla ruota e oscilla; la ruota gira sulla fune
+var _pendolo: Node2D
+var _ruota: Sprite2D
+var _ang := 0.0
+var _vang := 0.0
+var _x_prima := 0.0
+var _vx := 0.0
+const RUOTA_C := Vector2(29.5, 12.0)  # centro della ruota nella cella 61x61 della tavola
+const RUOTA_R := 8.5
 
 const VITA := {"manutentore": 4, "rocchetto": 7}
 const PUNTI := {"manutentore": 250, "rocchetto": 350}
@@ -65,12 +74,20 @@ func _ready() -> void:
 	_t = randf() * 3.0
 	if specie == "manutentore":
 		# la ruota del carrello sta sulla fune, il corpo pende sotto
-		_sprite = Teleferica.sprite(self, "manutentore", Vector2(0.5, 18.5))
+		# il perno è il centro della ruota, sull'origine (la fune)
+		_pendolo = Node2D.new()
+		add_child(_pendolo)
+		_sprite = Teleferica.sprite(_pendolo, "manutentore", Vector2(0.5, 18.5))
+		_ruota = Sprite2D.new()
+		_ruota.texture = _tex_ruota(_sprite.sprite_frames.get_frame_texture("scorre", 0))
+		_ruota.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(_ruota)
 		r.size = Vector2(28, 26)
 		_forma.position.y = 0.85 * U
 		_tf = clampf(Teleferica.t_di_x(fune_a, fune_b, position.x), t_min, t_max)
 		position = Teleferica.punto(fune_a, fune_b, fune_sag, _tf)
 		stato = "scorre"
+		_x_prima = position.x
 	else:
 		_sprite = Teleferica.sprite(self, "rocchetto", Vector2(0, -24))
 		r.size = Vector2(36, 38)
@@ -101,6 +118,7 @@ func _physics_process(delta: float) -> void:
 			return
 	if specie == "manutentore":
 		_manutentore(delta)
+		_oscilla(delta)
 	else:
 		_rocchetto(delta)
 	for b in get_overlapping_bodies():
@@ -120,6 +138,45 @@ func _anima() -> void:
 
 
 # --- Manutentore -------------------------------------------------------------------
+
+## Ritaglia la ruota (un disco) dal primo fotogramma: girando sopra il corpo fa vedere
+## che il carrello rotola sulla fune invece di scivolare.
+static func _tex_ruota(cella: Texture2D) -> Texture2D:
+	var img := cella.get_image()
+	if img.is_compressed():
+		img.decompress()
+	var lato := int(ceil(RUOTA_R * 2.0)) + 1
+	var r := Image.create(lato, lato, false, Image.FORMAT_RGBA8)
+	var c := Vector2(lato, lato) * 0.5
+	for y in lato:
+		for x in lato:
+			if Vector2(x + 0.5, y + 0.5).distance_to(c) <= RUOTA_R:
+				var sx := int(RUOTA_C.x - c.x + x)
+				var sy := int(RUOTA_C.y - c.y + y)
+				if sx >= 0 and sy >= 0 and sx < img.get_width() and sy < img.get_height():
+					r.set_pixel(x, y, img.get_pixel(sx, sy))
+	return ImageTexture.create_from_image(r)
+
+
+## Il corpo pende dalla ruota come un pendolo: quando va si inclina all'indietro, quando
+## si ferma o gira oscilla in avanti; la ruota gira quanto ha percorso.
+func _oscilla(delta: float) -> void:
+	var dx := position.x - _x_prima
+	_x_prima = position.x
+	_vx = lerpf(_vx, dx / maxf(delta, 0.001), 0.5)
+	var meta := clampf(-_vx / (velocita * 1.0), -1.0, 1.0) * 0.16
+	_vang += (-(_ang - meta) * 38.0 - _vang * 2.6) * delta
+	_ang += _vang * delta
+	_pendolo.rotation = _ang + sin(_t * 2.3) * 0.025
+	_ruota.rotation -= dx / RUOTA_R  # rotola sul bordo alto, sotto la fune
+	var specchio := _sprite.flip_h
+	# la ruota della tavola non sta proprio al centro della cella
+	var cx := 0.5 + (RUOTA_C.x - 30.5) * (-1.0 if specchio else 1.0)
+	_ruota.position = Vector2(cx, 18.5 + RUOTA_C.y - 30.5)
+	_pendolo.position = _ruota.position
+	_sprite.position = Vector2(0.5, 18.5) - _ruota.position
+	_ruota.flip_h = specchio
+
 
 func _manutentore(delta: float) -> void:
 	var d := _nives.global_position - global_position
@@ -270,6 +327,8 @@ func _abbatti() -> void:
 	_frusta = 0.0
 	queue_redraw()
 	_sprite.play("distruzione")
+	if _ruota:
+		_ruota.visible = false
 	var t := create_tween()
 	if specie == "manutentore":
 		# si sfascia e i pezzi cadono giù dalla fune
