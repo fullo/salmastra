@@ -32,4 +32,5 @@ func esplodi() -> void:
 		nives.onda_urto(global_position, raggio)
 	Effetti.esplosione(get_parent(), global_position, Color(1.0, 0.7, 0.25), 1.3)
 	Effetti.scuoti(0.7)
+	Suoni.suona("esplosione", -2.0)
 	queue_free()

@@ -479,6 +479,7 @@ func colpisci(danno: int) -> void:
 					_anima("parata")
 				return
 	vita -= danno
+	Suoni.suona("colpo_boss", -12.0, 1.6)
 	_lampeggia()
 	if vita <= 0:
 		_abbatti()

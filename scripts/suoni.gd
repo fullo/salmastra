@@ -24,6 +24,7 @@ func _ready() -> void:
 	_musica.finished.connect(_ripeti)
 	_vento = AudioStreamPlayer.new()
 	_vento.volume_db = -80.0
+	_vento.finished.connect(func(): _vento.play())
 	add_child(_vento)
 	add_child(_musica)
 
