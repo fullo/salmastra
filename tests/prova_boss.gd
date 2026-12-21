@@ -56,6 +56,15 @@ func _prove() -> void:
 	await _prossima(b, "carica")
 	await _fino_a_stato(b, "stordito", 400)
 	_verifica("dopo la carica il paguro è stordito", b.stato == "stordito" and b.corpo_vulnerabile, b.stato)
+	_verifica("la prima carica suggerisce di passarle attraverso a sfera", b._carica_spiegata and "sfera" in liv.hud._avviso.text, liv.hud._avviso.text)
+	# addosso al paguro stordito (per esempio contro la parete) non si prende danno
+	var c0: int = nives.colpi_subiti
+	nives._invulnerabile = 0.0
+	nives.global_position = b.global_position + Vector2(0, -2)
+	nives.velocity = Vector2.ZERO
+	await _attendi(30)
+	_verifica("il paguro stordito non fa male al contatto", nives.colpi_subiti == c0 and b.stato == "stordito", nives.colpi_subiti - c0)
+	nives._invulnerabile = 999.0
 	# Nives si allontana di qualche passo e gli spara addosso (Rosa di schegge, livello massimo)
 	var bx: float = b.global_position.x / U
 	await _metti(Vector2(bx + (6.0 if bx < 726.0 else -6.0), 23.1))

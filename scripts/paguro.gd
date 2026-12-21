@@ -35,6 +35,7 @@ var _attesa := 0.0
 var _mossa := 0
 var _dir := -1.0  # verso cui guarda (le tavole guardano a sinistra)
 var _contatto := true
+var _carica_spiegata := false  # la prima carica ha un avviso che insegna a passarle attraverso rotolando
 var _sprite: AnimatedSprite2D
 var _lente: Area2D
 var _corpo: Area2D
@@ -182,7 +183,8 @@ func _physics_process(delta: float) -> void:
 		2: _fase2(delta)
 		3: _fase3(delta)
 	# contatto: in piedi fa male, in forma raccolta Nives è immune
-	if _contatto:
+	# da stordito non fa male: chi è finito contro di lui vicino alla parete ha il tempo di colpirlo
+	if _contatto and not stato.begins_with("stordit"):
 		for b in _urto.get_overlapping_bodies():
 			if b.is_in_group("giocatrice") and not b.raccolta:
 				b.ferisci(22.0, global_position + Vector2(0, -30))
@@ -206,6 +208,9 @@ func _fase1(delta: float) -> void:
 						_dir = -1.0 if _nives.global_position.x < global_position.x else 1.0
 						_anima("f1_carica", 0.5)
 						Suoni.suona("scava")
+						if not _carica_spiegata:
+							_carica_spiegata = true
+							livello.hud.avviso("Sta per caricare: raccogliti a sfera (K) e passale attraverso!", 2.5)
 					"mortai":
 						_anima("f1_mortai", 0.8)
 						lente_aperta = true
