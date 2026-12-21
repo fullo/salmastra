@@ -36,6 +36,8 @@ func _physics_process(delta: float) -> void:
 	durata -= delta
 	var urto := move_and_collide(velocity * delta)
 	if urto:
+		if urto.get_collider().has_method("incrina"):
+			urto.get_collider().incrina(livello + 1)
 		velocity = velocity.bounce(urto.get_normal())
 		rimbalzi -= 1
 		Effetti.scintille(get_parent(), global_position, Color(0.6, 0.85, 1.0))

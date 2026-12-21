@@ -2,7 +2,13 @@ extends Node
 ## Radice del gioco: carica il livello e mostra le schermate di titolo, pausa,
 ## fine partita e livello superato. Le schermate funzionano anche a gioco in pausa.
 
+## Sequenza degli stage. Ogni ecosistema ha tre livelli e uno stage del boss; si caricano solo le scene
+## che esistono già, così gli ecosistemi successivi si aggiungono in coda senza toccare altro.
+const ECOSISTEMI := [
+	["res://scenes/livello1.tscn", "res://scenes/livello2.tscn", "res://scenes/livello3.tscn", "res://scenes/stage_boss_a.tscn"],
+]
 @export var scena_livello := "res://scenes/livello1.tscn"
+var _stage := 0
 var livello: Node
 var nives: Node:
 	get:
@@ -19,8 +25,10 @@ var _attesa := 0.0  # evita che il tasto che apre una schermata la chiuda subito
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if not ResourceLoader.exists(scena_livello):
+	if sequenza().is_empty():
 		scena_livello = "res://scenes/palestra.tscn"
+	else:
+		scena_livello = sequenza()[0]
 	_crea_schermate()
 	Partita.fine_partita.connect(_su_fine_partita)
 	Partita.livello_superato.connect(_su_livello_superato)
@@ -28,11 +36,30 @@ func _ready() -> void:
 	_mostra_titolo()
 
 
-func _carica_livello() -> void:
+## Gli stage presenti, in ordine.
+static func sequenza() -> Array:
+	var tutti := []
+	for eco in ECOSISTEMI:
+		for scena in eco:
+			if ResourceLoader.exists(scena):
+				tutti.append(scena)
+	return tutti
+
+
+func _torna_al_primo() -> void:
+	_stage = 0
+	if not sequenza().is_empty():
+		scena_livello = sequenza()[0]
+	_carica_livello()
+	_mostra_titolo()
+
+
+func _carica_livello(continua_partita := false) -> void:
 	if livello:
 		remove_child(livello)
 		livello.queue_free()
-	Partita.stato = Partita.Stato.TITOLO
+	# passando allo stage successivo la partita continua (il livello non la azzera)
+	Partita.stato = Partita.Stato.GIOCO if continua_partita else Partita.Stato.TITOLO
 	livello = load(scena_livello).instantiate()
 	livello.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(livello)
@@ -123,7 +150,7 @@ func _process(delta: float) -> void:
 				Partita.stato = Partita.Stato.PAUSA
 				get_tree().paused = true
 				Suoni.suona("pausa")
-				_schermata("PAUSA", "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_trovati],
+				_schermata("PAUSA", "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali],
 					"Esc riprendi   ·   R torna all'ultima lanterna   ·   Q torna al titolo")
 		Partita.Stato.PAUSA:
 			if Input.is_action_just_pressed("pausa"):
@@ -132,8 +159,7 @@ func _process(delta: float) -> void:
 				_riprendi()
 				nives.riparti()
 			elif Input.is_action_just_pressed("cambia_arma"):
-				_carica_livello()
-				_mostra_titolo()
+				_torna_al_primo()
 		Partita.Stato.FINE:
 			if Input.is_action_just_pressed("salto") or Input.is_action_just_pressed("pausa"):
 				Partita.continua()
@@ -142,12 +168,28 @@ func _process(delta: float) -> void:
 				nives.riparti()
 				nives.set("_invulnerabile", 2.0)
 			elif Input.is_action_just_pressed("rotola"):
-				_carica_livello()
-				_mostra_titolo()
+				_torna_al_primo()
 		Partita.Stato.VINTO:
 			if Input.is_action_just_pressed("salto") or Input.is_action_just_pressed("pausa"):
-				_carica_livello()
-				_mostra_titolo()
+				var seq := sequenza()
+				if _stage + 1 < seq.size():
+					_vai_allo_stage(_stage + 1)
+				else:
+					_torna_al_primo()
+
+
+func _vai_allo_stage(i: int) -> void:
+	_stage = i
+	scena_livello = sequenza()[i]
+	_carica_livello(true)
+	Partita.prossimo_stage()
+	livello.hud.visible = true
+	_nascondi()
+	get_tree().paused = false
+	if livello.has_method("inizio"):
+		livello.inizio()
+	if livello.get("nome_livello"):
+		livello.hud.avviso(livello.nome_livello, 3.0)
 
 
 func _riprendi() -> void:
@@ -169,7 +211,10 @@ func _su_livello_superato() -> void:
 	get_tree().paused = true
 	Suoni.musica("vittoria")
 	var bonus_tempo := int(Partita.tempo) * 50
-	_schermata("IL FARO È ACCESO",
-		"Salina dei Relitti superata\n\nPunteggio %07d\n(bonus tempo %d)\nFrammenti della lente %d/5\nSegreti trovati %d" % [
-			Partita.punteggio, bonus_tempo, Partita.frammenti_lente, Partita.segreti_trovati],
-		"Premi Spazio per tornare al titolo", 0.65)
+	var ultimo := _stage + 1 >= sequenza().size()
+	var nome: String = livello.get("nome_livello") if livello.get("nome_livello") else "Livello"
+	_schermata("IL FARO È ACCESO" if livello.has_method("faro_acceso") else "LIVELLO SUPERATO",
+		"%s superata\n\nPunteggio %07d\n(bonus tempo %d)\nFrammenti della lente %d/5%s" % [
+			nome, Partita.punteggio, bonus_tempo, Partita.frammenti_lente,
+			("\nSegreti trovati %d/%d" % [Partita.segreti_livello.size(), Partita.segreti_totali]) if Partita.segreti_totali > 0 else ""],
+		"Premi Spazio per tornare al titolo" if ultimo else "Premi Spazio per proseguire", 0.65)

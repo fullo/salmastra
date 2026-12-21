@@ -28,6 +28,12 @@ var danno_contatto := 15.0
 var stormo := false  # rondine che fa parte di un'ondata
 var raggio_azione := 13.0  # in unità: oltre questa distanza da Nives la creatura aspetta
 var con_scudo := true
+var sentinella := false  # boss intermedio del livello 1: una Corazza gigante incrostata di sale
+var nome_boss := ""
+var _scudo_t := 0.0
+var _evocati := false
+var _ultimo_colpo := -1.0
+var _ultimo_contatto := -1.0
 var boss: Node = null  # falene evocate dal Paguro: senza il Fascio tornano alla sua lente
 
 var _sprite: AnimatedSprite2D
@@ -59,6 +65,13 @@ func _ready() -> void:
 	vita_max = VITA.get(specie, 4)
 	vita = vita_max
 	danno_contatto = DANNO.get(specie, 15.0)
+	if sentinella:
+		vita_max = 100
+		vita = vita_max
+		danno_contatto = 25.0
+		raggio_azione = 30.0
+		nome_boss = "La Sentinella di Sale"
+		scale = Vector2(2.0, 2.0)
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
@@ -115,17 +128,36 @@ static func _fotogrammi(nome: String) -> SpriteFrames:
 const SENZA_SCUDO := {"ns_attesa": "attesa", "ns_camminata": "camminata", "ns_pugno": "pugno_a_terra",
 	"ns_colpita": "colpita", "ns_stordita": "stordita", "ns_distruzione": "distruzione"}
 
+## La Sentinella ha le sue tavole, disegnate al doppio: lo sprite si riduce a metà
+## perché il nodo è già a scala 2 (forma e colpi restano quelli della Corazza grande).
+const SENTINELLA_SENZA_SCUDO := {"ns_attesa": "stordita", "ns_camminata": "camminata", "ns_pugno": "pugno_a_terra",
+	"ns_colpita": "colpita", "ns_stordita": "stordita", "ns_distruzione": "distruzione"}
+
+func _usa_tavola(tavola: String) -> void:
+	if _sprite.sprite_frames == _fotogrammi(tavola):
+		return
+	_sprite.sprite_frames = _fotogrammi(tavola)
+	var meta := 0.5 if sentinella else 1.0
+	_sprite.scale = Vector2(meta, meta)
+	_sprite.position.y = -float(_carica()[tavola]["frame_h"]) * 0.5 * meta
+
+
 func _anima(nome: String) -> void:
 	_stato = nome
+	if sentinella:
+		if SENTINELLA_SENZA_SCUDO.has(nome):
+			_usa_tavola("sentinella_senza_scudo")
+			_sprite.play(SENTINELLA_SENZA_SCUDO[nome])
+		else:
+			_usa_tavola("sentinella")
+			_sprite.play(nome if _sprite.sprite_frames.has_animation(nome) else "attesa")
+		return
 	if SENZA_SCUDO.has(nome):
-		if _sprite.sprite_frames != _fotogrammi("corazza_senza_scudo"):
-			_sprite.sprite_frames = _fotogrammi("corazza_senza_scudo")
-			_sprite.position.y = -float(_carica()["corazza_senza_scudo"]["frame_h"]) * 0.5
+		_usa_tavola("corazza_senza_scudo")
 		_sprite.play(SENZA_SCUDO[nome])
 		return
-	if specie == "corazza" and _sprite.sprite_frames != _fotogrammi("corazza"):
-		_sprite.sprite_frames = _fotogrammi("corazza")
-		_sprite.position.y = -float(_dati["frame_h"]) * 0.5
+	if specie == "corazza":
+		_usa_tavola("corazza")
 	_sprite.play(nome)
 
 
@@ -379,7 +411,8 @@ func _corazza(delta: float) -> void:
 					o.velocita = Vector2(_dir * 8.0 * U, 0)
 					o.danno = 18.0
 					o.durata = 2.2
-					o.position = position + Vector2(_dir * 30.0, 0)
+					o.position = position + Vector2(_dir * 30.0 * scale.x, 0)
+					o.scale = scale
 					get_parent().add_child(o)
 					Effetti.scuoti(0.3)
 				if _finita():
@@ -392,8 +425,18 @@ func _corazza(delta: float) -> void:
 				if _finita():
 					con_scudo = false
 					_anima("ns_stordita")
-					_attesa = 1.5
+					_attesa = 3.0 if sentinella else 1.5
+					_scudo_t = 7.0
 	else:
+		# la Sentinella ricompone lo scudo col sale dopo qualche secondo
+		_scudo_t -= delta
+		if sentinella and _scudo_t <= 0.0 and _stato in ["ns_attesa", "ns_camminata"]:
+			con_scudo = true
+			_colpi_parati = 0
+			_anima("attesa")
+			Suoni.suona("scudo", -6.0, 0.7)
+			Effetti.testo(get_parent(), global_position + Vector2(0, -130), "Lo scudo si ricompone")
+			return
 		match _stato:
 			"ns_attesa", "ns_stordita":
 				if _attesa <= 0.0:
@@ -416,7 +459,8 @@ func _corazza(delta: float) -> void:
 					o.velocita = Vector2(_dir * 7.0 * U, 0)
 					o.danno = 15.0
 					o.durata = 1.0
-					o.position = position + Vector2(_dir * 20.0, 0)
+					o.position = position + Vector2(_dir * 20.0 * scale.x, 0)
+					o.scale = scale
 					get_parent().add_child(o)
 					Effetti.scuoti(0.3)
 				if _finita():
@@ -433,13 +477,18 @@ func _lancia_dardo(d: Vector2) -> void:
 		p.aspetto = "dardo"
 		p.velocita = d.normalized().rotated(deg_to_rad((i - 1) * 12.0)) * 10.0 * U
 		p.danno = 14.0
-		p.position = position + Vector2(_dir * 10.0, -36.0)
+		p.position = position + Vector2(_dir * 10.0, -36.0) * scale.x
 		get_parent().add_child(p)
 
 
 # --- Contatti e danni ------------------------------------------------------------
 
 func _su_corpo(corpo: Node) -> void:
+	if sentinella and corpo.get("raccolta"):
+		# la sfera che le rimbalza addosso conta al più un colpo ogni 0,7 s
+		if _t - _ultimo_contatto < 0.7:
+			return
+		_ultimo_contatto = _t
 	if attivo and _esposto and corpo.has_method("tocca_nemico"):
 		corpo.tocca_nemico(self)
 
@@ -454,6 +503,11 @@ func _da_davanti() -> bool:
 func colpisci(danno: int) -> void:
 	if not attivo or not _esposto:
 		return
+	if sentinella:
+		# un colpo ogni 0,08 s: la Rosa al massimo non la scioglie in un attimo
+		if _t - _ultimo_colpo < 0.08:
+			return
+		_ultimo_colpo = _t
 	match specie:
 		"scarabeo":
 			if _stato in ["chiusura", "parata"]:
@@ -471,13 +525,21 @@ func colpisci(danno: int) -> void:
 			if con_scudo and _stato != "scudo_strappato" and _da_davanti():
 				_colpi_parati += 1
 				Suoni.suona("parata", -4.0)
-				if _colpi_parati >= 30:
+				if _colpi_parati >= 30 and not sentinella:
 					_strappa_scudo()
 				elif _stato != "colpo_di_scudo":
 					_anima("parata")
 				return
 	vita -= danno
 	Suoni.suona("colpo_boss", -12.0, 1.6)
+	if sentinella and not _evocati and vita < vita_max / 2:
+		# a metà energia chiama due scarabei di sale dai lati
+		_evocati = true
+		for lato in [-1.0, 1.0]:
+			var sc: Node2D = get_script().new()
+			sc.specie = "scarabeo"
+			sc.position = position + Vector2(lato * 7.0 * U, 0)
+			get_parent().add_child.call_deferred(sc)
 	_lampeggia()
 	if vita <= 0:
 		_abbatti()
@@ -494,8 +556,8 @@ func colpisci(danno: int) -> void:
 			if _stato == "morso":
 				_anima("colpito")
 		"corazza":
-			if not con_scudo and _stato != "ns_pugno":
-				_anima("ns_colpita")
+			if not con_scudo and _stato != "ns_pugno" and not sentinella:
+				_anima("ns_colpita")  # la Sentinella non si ferma sotto i colpi, lampeggia soltanto
 
 
 ## Colpo a terra e mine: ribaltano lo scarabeo e strappano lo scudo alla Corazza.

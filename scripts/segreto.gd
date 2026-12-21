@@ -1,17 +1,14 @@
 extends Area2D
-## Segreto: un modulo d'arma nascosto (lo si trova rotolando, con le mine o guardando bene).
-## Raccogliendolo l'arma indicata sale di un livello (fino a III) e diventa quella in mano,
-## e il segreto si conta in Partita.segreti_trovati. Se Partita offre premio_segreto(nome, arma)
-## (il sistema comune: pezzo d'arma mancante, altrimenti potenziamento), si usa quello.
-## Ogni segreto è nel gruppo "segreto" con un nome stabile (es. "l3_coffa"): il sistema comune
-## dei segreti potrà ritrovarli e collegarli da lì.
+## Segreto: uno scrigno di bordo nascosto, con un filo di luce che sale (si vede da lontano
+## solo se si guarda nel punto giusto). Toccandolo si apre e Partita decide cosa dà:
+## un pezzo dell'arma da assemblare, se ne manca ancora uno, altrimenti il premio dello scrigno.
 
 const U := 29.0
-const COLORI := {"rosa": Color(1.0, 0.55, 0.35), "fascio": Color(1.0, 0.92, 0.55), "dischi": Color(0.45, 0.9, 0.75)}
+const Premio := preload("res://scripts/premio.gd")
 
-var nome_segreto := ""
-var arma := "rosa"  # rosa, fascio, dischi
-var preso := false
+@export var id := ""
+@export var premio := "rosa"  # premio dello scrigno quando non mancano pezzi di armi
+var aperto := false
 var _t := 0.0
 
 
@@ -20,55 +17,67 @@ func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 2
 	var f := CollisionShape2D.new()
-	var c := CircleShape2D.new()
-	c.radius = 14.0
-	f.shape = c
+	var r := RectangleShape2D.new()
+	r.size = Vector2(26, 22)
+	f.shape = r
+	f.position.y = -11
 	add_child(f)
 	body_entered.connect(_su_corpo)
-	add_to_group("luce")
-	set_meta("raggio", 34.0)
-	set_meta("intensita", 0.7)
-
-
-func _su_corpo(b: Node) -> void:
-	if preso or not b.is_in_group("giocatrice"):
-		return
-	preso = true
-	# il sistema comune dei segreti (pezzo d'arma mancante, se c'è, altrimenti potenziamento)
-	# prende il posto della regola semplice qui sotto quando Partita lo offre
-	if Partita.has_method("premio_segreto"):
-		Partita.premio_segreto(nome_segreto, arma)
-	else:
-		Partita.livelli_armi[arma] = mini(Partita.livelli_armi[arma] + 1, 3)
-		Partita.arma = arma
-		Partita.segreti_trovati += 1
-	Partita.punti(1000)
-	Partita.cambiato.emit()
-	Suoni.suona("segreto" if ResourceLoader.exists("res://assets/suoni/segreto.wav") else "premio")
-	Effetti.scintille(get_parent(), global_position, COLORI[arma])
-	Effetti.testo(get_parent(), global_position + Vector2(0, -30), "Segreto!  " + Partita.NOMI_ARMI[arma] + " " + "I".repeat(Partita.livelli_armi[arma]), COLORI[arma])
-	remove_from_group("luce")
-	visible = false
-	set_deferred("monitoring", false)
+	z_index = 1
+	_t = randf() * 3.0
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	position.y += sin(_t * 3.0) * 0.15
 	queue_redraw()
+	for b in get_overlapping_bodies():
+		_su_corpo(b)
+
+
+func _su_corpo(corpo: Node) -> void:
+	if aperto or not corpo.is_in_group("giocatrice"):
+		return
+	aperto = true
+	var esito: Dictionary = Partita.scopri_segreto(id, premio)
+	Suoni.suona("segreto")
+	Effetti.scintille(get_parent(), global_position + Vector2(0, -14), Color(1.0, 0.9, 0.55))
+	var n := Partita.segreti_livello.size()
+	var testo := "Segreto %d/%d" % [n, Partita.segreti_totali]
+	if esito.get("tipo") == "pezzo":
+		var nome: String = Partita.NOMI_ARMI[esito["arma"]]
+		if esito["completa"]:
+			testo += "\n%s assemblato!" % nome
+			Suoni.suona("premio")
+		else:
+			testo += "\nPezzo del %s %d/%d" % [nome, esito["n"], esito["di"]]
+	elif esito.get("tipo") == "premio":
+		var p := Premio.new()
+		p.tipo = esito["premio"]
+		p.position = position + Vector2(0, -16)
+		get_parent().add_child.call_deferred(p)
+		p.lancia.call_deferred()
+	Effetti.testo(get_parent(), global_position + Vector2(0, -34), testo, Color(1.0, 0.92, 0.6))
 
 
 func _draw() -> void:
-	var c: Color = COLORI[arma]
-	var k := 1.0 + 0.12 * sin(_t * 5.0)
-	draw_circle(Vector2.ZERO, 16.0 * k, Color(c.r, c.g, c.b, 0.18))
-	# modulo: un rombo di bronzo con il cristallo del colore dell'arma
-	var r := 9.0
-	var rombo := PackedVector2Array([Vector2(0, -r - 2), Vector2(r, 0), Vector2(0, r + 2), Vector2(-r, 0)])
-	draw_colored_polygon(rombo, Color(0.55, 0.36, 0.22))
-	var dentro := PackedVector2Array([Vector2(0, -r + 2), Vector2(r - 4, 0), Vector2(0, r - 2), Vector2(-r + 4, 0)])
-	draw_colored_polygon(dentro, c)
-	draw_line(Vector2(-2, -3), Vector2(1, -5), Color(1, 1, 1, 0.9), 1.0)
-	var chiuso := rombo.duplicate()
-	chiuso.append(rombo[0])
-	draw_polyline(chiuso, Color(0.16, 0.09, 0.1), 1.5)
+	var k := 0.5 + 0.5 * sin(_t * 2.4)
+	if not aperto:
+		# filo di luce che sale: il segnale che qui c'è qualcosa
+		for i in 6:
+			var a := (0.16 - i * 0.025) * (0.6 + 0.4 * k)
+			draw_rect(Rect2(-3 - i, -90, 6 + i * 2, 76), Color(1.0, 0.85, 0.45, a))
+	# scrigno: bronzo con verderame e crosta di sale
+	var scuro := Color(0.24, 0.15, 0.12)
+	draw_rect(Rect2(-12, -14, 24, 14), scuro)
+	draw_rect(Rect2(-11, -13, 22, 12), Color(0.55, 0.38, 0.22))
+	draw_rect(Rect2(-11, -13, 22, 2), Color(0.42, 0.62, 0.52))
+	draw_rect(Rect2(-2, -10, 4, 5), Color(0.95, 0.8, 0.4))
+	if aperto:
+		draw_rect(Rect2(-12, -22, 24, 6), scuro)
+		draw_rect(Rect2(-11, -21, 22, 4), Color(0.45, 0.3, 0.18))
+	else:
+		draw_rect(Rect2(-12, -19, 24, 6), scuro)
+		draw_rect(Rect2(-11, -18, 22, 4), Color(0.62, 0.44, 0.26))
+		draw_rect(Rect2(-12, -19, 7, 2), Color(0.93, 0.93, 0.95))  # sale sul coperchio
+		draw_rect(Rect2(3, -19, 9, 2), Color(0.93, 0.93, 0.95))
+		draw_rect(Rect2(-1, -17, 2, 2), Color(1.0, 0.95, 0.7, 0.6 + 0.4 * k))

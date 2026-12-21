@@ -6,15 +6,15 @@ extends LivelloBase
 ##   3. Le miniere di sale        (x 318..466)  buio, Fascio, cunicoli, muro da aprire con una mina
 ##   4. Le dune del vento         (x 466..650)  tempesta di sabbia, slancio, Verme, Corazza vuota
 ##   5. La torre del faro         (x 650..705)  spirale intorno alla torre che ruota, pianerottolo
-## Poi l'arena del Paguro della Lente in cima (x 714..738), dentro la lanterna del faro.
+## Sul pianerottolo, davanti alla porta della lanterna, la Sentinella di Sale (boss intermedio).
+## Il Paguro della Lente sta nello stage del boss dell'ecosistema A (stage_boss_a.gd).
 ## Coordinate in unità (U = 29 px), Y verso l'alto.
 
 const Buio := preload("res://scripts/buio.gd")
 const Tempesta := preload("res://scripts/tempesta.gd")
-const Paguro := preload("res://scripts/paguro.gd")
 
-const ARENA_X0 := 714.0
-const ARENA_X1 := 738.0
+const ARENA_X0 := 686.0  # pianerottolo del faro: arena della Sentinella
+const ARENA_X1 := 712.0  # la porta della lanterna
 const ARENA_Y := 23.0
 
 const ZONE := [
@@ -32,21 +32,20 @@ var _zona := -1
 var _panoramica := 0.0
 var _panoramica_fatta := false
 var _zoom := 1.0
-var arena_x := 705.0  # da qui in poi la musica del pianerottolo tace
-var boss: Node2D
-var fase_boss := 1  # fase raggiunta: dopo una vita persa il paguro riprende da qui
+var arena_x := 686.0  # da qui in poi la musica del pianerottolo tace
+var nome_livello := "La Salina dei Relitti"
+var sentinella: Node2D
 var combattimento := false
-var vinto := false
+var vinto := false  # Sentinella abbattuta: la porta è aperta
+var finito := false
 var _cancello: StaticBody2D
-var _pilastri: Array[StaticBody2D] = []
-var cornicione: StaticBody2D
-var corda: Node2D
-var _riarmo := 0.0  # dopo una vita persa il varco si riarma solo quando Nives è tornata alla lanterna
-
+var _porta: StaticBody2D
+var _riarmo := 0.0
 
 func _costruisci() -> void:
 	partenza = Vector2(-7, 0)
 	tratto_cartelli = 22.0
+	armi_da_trovare = ["fascio"]  # il Fascio si ricompone qui: fa da guida ai segreti
 	limiti = Rect2(-14 * U, -100000, 200000, 200000)
 	_zona1()
 	_zona2()
@@ -100,11 +99,13 @@ func _zona1() -> void:
 	# la duna: si sale e poi si scende rotolando
 	_rampa(Vector2(30, 0), Vector2(38, 3))
 	_suolo(38, 44, 3)
-	_cartello(36, "Tieni premuto K per raccoglierti a sfera: in discesa la sfera accelera. In aria premi di nuovo Spazio per il balzo.")
+	_cartello(29, "Vedi quel filo di luce sulla coffa? Lì c'è un segreto. Nives parte con la Rosa e i Dischi: il Fascio della lanterna va ricomposto con i pezzi nascosti nei segreti.")
+	_cartello(40, "Tieni premuto K per raccoglierti a sfera: in discesa la sfera accelera. In aria premi di nuovo Spazio per il balzo.")
 	# coffa di un albero spezzato, sopra la cima della duna: primo frammento di lente
 	_palo(40.5, 3, 7)
 	_piattaforma(38.5, 42.5, 6.5, "relitto")
 	_premio(Vector2(40.5, 7.5), "lente")
+	_segreto(Vector2(41.9, 6.5), "coffa", "lampo")
 	_rampa(Vector2(44, 3), Vector2(64, -5))
 	_suolo(64, 84, -5)
 	_mostro("scarabeo", Vector2(70, -5))
@@ -173,6 +174,7 @@ func _zona2() -> void:
 	_rett(262, -30, 268, -17, "relitto")
 	_fondo(236, -30, 262, -3, "relitto", 0.28)
 	_premio(Vector2(238.5, -29), "lente")
+	_segreto(Vector2(241.2, -30), "clementina", "dischi")
 	_premio(Vector2(250, -29), "punti")
 	_premio(Vector2(253, -29), "punti")
 	_cristalli_luce(Vector2(245.5, -30), 0.9)
@@ -188,11 +190,13 @@ func _zona2() -> void:
 	_mostro("scarabeo", Vector2(288, -3))
 	# la rupe: alla base una parete falsa nasconde una grotta con la galleria del guardiano
 	_piattaforma(294, 299.5, -0.4, "relitto")
+	_cartello(291, "Quella parete di sale luccica in modo strano: prova a colpirla.")
 	_falsa(300, -3, 301.5, -0.4)
 	_rett(300, -0.4, 318, 1.6, "sale")
 	_rett(310, -3, 318, -0.4, "sale")
 	_fondo(301.5, -3, 310, -0.4, "sale", 0.35)
 	_premio(Vector2(303.5, -2.3), "lente")
+	_segreto(Vector2(306.8, -3), "rupe", "rosa")
 	_passaggio(Vector2(308.5, -3), Vector2(899, 60))
 	_cristalli_luce(Vector2(305.5, -3), 0.6)
 
@@ -206,6 +210,7 @@ func _cabina_del_guardiano() -> void:
 	_fondo(896, 60, 920, 66, "relitto", 0.5)
 	_cartello(902, "Diario del guardiano: «Il paguro ha preso la lente. Senza la luce le carovane si perdono nella tempesta. Chi legge salga sulla torre.»")
 	_premio(Vector2(906, 61), "mine")
+	_segreto(Vector2(914, 60), "cabina", "lampo")
 	_premio(Vector2(910, 61), "punti")
 	_passaggio(Vector2(917.5, 60), Vector2(296, -3))
 	var lume := Node2D.new()
@@ -227,7 +232,7 @@ func _zona3() -> void:
 	_cristalli_luce(Vector2(366, -12), 0.8)
 	_mostro("scarabeo", Vector2(360, -12))
 	_mostro("falena", Vector2(368, -8))
-	_cartello(352, "Al buio la lanterna illumina poco: il Fascio (cambia arma con Q) fa luce lontano, ma attira le falene.")
+	_cartello(352, "Al buio la lanterna illumina poco. Se hai ricomposto il Fascio (Q cambia arma), fa luce lontano, ma attira le falene.")
 	# cunicolo basso: si passa solo rotolando
 	_rett(380, -10.7, 392, -1, "miniera")
 	_rett(380, -12.7, 392, -12, "miniera")
@@ -235,13 +240,13 @@ func _zona3() -> void:
 	# sotto il cunicolo, dietro una parete falsa, un condotto nascosto
 	_falsa(390.5, -14, 392, -12.7, "miniera")
 	_premio(Vector2(383, -13.5), "lente")
-	_premio(Vector2(386, -13.5), "punti")
+	_segreto(Vector2(385.5, -14), "condotto", "lanterna")
 	_premio(Vector2(388.5, -13.5), "punti")
 	# seconda sala, più bassa e alta
 	_suolo(392, 450, -14, "miniera")
 	_piattaforma(398, 404, -10, "relitto")
 	_piattaforma(408, 414, -7, "relitto")
-	_cassa(Vector2(411, -5.4), "fascio")
+	_cassa(Vector2(411, -5.4), "dischi")
 	_mostro("falena", Vector2(400, -6))
 	_mostro("falena", Vector2(414, -10))
 	_mostro("cannoniere", Vector2(417, -14))
@@ -290,7 +295,7 @@ func _zona4() -> void:
 	_salvataggio(Vector2(611, -10))
 	_mostro("verme", Vector2(620, -10))
 	_mostro("verme", Vector2(628, -10), {"raggio_azione": 13.0})
-	_cassa(Vector2(624, -6.5), "fascio")
+	_cassa(Vector2(624, -6.5), "rosa")
 	# la Corazza vuota, esame di metà livello
 	_mostro("corazza", Vector2(642, -10), {"premio": "energia"})
 	_cartello(632, "La Corazza para i colpi davanti: il colpo a terra o una mina le strappano lo scudo.")
@@ -337,6 +342,7 @@ func _zona5() -> void:
 	# frammento sul cornicione esterno
 	_piattaforma(645, 651, 16.5, "pietra")
 	_premio(Vector2(648, 17.4), "lente")
+	_segreto(Vector2(650.2, 16.5), "cornicione", "vita")
 	_cassa(Vector2(690, 7.5), "energia")
 
 
@@ -357,126 +363,83 @@ func _rampa_sottile(da: Vector2, a: Vector2) -> void:
 # --- Pianerottolo e arena del boss ------------------------------------------------------
 
 func _arena() -> void:
-	_rett(664, 21, ARENA_X1, 23, "pietra")
+	_rett(664, 21, ARENA_X1 + 2.0, 23, "pietra")
 	_piattaforma(657.5, 663.5, 21.4, "pietra")
 	_salvataggio(Vector2(676, 23))
 	_mostro("cannoniere", Vector2(668, 23))
-	_cartello(684, "Il pianerottolo del faro. Si sente solo il vento.")
-	_cartello(694, "La porta della lanterna. Dentro, qualcosa respira.")
-	cartelli[-1][2] = (ARENA_X0 - 1.0) * U  # dentro l'arena il cartello sparisce
-	_rett(ARENA_X1, 21, ARENA_X1 + 12, 60, "pietra")
-	# due cornicioni di pietra ai lati e una corda che pende dal centro: nella terza fase il paguro
-	# salta da un cornicione all'altro appendendosi alla corda
-	for lato in [-1.0, 1.0]:
-		var x0: float = ARENA_X1 - 6.5 if lato > 0.0 else ARENA_X0
-		var c := _piattaforma(x0, x0 + 6.5, ARENA_Y + 4.5, "pietra")
-		c.z_index = -1
-		c.collision_layer = 8  # solo per i piedi: spari e raggio ci passano attraverso
-		if lato > 0.0:
-			cornicione = c
-		for x in [x0 + 1.0, x0 + 4.5]:
-			var mensola := Polygon2D.new()
-			var a := u(x, ARENA_Y + 4.5)
-			mensola.polygon = PackedVector2Array([a + Vector2(-8, 4), a + Vector2(8, 4), a + Vector2(2, 34), a + Vector2(-2, 34)])
-			mensola.color = Color(0.36, 0.3, 0.3)
-			mensola.z_index = -1
-			add_child(mensola)
-	corda = Corda.new()
-	corda.position = u((ARENA_X0 + ARENA_X1) * 0.5, ARENA_Y + 15.0)
-	corda.lunghezza = 5.0 * U
-	add_child(corda)
+	_cartello(680, "Il pianerottolo del faro. Davanti alla porta della lanterna, qualcosa di enorme fa la guardia.")
+	cartelli[-1][2] = (ARENA_X0 + 1.0) * U
+	# la porta della lanterna nel muro di pietra: chiusa finché la Sentinella è in piedi
+	_rett(ARENA_X1, 27.5, ARENA_X1 + 8.0, 60, "pietra")
+	_rett(ARENA_X1 + 2.0, 21, ARENA_X1 + 8.0, 27.5, "pietra")
+	var arco := Polygon2D.new()
+	var a := u(ARENA_X1, ARENA_Y)
+	arco.polygon = PackedVector2Array([a, a + Vector2(2 * U, 0), a + Vector2(2 * U, -4.5 * U), a + Vector2(U, -5.0 * U), a + Vector2(0, -4.5 * U)])
+	arco.color = Color(0.08, 0.04, 0.07)
+	arco.z_index = -1
+	add_child(arco)
+	_porta = _rett(ARENA_X1, ARENA_Y, ARENA_X1 + 0.6, ARENA_Y + 4.5, "relitto")
 
-## Si entra nella lanterna: il cancello si chiude alle spalle e il paguro esce dalla sabbia.
-func _inizia_boss() -> void:
+
+## Si sale sul pianerottolo: il passaggio alle spalle si chiude e la Sentinella si mette in guardia.
+func _inizia_sentinella() -> void:
 	combattimento = true
 	_cancello = _rett(ARENA_X0 - 1.0, ARENA_Y, ARENA_X0, ARENA_Y + 14, "pietra")
-	var quota_cancello := _cancello.position.y
+	var quota := _cancello.position.y
 	_cancello.position.y += 14 * U
-	create_tween().tween_property(_cancello, "position:y", quota_cancello, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(_cancello, "position:y", quota, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	Suoni.suona("schianto", -4.0)
-	camera.limit_left = int(ARENA_X0 * U - U)
-	camera.limit_right = int(ARENA_X1 * U)
+	camera.limit_left = int((ARENA_X0 - 1.0) * U)
+	camera.limit_right = int((ARENA_X1 + 2.0) * U)
 	camera.limit_bottom = int(-(ARENA_Y - 0.7) * U)
 	camera.limit_top = camera.limit_bottom - 360
-	boss = Paguro.new()
-	boss.livello = self
-	boss.fase = fase_boss
-	boss.x_sinistra = ARENA_X0 * U
-	boss.x_destra = ARENA_X1 * U
-	boss.suolo = u(0, ARENA_Y).y
-	boss.position = u(ARENA_X1 - 5.0, ARENA_Y)
-	if fase_boss == 2:
-		boss.position = u((ARENA_X0 + ARENA_X1) * 0.5, ARENA_Y)
-	add_child(boss)
-	boss.sconfitto.connect(_su_boss_sconfitto)
-	hud.boss = boss
-	hud.avviso("Il Paguro della Lente", 2.5)
+	sentinella = _mostro("corazza", Vector2(ARENA_X1 - 5.0, ARENA_Y), {"sentinella": true})
+	hud.boss = sentinella
+	hud.avviso("La Sentinella di Sale", 2.5)
 	Suoni.musica("boss")
 
 
-## Dopo una vita persa (o un continue) durante lo scontro l'arena torna com'era:
-## il paguro sparisce e riprenderà dalla fase raggiunta.
+## Vita persa durante lo scontro: la Sentinella torna intera e il passaggio si riapre.
 func _azzera_arena() -> void:
 	if not combattimento or vinto:
 		return
 	combattimento = false
 	_riarmo = 1.0
-	if is_instance_valid(boss):
-		fase_boss = maxi(fase_boss, boss.fase)
-		boss.queue_free()
-	boss = null
 	hud.boss = null
-	for g in ["proiettile_nemico", "boss_pezzo"]:
-		for n in get_tree().get_nodes_in_group(g):
-			n.queue_free()
+	if is_instance_valid(sentinella):
+		sentinella.queue_free()
 	for c in get_tree().get_nodes_in_group("creatura"):
-		if c.global_position.x > (ARENA_X0 - 1.0) * U:
+		if c.global_position.x > ARENA_X0 * U and c.global_position.y < -20.0 * U:
 			c.queue_free()
-	for p in _pilastri:
-		if is_instance_valid(p):
-			p.queue_free()
-	_pilastri.clear()
+	for n in get_tree().get_nodes_in_group("proiettile_nemico"):
+		n.queue_free()
 	if is_instance_valid(_cancello):
 		_cancello.queue_free()
-	tempesta.attiva = false
-	tempesta.velo_max = 0.42
+	_limiti_normali()
+	Suoni.musica("")
+
+
+func _limiti_normali() -> void:
 	camera.limit_left = int(limiti.position.x)
 	camera.limit_right = int(limiti.end.x)
 	camera.limit_top = int(limiti.position.y)
 	camera.limit_bottom = int(limiti.end.y)
-	Suoni.musica("")
 
 
-## Fase 3: due pilastri di pietra cadono dall'alto, riparo dal raggio della lente.
-func pilastri() -> void:
-	for x in [ARENA_X0 + 7.0, ARENA_X0 + 14.0]:
-		var p := _rett(x - 0.6, ARENA_Y, x + 0.6, ARENA_Y + 2.2, "pietra")
-		p.add_to_group("boss_pezzo")
-		var quota := p.position.y
-		p.position.y -= 12 * U
-		var tw := create_tween()
-		tw.tween_interval(0.3 if x < ARENA_X0 + 10.0 else 0.7)
-		tw.tween_property(p, "position:y", quota, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		tw.tween_callback(func(): Effetti.scuoti(0.6); Suoni.suona("schianto", -6.0))
-		_pilastri.append(p)
-
-
-## La lente torna al suo posto: il faro si riaccende e il livello è superato.
-func faro_acceso() -> void:
+## Sentinella abbattuta: la porta della lanterna si apre.
+func _sentinella_vinta() -> void:
 	vinto = true
+	combattimento = false
 	hud.boss = null
-	var luce := Node2D.new()
-	luce.position = u((ARENA_X0 + ARENA_X1) * 0.5, ARENA_Y + 9.0)
-	luce.add_to_group("luce")
-	luce.set_meta("raggio", 400.0)
-	add_child(luce)
-	hud.avviso("Il faro di Salmastra è di nuovo acceso", 4.0)
-	await get_tree().create_timer(1.5).timeout
-	Partita.vinci()
-
-
-func _su_boss_sconfitto() -> void:
-	tempesta.attiva = false
+	Partita.punti(10000)
+	Suoni.musica("")
+	Suoni.suona("segreto")
+	hud.avviso("La porta della lanterna è aperta", 3.0)
+	if is_instance_valid(_cancello):
+		_cancello.queue_free()
+	var quota := _porta.position.y
+	create_tween().tween_property(_porta, "position:y", quota - 4.6 * U, 1.2).set_trans(Tween.TRANS_SINE)
+	_porta.get_child(0).set_deferred("disabled", true)
 
 
 # --- Decorazioni ------------------------------------------------------------------
@@ -525,6 +488,9 @@ func _physics_process(delta: float) -> void:
 		# nelle dune la visuale si allarga con la velocità
 		meta = lerpf(1.0, 0.75, clampf((absf(nives.velocity.x) - 10.0 * U) / (12.0 * U), 0.0, 1.0))
 	_zoom = move_toward(_zoom, meta, delta * (0.6 if meta < _zoom else 0.4))
+	# in cima al faro il panorama della terrazza copre i piani lontani
+	var cx := camera.get_screen_center_position().x / U
+	sfondo.terrazza(clampf((cx - 652.0) / 10.0, 0.0, 1.0) * (1.0 if cx < 724.0 else 0.0), 699.0 * U)
 	camera.zoom = Vector2(_zoom, _zoom)
 	# la torre gira mentre Nives sale
 	if torre:
@@ -533,35 +499,12 @@ func _physics_process(delta: float) -> void:
 	var sul_pianerottolo := nives.global_position.y < -20.5 * U
 	if x > 664.0 and x < arena_x and sul_pianerottolo and not combattimento:
 		Suoni.musica("")
-	# l'interno della lanterna prende il posto del cielo
-	if sfondo and sfondo.has_method("interno"):
-		var k := clampf((x - (ARENA_X0 - 8.0)) / 6.0, 0.0, 1.0) if sul_pianerottolo and x < 880.0 else 0.0
-		sfondo.interno(k)
 	_riarmo -= delta
-	if _riarmo <= 0.0 and not combattimento and not vinto and sul_pianerottolo and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
-		_inizia_boss()
-
-
-## La corda che pende dal soffitto della lanterna: oscilla piano, e tesa segue il paguro.
-class Corda extends Node2D:
-	var lunghezza := 200.0
-	var angolo := 0.0
-	var presa := false
-	var _t := 0.0
-
-	func _process(delta: float) -> void:
-		_t += delta
-		if not presa:
-			angolo = lerpf(angolo, sin(_t * 1.3) * 0.04, clampf(delta * 2.0, 0.0, 1.0))
-		queue_redraw()
-
-	func _draw() -> void:
-		var fine := Vector2(sin(angolo), cos(angolo)) * lunghezza
-		var curva := Vector2(-fine.y, fine.x).normalized() * (0.0 if presa else 6.0 * sin(_t * 1.3))
-		var punti := PackedVector2Array()
-		for i in 13:
-			var k := i / 12.0
-			punti.append(fine * k + curva * sin(k * PI))
-		draw_polyline(punti, Color(0.2, 0.12, 0.08), 6.0)
-		draw_polyline(punti, Color(0.56, 0.4, 0.26), 3.0)
-		draw_circle(fine, 4.0, Color(0.42, 0.3, 0.2))
+	if combattimento and (not is_instance_valid(sentinella) or not sentinella.attivo):
+		_sentinella_vinta()
+	if _riarmo <= 0.0 and not combattimento and not vinto and sul_pianerottolo and x > ARENA_X0 + 2.0 and x < ARENA_X1 and Partita.in_gioco():
+		_inizia_sentinella()
+	# oltre la porta: livello superato
+	if vinto and not finito and x > ARENA_X1 + 0.8 and sul_pianerottolo:
+		finito = true
+		Partita.vinci()
