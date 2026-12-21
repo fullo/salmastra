@@ -345,6 +345,8 @@ func _zona5() -> void:
 	_piattaforma(645, 651, 16.5, "pietra")
 	_premio(Vector2(648, 17.4), "lente")
 	_segreto(Vector2(650.2, 16.5), "cornicione", "vita")
+	# ritorno dal cornicione: una passerella sale fino alla piattaforma in cima alla spirale
+	_rampa_sottile(Vector2(651, 16.5), Vector2(656.5, 19))
 	_cassa(Vector2(690, 7.5), "energia")
 
 

@@ -151,6 +151,12 @@ func _prove() -> void:
 	await _attendi(30)
 	_verifica("con lo slancio si supera il secondo crepaccio (quota massima %.1f)" % y_max, P().x > 607.0 and P().y > -11.0, P())
 
+	var lanterna_611: Node = null
+	for c in liv.get_children():
+		if c.get_script() == load("res://scripts/salvataggio.gd") and absf(c.position.x / U - 611.0) < 0.1:
+			lanterna_611 = c
+	if lanterna_611:
+		lanterna_611.acceso = false
 	# la piattaforma altissima: un salto in cima al trampolino
 	await _metti(Vector2(562, -7.9))
 	Input.action_press("rotola"); Input.action_press("destra")
@@ -167,6 +173,26 @@ func _prove() -> void:
 	Input.action_release("salto"); Input.action_release("rotola"); Input.action_release("destra")
 	await _attendi(20)
 	_verifica("con un salto in cima al trampolino si arriva alla piattaforma altissima", y_alta > -3.6, [y_alta, Partita.vite - vite])
+	_verifica("dal trampolino si prende la vita nascosta sulla piattaforma", Partita.vite == vite + 1, Partita.vite - vite)
+
+	# saltando il crepaccio con lo slancio la lanterna di là si accende anche passandoci sopra in aria
+	_verifica("la lanterna oltre il secondo crepaccio è accesa dal salto", lanterna_611 != null and lanterna_611.acceso, lanterna_611 != null)
+
+	# dal cornicione segreto della torre si torna sul pianerottolo senza rifare la spirale
+	await _metti(Vector2(647.5, 16.6))
+	Input.action_press("destra")
+	var arrivata := false
+	for i in 400:
+		await physics_frame
+		if i % 40 == 0:
+			Input.action_press("salto")
+		elif i % 40 == 12:
+			Input.action_release("salto")
+		if P().x > 666.0 and P().y > 22.5 and nives.is_on_floor():
+			arrivata = true
+			break
+	Input.action_release("destra"); Input.action_release("salto")
+	_verifica("dal cornicione si torna camminando e saltando al pianerottolo", arrivata, P())
 
 	# Tempesta: il vento contrario spinge indietro Nives in piedi; la sfera resiste meglio
 	await _metti(Vector2(530, -7.9))
@@ -306,3 +332,4 @@ func _verifica(nome: String, ok: bool, valore) -> void:
 	print("%s  %s  [%s]" % ["OK  " if ok else "NO  ", nome, str(valore)])
 	if not ok:
 		falliti += 1
+

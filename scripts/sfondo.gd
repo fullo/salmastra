@@ -32,7 +32,7 @@ func _ready() -> void:
 	pan.texture = load("res://assets/fondali/terrazza.png")
 	pan.centered = false
 	_terrazza.add_child(pan)
-	_piano(4, "primo_piano", 1.25, 0.0, 205.0)
+	_piano(2, "primo_piano", 1.25, 0.0, 205.0)
 
 
 func _animato(strato: int, nome: String) -> CanvasLayer:
@@ -67,14 +67,25 @@ func _piano(strato: int, nome: String, fx: float, fy: float, quota: float) -> vo
 	sp.region_enabled = true
 	sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
 	nodo.add_child(sp)
-	# sotto la striscia, il colore della sua ultima riga: così salendo non si vede il vuoto
-	var img := tex.get_image()
-	var fondo := ColorRect.new()
-	fondo.color = img.get_pixel(img.get_width() / 2, img.get_height() - 1)
-	fondo.position = Vector2(0, tex.get_height())
-	fondo.size = Vector2(tex.get_width() * 3, 900)
-	nodo.add_child(fondo)
+	_fondo_piano(nodo, tex)
 	_piani.append([nodo, fx, fy, float(tex.get_width()), quota])
+
+
+## Sotto la striscia di un piano, il colore della sua ultima riga che scurisce in basso: così,
+## guardando giù in un baratro, il fondale non finisce con una fascia piatta.
+func _fondo_piano(nodo: Node2D, tex: Texture2D) -> void:
+	if nodo.get_child_count() > 1:
+		nodo.get_child(1).free()
+	var img := tex.get_image()
+	var fondo := Polygon2D.new()
+	var c0 := img.get_pixel(img.get_width() / 2, img.get_height() - 1)
+	var c1 := Color(0.05, 0.015, 0.04)
+	var w := float(tex.get_width() * 3)
+	var h := float(tex.get_height())
+	fondo.polygon = PackedVector2Array([Vector2(0, h), Vector2(w, h), Vector2(w, h + 140), Vector2(0, h + 140), Vector2(0, h + 900), Vector2(w, h + 900)])
+	fondo.polygons = [PackedInt32Array([0, 1, 2, 3]), PackedInt32Array([3, 2, 5, 4])]
+	fondo.vertex_colors = PackedColorArray([c0, c0, c1, c1, c1, c1])
+	nodo.add_child(fondo)
 
 
 ## Tempesta di sabbia: i piani lontani spariscono nella polvere (k da 0 a 1).

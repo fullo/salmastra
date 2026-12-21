@@ -161,9 +161,9 @@ func _physics_process(delta: float) -> void:
 		_fisica_in_piedi(delta, ix, iy)
 
 	if global_position.y > limite_caduta:
-		# caduta nel vuoto: si perde un po' di energia e si torna all'ultima lanterna
-		if not Partita.danno(25.0):
-			riparti()
+		# caduta nel vuoto: si perde una vita e si torna all'ultima lanterna
+		if not Partita.precipita():
+			riparti()  # partita già finita o fuori gioco: almeno non continua a cadere
 	_fascio.attivo = not raccolta and Partita.arma == "fascio" and Input.is_action_pressed("sparo") and Partita.lanterna > 0.0 and _t_posa <= 0.0
 	_scegli_animazione()
 

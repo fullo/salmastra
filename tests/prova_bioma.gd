@@ -21,6 +21,16 @@ func _initialize() -> void:
 	await _premi("salto")
 	_verifica("dal titolo si entra nel livello 1", Partita.stato == Partita.Stato.GIOCO and gioco.livello.scene_file_path == seq[0], gioco.livello.scene_file_path)
 
+	# cadere in un baratro costa una vita e riporta all'ultima lanterna
+	var nives = gioco.livello.nives
+	var vite: int = Partita.vite
+	nives.punto_ripartenza = Vector2(474 * 29.0, 3 * 29.0)
+	nives.global_position = Vector2(516 * 29.0, 10 * 29.0)
+	nives.velocity = Vector2.ZERO
+	await _attendi(150)
+	_verifica("caduta nel baratro: una vita in meno e si riparte dalla lanterna", Partita.vite == vite - 1 and nives.global_position.distance_to(nives.punto_ripartenza) < 60.0,
+		[vite, Partita.vite, nives.global_position / 29.0])
+
 	for i in range(1, seq.size()):
 		# stato da portare avanti: punti, una vita in più, un pezzo e un'arma, un segreto contato
 		Partita.punti(1000 * i)
@@ -34,11 +44,18 @@ func _initialize() -> void:
 			"segreti": Partita.segreti_trovati, "livelli_armi": Partita.livelli_armi.duplicate()}
 		Partita.vinci()
 		var punti_vinti: int = Partita.punteggio
-		await _attendi(200)  # la schermata di fine livello arriva dopo 2,5 s
+		# chi salta subito dopo la porta (prima della schermata) non deve far partire il livello dopo
+		for k in 6:
+			await _attendi(15)
+			await _premi("salto")
+		_verifica("stage %d: saltare prima della schermata non cambia livello" % i, gioco.livello.scene_file_path == seq[i - 1], gioco.livello.scene_file_path)
+		await _attendi(110)  # la schermata di fine livello arriva dopo 2,5 s
 		_verifica("stage %d: schermata di livello superato" % i, paused and Partita.stato == Partita.Stato.VINTO, Partita.stato)
 		await _premi("salto")
 		await _attendi(10)
 		_verifica("stage %d → %d: si carica %s" % [i, i + 1, seq[i].get_file()], gioco.livello.scene_file_path == seq[i] and not paused, gioco.livello.scene_file_path)
+		await _attendi(200)
+		_verifica("stage %d: dopo 3 s il livello non è in pausa" % (i + 1), not paused and Partita.stato == Partita.Stato.GIOCO, [paused, Partita.stato])
 		_verifica("stage %d: vite, punteggio, armi, pezzi e segreti trovati restano" % (i + 1),
 			Partita.vite == prima["vite"] and Partita.punteggio == punti_vinti and Partita.armi_possedute == prima["armi"]
 			and Partita.pezzi.get("prova%d" % i) == i and Partita.segreti_trovati == prima["segreti"] and Partita.livelli_armi == prima["livelli_armi"],

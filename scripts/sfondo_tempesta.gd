@@ -28,7 +28,7 @@ func _ready() -> void:
 	_ammiraglia.texture = load("res://assets/fondali/tempesta/ammiraglia.png")
 	_ammiraglia.centered = false
 	_interno.add_child(_ammiraglia)
-	_piano(4, "primo_piano", 1.25, 0.0, 205.0)
+	_piano(2, "primo_piano", 1.25, 0.0, 205.0)
 	_piani[-1][0].modulate = Color(1.0, 0.86, 0.68)
 
 
