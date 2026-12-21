@@ -345,6 +345,17 @@ func _mostro(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 	return m
 
 
+## Nemico comune del bioma B (montagna): "ariete", "riccio" o "gracchio" (vedi montagna/creatura_montagna.gd).
+func _montanaro(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
+	var c: Node2D = load("res://scripts/montagna/creatura_montagna.gd").new()
+	c.specie = specie
+	for k in opzioni:
+		c.set(k, opzioni[k])
+	c.position = u(pos.x, pos.y)
+	add_child(c)
+	return c
+
+
 ## Cassa di potenziamento: si apre sparandole e lascia un premio.
 func _cassa(pos: Vector2, contenuto: String) -> Node2D:
 	var c := Cassa.new()
