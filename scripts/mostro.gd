@@ -72,7 +72,6 @@ func _ready() -> void:
 		raggio_azione = 30.0
 		nome_boss = "La Sentinella di Sale"
 		scale = Vector2(2.0, 2.0)
-		modulate = Color(1.0, 0.95, 0.93)
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
@@ -129,17 +128,36 @@ static func _fotogrammi(nome: String) -> SpriteFrames:
 const SENZA_SCUDO := {"ns_attesa": "attesa", "ns_camminata": "camminata", "ns_pugno": "pugno_a_terra",
 	"ns_colpita": "colpita", "ns_stordita": "stordita", "ns_distruzione": "distruzione"}
 
+## La Sentinella ha le sue tavole, disegnate al doppio: lo sprite si riduce a metà
+## perché il nodo è già a scala 2 (forma e colpi restano quelli della Corazza grande).
+const SENTINELLA_SENZA_SCUDO := {"ns_attesa": "stordita", "ns_camminata": "camminata", "ns_pugno": "pugno_a_terra",
+	"ns_colpita": "colpita", "ns_stordita": "stordita", "ns_distruzione": "distruzione"}
+
+func _usa_tavola(tavola: String) -> void:
+	if _sprite.sprite_frames == _fotogrammi(tavola):
+		return
+	_sprite.sprite_frames = _fotogrammi(tavola)
+	var meta := 0.5 if sentinella else 1.0
+	_sprite.scale = Vector2(meta, meta)
+	_sprite.position.y = -float(_carica()[tavola]["frame_h"]) * 0.5 * meta
+
+
 func _anima(nome: String) -> void:
 	_stato = nome
+	if sentinella:
+		if SENTINELLA_SENZA_SCUDO.has(nome):
+			_usa_tavola("sentinella_senza_scudo")
+			_sprite.play(SENTINELLA_SENZA_SCUDO[nome])
+		else:
+			_usa_tavola("sentinella")
+			_sprite.play(nome if _sprite.sprite_frames.has_animation(nome) else "attesa")
+		return
 	if SENZA_SCUDO.has(nome):
-		if _sprite.sprite_frames != _fotogrammi("corazza_senza_scudo"):
-			_sprite.sprite_frames = _fotogrammi("corazza_senza_scudo")
-			_sprite.position.y = -float(_carica()["corazza_senza_scudo"]["frame_h"]) * 0.5
+		_usa_tavola("corazza_senza_scudo")
 		_sprite.play(SENZA_SCUDO[nome])
 		return
-	if specie == "corazza" and _sprite.sprite_frames != _fotogrammi("corazza"):
-		_sprite.sprite_frames = _fotogrammi("corazza")
-		_sprite.position.y = -float(_dati["frame_h"]) * 0.5
+	if specie == "corazza":
+		_usa_tavola("corazza")
 	_sprite.play(nome)
 
 

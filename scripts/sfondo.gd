@@ -11,6 +11,8 @@ var camera: Camera2D
 var _piani: Array = []  # [nodo, fattore x, fattore y, larghezza, quota]
 var _interno: CanvasLayer
 var _interno_k := 0.0
+var _terrazza: CanvasLayer
+var _terrazza_x := 0.0  # punto del livello (pixel) in cui il sole sta al centro dello schermo
 
 
 func _ready() -> void:
@@ -22,6 +24,14 @@ func _ready() -> void:
 	_piani[-1][0].modulate = Color(0.86, 0.8, 0.84)  # un po' smorzati, per staccarli dal piano di gioco
 	_interno = _animato(-6, "interno_faro")
 	_interno.visible = false
+	_terrazza = CanvasLayer.new()
+	_terrazza.layer = -6
+	_terrazza.visible = false
+	add_child(_terrazza)
+	var pan := Sprite2D.new()
+	pan.texture = load("res://assets/fondali/terrazza.png")
+	pan.centered = false
+	_terrazza.add_child(pan)
 	_piano(4, "primo_piano", 1.25, 0.0, 205.0)
 
 
@@ -82,10 +92,22 @@ func interno(k: float) -> void:
 	_interno.get_child(0).modulate.a = k
 
 
+## Terrazza in cima al faro (k da 0 a 1): il panorama al tramonto dietro il pianerottolo.
+func terrazza(k: float, centro_x: float) -> void:
+	_terrazza_x = centro_x
+	_terrazza.visible = k > 0.0
+	_terrazza.get_child(0).modulate.a = k
+
+
 func _process(_delta: float) -> void:
 	if camera == null:
 		return
 	var c := camera.get_screen_center_position()
+	if _terrazza.visible:
+		var pan: Sprite2D = _terrazza.get_child(0)
+		var w := float(pan.texture.get_width())
+		# il sole (a tre quarti del panorama) passa al centro quando la telecamera è su centro_x
+		pan.position.x = clampf(320.0 - w * 0.74 - (c.x - _terrazza_x) * 0.3, 640.0 - w, 0.0)
 	for p in _piani:
 		var w: float = p[3]
 		var x := -fposmod(c.x * float(p[1]), w)
