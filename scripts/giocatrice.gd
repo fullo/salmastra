@@ -469,7 +469,8 @@ func _alzati_se_puoi() -> void:
 
 
 func _su_vita_persa() -> void:
-	riparti()
+	# differito: la vita si perde spesso dentro un segnale di collisione
+	riparti.call_deferred()
 	_invulnerabile = 2.0
 
 

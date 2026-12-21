@@ -28,6 +28,7 @@ var danno_contatto := 15.0
 var stormo := false  # rondine che fa parte di un'ondata
 var raggio_azione := 13.0  # in unità: oltre questa distanza da Nives la creatura aspetta
 var con_scudo := true
+var boss: Node = null  # falene evocate dal Paguro: senza il Fascio tornano alla sua lente
 
 var _sprite: AnimatedSprite2D
 var _forma: CollisionShape2D
@@ -110,8 +111,21 @@ static func _fotogrammi(nome: String) -> SpriteFrames:
 	return sf
 
 
+## La Corazza senza scudo usa la sua tavola (corazza_senza_scudo): gli stati "ns_*".
+const SENZA_SCUDO := {"ns_attesa": "attesa", "ns_camminata": "camminata", "ns_pugno": "pugno_a_terra",
+	"ns_colpita": "colpita", "ns_stordita": "stordita", "ns_distruzione": "distruzione"}
+
 func _anima(nome: String) -> void:
 	_stato = nome
+	if SENZA_SCUDO.has(nome):
+		if _sprite.sprite_frames != _fotogrammi("corazza_senza_scudo"):
+			_sprite.sprite_frames = _fotogrammi("corazza_senza_scudo")
+			_sprite.position.y = -float(_carica()["corazza_senza_scudo"]["frame_h"]) * 0.5
+		_sprite.play(SENZA_SCUDO[nome])
+		return
+	if specie == "corazza" and _sprite.sprite_frames != _fotogrammi("corazza"):
+		_sprite.sprite_frames = _fotogrammi("corazza")
+		_sprite.position.y = -float(_dati["frame_h"]) * 0.5
 	_sprite.play(nome)
 
 
@@ -201,6 +215,18 @@ func _falena(delta: float) -> void:
 				meta = f.global_position + Vector2.RIGHT.rotated(f.angolo) * minf(f.lunghezza, 5.0 * U) - global_position
 				_vel = _vel.lerp(meta.normalized() * 4.5 * U, delta * 2.0)
 				_cerca_altre_creature()
+				if boss and is_instance_valid(boss) and attivo and boss.lente_globale().distance_to(global_position) < 1.2 * U:
+					boss.ferisci(5, "falena")
+					colpisci(vita)
+			elif boss and is_instance_valid(boss):
+				# evocata dal Paguro: senza luce vicina torna alla lente e ci scoppia contro
+				if _stato != "attratta":
+					_anima("attratta")
+				meta = boss.lente_globale() - global_position
+				_vel = _vel.lerp(meta.normalized() * 4.0 * U, delta * 2.0)
+				if meta.length() < 1.2 * U:
+					boss.ferisci(5, "falena")
+					colpisci(vita)
 			else:
 				if _stato != "volo":
 					_anima("volo")
@@ -334,7 +360,7 @@ func _rondine(delta: float) -> void:
 
 func _corazza(delta: float) -> void:
 	var d := _verso_nives()
-	if _stato in ["camminata", "attesa", "senza_scudo_camminata", "senza_scudo_attesa"]:
+	if _stato in ["camminata", "attesa", "ns_camminata", "ns_attesa"]:
 		_dir = 1.0 if d.x > 0.0 else -1.0
 	if con_scudo:
 		match _stato:
@@ -367,30 +393,40 @@ func _corazza(delta: float) -> void:
 			"scudo_strappato":
 				if _finita():
 					con_scudo = false
-					_anima("senza_scudo_attesa")
-					_attesa = 1.2
+					_anima("ns_stordita")
+					_attesa = 1.5
 	else:
 		match _stato:
-			"senza_scudo_attesa":
+			"ns_attesa", "ns_stordita":
 				if _attesa <= 0.0:
-					_anima("senza_scudo_camminata")
-			"senza_scudo_camminata":
-				if absf(d.x) < 2.2 * U:
-					_anima("senza_scudo_pugno")
+					_anima("ns_camminata")
+			"ns_camminata":
+				if absf(d.x) < 2.6 * U:
+					_anima("ns_pugno")
+					_spari = 0
 				elif _ricarica <= 0.0 and absf(d.x) < 9.0 * U:
 					_lancia_dardo(d)
 					_ricarica = 2.4
 				else:
 					_cammina(1.5 * U, delta)
-			"senza_scudo_pugno":
-				if _sprite.frame == 3:
-					position.x += _dir * 2.5 * U * delta
+			"ns_pugno":
+				if _sprite.frame == 3 and _spari == 0:
+					_spari = 1
+					var o := ProiettileNemico.new()
+					o.aspetto = "onda"
+					o.raso_terra = true
+					o.velocita = Vector2(_dir * 7.0 * U, 0)
+					o.danno = 15.0
+					o.durata = 1.0
+					o.position = position + Vector2(_dir * 20.0, 0)
+					get_parent().add_child(o)
+					Effetti.scuoti(0.3)
 				if _finita():
-					_anima("senza_scudo_attesa")
+					_anima("ns_attesa")
 					_attesa = 0.5
-			"senza_scudo_colpito":
+			"ns_colpita":
 				if _finita():
-					_anima("senza_scudo_camminata")
+					_anima("ns_camminata")
 
 
 func _lancia_dardo(d: Vector2) -> void:
@@ -459,8 +495,8 @@ func colpisci(danno: int) -> void:
 			if _stato == "morso":
 				_anima("colpito")
 		"corazza":
-			if not con_scudo and _stato != "senza_scudo_pugno":
-				_anima("senza_scudo_colpito")
+			if not con_scudo and _stato != "ns_pugno":
+				_anima("ns_colpita")
 
 
 ## Colpo a terra e mine: ribaltano lo scarabeo e strappano lo scudo alla Corazza.
@@ -518,7 +554,7 @@ func _abbatti() -> void:
 		premio = ""
 	_sprite.visible = true
 	_sprite.modulate = Color.WHITE
-	var fine := {"scarabeo": "distruzione", "falena": "scoppio", "cannoniere": "distruzione", "verme": "distruzione", "rondine": "distruzione", "corazza": "crollo"}
+	var fine := {"scarabeo": "distruzione", "falena": "scoppio", "cannoniere": "distruzione", "verme": "distruzione", "rondine": "distruzione", "corazza": "ns_distruzione"}
 	_anima(fine[specie])
 	await _sprite.animation_finished
 	visible = false
