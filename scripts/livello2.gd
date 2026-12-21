@@ -32,6 +32,7 @@ var vinto := false
 var carrello: PortoOggetti.Carrello
 var ponte: PortoOggetti.Ponte
 var lanterna_molo: PortoOggetti.LanternaMolo
+var fermo: PortoOggetti.Fermo
 var _cancello: StaticBody2D
 var _riarmo := 0.0
 
@@ -84,6 +85,18 @@ func _sfiato(x: float, y: float, scarto := 0.0) -> PortoOggetti.Sfiato:
 	s.scarto = scarto
 	add_child(s)
 	return s
+
+
+## Segreto: il premio e il segno che lo marca (vedi PortoOggetti.Segreto).
+func _segreto(id: String, pos: Vector2, premio: String, conta := true) -> void:
+	var s := PortoOggetti.Segreto.new()
+	s.id = id
+	s.premio = premio
+	s.conta = conta
+	s.position = u(pos.x, pos.y)
+	add_child(s)
+	if premio != "":
+		_premio(pos + Vector2(0, 0.9), premio)
 
 
 func _creatura(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
@@ -149,8 +162,8 @@ func _zona1() -> void:
 	_sfiato(80.5, 9, 1.5)
 	_piattaforma(78, 83, 14.5, "relitto")
 	_palo(78.5, 9, 14.5)
-	_premio(Vector2(80.5, 15.4), "lente")
-	_premio(Vector2(82, 15.4), "punti")
+	_premio(Vector2(79.5, 15.4), "lente")
+	_segreto("cornicione_dello_sfiato", Vector2(81.5, 14.5), "dischi")
 	# discesa rotolando verso le vasche basse
 	_rampa(Vector2(84, 9), Vector2(100, 1))
 	_suolo(100, 106, 1)
@@ -160,8 +173,14 @@ func _zona1() -> void:
 	_premio(Vector2(116.5, -0.4), "lente")
 	_suolo(118, 146, 1)
 	_cassa(Vector2(123, 4.2), "energia")
+	# segreto: un cumulo di sale con il fronte incrinato, si apre con una mina o col colpo a terra
+	_rett(126, 3.2, 131, 4.2, "sale")
+	_rett(130, 1, 131, 3.2, "sale")
+	_rett(126, 1, 127, 3.2, "fragile")
+	_fondo(127, 1, 130, 3.2, "sale", 0.35)
+	_segreto("cumulo_di_sale", Vector2(128.5, 1), "rosa")
 	_stormo(124, 1, 8)
-	_mostro("falena", Vector2(130, 5))
+	_mostro("falena", Vector2(132, 6))
 	_creatura("geode", Vector2(136, 1))
 	_cristalli_luce(Vector2(102, 1), 0.8)
 
@@ -201,7 +220,10 @@ func _zona2() -> void:
 	_creatura("tessitore", Vector2(209, 1.2), {"filo_max": 6.0})
 	# il respingente in fondo e l'argine destro
 	_suolo(237, 250, -5)
-	_salvataggio(Vector2(242, -5))
+	_salvataggio(Vector2(244, -5))
+	# segreto: in fondo all'argine, contro la parete della gola, l'imboccatura di un vecchio scolo
+	_passaggio(Vector2(239.6, -5), Vector2(604, 1))
+	_magazzino_nascosto()
 	# il cunicolo sotto l'argine: si passa solo a sfera
 	_rett(250, -3.7, 263, 4, "sale")
 	_suolo(250, 263, -5)
@@ -217,6 +239,25 @@ func _zona2() -> void:
 	_suolo(286, 292, -1, "sale")
 	_suolo(292, 300, 0)
 	_cassa(Vector2(289, 2), "dischi")
+
+
+## Il magazzino nascosto, fuori dalla mappa: ci si arriva dallo scolo in fondo all'argine.
+func _magazzino_nascosto() -> void:
+	_rett(596, -6, 620, 1, "sale")
+	_rett(596, 1, 598, 7, "sale")
+	_rett(618, 1, 620, 7, "sale")
+	_rett(596, 5.5, 620, 7, "sale")
+	_fondo(598, 1, 618, 5.5, "sale", 0.4)
+	_cartello(600, "Un vecchio magazzino delle saline, murato da secoli. Sugli scaffali, attrezzi dei cercatori.")
+	_segreto("magazzino_murato", Vector2(608, 1), "fascio")
+	_premio(Vector2(611, 1.9), "punti")
+	_premio(Vector2(613, 1.9), "punti")
+	_passaggio(Vector2(616, 1), Vector2(246, -5))
+	var lume := Node2D.new()
+	lume.position = u(608, 4)
+	lume.add_to_group("luce")
+	lume.set_meta("raggio", 90.0)
+	add_child(lume)
 
 
 ## Il ponte di legno sopra la gola: solo disegno, i binari su cui corre il carrello.
@@ -294,7 +335,8 @@ func _zona3() -> void:
 	_rett(311, 0, 312, 2.6, "pietra")
 	_falsa(307, 0, 308, 2.6, "pietra")
 	_fondo(308, 0, 311, 2.6, "pietra", 0.35)
-	_premio(Vector2(309.5, 0.9), "lente")
+	_premio(Vector2(308.8, 0.9), "lente")
+	_segreto("casotto_del_dazio", Vector2(310.2, 0), "dischi", false)
 	_baratro(318, 338, -16)
 	_rett(318, -30, 319, 0, "pietra")
 	_rett(337, -30, 338, 0, "pietra")
@@ -326,10 +368,11 @@ func _zona3() -> void:
 	# l'albero spezzato dello scafo: in cima, un frammento
 	_palo(351.5, 4, 8.2)
 	_piattaforma(350, 353, 8.2, "relitto")
-	_premio(Vector2(351.5, 9.1), "lente")
+	_premio(Vector2(350.8, 9.1), "lente")
+	_segreto("coffa_dello_scafo", Vector2(352.2, 8.2), "vita")
 	_premio(Vector2(345, 0.9), "lente")
 	_premio(Vector2(347, 0.9), "punti")
-	_premio(Vector2(349, 0.9), "punti")
+	_segreto("stiva_dello_scafo", Vector2(349, 0), "rosa")
 	_passaggio(Vector2(351.5, 0), Vector2(356, 0))
 	_cartello(340, "Ponte marcio: colpo a terra per entrare nello scafo, poi esci a sfera dal portello.")
 	# la lanterna del molo abbassa il ponte levatoio
@@ -341,7 +384,14 @@ func _zona3() -> void:
 	ponte.position = u(360, 0)
 	add_child(ponte)
 	lanterna_molo.accesa.connect(ponte.abbassa)
-	_cartello(354, "Il ponte levatoio è alzato. Accendi la lanterna del molo tenendola nel Fascio (Q cambia arma).")
+	# senza Fascio: si spezza a colpi il fermo della catena che tiene alzato il ponte
+	fermo = PortoOggetti.Fermo.new()
+	fermo.position = u(360.4, 6.6)
+	fermo.aggancio = u(366.5, 0.3)
+	add_child(fermo)
+	fermo.spezzato.connect(ponte.abbassa)
+	_palo(366.5, 0, 1.2)
+	_cartello(354, "Il ponte levatoio è alzato. Accendi la lanterna del molo col Fascio, oppure spezza a colpi il fermo della catena.")
 	_baratro(360, 367, -16)
 	_rett(366.9, -30, 367.5, 0, "pietra")
 	# banchina C: la Corazza fa da guardia al bacino
