@@ -74,7 +74,9 @@ var _livello_cambiato := false
 
 func _initialize() -> void:
 	nome_profilo = OS.get_environment("PROFILO") if OS.get_environment("PROFILO") != "" else "medio"
-	profilo = PROFILI[nome_profilo]
+	profilo = PROFILI[nome_profilo].duplicate()
+	if OS.get_environment("SCHIVATA") != "":
+		profilo["schivata"] = float(OS.get_environment("SCHIVATA"))
 	var seme := int(OS.get_environment("SEME")) if OS.get_environment("SEME") != "" else 1
 	rng.seed = hash(nome_profilo) + seme * 7919
 	seed(seme)
@@ -1160,7 +1162,8 @@ func _sp_isole(meta: Vector2, op: Dictionary) -> void:
 		k += 1
 		var tasti := {"destra": true}
 		var a_terra := nives.is_on_floor()
-		if prudente and bufera and bufera.get("intensita") > 0.25 and a_terra and _bordo_davanti(1.2):
+		var raffica_vicina: bool = bufera != null and bufera.in_zona() and bufera.fase_ciclo() > bufera.CALMA - 1.5
+		if prudente and bufera and (bufera.get("intensita") > 0.05 or raffica_vicina) and a_terra and _bordo_davanti(1.2):
 			tasti.erase("destra")  # al riparo: aspetta che passi
 		elif a_terra and _bordo_davanti(0.9) and _t_salto == 0:
 			_t_salto = 18
@@ -1265,7 +1268,7 @@ func _boss() -> void:
 	var chiave := stage_corrente
 	var d: Dictionary = dati[stage_corrente]
 	_vite_boss[chiave] = _vite_boss.get(chiave, -1) + 1
-	if _vite_boss[chiave] >= 9:
+	if _vite_boss[chiave] >= (9 if OS.get_environment("SENZA_AIUTI") == "" else 25):
 		# dopo nove tentativi il giocatore simulato non ce la fa: il boss si chiude a mano (registrato)
 		await _chiudi_boss_a_mano()
 		return
@@ -1331,8 +1334,8 @@ func _schiva_onde(tasti: Dictionary) -> void:
 
 func _chiudi_boss_a_mano() -> void:
 	var d: Dictionary = dati[stage_corrente]
-	d["aiuti"].append({"da": [snappedf(P().x, 0.1), snappedf(P().y, 0.1)], "a": [0, 0], "motivo": "boss chiuso a mano dopo 9 tentativi", "tappa": _tappa_nome})
-	print("[%s]   AIUTO: boss chiuso a mano dopo 9 tentativi" % nome_profilo)
+	d["aiuti"].append({"da": [snappedf(P().x, 0.1), snappedf(P().y, 0.1)], "a": [0, 0], "motivo": "boss chiuso a mano dopo %d tentativi" % _vite_boss[stage_corrente], "tappa": _tappa_nome})
+	print("[%s]   AIUTO: boss chiuso a mano dopo %d tentativi" % [nome_profilo, _vite_boss[stage_corrente]])
 	# entra nell'arena perché lo scontro parta, poi il boss viene sconfitto d'ufficio
 	for k in 60 * 20:
 		var b = liv.get("sentinella") if stage_corrente == "livello1" else liv.get("boss")
@@ -1515,7 +1518,33 @@ func _turno_scolopendra(tasti: Dictionary, chiave: String) -> bool:
 			_mira_a_punto(tasti, h)
 		_schiva(tasti, nives.is_on_floor())
 	elif v["stato"] == "sputo" and v["sopra"]:
-		# tra una raffica e l'altra spara; quando i cristalli arrivano corre di lato (sono mirati)
+		# i cristalli cadono sui segni a terra: chi ha visto il segno sotto di sé si sposta tra due segni
+		var segni := []
+		for sg in get_nodes_in_group("segno_cristallo"):
+			if sg.get("_t") != null and sg._t > profilo["reazione"]:
+				if not _ombre_decise.has(sg):
+					_ombre_decise[sg] = rng.randf() < profilo["schivata"] + 0.1
+				if _ombre_decise[sg]:
+					segni.append(sg.global_position.x / U)
+		if not segni.is_empty():
+			var xn: float = nives.global_position.x / U
+			var vicino := false
+			for sx in segni:
+				if absf(sx - xn) < 1.2:
+					vicino = true
+			if vicino:
+				var meglio := xn
+				for k in range(1, 10):
+					for dir in [1.0, -1.0]:
+						var c: float = xn + dir * k * 0.4
+						var libero: bool = c > b.x_sinistra / U + 0.8 and c < b.x_destra / U - 0.8
+						for sx in segni:
+							if absf(sx - c) < 1.3:
+								libero = false
+						if libero and meglio == xn:
+							meglio = c
+				_vai_x(tasti, meglio, 0.25)
+				return false
 		var in_arrivo := false
 		for q in get_nodes_in_group("proiettile_nemico"):
 			if q.get("aspetto") == "cristallo" and q.global_position.distance_to(nives.global_position) < 7.0 * U:
