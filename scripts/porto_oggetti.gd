@@ -6,6 +6,43 @@ extends RefCounted
 
 const U := 29.0
 const CreaturaPorto := preload("res://scripts/creatura_porto.gd")
+const SCENA := "res://assets/porto/scena/"
+
+
+static func tex(nome: String) -> Texture2D:
+	return load(SCENA + nome + ".png")
+
+
+## Immagine ripetuta in una striscia (passerelle, travi, binari, pali).
+static func striscia(padre: Node, t: Texture2D, pos: Vector2, misura: Vector2) -> TextureRect:
+	var r := TextureRect.new()
+	r.texture = t
+	r.stretch_mode = TextureRect.STRETCH_TILE
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.position = pos
+	r.size = misura
+	padre.add_child(r)
+	return r
+
+
+## Immagine con le due estremità fisse e il mezzo ripetuto (ponte, travi con le staffe).
+static func tre_pezzi(padre: Node, t: Texture2D, pos: Vector2, misura: Vector2, bordo: int, verticale := false) -> NinePatchRect:
+	var r := NinePatchRect.new()
+	r.texture = t
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if verticale:
+		r.patch_margin_top = bordo
+		r.patch_margin_bottom = bordo
+		r.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
+	else:
+		r.patch_margin_left = bordo
+		r.patch_margin_right = bordo
+		r.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
+	r.position = pos
+	r.size = misura
+	padre.add_child(r)
+	return r
 
 
 ## Vero se Nives sta in piedi (o rotola) sopra il corpo, entro mezza larghezza.
@@ -92,7 +129,7 @@ class Sfiato extends Node2D:
 		_sprite.sprite_frames = CreaturaPorto.fotogrammi("oggetti")
 		_sprite.play("soffione")
 		_sprite.pause()
-		_sprite.position.y = -8
+		_sprite.position.y = -_sprite.sprite_frames.get_frame_texture("soffione", 0).get_height() * 0.5 + 3.0
 		add_child(_sprite)
 		_getto = CPUParticles2D.new()
 		_getto.emitting = false
@@ -182,7 +219,7 @@ class Carrello extends AnimatableBody2D:
 		var s := AnimatedSprite2D.new()
 		s.sprite_frames = CreaturaPorto.fotogrammi("oggetti")
 		s.play("carrello")
-		s.position.y = -17
+		s.position.y = -s.sprite_frames.get_frame_texture("carrello", 0).get_height() * 0.5 + 1.0
 		add_child(s)
 		for i in rotaia.size() - 1:
 			_lung += rotaia[i].distance_to(rotaia[i + 1])
@@ -264,16 +301,9 @@ class Trave extends Area2D:
 		add_child(f)
 		z_index = 1
 
-	func _draw() -> void:
-		var w := larga * U * 0.5
-		draw_rect(Rect2(-w, -10, w * 2, 20), Color(0.25, 0.16, 0.12))
-		draw_rect(Rect2(-w, -10, w * 2, 4), Color(0.48, 0.34, 0.24))
-		draw_rect(Rect2(-w + 2, -6, w * 2 - 4, 12), Color(0.38, 0.25, 0.18))
-		for x in [-w + 5, w - 9]:
-			draw_rect(Rect2(x, -4, 4, 4), Color(0.42, 0.56, 0.5))  # chiodi di verderame
-		# cartello di pericolo a strisce
-		for i in 4:
-			draw_rect(Rect2(-12 + i * 6, 2, 3, 6), Color(0.9, 0.7, 0.3) if i % 2 == 0 else Color(0.2, 0.12, 0.1))
+		var t := PortoOggetti.tex("trave_bassa")
+		var w := larga * U * 0.5 + 4.0
+		PortoOggetti.tre_pezzi(self, t, Vector2(-w, -t.get_height() * 0.5), Vector2(w * 2.0, t.get_height()), 12)
 
 	func _physics_process(_delta: float) -> void:
 		for b in get_overlapping_bodies():
@@ -300,6 +330,18 @@ class Carico extends AnimatableBody2D:
 		f.position.y = 0.45 * U
 		add_child(f)
 		global_position = da
+		# casse legate sopra un pianale di legno
+		var w := larga * U * 0.5
+		var cassa := PortoOggetti.tex("cassa")
+		var n := int(round(larga * U / cassa.get_width()))
+		var passo := larga * U / n
+		for i in n:
+			var s := Sprite2D.new()
+			s.texture = cassa
+			s.centered = false
+			s.position = Vector2(-w + i * passo + (passo - cassa.get_width()) * 0.5, 0.9 * U - cassa.get_height())
+			s.flip_h = i % 2 == 1
+			add_child(s)
 
 	func _physics_process(delta: float) -> void:
 		_t += delta
@@ -309,48 +351,36 @@ class Carico extends AnimatableBody2D:
 
 	func _draw() -> void:
 		var w := larga * U * 0.5
-		var h := 0.9 * U
 		var su := quota_braccio - global_position.y
-		draw_line(Vector2(-w * 0.6, 0), Vector2(0, -26), Color(0.3, 0.26, 0.26), 2.0)
-		draw_line(Vector2(w * 0.6, 0), Vector2(0, -26), Color(0.3, 0.26, 0.26), 2.0)
-		draw_line(Vector2(0, -26), Vector2(0, su), Color(0.26, 0.22, 0.24), 3.0)
-		draw_circle(Vector2(0, -26), 4.0, Color(0.42, 0.56, 0.5))
-		draw_rect(Rect2(-w, 0, w * 2, h), Color(0.27, 0.18, 0.14))
-		draw_rect(Rect2(-w + 2, 2, w * 2 - 4, h - 4), Color(0.45, 0.31, 0.22))
-		for x in range(int(-w) + 10, int(w) - 4, 14):
-			draw_line(Vector2(x, 2), Vector2(x, h - 2), Color(0.33, 0.22, 0.16), 2.0)
-		draw_rect(Rect2(-w, 0, w * 2, 3), Color(0.6, 0.45, 0.3))
+		var corda := Color(0.42, 0.3, 0.2)
+		draw_line(Vector2(-w + 3, 2), Vector2(0, -26), corda, 2.0)
+		draw_line(Vector2(w - 3, 2), Vector2(0, -26), corda, 2.0)
+		draw_line(Vector2(0, -26), Vector2(0, su), Color(0.24, 0.2, 0.2), 3.0)
+		draw_arc(Vector2(0, -27), 4.0, 0, TAU, 10, Color(0.3, 0.3, 0.32), 2.5)
 
 
-## Carrello del braccio della gru: scorre in cima e mostra da dove pende il carico (solo disegno).
+## Gru del porto (solo immagine, dalla tavola di Francesco): la torre sta su `base`, il braccio
+## guarda a sinistra (o a destra se `a_destra`). `braccio()` dice a che quota corre il braccio.
 class Gru extends Node2D:
+	const TORRE_X := 250.0  # pixel dell'immagine: asse della torre
+	const BRACCIO_Y := 96.0  # pixel dell'immagine: quota del braccio
 	var base := Vector2.ZERO  # pixel, piede della torre
-	var cima := 0.0  # pixel
-	var da_x := 0.0
-	var a_x := 0.0
+	var a_destra := false
 
 	func _ready() -> void:
 		z_index = -1
+		var s := Sprite2D.new()
+		s.texture = PortoOggetti.tex("gru")
+		s.centered = false
+		s.flip_h = a_destra
+		var w := float(s.texture.get_width())
+		var x := TORRE_X if not a_destra else w - TORRE_X
+		s.position = base - global_position - Vector2(x, s.texture.get_height() - 3.0)
+		add_child(s)
 
-	func _draw() -> void:
-		var c := Color(0.32, 0.24, 0.26)
-		var c2 := Color(0.42, 0.56, 0.5)
-		var p := base - global_position
-		var t := Vector2(p.x, cima - global_position.y)
-		for s in [-8.0, 8.0]:
-			draw_line(p + Vector2(s, 0), t + Vector2(s * 0.6, 0), c, 3.0)
-		var y := p.y - 14.0
-		while y > t.y + 10.0:
-			draw_line(Vector2(p.x - 7, y), Vector2(p.x + 7, y - 12), c, 1.5)
-			draw_line(Vector2(p.x + 7, y), Vector2(p.x - 7, y - 12), c, 1.5)
-			y -= 14.0
-		var x0 := minf(da_x, a_x) - global_position.x - 20.0
-		var x1 := maxf(da_x, a_x) - global_position.x + 20.0
-		draw_line(Vector2(minf(x0, t.x - 30), t.y), Vector2(maxf(x1, t.x + 30), t.y), c, 5.0)
-		draw_line(Vector2(minf(x0, t.x - 30), t.y - 2), Vector2(maxf(x1, t.x + 30), t.y - 2), c2, 1.0)
-		draw_line(Vector2(t.x, t.y - 26), Vector2(x0, t.y), c, 1.5)
-		draw_line(Vector2(t.x, t.y - 26), Vector2(x1, t.y), c, 1.5)
-		draw_line(Vector2(t.x, t.y), Vector2(t.x, t.y - 26), c, 3.0)
+	func braccio() -> float:
+		var t := PortoOggetti.tex("gru")
+		return base.y - (t.get_height() - 3.0) + BRACCIO_Y
 
 
 ## Lanterna di segnalazione del molo: tenuta nel Fascio per un attimo si accende
@@ -371,7 +401,7 @@ class LanternaMolo extends Node2D:
 		add_child(_sprite)
 
 	func centro() -> Vector2:
-		return global_position + Vector2(0, -41)
+		return global_position + Vector2(7, -27)  # il vetro, appeso al braccio del palo
 
 	## Il Fascio di Nives passa sulla lente?
 	func nel_fascio() -> bool:
@@ -425,16 +455,8 @@ class Ponte extends StaticBody2D:
 		add_child(f)
 		rotation = -PI * 0.5  # alzato: il ponte sta in piedi sul cardine
 		z_index = -1
-
-	func _draw() -> void:
-		var l := lungo * U
-		var h := 0.5 * U
-		draw_rect(Rect2(0, 0, l, h), Color(0.27, 0.18, 0.14))
-		draw_rect(Rect2(1, 1, l - 2, h - 3), Color(0.47, 0.33, 0.23))
-		for x in range(8, int(l) - 4, 12):
-			draw_line(Vector2(x, 1), Vector2(x, h - 2), Color(0.34, 0.23, 0.17), 2.0)
-		draw_rect(Rect2(0, 0, l, 2), Color(0.62, 0.47, 0.32))
-		draw_circle(Vector2(4, h * 0.5), 4.0, Color(0.42, 0.56, 0.5))
+		var t := PortoOggetti.tex("ponte")
+		PortoOggetti.tre_pezzi(self, t, Vector2(-4, -8), Vector2(lungo * U + 8.0, t.get_height()), 26)
 
 	func abbassa() -> void:
 		if abbassato:
@@ -465,6 +487,11 @@ class Fermo extends Area2D:
 		f.shape = c
 		add_child(f)
 		z_index = 1
+		var blocco := Sprite2D.new()
+		blocco.texture = PortoOggetti.tex("fermo")
+		blocco.position = aggancio - global_position - Vector2(0, blocco.texture.get_height() * 0.5 - 2.0)
+		blocco.z_index = -2
+		add_child(blocco)
 
 	func _process(delta: float) -> void:
 		_lampo = maxf(_lampo - delta * 6.0, 0.0)
@@ -477,7 +504,8 @@ class Fermo extends Area2D:
 		var n := int(a.length() / 7.0)
 		for i in n:
 			var p := a * (float(i) + 0.5) / n
-			draw_arc(p, 3.0, 0, TAU, 8, Color(0.3, 0.26, 0.26), 2.0)
+			draw_arc(p, 3.5, 0, TAU, 8, Color(0.16, 0.1, 0.08), 3.0)
+			draw_arc(p, 3.0, 0, TAU, 8, Color(0.55, 0.32, 0.2), 1.5)
 		var col := Color(0.42, 0.56, 0.5).lerp(Color(1, 1, 1), _lampo)
 		draw_rect(Rect2(-7, -8, 14, 16), Color(0.2, 0.14, 0.12))
 		draw_rect(Rect2(-5, -6, 10, 12), col)

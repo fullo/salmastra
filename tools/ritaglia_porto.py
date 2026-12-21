@@ -1,13 +1,16 @@
 """Ritaglia le tavole di Francesco per il livello 2 (Il porto arenato) e prepara i fondali.
 
-Uso: python3 tools/ritaglia_porto.py   (dopo tools/disegna_porto.py, che disegna gli oggetti)
+Uso: python3 tools/ritaglia_porto.py
 
 Mostri (assets/porto/originali/*-tavola.jpg, sfondo verde): ogni fila della tavola è divisa
 nei suoi fotogrammi cercando le colonne di verde tra una figura e l'altra (le tavole non hanno
 una griglia regolare). Ogni fotogramma si allinea sulla sua figura più grande (centro o base),
 così le schegge della distruzione non spostano il corpo. Poi riduzione alla misura del gioco,
-tavolozza comune per creatura e scrittura in assets/porto/<creatura>/ e in animazioni.json
-(le voci degli oggetti disegnati da disegna_porto.py restano).
+tavolozza comune per creatura e scrittura in assets/porto/<creatura>/ e in animazioni.json.
+
+Elementi di scena (elementi-terreni.jpg, elementi-oggetti.jpg): riempimenti ripetibili dei
+terreni, cime, bordi laterali, passerelle, decori e oggetti in assets/porto/scena/; carrello,
+lanterna e sfiato animati in assets/porto/oggetti/ (voce "oggetti" di animazioni.json).
 
 Fondali (sfondo magenta): saline (lontano), porto con le gru (medio), banchina (primo piano),
 in strisce ripetibili come quelle di tools/prepara_fondali.py; il bacino di carenaggio
@@ -199,10 +202,132 @@ def fondali():
     print("bacino", bac.size)
 
 
+# --- Elementi di scena -------------------------------------------------------------
+
+# (riga0, riga1, col0, col1) nelle tavole, come le trova la ricerca delle figure sul verde
+TERRENI = {
+    # riempimenti ripetibili
+    "sale_a": (85, 497, 167, 580), "sale_b": (85, 497, 626, 1038),
+    "fragile_a": (84, 497, 1084, 1497), "fragile_b": (544, 957, 166, 580),
+    "pietra_a": (544, 957, 626, 1038), "pietra_b": (544, 957, 1084, 1497),
+}
+PEZZI_TERRENI = {
+    # nome: (riquadro, scala)
+    "sale_cima_a": ((1051, 1179, 84, 499), 0.28), "sale_cima_b": ((1207, 1337, 84, 499), 0.28),
+    "fragile_cima_a": ((1058, 1167, 624, 1040), 0.28), "fragile_cima_b": ((1214, 1320, 624, 1040), 0.28),
+    "pietra_cima_a": ((1058, 1207, 1165, 1580), 0.28), "pietra_cima_b": ((1238, 1351, 1165, 1581), 0.28),
+    "sale_sx": ((1374, 1788, 84, 250), 0.28), "sale_dx": ((1374, 1788, 333, 499), 0.28),
+    "fragile_sx": ((1374, 1788, 624, 785), 0.28), "fragile_dx": ((1374, 1788, 879, 1040), 0.28),
+    "pietra_sx": ((1374, 1788, 1165, 1326), 0.28), "pietra_dx": ((1379, 1788, 1415, 1580), 0.28),
+    "pontile": ((1877, 2040, 42, 541), 0.2), "trave_ferro": ((1890, 2022, 583, 1081), 0.2),
+    "ponte_nave": ((1872, 2039, 1123, 1622), 0.2), "rotaia": ((2124, 2265, 42, 541), 0.16),
+    "bordo_vasca": ((2105, 2265, 583, 1082), 0.16), "trave_bassa": ((2146, 2265, 1123, 1622), 0.17),
+}
+DECORI = [(2393, 2452, 54, 104), (2370, 2454, 133, 206), (2394, 2454, 236, 292), (2384, 2453, 331, 429),
+          (2349, 2455, 454, 589), (2330, 2455, 615, 748), (2368, 2457, 775, 893), (2349, 2453, 921, 1084),
+          (2332, 2447, 1100, 1211), (2339, 2454, 1248, 1335), (2365, 2451, 1368, 1433), (2370, 2452, 1541, 1612)]
+OGGETTI = {
+    "gru": ((64, 972, 56, 780), 0.5), "casotto": ((516, 972, 688, 1132), 0.2),
+    "cancello": ((420, 972, 1212, 1520), 0.094), "carico": ((1061, 1488, 916, 1184), 0.116),
+    "palo": ((1064, 1488, 1276, 1416), 0.12), "ponte": ((1244, 1488, 52, 844), 0.16),
+    "fermo": ((1672, 1996, 1284, 1640), 0.1), "bitta": ((1748, 1996, 1732, 1956), 0.1),
+    "cassa": ((1240, 1488, 916, 1184), 0.105),
+}
+
+
+def _pezzo(a, fg, box, margine=6):
+    y0, y1, x0, x1 = box
+    y0, x0 = max(0, y0 - margine), max(0, x0 - margine)
+    y1, x1 = y1 + margine, x1 + margine
+    # solo le figure col centro dentro il riquadro originale, non i pezzi dei vicini
+    # (le figure si misurano intere, in una finestra più larga)
+    Y0, X0 = max(0, y0 - 500), max(0, x0 - 500)
+    lab, k = nd.label(fg[Y0:y1 + 500, X0:x1 + 500])
+    centri = nd.center_of_mass(lab > 0, lab, range(1, k + 1))
+    tieni = [i + 1 for i, (cy, cx) in enumerate(centri)
+             if box[0] <= cy + Y0 <= box[1] and box[2] <= cx + X0 <= box[3]]
+    m = np.isin(lab[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0], tieni)
+    return np.dstack([a[y0:y1, x0:x1], (m * 255).astype(np.uint8)])
+
+
+def _riduci(rgba, s, colori=40):
+    h, w = rgba.shape[:2]
+    W, H = max(1, round(w * s)), max(1, round(h * s))
+    im = Image.fromarray(rgba, "RGBA").convert("RGBa").resize((W, H), Image.BOX).convert("RGBA")
+    arr = np.asarray(im).copy()
+    arr[..., 3] = np.where(arr[..., 3] >= 110, 255, 0)
+    q = np.asarray(Image.fromarray(arr[..., :3]).quantize(colori, method=Image.Quantize.MEDIANCUT,
+                                                         dither=Image.Dither.NONE).convert("RGB"))
+    out = np.dstack([q, arr[..., 3]])
+    out[out[..., 3] == 0] = 0
+    return out
+
+
+def _ripetibile(a, k):
+    """Dissolvenza sui due assi: il riquadro si ripete senza giunture."""
+    a = a.astype(np.float32)
+    for asse in (1, 0):
+        n = a.shape[asse] - k
+        t = (np.arange(k) / k).reshape((1, k, 1) if asse == 1 else (k, 1, 1))
+        if asse == 1:
+            a = np.concatenate([a[:, :k] * t + a[:, n:] * (1 - t), a[:, k:n]], axis=1)
+        else:
+            a = np.concatenate([a[:k] * t + a[n:] * (1 - t), a[k:n]], axis=0)
+    return a.astype(np.uint8)
+
+
+def scena():
+    dest = OUT / "scena"
+    dest.mkdir(exist_ok=True)
+    a = np.asarray(Image.open(ORIG / "elementi-terreni.jpg").convert("RGB"))
+    rgb, fg = key(a)
+    for nome, (y0, y1, x0, x1) in TERRENI.items():
+        blocco = a[y0 + 4:y1 - 4, x0 + 4:x1 - 4]
+        blocco = _ripetibile(blocco, 40)
+        im = Image.fromarray(blocco).resize((112, 112), Image.BOX)
+        im = im.quantize(40, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+        im.save(dest / f"{nome}.png")
+    for nome, (box, s) in PEZZI_TERRENI.items():
+        Image.fromarray(_riduci(_pezzo(rgb, fg, box, 0), s), "RGBA").save(dest / f"{nome}.png")
+    for i, box in enumerate(DECORI):
+        Image.fromarray(_riduci(_pezzo(rgb, fg, box), 0.25, 24), "RGBA").save(dest / f"decoro_{i:02d}.png")
+    a = np.asarray(Image.open(ORIG / "elementi-oggetti.jpg").convert("RGB"))
+    rgb, fg = key(a)
+    for nome, (box, s) in OGGETTI.items():
+        Image.fromarray(_riduci(_pezzo(rgb, fg, box), s), "RGBA").save(dest / f"{nome}.png")
+    # oggetti animati (stesso formato delle creature, in animazioni.json sotto "oggetti")
+    cartella = OUT / "oggetti"
+    cartella.mkdir(exist_ok=True)
+    man = dict(pivot="bottom-center", animations={})
+
+    def striscia(anim, quadri, fps, loop):
+        h = max(q.shape[0] for q in quadri)
+        w = max(q.shape[1] for q in quadri)
+        out = np.zeros((h, w * len(quadri), 4), np.uint8)
+        for i, q in enumerate(quadri):
+            ox = i * w + (w - q.shape[1]) // 2
+            out[h - q.shape[0]:, ox:ox + q.shape[1]] = q
+        Image.fromarray(out, "RGBA").save(cartella / f"{anim}.png")
+        man["animations"][anim] = dict(file=f"oggetti/{anim}.png", frames=len(quadri), fps=fps, loop=loop,
+                                       frame_w=w, frame_h=h)
+
+    # il carrello senza il mucchio di sale più alto: Nives ci sta sopra, nel sale
+    striscia("carrello", [_riduci(_pezzo(rgb, fg, (668, 972, 1576, 2000)), 0.14)], 1, True)
+    striscia("lanterna_spenta", [_riduci(_pezzo(rgb, fg, (1144, 1488, 1508, 1692)), 0.15)], 1, True)
+    striscia("lanterna_accesa", [_riduci(_pezzo(rgb, fg, (1144, 1488, 1772, 1956)), 0.15)], 1, True)
+    sfi = [(1816, 1996, 52, 408), (1756, 1996, 460, 820), (1588, 1996, 872, 1228)]
+    striscia("soffione", [_riduci(_pezzo(rgb, fg, b), 0.13) for b in sfi], 8, False)
+    man["frame_w"] = man["animations"]["soffione"]["frame_w"]
+    man["frame_h"] = man["animations"]["soffione"]["frame_h"]
+    print("scena: fatto")
+    return man
+
+
 if __name__ == "__main__":
     mf = OUT / "animazioni.json"
     manifest = json.loads(mf.read_text()) if mf.exists() else {}
     for nome, cfg in TAVOLE.items():
         manifest[nome] = ritaglia(nome, cfg)
+    manifest["oggetti"] = scena()
     mf.write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
     fondali()

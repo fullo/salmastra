@@ -212,35 +212,35 @@
     "frames": 1,
     "fps": 1,
     "loop": true,
-    "frame_w": 64,
-    "frame_h": 34
+    "frame_w": 61,
+    "frame_h": 44
    },
    "lanterna_spenta": {
     "file": "oggetti/lanterna_spenta.png",
     "frames": 1,
     "fps": 1,
     "loop": true,
-    "frame_w": 26,
-    "frame_h": 52
+    "frame_w": 29,
+    "frame_h": 53
    },
    "lanterna_accesa": {
     "file": "oggetti/lanterna_accesa.png",
     "frames": 1,
     "fps": 1,
     "loop": true,
-    "frame_w": 26,
-    "frame_h": 52
+    "frame_w": 29,
+    "frame_h": 53
    },
    "soffione": {
     "file": "oggetti/soffione.png",
     "frames": 3,
     "fps": 8,
     "loop": false,
-    "frame_w": 40,
-    "frame_h": 16
+    "frame_w": 48,
+    "frame_h": 55
    }
   },
-  "frame_w": 40,
-  "frame_h": 16
+  "frame_w": 48,
+  "frame_h": 55
  }
 }
