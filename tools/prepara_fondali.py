@@ -91,3 +91,12 @@ for nome in ("cielo", "interno_faro"):
         f = gif.convert("RGB").quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
         f.save(cartella / f"{i:02d}.png")
     print(nome, gif.n_frames, "fotogrammi", gif.size)
+
+# Terrazza del faro (pianerottolo prima della Sentinella): un panorama unico, non ripetuto,
+# alto quanto lo schermo. La GIF è una panoramica della stessa immagine: nel gioco lo
+# scorrimento lo dà la telecamera, quindi basta l'immagine ferma.
+pan = Image.open(ORIG / "terrazza.jpg").convert("RGB")
+pan = pan.resize((round(pan.width * 360 / pan.height), 360), Image.BOX)
+pan = pan.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+pan.save(OUT / "terrazza.png")
+print("terrazza", pan.size)
