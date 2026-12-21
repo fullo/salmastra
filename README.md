@@ -2,7 +2,7 @@
 
 Salmastra è un run-and-gun esplorativo originale in 2D, in pixel art. Il mare si è prosciugato da secoli e il faro della Salina è spento: Nives Arcà, cercatrice di relitti con una corazza a scaglie che si chiude a sfera, sale verso la lanterna per riaccenderlo.
 
-Questa versione contiene **il primo livello completo**, *La Salina dei Relitti*: cinque zone, segreti, il boss *Paguro della Lente* in tre fasi, regole classiche del genere, effetti sonori e musica originali.
+Il gioco è diviso in ecosistemi; ognuno ha tre livelli e uno stage del boss. Questa versione contiene, dell'ecosistema A (il mare prosciugato), **il livello 1**, *La Salina dei Relitti*, che finisce con il boss intermedio *La Sentinella di Sale*, e **lo stage del boss**, *La lanterna del faro*, con il *Paguro della Lente* in tre fasi. I livelli 2 e 3 si aggiungono alla sequenza (`ECOSISTEMI` in `scripts/gioco.gd`) appena le loro scene esistono.
 
 ![Il Paguro della Lente](docs/boss.jpg)
 
@@ -48,7 +48,9 @@ In pausa: R riparte dall'ultima lanterna, Q torna al titolo.
 4. **Le dune del vento**: tempesta di sabbia a cicli (il vento spinge chi sta in piedi, la sfera resiste meglio), crepacci da saltare con lo slancio, il Verme, la Corazza vuota.
 5. **La torre del faro**: la spirale intorno alla torre che ruota, fino al pianerottolo.
 
-Poi la lanterna del faro e il **Paguro della Lente**:
+Sul pianerottolo, davanti alla porta della lanterna, la **Sentinella di Sale**: una Corazza vuota gigante. Lo scudo para i colpi di fronte; un colpo a terra vicino glielo strappa e la stordisce, ma dopo qualche secondo il sale lo ricompone. A metà energia chiama due scarabei. Abbattuta, la porta si apre e il livello è superato.
+
+Nello stage del boss, la lanterna del faro e il **Paguro della Lente**:
 
 - **Fase 1**: carica laterale (dopo l'urto contro la parete resta stordito e il corpo si colpisce), mortai di cristallo (la lente è scoperta mentre spara), chela radente (si passa sotto solo rotolando).
 - **Fase 2**: si ritira nella tempesta. Il pugno dell'ancora resta piantato e si colpisce; le falene che evoca, senza il Fascio, tornano alla sua lente e la feriscono; l'onda di sabbia si salta.
@@ -78,7 +80,8 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 godot --headless --path . --fixed-fps 60 -s tests/prova_movimento.gd   # 37 prove del movimento
 godot --headless --path . --fixed-fps 60 -s tests/prova_nemici.gd      # 16 prove delle creature
 godot --headless --path . --fixed-fps 60 -s tests/prova_livello.gd     # 24 passaggi obbligati del livello
-godot --headless --path . --fixed-fps 60 -s tests/prova_boss.gd        # 29 prove del Paguro
+godot --headless --path . --fixed-fps 60 -s tests/prova_sentinella.gd  # 13 prove della Sentinella
+godot --headless --path . --fixed-fps 60 -s tests/prova_boss.gd        # prove del Paguro (stage del boss)
 ```
 
 `tests/video.gd` gioca da solo una partita dimostrativa (un passaggio per zona e lo scontro intero col boss) e serve a registrare il video:

@@ -16,7 +16,10 @@ func _ready() -> void:
 	f.shape = s
 	add_child(f)
 	rotation = direzione.angle()
-	body_entered.connect(func(_b): _fine())
+	body_entered.connect(func(b):
+		if b.has_method("incrina"):
+			b.incrina(1)
+		_fine())
 	area_entered.connect(_su_area)
 
 

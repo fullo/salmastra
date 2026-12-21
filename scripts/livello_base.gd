@@ -15,6 +15,7 @@ const Hud := preload("res://scripts/hud.gd")
 const Falsa := preload("res://scripts/falsa.gd")
 const Passaggio := preload("res://scripts/passaggio.gd")
 const Stormo := preload("res://scripts/stormo.gd")
+const Segreto := preload("res://scripts/segreto.gd")
 
 var nives: CharacterBody2D
 var camera: Camera2D
@@ -24,6 +25,7 @@ var cartelli: Array = []
 var ricompaiono := false  # nella zona di prova le creature tornano dopo 3 secondi
 var partenza := Vector2.ZERO  # in unità
 var limiti := Rect2(-100000, -100000, 200000, 200000)  # limiti della telecamera, in pixel
+var armi_da_trovare: Array = []  # armi i cui pezzi si trovano nei segreti da questo livello in poi
 var _materiali := {}
 var _anticipo := 0.0
 
@@ -39,6 +41,8 @@ func _ready() -> void:
 	sfondo.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(sfondo)
 	_costruisci()
+	var segreti := get_children().filter(func(n): return n.is_in_group("segreto")).size()
+	Partita.inizia_livello(scene_file_path if scene_file_path != "" else String(name), segreti, armi_da_trovare)
 	nives = Giocatrice.new()
 	nives.name = "Nives"
 	add_child(nives)
@@ -211,6 +215,16 @@ func _premio(pos: Vector2, tipo: String) -> Node2D:
 	p.position = u(pos.x, pos.y)
 	add_child(p)
 	return p
+
+
+## Segreto: scrigno nascosto (vedi segreto.gd). `premio` è ciò che dà quando non mancano pezzi d'arma.
+func _segreto(pos: Vector2, id: String, premio := "rosa") -> Node2D:
+	var s := Segreto.new()
+	s.id = id
+	s.premio = premio
+	s.position = u(pos.x, pos.y)
+	add_child(s)
+	return s
 
 
 func _salvataggio(pos: Vector2) -> Node2D:
