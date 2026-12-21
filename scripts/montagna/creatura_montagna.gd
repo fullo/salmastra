@@ -130,8 +130,21 @@ func _gira() -> void:
 	_sprite.flip_h = verso > 0
 
 
+## Le camminate delle tavole muovono le zampe quasi sul posto: a passo costante i piedi
+## striscerebbero. Il corpo avanza soprattutto nei fotogrammi con meno zampe a terra
+## (pesi per fotogramma, media 1) e la velocità è tarata sulla cadenza del passo.
+const PESI_PASSO := {
+	"ariete": [0.6, 1.2, 2.0, 1.0, 0.2, 1.0],
+	"riccio": [1.3, 1.3, 0.7, 0.7, 0.7, 1.3],
+}
+
+
 func _passo() -> float:
-	return {"ariete": 1.6, "riccio": 1.0}.get(specie, 0.0) * U
+	var v: float = {"ariete": 0.8, "riccio": 0.5}.get(specie, 0.0) * U
+	if _sprite.animation == "cammina" and PESI_PASSO.has(specie):
+		var pesi: Array = PESI_PASSO[specie]
+		v *= pesi[_sprite.frame % pesi.size()]
+	return v
 
 
 func _physics_process(delta: float) -> void:

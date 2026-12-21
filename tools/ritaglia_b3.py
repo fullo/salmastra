@@ -180,7 +180,7 @@ def mostri():
         "scivolata": [c[(1, i)] for i in range(4)],
         "colpito": [c[(2, i)] for i in range(2)],
         "distruzione": [c[(3, i)] for i in range(6)],
-    }, S, {"camminata": (10, True), "scivolata": (14, True), "colpito": (12, False), "distruzione": (12, False)})
+    }, S, {"camminata": (12, True), "scivolata": (14, True), "colpito": (12, False), "distruzione": (12, False)})
 
     c = griglia("mantice.jpg", 8, 5)
     specie(man, "mantice", "bottom-center", {
@@ -218,7 +218,7 @@ def mostri():
     pose = [poggia(p[cy0:cy1, cx0:cx1], tela_h, larg) for p in cammina]
     specie(man, "pendente", "top-center", anim, S,
            {"appeso": (5, True), "sveglia": (8, False), "caduta": (10, True), "colpito": (12, False), "distruzione": (12, False),
-            "cammina": (8, True)}, extra={"cammina": pose})
+            "cammina": (10, True)}, extra={"cammina": pose})
     (B3 / "mostri/animazioni.json").write_text(json.dumps(man, indent=1))
 
 

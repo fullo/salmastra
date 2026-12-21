@@ -21,7 +21,7 @@ func _initialize() -> void:
 
 	# --- Ariete: carica Nives sulla sua quota e si stordisce contro il muro ---
 	# la palestra ha un muro a x -15.5 (stazione 1, terreno a quota 0)
-	nives.global_position = Vector2(-13.5 * U, 0)
+	nives.global_position = Vector2(-12.5 * U, 0)
 	var a = liv._montanaro("ariete", Vector2(-4, 0), {"raggio_pascolo": 1.0})
 	await _attendi(30)
 	_verifica("l'ariete vede Nives e raspa prima di caricare", a.stato() in ["preparazione", "carica"], a.stato())

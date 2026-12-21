@@ -5,7 +5,7 @@
    "cammina": {
     "file": "ariete/cammina.png",
     "frames": 6,
-    "fps": 8,
+    "fps": 14,
     "loop": true,
     "frame_w": 82,
     "frame_h": 47
@@ -60,7 +60,7 @@
    "cammina": {
     "file": "riccio/cammina.png",
     "frames": 6,
-    "fps": 6,
+    "fps": 10,
     "loop": true,
     "frame_w": 42,
     "frame_h": 31

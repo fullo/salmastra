@@ -180,6 +180,16 @@ func _scontro() -> void:
 				else:
 					Input.action_release("sinistra")
 					Input.action_release("salto")
+			"torna":
+				# risale rotolando verso destra: Nives si scansa a sinistra, dietro la palla
+				Input.action_release("sparo")
+				Input.action_release("mira_ferma")
+				Input.action_release("salto")
+				if x > boss.global_position.x / U - 3.0:
+					Input.action_release("destra")
+					Input.action_press("sinistra")
+				else:
+					Input.action_release("sinistra")
 			"ribaltata", "ribalta":
 				Input.action_release("salto")
 				# giù dal cornicione, a destra del guscio, poi fuoco verso il cuore

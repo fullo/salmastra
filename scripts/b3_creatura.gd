@@ -39,6 +39,8 @@ var soffiando := false  # Mantice: il cono di vento è attivo
 const VITA := {"slittone": 4, "mantice": 3, "pendente": 2}
 const PUNTI := {"slittone": 300, "mantice": 350, "pendente": 200}
 const DANNO := {"slittone": 16.0, "mantice": 12.0, "pendente": 18.0}
+const PESI_SLITTONE := [0.8, 1.6, 1.0, 0.9, 1.0, 0.7]
+const PESI_PENDENTE := [1.0, 1.3, 1.3, 0.8, 0.8, 0.8]
 const RIPOSO := {"slittone": "camminata", "mantice": "attesa", "pendente": "appeso"}
 const SOFFIO_LUNGO := 6.5  # unità
 const SOFFIO_FORZA := 24.0 * U  # vento sul corpo di Nives (pixel/s², come la bufera)
@@ -204,7 +206,9 @@ func _slittone(delta: float) -> void:
 	if davanti.is_empty() or _muro(_dir) or davanti[0].y < global_position.y - 10.0:
 		_dir = -_dir
 		return
-	position.x += _dir * 1.5 * U * delta
+	# la camminata della tavola muove le zampe quasi sul posto: passo lento, e il corpo
+	# avanza soprattutto nel fotogramma con meno zampe a terra (così i piedi non strisciano)
+	position.x += _dir * 0.8 * U * PESI_SLITTONE[_sprite.frame % 6] * delta
 
 
 func _muro(dir: float) -> bool:
@@ -311,7 +315,7 @@ func _pendente(delta: float) -> void:
 			if avanti.is_empty() or _muro(_dir):
 				_dir = -_dir
 				return
-			position.x += _dir * 1.0 * U * delta
+			position.x += _dir * 0.6 * U * PESI_PENDENTE[_sprite.frame % 6] * delta
 		"colpito":
 			if not _sprite.is_playing():
 				_anima("cammina")

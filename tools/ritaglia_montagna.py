@@ -34,11 +34,11 @@ rp.fasce = _fasce_a_griglia
 
 NEMICI = {
     "ariete": dict(file="ariete-tavola.jpg", misura=("h", "cammina", 42), align="bottom", rows=[
-        [("cammina", 6, 8, True)], [("preparazione", 6, 10, False)], [("carica", 6, 14, True)],
+        [("cammina", 6, 14, True)], [("preparazione", 6, 10, False)], [("carica", 6, 14, True)],
         [("stordito", 4, 6, True), ("colpito", 2, 12, False)], [("distruzione", 6, 12, False)]],
         gruppi=[["cammina", "preparazione", "carica", "stordito", "colpito", "distruzione"]]),
     "riccio": dict(file="riccio-tavola.jpg", misura=("w", "cammina", 36), align="bottom", rows=[
-        [("cammina", 6, 6, True)], [("chiusura", 4, 12, False), ("palla", 2, 8, True)], [("rotola", 6, 16, True)],
+        [("cammina", 6, 10, True)], [("chiusura", 4, 12, False), ("palla", 2, 8, True)], [("rotola", 6, 16, True)],
         [("apertura", 4, 8, False), ("colpito", 2, 12, False)], [("distruzione", 6, 12, False)]],
         gruppi=[["cammina", "chiusura", "palla", "rotola", "apertura", "colpito", "distruzione"]]),
     "gracchio": dict(file="gracchio-tavola.jpg", misura=("w", "volo", 44), align="center", rows=[

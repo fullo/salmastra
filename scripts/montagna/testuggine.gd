@@ -129,14 +129,14 @@ func _cambia(s: String) -> void:
 
 
 func _aggiorna_zone() -> void:
-	var testa_fuori := stato in ["attesa", "scuote", "ghiaia", "torna"]
+	var testa_fuori := stato in ["attesa", "scuote", "ghiaia"]
 	_testa.set_deferred("monitorable", testa_fuori)
 	_cuore.set_deferred("monitorable", stato == "ribaltata")
 	# ribaltata, il guscio sta sotto: i colpi arrivano dritti al cuore
 	_corpo.set_deferred("monitorable", not stato in ["sconfitta", "ribaltata"])
 	var lato := 1.0 if _sprite.flip_h else -1.0
 	_testa.position = Vector2(56.0 * lato, -52)
-	if stato in ["chiusura", "rotola", "ribalta"]:
+	if stato in ["chiusura", "rotola", "ribalta", "torna"]:
 		_corpo.position = Vector2(0, -RAGGIO_MACINA)
 
 
@@ -199,17 +199,25 @@ func _physics_process(delta: float) -> void:
 		"ribaltata":
 			# il cuore regge al più DANNO_PER_VOLTA a ogni ribaltata, poi si richiude
 			if _t_stato > (2.6 if furia else 3.4):
+				# per risalire si richiude e torna su rotolando: la tavola non ha una camminata,
+				# e far scorrere la posa d'attesa la faceva strisciare sul pendio
 				_cambia("torna")
-				_anima("risveglio")
-				_sprite.frame = 3
-				_sprite.flip_h = true  # risale verso destra: guarda in su
+				_sprite.flip_h = true
+				_anima("chiusura")
 				_aggiorna_zone()
 		"torna":
+			if _sprite.animation == "chiusura" and _sprite.is_playing():
+				pass
+			else:
+				if _sprite.animation != "rotola":
+					_anima("rotola")
+				position.x += 6.0 * U * delta
+				if position.x >= x_casa:
+					position.x = x_casa
+					_cambia("rialza")
+					_sprite.play_backwards("chiusura")
+		"rialza":
 			if not _sprite.is_playing():
-				_anima("attesa")
-			position.x += 6.0 * U * delta
-			if position.x >= x_casa:
-				position.x = x_casa
 				_sprite.flip_h = false
 				_cambia("attesa")
 				_anima("attesa")
@@ -326,7 +334,7 @@ func colpo(zona: String, d: int) -> void:
 					_t_stato = maxf(_t_stato, (2.6 if furia else 3.4) - 0.5)  # mezzo secondo e si rialza
 				return
 		"testa":
-			if stato in ["attesa", "scuote", "ghiaia", "torna"]:
+			if stato in ["attesa", "scuote", "ghiaia"]:
 				# la testa coriacea regge: un terzo del danno, il cuore resta il punto debole
 				_scorta_testa += d / 3.0
 				if _scorta_testa >= 1.0:
