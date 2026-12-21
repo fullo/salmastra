@@ -42,6 +42,12 @@ func _physics_process(delta: float) -> void:
 	q.collide_with_areas = true
 	q.exclude = [nives.get_rid()]
 	var colpo := get_world_2d().direct_space_state.intersect_ray(q)
+	# le falene del Paguro seguono la luce senza fermarla: il fascio le attraversa
+	var giri := 0
+	while colpo and colpo["collider"].is_in_group("creatura") and colpo["collider"].get("boss") != null and giri < 8:
+		q.exclude = q.exclude + [colpo["rid"]]
+		colpo = get_world_2d().direct_space_state.intersect_ray(q)
+		giri += 1
 	var fine := origine + dir * 15.0 * U
 	if colpo:
 		fine = colpo["position"]

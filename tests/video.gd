@@ -231,7 +231,18 @@ func _scontro() -> void:
 						Input.action_press("destra" if meta > x else "sinistra")
 					else:
 						_mira_verso(ax, false)
+				elif b.stato == "falene":
+					# col Fascio in diagonale sulla lente: le falene seguono la luce e ci scoppiano sopra
+					_arma("fascio")
+					var lx: float = b.lente_globale().x / U
+					var alto: float = -b.lente_globale().y / U - 24.0
+					var meta: float = lx - alto
+					if absf(x - meta) > 0.4:
+						Input.action_press("destra" if meta > x else "sinistra")
+					else:
+						_mira_verso(lx, true)
 				elif b.lente_aperta:
+					_arma("rosa")
 					var lx: float = b.lente_globale().x / U
 					var meta: float = lx - 4.0 if x < lx else lx + 4.0
 					if absf(x - meta) > 0.8:
@@ -239,6 +250,7 @@ func _scontro() -> void:
 					else:
 						_mira_verso(lx, true)
 			3:
+				_arma("rosa")
 				# riparo: dietro il pilastro, dalla parte opposta al paguro
 				var riparo: float = liv.ARENA_X0 + 13.0 if b._lato > 0.0 else liv.ARENA_X0 + 8.0
 				if b.stato == "appiglio":
@@ -273,6 +285,12 @@ func _scontro() -> void:
 		await physics_frame
 	_rilascia_tutto([])
 	print("   boss finito dopo %.1f s, vinto=%s" % [t / 60.0, b._vinto if is_instance_valid(b) else "?"])
+
+
+func _arma(nome: String) -> void:
+	if Partita.arma != nome:
+		Partita.arma = nome
+		Partita.cambiato.emit()
 
 
 func _mira_verso(bx: float, in_alto: bool) -> void:
