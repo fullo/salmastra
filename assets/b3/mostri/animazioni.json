@@ -27,23 +27,17 @@
     "loop": false
    }
   },
-  "frame_w": 56,
-  "frame_h": 40
+  "frame_w": 53,
+  "frame_h": 42
  },
  "mantice": {
   "pivot": "bottom-center",
   "animations": {
    "attesa": {
     "file": "mantice/attesa.png",
-    "frames": 4,
+    "frames": 6,
     "fps": 6,
     "loop": true
-   },
-   "salto": {
-    "file": "mantice/salto.png",
-    "frames": 4,
-    "fps": 10,
-    "loop": false
    },
    "gonfia": {
     "file": "mantice/gonfia.png",
@@ -65,26 +59,26 @@
    },
    "distruzione": {
     "file": "mantice/distruzione.png",
-    "frames": 6,
+    "frames": 5,
     "fps": 12,
     "loop": false
    }
   },
-  "frame_w": 60,
-  "frame_h": 52
+  "frame_w": 45,
+  "frame_h": 40
  },
  "soffio": {
   "pivot": "center",
   "animations": {
    "soffio": {
     "file": "soffio/soffio.png",
-    "frames": 4,
+    "frames": 3,
     "fps": 12,
     "loop": true
    }
   },
-  "frame_w": 96,
-  "frame_h": 40
+  "frame_w": 188,
+  "frame_h": 60
  },
  "pendente": {
   "pivot": "top-center",
@@ -97,7 +91,7 @@
    },
    "sveglia": {
     "file": "pendente/sveglia.png",
-    "frames": 2,
+    "frames": 4,
     "fps": 8,
     "loop": false
    },
@@ -105,12 +99,6 @@
     "file": "pendente/caduta.png",
     "frames": 2,
     "fps": 10,
-    "loop": true
-   },
-   "cammina": {
-    "file": "pendente/cammina.png",
-    "frames": 6,
-    "fps": 8,
     "loop": true
    },
    "colpito": {
@@ -124,9 +112,15 @@
     "frames": 6,
     "fps": 12,
     "loop": false
+   },
+   "cammina": {
+    "file": "pendente/cammina.png",
+    "frames": 6,
+    "fps": 8,
+    "loop": true
    }
   },
-  "frame_w": 32,
-  "frame_h": 48
+  "frame_w": 36,
+  "frame_h": 43
  }
 }

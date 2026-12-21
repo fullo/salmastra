@@ -1,0 +1,102 @@
+{
+ "palo_lanterna": [
+  25,
+  34
+ ],
+ "lanterna_spenta": [
+  10,
+  18
+ ],
+ "lanterna": [
+  10,
+  18
+ ],
+ "cumulo_sale": [
+  23,
+  20
+ ],
+ "cumulo_sale_basso": [
+  23,
+  16
+ ],
+ "bandiera": [
+  24,
+  32
+ ],
+ "bandiera_strappata": [
+  29,
+  32
+ ],
+ "cristalli_1": [
+  10,
+  9
+ ],
+ "cristalli_2": [
+  12,
+  12
+ ],
+ "cristalli_3": [
+  17,
+  16
+ ],
+ "cristalli_4": [
+  21,
+  22
+ ],
+ "campana": [
+  14,
+  18
+ ],
+ "corda": [
+  14,
+  12
+ ],
+ "slitta": [
+  19,
+  12
+ ],
+ "teschio": [
+  19,
+  16
+ ],
+ "traliccio": [
+  79,
+  76
+ ],
+ "relitto": [
+  63,
+  56
+ ],
+ "guglia": [
+  68,
+  64
+ ],
+ "masso": [
+  54,
+  42
+ ],
+ "forziere": [
+  43,
+  26
+ ],
+ "forziere_aperto": [
+  40,
+  30
+ ],
+ "brina": [
+  21,
+  9
+ ],
+ "viola": [
+  14,
+  12
+ ],
+ "cassa": [
+  26,
+  24
+ ],
+ "barile": [
+  22,
+  24
+ ]
+}

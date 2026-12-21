@@ -78,8 +78,18 @@ lo scontro ricomincia da capo.
 
 ## Grafica
 
-Provvisoria, disegnata da `tools/genera_provvisori_b3.py` in `assets/b3`. I prompt per le tavole
-di Francesco sono in `/mnt/project-files/salmastra/bioma-b/livello3/prompt-b-livello3.md`.
+Le 18 immagini di Francesco (dai prompt in
+`/mnt/project-files/salmastra/bioma-b/livello3/prompt-b-livello3.md`) sono in `assets/b3/originali`;
+`tools/ritaglia_b3.py` le ritaglia in `assets/b3` (fondali, strisce dei nemici, pose intere della
+Salamandra con gola e bocca in `salamandra.json`, valanga, terreno e cornici, oggetti di scena).
+`tools/genera_provvisori_b3.py` disegna ancora la grafica provvisoria con gli stessi nomi: se si
+lancia, va rilanciato dopo `ritaglia_b3.py`.
+
+- Terreno: neve sulla roccia, lastre vetrate e neve fragile sui blocchi incrinati (shader della
+  roccia con `usa_tavole`), pareti di fondo in roccia scura; piattaforme e cornici dalla cornice
+  intera e incrinata, con zolle che cadono quando si staccano.
+- La Salamandra non è più animata a pezzi: pose intere (cammina, carica, soffio, coda,
+  sconfitta), la camminata ruotata sulla parete; il punto debole segue la gola accesa del disegno.
 
 ## Prove
 

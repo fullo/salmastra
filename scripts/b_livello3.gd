@@ -60,6 +60,7 @@ func _costruisci() -> void:
 	_zona4()
 	_zona5()
 	_arena()
+	_decori()
 
 
 func _dopo_nives() -> void:
@@ -80,6 +81,25 @@ func inizio() -> void:
 
 
 # --- Zona 1: il crinale ----------------------------------------------------------------
+
+## Oggetti di scena della cresta (dietro il percorso): tralicci della vecchia funivia, un relitto
+## portato quassù dalle frane, bandiere di segnalazione, cumuli di sale, cristalli e brina.
+func _decori() -> void:
+	for d in [
+		["bandiera", 2, 0], ["brina", 6, 0], ["cumulo_sale", 22, 4], ["brina", 24.5, 4],
+		["cristalli_2", 38, 1], ["brina", 41, 1], ["teschio", 61, 7], ["slitta", 72, 6],
+		["brina", 111, 0], ["cristalli_3", 120, 0], ["bandiera_strappata", 147, 2],
+		["corda", 168, 4], ["campana", 216, 1], ["cristalli_1", 219.5, 1], ["brina", 246, 0],
+		["cumulo_sale_basso", 334, -2], ["cassa", 352, 0.5], ["barile", 353.1, 0.5],
+		["brina", 356, 0.5], ["bandiera", 382, -5], ["cristalli_4", 484, -25], ["teschio", 488, -25],
+		["cristalli_2", 531, -34], ["brina", 516, -31],
+	]:
+		_oggetto(d[0], Vector2(d[1], d[2]))
+	# i grandi, più indietro
+	for d in [["traliccio", 116, 0], ["relitto", 244.5, 0], ["masso", 274, 2], ["guglia", 302, 9],
+			["traliccio", 458, -25], ["masso", 517, -31]]:
+		_oggetto(d[0], Vector2(d[1], d[2]), -2, false, Color(0.88, 0.86, 0.92))
+
 
 func _zona1() -> void:
 	_rett(-20, -12, -12, 24, "neve")
@@ -371,8 +391,9 @@ func _blocco(centro: Vector2, misura: Vector2, tipo := "sabbia", angolo := 0.0) 
 	return b
 
 
-## Materiali provvisori della cresta (sale gelato, lastre vetrate), finché non arrivano le
-## tavole di terreno di Francesco: lo shader della roccia con colori freddi.
+## Materiali della cresta: lo shader della roccia con le tavole di Francesco (assets/b3/terreno,
+## da tools/ritaglia_b3.py): neve sulla roccia, lastre vetrate, neve fragile sui blocchi
+## incrinati. I colori freddi restano per gli spigoli e le sporgenze disegnati dallo shader.
 func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	if not tipo in ["neve", "ghiaccio", "fragile_neve"]:
 		return super._materiale(tipo, mezza, crosta)
@@ -402,15 +423,68 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 			if tipo == "fragile_neve":
 				mat.set_shader_parameter("crepe", 1.0)
 				mat.set_shader_parameter("cella", 0.6)
+	var nomi: Array = MATERIALI_B3[tipo]
+	mat.set_shader_parameter("usa_tavole", true)
+	mat.set_shader_parameter("tex_cima", load(TER_B3 + nomi[0] + "_cima.png"))
+	mat.set_shader_parameter("tex_pieno", load(TER_B3 + nomi[1] + "_pieno.png"))
+	mat.set_shader_parameter("cima_bordo", float(_terreno_b3()[nomi[0]]["cima_bordo"]))
 	_materiali[chiave] = mat
 	return mat
 
 
+const TER_B3 := "res://assets/b3/terreno/"
+const OGG_B3 := "res://assets/b3/oggetti/"
+## materiale del gioco -> [cima, riempimento] nelle tavole della cresta
+const MATERIALI_B3 := {"neve": ["neve", "neve"], "ghiaccio": ["lastra", "lastra"], "fragile_neve": ["fragile_neve", "fragile_neve"]}
+static var _info_b3 := {}
+
+static func _terreno_b3() -> Dictionary:
+	if _info_b3.is_empty():
+		_info_b3 = JSON.parse_string(FileAccess.get_file_as_string(TER_B3 + "terreno.json"))
+	return _info_b3
+
+
+## Pareti di fondo: la roccia scura della tavola (già scura: si scurisce meno).
+func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro := 0.42) -> Polygon2D:
+	var poli := super._fondo(x0, y0, x1, y1, tipo, clampf(scuro * 2.0, 0.6, 0.85))
+	if MATERIALI_B3.has(tipo):
+		(poli.material as ShaderMaterial).set_shader_parameter("tex_pieno", load(TER_B3 + "roccia_scura_pieno.png"))
+	return poli
+
+
+## Oggetto di scena dalla tavola di Francesco (assets/b3/oggetti): base in pos (unità).
+func _oggetto(nome: String, pos: Vector2, z := -1, specchia := false, tinta := Color(1, 1, 1)) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load(OGG_B3 + nome + ".png")
+	s.offset = Vector2(0, -s.texture.get_height() * 0.5 + 2.0)
+	s.position = u(pos.x, pos.y)
+	s.flip_h = specchia
+	s.z_index = z
+	s.modulate = tinta
+	add_child(s)
+	return s
+
+
+## Piattaforme di neve: la cornice intera della tavola di Francesco, in tre parti.
 func _piattaforma(x0: float, x1: float, y: float, tipo := "neve") -> StaticBody2D:
 	var corpo := _blocco(Vector2((x0 + x1) * 0.5, y - 0.25), Vector2(x1 - x0, 0.5), tipo)
 	var forma: CollisionShape2D = corpo.get_child(0)
 	forma.one_way_collision = true
 	forma.one_way_collision_margin = 6.0
+	var poli: Polygon2D = corpo.get_meta("blocco")
+	corpo.remove_meta("blocco")
+	var tex: Texture2D = load(TER_B3 + "cornice.png")
+	var mat: ShaderMaterial = (poli.material as ShaderMaterial).duplicate()
+	poli.material = mat
+	mat.set_shader_parameter("usa_tavole", true)
+	mat.set_shader_parameter("piattaforma", true)
+	mat.set_shader_parameter("tex_cima", tex)
+	var d: Dictionary = _terreno_b3()["cornice"]
+	var bordo: float = d["piattaforma_bordo"]
+	mat.set_shader_parameter("cima_bordo", bordo)
+	mat.set_shader_parameter("estremi", minf(float(d["estremi"]), (x1 - x0) * U * 0.4))
+	var m := Vector2((x1 - x0) * U * 0.5, 0.25 * U)
+	poli.polygon = PackedVector2Array([Vector2(-m.x, -m.y - bordo), Vector2(m.x, -m.y - bordo), Vector2(m.x, -m.y - bordo + tex.get_height()), Vector2(-m.x, -m.y - bordo + tex.get_height())])
 	return corpo
 
 
@@ -462,8 +536,8 @@ func _vento_e_lastre() -> void:
 
 
 ## Sfondo della cresta: cielo al crepuscolo, vette lontane, creste vicine, primo piano di brina;
-## sull'ultima sella compare il suo fondale con la grotta laggiù. Provvisorio (assets/b3/fondali)
-## finché non arrivano i fondali di Francesco.
+## sull'ultima sella compare il suo fondale con la grotta laggiù. Fondali di Francesco
+## (assets/b3/fondali, da tools/ritaglia_b3.py).
 class SfondoCresta extends Sfondo:
 	var _sella: CanvasLayer
 
@@ -484,10 +558,9 @@ class SfondoCresta extends Sfondo:
 		var s := Sprite2D.new()
 		s.texture = load("res://assets/b3/fondali/sella.png")
 		s.centered = false
-		s.position = Vector2(-320, 0)
-		s.scale = Vector2(1.0, 360.0 / 320.0)
+		s.position = Vector2(-400, 0)
 		_sella.add_child(s)
-		_strato(2, "primo_piano", 1.25, 0.0, 120.0)
+		_strato(2, "primo_piano", 1.25, 0.0, 300.0)
 		_piani[-1][0].modulate = Color(0.8, 0.75, 0.85)
 
 	func _strato(livello: int, nome: String, fx: float, fy: float, quota: float) -> void:

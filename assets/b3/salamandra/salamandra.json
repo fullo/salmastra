@@ -1,0 +1,18 @@
+{
+ "cammina": 6,
+ "carica": 3,
+ "soffio": 3,
+ "coda": 4,
+ "sconfitta": 6,
+ "frame_w": 220,
+ "frame_h": 181,
+ "gola": [
+  53.3,
+  113.7
+ ],
+ "bocca": [
+  9,
+  127
+ ],
+ "piedi": 172
+}

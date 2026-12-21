@@ -1,8 +1,8 @@
 extends StaticBody2D
 ## Cornice di sale gelato sporgente sul vuoto (Cresta Bianca). Regge Nives per poco: appena ci
 ## sale si incrina (in quattro passi, si vede e si sente), poi si stacca e cade; dopo un po'
-## si riforma. Si attraversa senza fermarsi. Disegno provvisorio a codice, finché non arriva
-## la tavola delle cornici di Francesco.
+## si riforma. Si attraversa senza fermarsi. Disegno: la cornice intera e quella incrinata della
+## tavola di Francesco (assets/b3/terreno, da tools/ritaglia_b3.py).
 
 const U := 29.0
 const REGGE := 0.75  # secondi da quando ci sale Nives a quando si stacca
@@ -83,6 +83,17 @@ func _stacca() -> void:
 	_forma.set_deferred("disabled", true)
 	Suoni.suona("schianto", -8.0, 1.3)
 	Effetti.polvere(get_parent(), global_position)
+	# zolle di neve che precipitano
+	for i in 3:
+		var z := Sprite2D.new()
+		z.texture = load("res://assets/b3/terreno/zolla_%d.png" % i)
+		get_parent().add_child(z)
+		z.global_position = global_position + Vector2((i - 1) * larghezza * U * 0.3, 4.0)
+		var tw := z.create_tween().set_parallel()
+		tw.tween_property(z, "position:y", z.position.y + 9.0 * U, 0.9).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		tw.tween_property(z, "rotation", randf_range(-3.0, 3.0), 0.9)
+		tw.tween_property(z, "modulate:a", 0.0, 0.9)
+		tw.chain().tween_callback(z.queue_free)
 
 
 func _riforma() -> void:
@@ -96,39 +107,35 @@ func _riforma() -> void:
 
 class Disegno extends Node2D:
 	var cornice: Node
+	const INTERA := preload("res://assets/b3/terreno/cornice.png")
+	const INCRINATA := preload("res://assets/b3/terreno/cornice_incrinata.png")
+	const ESTREMI := 18.0
 
 	func _process(_d: float) -> void:
 		queue_redraw()
 
 	func _draw() -> void:
+		# la cornice di Francesco (intera, poi incrinata), in tre parti: estremità e centro ripetuto
 		var w: float = cornice.larghezza * 29.0
-		var h := 0.42 * 29.0
+		var k: int = cornice.passo()
+		var tex: Texture2D = INCRINATA if k >= 1 else INTERA
+		var tw := float(tex.get_width())
+		var th := float(tex.get_height())
+		var y := -2.0
+		var e := minf(ESTREMI, w * 0.3)
+		draw_texture_rect_region(tex, Rect2(-w * 0.5, y, e, th), Rect2(0, 0, e, th))
+		draw_texture_rect_region(tex, Rect2(w * 0.5 - e, y, e, th), Rect2(tw - e, 0, e, th))
+		var x := -w * 0.5 + e
+		var fine := w * 0.5 - e
+		while x < fine:
+			var pezzo := minf(tw - 2.0 * ESTREMI, fine - x)
+			draw_texture_rect_region(tex, Rect2(x, y, pezzo, th), Rect2(ESTREMI, 0, pezzo, th))
+			x += pezzo
+		# le crepe che si allargano prima che si stacchi
 		var rng := RandomNumberGenerator.new()
 		rng.seed = cornice._seme
-		# lastra di sale compatto, bordo superiore irregolare e ghiaccioli sotto
-		var su := PackedVector2Array()
-		var n := int(w / 6.0)
-		for i in n + 1:
-			su.append(Vector2(-w * 0.5 + w * i / n, -rng.randf_range(1.0, 4.0)))
-		var poli := su.duplicate()
-		poli.append(Vector2(w * 0.5 - 3.0, h))
-		for i in range(n - 1, 0, -1):
-			poli.append(Vector2(-w * 0.5 + w * i / n, h + rng.randf_range(-1.0, 3.0)))
-		poli.append(Vector2(-w * 0.5 + 3.0, h))
-		draw_colored_polygon(poli, Color(0.16, 0.1, 0.15))
-		var dentro := PackedVector2Array()
-		for p in poli:
-			dentro.append(p * Vector2(0.97, 0.8) + Vector2(0, 0.5))
-		draw_colored_polygon(dentro, Color(0.86, 0.87, 0.94))
-		draw_polyline(su, Color(1, 1, 1), 2.0)
-		for i in int(w / 9.0):
-			var x := -w * 0.5 + 5.0 + i * 9.0 + rng.randf_range(-2.0, 2.0)
-			var l := rng.randf_range(4.0, 10.0)
-			draw_colored_polygon(PackedVector2Array([Vector2(x - 2, h - 1), Vector2(x + 2, h - 1), Vector2(x, h + l)]), Color(0.78, 0.84, 0.93))
-		# le crepe
-		var k: int = cornice.passo()
-		var c := Color(0.25, 0.18, 0.3)
-		for j in k * 2:
+		var c := Color(0.2, 0.14, 0.24)
+		for j in maxi(k - 1, 0) * 2:
 			var x0 := -w * 0.5 + w * (0.15 + 0.7 * rng.randf())
-			draw_line(Vector2(x0, -2), Vector2(x0 + rng.randf_range(-5, 5), h * 0.6), c, 1.0)
-			draw_line(Vector2(x0 + rng.randf_range(-5, 5), h * 0.6), Vector2(x0 + rng.randf_range(-6, 6), h), c, 1.0)
+			draw_line(Vector2(x0, 0), Vector2(x0 + rng.randf_range(-5, 5), 6), c, 1.0)
+			draw_line(Vector2(x0 + rng.randf_range(-5, 5), 6), Vector2(x0 + rng.randf_range(-6, 6), 12), c, 1.0)

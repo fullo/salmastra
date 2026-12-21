@@ -4,6 +4,8 @@ fondali a piani 4:1 in assets/b3/fondali, strisce dei nemici (rivolti a sinistra
 assets/b3/mostri/animazioni.json nello stesso formato di assets/mostri3, pezzi della
 Salamandra di Brina in assets/b3/salamandra e la valanga in assets/b3/valanga.
     python3 tools/genera_provvisori_b3.py
+Le tavole sono arrivate: tools/ritaglia_b3.py sovrascrive questi file con la grafica di
+Francesco, quindi va lanciato dopo questo script.
 """
 import json
 import math

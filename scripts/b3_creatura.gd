@@ -77,7 +77,7 @@ func _ready() -> void:
 		_soffio.sprite_frames = _fotogrammi("soffio")
 		_soffio.visible = false
 		_soffio.position = Vector2(-SOFFIO_LUNGO * U * 0.5 - 6.0, -18.0)
-		_soffio.scale = Vector2(SOFFIO_LUNGO * U / 96.0, 1.0)
+		_soffio.scale = Vector2(SOFFIO_LUNGO * U / float(_carica()["soffio"]["frame_w"]), 1.0)
 		_soffio.z_index = 2
 		add_child(_soffio)
 		_dir = verso_soffio
@@ -301,7 +301,7 @@ func _pendente(delta: float) -> void:
 			vita = mini(vita, 1)
 			_forma.position.y = -6.0
 			(_forma.shape as RectangleShape2D).size = Vector2(26, 12)
-			_sprite.position.y = -24.0
+			_sprite.position.y = -float(_carica()["pendente"]["frame_h"]) * 0.5
 			_anima("cammina")
 		"cammina":
 			if _attesa <= 0.0:

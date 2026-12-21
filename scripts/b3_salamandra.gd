@@ -1,8 +1,10 @@
 extends Node2D
 ## La Salamandra di Brina: boss intermedio della Cresta Bianca (bioma B, livello 3), a una fase.
 ## Una salamandra enorme incrostata di sale gelato, guardiana dell'ultima sella prima della grotta.
-## Animata a pezzi (torso, testa, mascella, sacco, zampe, coda, clava) dalle immagini di
-## assets/b3/salamandra (provvisorie finché non arriva la tavola dei pezzi di Francesco).
+## Animata con le pose intere della tavola di Francesco (assets/b3/salamandra, ritagliate da
+## tools/ritaglia_b3.py): cammina, carica (la gola si accende), soffio, coda, sconfitta; sulla
+## parete la stessa camminata ruotata di un quarto di giro. Il getto di gelo, le schegge e i
+## blocchi vengono dalla tavola dei pezzi.
 ## Il punto debole è il sacco di cristallo sotto la gola: si accende (con l'anello di segnale) solo
 ## quando prende fiato e mentre sputa schegge dalla parete. Altrove il sale para i colpi.
 ## Mosse, a giro, tra un passo e l'altro verso Nives:
@@ -23,6 +25,8 @@ const MOSSE := ["fiato", "coda", "parete", "fiato", "parete", "coda"]
 const PERCORSO := "res://assets/b3/salamandra/"
 const FIATO_LUNGO := 6.0  # unità, dalla bocca
 const FIATO_ALTO := 2.0  # unità sopra il suolo
+## animazione -> [fotogrammi al secondo, in ciclo]
+const ANIMAZIONI := {"cammina": [9.0, true], "carica": [2.4, false], "soffio": [10.0, true], "coda": [6.5, false], "sconfitta": [2.2, false]}
 
 var nome_boss := "La Salamandra di Brina"
 var livello: Node
@@ -45,13 +49,9 @@ var _sputi := 0
 var _passo := 0.0  # fase della camminata
 var _nives: Node2D
 var _pezzi: Node2D
-var _torso: Sprite2D
-var _testa: Node2D
-var _mascella: Sprite2D
-var _sacco: Sprite2D
-var _zampe: Array = []
-var _coda: Array = []
+var _sprite: AnimatedSprite2D
 var _fiato: Sprite2D
+var _bocca := Vector2(-101, -45)  # nel disegno rivolto a sinistra, piedi in (0, 0)
 var _area_corpo: Area2D
 var _area_coda: Area2D
 var _area_sacco: Area2D
@@ -66,41 +66,44 @@ func _ready() -> void:
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_pezzi = Node2D.new()
 	add_child(_pezzi)
-	# zampe dietro, coda, torso, zampe davanti, testa
-	for p in [Vector2(-34, -16), Vector2(40, -16)]:
-		_zampe.append(_pezzo("zampa_su.png", p, Color(0.75, 0.72, 0.8)))
-	var prec := Vector2(60, -24)
-	for n in ["coda_1", "coda_2", "coda_3", "clava"]:
-		var s := _pezzo(n + ".png", prec, Color.WHITE, false)
-		s.offset = Vector2(0, -s.texture.get_height() * 0.5)
-		_coda.append(s)
-		prec = Vector2(s.texture.get_width() - 4.0, 0)
-	# i segmenti della coda sono uno figlio dell'altro: ondeggia come una catena
-	for i in range(1, _coda.size()):
-		_pezzi.remove_child(_coda[i])
-		_coda[i - 1].add_child(_coda[i])
-	_torso = _pezzo("torso.png", Vector2(0, -28))
-	for p in [Vector2(-44, -14), Vector2(30, -14)]:
-		_zampe.append(_pezzo("zampa_su.png", p))
-	_testa = Node2D.new()
-	_testa.position = Vector2(-68, -36)
-	_pezzi.add_child(_testa)
-	_sacco = _pezzo("sacco_0.png", Vector2(6, 16), Color.WHITE, true, _testa)
-	_mascella = _pezzo("mascella.png", Vector2(-14, 8), Color.WHITE, true, _testa)
-	_pezzo("testa.png", Vector2(-16, -2), Color.WHITE, true, _testa)
+	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PERCORSO + "salamandra.json"))
+	var fw: float = info["frame_w"]
+	var fh: float = info["frame_h"]
+	# origine ai piedi, a metà del corpo (fra il muso e la punta della coda)
+	var centro := Vector2(fw * 0.5, float(info["piedi"]))
+	var sf := SpriteFrames.new()
+	sf.remove_animation("default")
+	for a in ANIMAZIONI:
+		var tex: Texture2D = load(PERCORSO + a + ".png")
+		sf.add_animation(a)
+		sf.set_animation_speed(a, ANIMAZIONI[a][0])
+		sf.set_animation_loop(a, ANIMAZIONI[a][1])
+		for i in int(tex.get_width() / fw):
+			var at := AtlasTexture.new()
+			at.atlas = tex
+			at.region = Rect2(i * fw, 0, fw, fh)
+			sf.add_frame(a, at)
+	_sprite = AnimatedSprite2D.new()
+	_sprite.sprite_frames = sf
+	_sprite.centered = false
+	_sprite.offset = -centro
+	_pezzi.add_child(_sprite)
+	_sprite.play("cammina")
+	_bocca = Vector2(info["bocca"][0], info["bocca"][1]) - centro
+	var gola := Vector2(info["gola"][0], info["gola"][1]) - centro
 	_fiato = Sprite2D.new()
 	_fiato.texture = load(PERCORSO + "fiato_0.png")
 	_fiato.centered = false
 	_fiato.offset = Vector2(-200, -35)
 	_fiato.scale = Vector2(FIATO_LUNGO * U / 200.0, 1.0)
 	_fiato.visible = false
-	_fiato.position = Vector2(-38, 6)
-	_testa.add_child(_fiato)
-	_area_corpo = _area(Vector2(130, 44), Vector2(-10, -26))
+	_fiato.position = _bocca + Vector2(8, 4)
+	_pezzi.add_child(_fiato)
+	_area_corpo = _area(Vector2(140, 56), Vector2(-14, -36))
 	_area_corpo.body_entered.connect(_su_contatto)
-	_area_coda = _area(Vector2(110, 22), Vector2(120, -20))
+	_area_coda = _area(Vector2(46, 60), Vector2(80, -60))
 	_area_coda.body_entered.connect(_su_contatto)
-	_area_sacco = _area(Vector2(30, 26), Vector2(-62, -20))
+	_area_sacco = _area(Vector2(30, 28), gola)
 	_area_sacco.set_meta("parte", "sacco")
 	_cambia("entrata")
 	_dir = -1.0
@@ -206,16 +209,14 @@ func _inizia_fiato() -> void:
 func _fiato_stato() -> void:
 	var carica := 1.1 if furia else 1.3
 	if _tempo_stato < carica:
-		_testa.rotation = -0.25 * clampf(_tempo_stato / 0.4, 0.0, 1.0)
-		_sacco.scale = Vector2.ONE * (1.0 + 0.35 * clampf(_tempo_stato / carica, 0.0, 1.0))
+		_anima("carica", 3.0 / carica)
 		return
 	if _tempo_stato < carica + 1.2:
 		if not _fiato.visible:
 			_fiato.visible = true
 			Suoni.suona("soffione", 0.0, 0.6)
-		_testa.rotation = 0.08
+		_anima("soffio")
 		_fiato.texture = load(PERCORSO + "fiato_%d.png" % (int(_t * 12.0) % 3))
-		_sacco.scale = Vector2.ONE * 1.1
 		if _nel_fiato(_nives.global_position) and not _nives.raccolta:
 			_nives.ferisci(18.0, bocca())
 		elif _nel_fiato(_nives.global_position) and _nives.raccolta:
@@ -223,14 +224,14 @@ func _fiato_stato() -> void:
 		return
 	_fiato.visible = false
 	_accendi(false)
-	_testa.rotation = 0.0
-	_sacco.scale = Vector2.ONE
+	_anima("carica", 0.0)
+	_sprite.frame = 0
 	if _tempo_stato > carica + 1.8:
 		_vai_a_camminare()
 
 
 func bocca() -> Vector2:
-	return global_position + Vector2(_dir * 104.0, -32.0)
+	return global_position + Vector2(-_dir * _bocca.x, _bocca.y)
 
 
 func _nel_fiato(p: Vector2) -> bool:
@@ -249,7 +250,7 @@ func _inizia_coda() -> void:
 
 func _coda_stato() -> void:
 	if _tempo_stato < 0.6:
-		_coda[0].rotation = -0.9 * (_tempo_stato / 0.6)
+		_anima("coda")
 		return
 	if _tempo_stato - get_physics_process_delta_time() < 0.6:
 		Suoni.suona("colpo_a_terra", 0.0, 0.6)
@@ -271,7 +272,6 @@ func _coda_stato() -> void:
 				xs.append(x)
 		for x in xs:
 			_segni.append([x, 1.3])
-	_coda[0].rotation = lerpf(_coda[0].rotation, 0.0, 0.15)
 	if _tempo_stato > 1.6:
 		_vai_a_camminare()
 
@@ -377,7 +377,6 @@ func _accendi(acceso: bool) -> void:
 	if sacco_acceso == acceso:
 		return
 	sacco_acceso = acceso
-	_sacco.texture = load(PERCORSO + ("sacco_2.png" if acceso else "sacco_0.png"))
 
 
 func sacco_globale() -> Vector2:
@@ -394,8 +393,8 @@ func ferisci(danno: int, parte: String) -> void:
 		return
 	vita = maxi(vita - danno, 0)
 	Suoni.suona("colpo_boss", -4.0)
-	_pezzi.modulate = Color(2.0, 1.8, 1.7)
-	create_tween().tween_property(_pezzi, "modulate", Color.WHITE, 0.12)
+	_pezzi.modulate = Color(1.7, 1.15, 0.75)
+	create_tween().tween_property(_pezzi, "modulate", Color.WHITE, 0.14)
 	if not furia and vita <= VITA / 2:
 		furia = true
 		Suoni.suona("ruggito", 0.0, 0.9)
@@ -433,7 +432,7 @@ func _sconfitta_inizia() -> void:
 func _sconfitta() -> void:
 	_parete = maxf(_parete - get_physics_process_delta_time() * 3.0, 0.0)
 	global_position.y = lerpf(global_position.y, suolo, 0.2)
-	_testa.rotation = lerpf(_testa.rotation, 0.35, 0.05)
+	_anima("sconfitta")
 	if _tempo_stato > 0.8 and _tempo_stato < 3.0:
 		_pezzi.position = Vector2(randf_range(-2, 2), randf_range(-1, 1))
 		if int(_tempo_stato * 12.0) != int((_tempo_stato - get_physics_process_delta_time()) * 12.0):
@@ -446,21 +445,28 @@ func _sconfitta() -> void:
 		sconfitta.emit()
 
 
-# --- Animazione a pezzi ---------------------------------------------------------------
+# --- Animazione ----------------------------------------------------------------------
+
+func _anima(nome: String, velocita := 1.0) -> void:
+	if _sprite.animation != nome:
+		_sprite.play(nome)
+	_sprite.speed_scale = velocita / ANIMAZIONI[nome][0] if nome == "carica" and velocita > 0.0 else 1.0
+	if velocita == 0.0:
+		_sprite.pause()
+
 
 func _anima_pezzi(_delta: float) -> void:
 	_pezzi.scale.x = -_dir
 	# sulla parete il corpo ruota di un quarto di giro, la testa in alto
 	_pezzi.rotation = _parete * PI * 0.5 * (1.0 if _dir < 0.0 else -1.0)
-	var s := sin(_passo)
-	_torso.position.y = -28.0 + absf(s) * -2.0
-	for i in _zampe.size():
-		var z: Sprite2D = _zampe[i]
-		z.rotation = s * 0.5 * (1.0 if i % 2 == 0 else -1.0)
-	for i in _coda.size():
-		if stato != "coda" or i > 0:
-			_coda[i].rotation = sin(_t * 2.4 + i * 0.8) * 0.12
-	_mascella.position.y = 8.0 + (3.0 if _fiato.visible else 0.0)
+	match stato:
+		"entrata", "cammina":
+			_anima("cammina")
+		"parete":
+			# corre e si arrampica; ferma, aggrappata, mentre sputa
+			_anima("cammina")
+			if _parete >= 1.0 and global_position.y <= suolo - 3.9 * U:
+				_sprite.pause()
 
 
 func _draw() -> void:
