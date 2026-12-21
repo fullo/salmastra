@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gioco.gd" id="1"]
+
+[node name="Gioco" type="Node"]
+script = ExtResource("1")
+scena_livello = "res://scenes/livello3.tscn"
