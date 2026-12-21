@@ -114,10 +114,29 @@ func _prove() -> void:
 		ancora.colpisci(3)
 	_verifica("l'ancora piantata si colpisce", b.vita < v0, b.vita)
 	await _fino_a_stato(b, "attesa", 400)
+	# falene senza Fascio: puntano su Nives e il paguro non si fa nulla
+	nives._invulnerabile = 0.0
+	Partita.energia = 100.0
+	Partita.arma = "rosa"
 	v0 = b.vita
 	await _prossima(b, "falene")
-	await _attendi(300)
-	_verifica("le falene tornano alla lente e la feriscono", b.vita < v0, "%d -> %d" % [v0, b.vita])
+	await _attendi(240)
+	_verifica("senza Fascio le falene attaccano Nives", Partita.energia < 100.0 and b.vita == v0, [Partita.energia, b.vita])
+	await _fino_a_stato(b, "attesa", 400)
+	_pulisci_falene()
+	# falene col Fascio puntato sulla lente: lo seguono e scoppiano sulla lente
+	nives._invulnerabile = 999.0
+	Partita.arma = "fascio"
+	Partita.lanterna = Partita.lanterna_max
+	var lente2: Vector2 = b.lente_globale() / U * Vector2(1, -1)
+	var alto: float = lente2.y - (23.0 + 1.0)
+	await _metti(Vector2(lente2.x - alto, 23.1))
+	v0 = b.vita
+	await _prossima(b, "falene")
+	Input.action_press("mira_ferma"); Input.action_press("destra"); Input.action_press("su"); Input.action_press("sparo")
+	await _attendi(240)
+	_rilascia()
+	_verifica("col Fascio sulla lente le falene feriscono il paguro", b.vita < v0, "%d -> %d" % [v0, b.vita])
 	await _fino_a_stato(b, "attesa", 400)
 
 	# --- Fase 3 ---
@@ -220,6 +239,17 @@ func _fino_a_stato(b: Node, s: String, frame: int, anche := []) -> void:
 		if b.stato == s or b.stato in anche:
 			return
 		await physics_frame
+
+
+func _pulisci_falene() -> void:
+	for c in get_nodes_in_group("creatura"):
+		if c.get("boss") != null:
+			c.queue_free()
+
+
+func _rilascia() -> void:
+	for a in ["destra", "sinistra", "su", "giu", "salto", "sparo", "rotola", "mira_ferma"]:
+		Input.action_release(a)
 
 
 ## Toglie di mezzo i proiettili rimasti, perché ogni prova parta pulita.

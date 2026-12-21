@@ -212,21 +212,19 @@ func _falena(delta: float) -> void:
 				if _stato != "attratta":
 					_anima("attratta")
 				var f: Node2D = _nives._fascio
-				meta = f.global_position + Vector2.RIGHT.rotated(f.angolo) * minf(f.lunghezza, 5.0 * U) - global_position
+				var portata: float = f.lunghezza if boss else minf(f.lunghezza, 5.0 * U)  # quelle del Paguro vanno fino in fondo al fascio
+				meta = f.global_position + Vector2.RIGHT.rotated(f.angolo) * portata - global_position
 				_vel = _vel.lerp(meta.normalized() * 4.5 * U, delta * 2.0)
 				_cerca_altre_creature()
 				if boss and is_instance_valid(boss) and attivo and boss.lente_globale().distance_to(global_position) < 1.2 * U:
 					boss.ferisci(5, "falena")
 					colpisci(vita)
 			elif boss and is_instance_valid(boss):
-				# evocata dal Paguro: senza luce vicina torna alla lente e ci scoppia contro
+				# evocata dal Paguro: senza la luce del Fascio punta dritta su Nives
 				if _stato != "attratta":
 					_anima("attratta")
-				meta = boss.lente_globale() - global_position
+				meta = d
 				_vel = _vel.lerp(meta.normalized() * 4.0 * U, delta * 2.0)
-				if meta.length() < 1.2 * U:
-					boss.ferisci(5, "falena")
-					colpisci(vita)
 			else:
 				if _stato != "volo":
 					_anima("volo")
