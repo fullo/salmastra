@@ -152,16 +152,25 @@ func _margini(poli: Polygon2D, m: Vector2, mg: Vector3) -> void:
 ## così il terreno continua senza giunture disegnate.
 func _rifinisci_blocchi() -> void:
 	var blocchi: Array = []
+	var vicini: Array = []  # anche le rampe contano come vicini (col loro riquadro)
 	for n in get_children():
-		if n is StaticBody2D and n.has_meta("blocco") and n.rotation == 0.0:
+		if n is StaticBody2D and n.has_meta("blocco"):
 			var r: RectangleShape2D = n.get_child(0).shape
-			blocchi.append([n, Rect2(n.position - r.size * 0.5, r.size)])
+			if n.rotation == 0.0:
+				blocchi.append([n, Rect2(n.position - r.size * 0.5, r.size)])
+				vicini.append(blocchi[-1])
+			else:
+				var h := r.size * 0.5
+				var box := Rect2(n.position, Vector2.ZERO)
+				for c in [Vector2(-h.x, -h.y), Vector2(h.x, -h.y), Vector2(h.x, h.y), Vector2(-h.x, h.y)]:
+					box = box.expand(n.position + c.rotated(n.rotation))
+				vicini.append([n, box])
 	for a in blocchi:
 		var ra: Rect2 = a[1]
 		var sx := MARGINE_LATI
 		var dx := MARGINE_LATI
-		for b in blocchi:
-			if b == a:
+		for b in vicini:
+			if b[0] == a[0]:
 				continue
 			var rb: Rect2 = b[1]
 			# un vicino che copre la parte alta del fianco

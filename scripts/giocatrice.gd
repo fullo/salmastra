@@ -68,6 +68,9 @@ var _schiaccia := Vector2.ONE  # schiacciamento e allungamento allo stacco e all
 var _in_piedi_a_terra := true
 var _vy_prima := 0.0
 var _respiro := 0.0
+var _t_partenza := 0.0
+var _t_atterra := 0.0
+var _correva := false
 var _gradino := 0.0  # pixel di un gradino appena salito: lo sprite lo recupera piano invece di scattare
 var _t_impatto := 0.0
 var _t_colpita := 0.0
@@ -137,7 +140,7 @@ func _physics_process(delta: float) -> void:
 	if _blocco_input > 0.0:
 		ix = 0.0
 		_blocco_input -= delta
-	for t in ["_t_posa", "_ricarica", "_invulnerabile", "_salto_in_memoria", "_t_balzo", "_t_salto_muro", "_t_trasforma", "_t_impatto", "_t_colpita", "_t_alzata"]:
+	for t in ["_t_posa", "_ricarica", "_invulnerabile", "_salto_in_memoria", "_t_balzo", "_t_salto_muro", "_t_trasforma", "_t_impatto", "_t_colpita", "_t_alzata", "_t_partenza", "_t_atterra"]:
 		set(t, get(t) - delta)
 	if Input.is_action_just_pressed("salto"):
 		_salto_in_memoria = memoria_salto
@@ -173,6 +176,7 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	if a_terra and not _in_piedi_a_terra and _vy_prima > 4.0 * U:
 		var k := clampf(_vy_prima / (22.0 * U), 0.25, 1.0)
 		_schiaccia = Vector2(1.0 + 0.2 * k, 1.0 - 0.2 * k)
+		_t_atterra = 0.19
 	_in_piedi_a_terra = a_terra
 	_vy_prima = velocity.y
 	var verso_prima := verso
@@ -534,9 +538,17 @@ func riparti() -> void:
 
 # --- Animazioni ----------------------------------------------------------------
 
+const CORSE := ["corsa", "corsa_salita"]
+
 func _mostra(nome: String, fotogramma := -1) -> void:
 	if _sprite.animation != nome:
+		# tra corsa in piano e in salita (12 pose ciascuna) il passo continua da dove era
+		var passo := _sprite.animation in CORSE and nome in CORSE
+		var f := _sprite.frame
+		var p := _sprite.frame_progress
 		_sprite.play(nome)
+		if passo:
+			_sprite.set_frame_and_progress(f, p)
 	if fotogramma >= 0:
 		_sprite.pause()
 		_sprite.frame = fotogramma
@@ -552,8 +564,6 @@ func _scegli_animazione() -> void:
 	_schiaccia = _schiaccia.lerp(Vector2.ONE, minf(1.0, dt * 12.0))
 	_respiro += dt
 	var sc := _schiaccia
-	if not raccolta and _sprite.animation == "ferma":
-		sc.y *= 1.0 + 0.025 * (0.5 + 0.5 * sin(_respiro * 2.6))
 	_sprite.scale = Vector2.ONE if raccolta else sc
 	_gradino = move_toward(_gradino, 0.0, dt * 90.0)
 	_sprite.flip_h = verso < 0
@@ -580,8 +590,19 @@ func _scegli_animazione() -> void:
 	elif _t_posa > 0.0:
 		_mostra("lascia_mina")
 	elif a_terra:
-		if absf(velocity.x) > 0.8 * U:
-			_mostra("corsa_spara" if sparando else "corsa")
+		var ix := Input.get_axis("sinistra", "destra")
+		var corre := absf(velocity.x) > 0.8 * U
+		if corre and not _correva:
+			_t_partenza = 0.19
+		_correva = corre
+		# in salita: la normale del terreno punta contro il verso della corsa
+		var salita := get_floor_normal().x * velocity.x < -0.15 * U
+		if corre and absf(ix) < 0.3 and absf(velocity.x) > 2.0 * U and not sparando:
+			_mostra("frenata")
+		elif corre and _t_partenza > 0.0 and not sparando:
+			_mostra("partenza")
+		elif corre and not _mira_ferma:
+			_mostra("corsa_spara" if sparando else ("corsa_salita" if salita else "corsa"))
 			# il passo segue la velocità: in salita o col vento contro le gambe rallentano
 			_sprite.speed_scale = clampf(absf(velocity.x) / velocita_corsa, 0.55, 1.25)
 		elif mira.y > 0.5 and mira.x == 0.0:
@@ -596,6 +617,8 @@ func _scegli_animazione() -> void:
 			_mostra("spara")
 		elif _mira_ferma:
 			_mostra("mira", 0)
+		elif _t_atterra > 0.0:
+			_mostra("atterraggio")
 		else:
 			_mostra("ferma")
 	else:
