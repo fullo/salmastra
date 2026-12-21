@@ -58,12 +58,14 @@ func _ready() -> void:
 	add_child(_sprite)
 	var a_terra: bool = d["pivot"] == "bottom-center"
 	_sprite.position.y = -float(d["frame_h"]) * 0.5 if a_terra else 0.0
+	if specie == "medusa":
+		_sprite.position.y = 12.0  # nella tavola di Francesco la campana sta in alto: tentacoli lunghi
 	_forma = CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	match specie:
 		"velaio": r.size = Vector2(30, 22)
 		"razza": r.size = Vector2(30, 12)
-		"medusa": r.size = Vector2(20, 18)
+		"medusa": r.size = Vector2(24, 20)
 	_forma.shape = r
 	_forma.position.y = -r.size.y * 0.5 if a_terra else -4.0 if specie == "medusa" else 0.0
 	add_child(_forma)

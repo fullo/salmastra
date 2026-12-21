@@ -59,32 +59,33 @@ func _ready() -> void:
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_pezzi = Node2D.new()
 	add_child(_pezzi)
-	_ala_dietro = _pezzo("ala.png", Vector2(6, -14), false, Vector2(-8, -62))
-	_ala_dietro.modulate = Color(0.62, 0.5, 0.48)
-	_coda = _pezzo("coda.png", Vector2(58, 0), false, Vector2(0, -7))
+	_ala_dietro = _pezzo("ala_dietro.png", Vector2(8, -16), false, Vector2(-6, -62))
+	_ala_dietro.modulate = Color(0.8, 0.72, 0.7)
+	_coda = _pezzo("coda.png", Vector2(56, -8), false, Vector2(0, -6))
 	_corpo = _pezzo("corpo.png", Vector2.ZERO, true)
-	_occhio = _pezzo("occhio.png", Vector2(-44, -7), true)
+	_occhio = _pezzo("occhio.png", Vector2(-37, -4), true)
 	_branchie = AnimatedSprite2D.new()
 	var sf := SpriteFrames.new()
 	sf.add_animation("aperte")
 	sf.set_animation_speed("aperte", 8.0)
 	sf.add_animation("chiuse")
 	var tex: Texture2D = load(PERCORSO + "branchie.png")
+	var bw := tex.get_width() / 4.0
 	for i in 4:
 		var at := AtlasTexture.new()
 		at.atlas = tex
-		at.region = Rect2(i * 44, 0, 44, 16)
+		at.region = Rect2(i * bw, 0, bw, tex.get_height())
 		sf.add_frame("chiuse" if i == 3 else "aperte", at)
 	_branchie.sprite_frames = sf
-	_branchie.position = Vector2(-6, 18)
+	_branchie.position = Vector2(-4, 12)
 	_branchie.play("chiuse")
 	_pezzi.add_child(_branchie)
-	_ala_davanti = _pezzo("ala.png", Vector2(-2, -12), false, Vector2(-8, -62))
+	_ala_davanti = _pezzo("ala.png", Vector2(-2, -14), false, Vector2(-6, -64))
 	# aree: il corpo para i colpi e ferisce al contatto; le branchie sono il punto debole
 	_area_corpo = _area(Vector2(112, 34), Vector2(4, -2))
 	_area_corpo.set_meta("parte", "corpo")
 	_area_corpo.body_entered.connect(_su_contatto)
-	_area_branchie = _area(Vector2(46, 18), Vector2(-6, 20))
+	_area_branchie = _area(Vector2(46, 20), Vector2(-4, 14))
 	_area_branchie.set_meta("parte", "branchie")
 	_cambia("entrata")
 	global_position = Vector2(x_destra - 4.0 * U, suolo + 4.0 * U)
@@ -357,13 +358,37 @@ func _sconfitta() -> void:
 		# si sgretola: zolle di sabbia che cadono, e i pezzi svaniscono
 		if int(_tempo_stato * 20.0) % 2 == 0:
 			_zolla()
-		_pezzi.modulate.a = 1.0 - (_tempo_stato - 1.2) / 2.2
+		_pezzi.modulate.a = 0.0
 		if _tempo_stato - get_physics_process_delta_time() <= 1.2:
 			Suoni.suona("sgretola")
 			Effetti.scuoti(0.6)
+			_crollo()
 	if _tempo_stato > 3.4 and visible:
 		visible = false
 		sconfitta.emit()
+
+
+## La Manta si accascia sul ponte e si sgretola in un mucchio di sabbia (tavola di Francesco);
+## il mucchio resta sul cassero.
+func _crollo() -> void:
+	var tex: Texture2D = load(PERCORSO + "crollo.png")
+	var w := tex.get_width() / 6.0
+	var sf := SpriteFrames.new()
+	sf.set_animation_speed("default", 6.0 / 2.2)
+	sf.set_animation_loop("default", false)
+	for i in 6:
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(i * w, 0, w, tex.get_height())
+		sf.add_frame("default", at)
+	var a := AnimatedSprite2D.new()
+	a.sprite_frames = sf
+	a.flip_h = _dir > 0.0
+	a.centered = false
+	a.offset = Vector2(-w * 0.5, -tex.get_height() + 4.0)
+	get_parent().add_child(a)
+	a.global_position = Vector2(global_position.x, suolo)
+	a.play("default")
 
 
 func _zolla() -> void:
@@ -397,7 +422,7 @@ func _anima_pezzi(_delta: float) -> void:
 func _draw() -> void:
 	# anello di segnale attorno alle branchie aperte
 	if branchie_aperte and stato != "sconfitta":
-		var c := Vector2(-6.0 * -_dir, 20.0)
+		var c := Vector2(-4.0 * -_dir, 14.0)
 		var r := 30.0 + 4.0 * sin(_t * 8.0)
 		draw_arc(c, r, 0.0, TAU, 32, Color(1.0, 0.85, 0.4, 0.75), 2.0)
 		draw_arc(c, r + 5.0, 0.0, TAU, 32, Color(1.0, 0.6, 0.2, 0.35), 1.0)
