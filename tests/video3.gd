@@ -18,6 +18,8 @@ func _initialize() -> void:
 	gioco = load("res://scenes/main.tscn").instantiate()
 	root.add_child(gioco)
 	# si parte direttamente dal livello 3 della sequenza degli stage
+	await process_frame
+	await process_frame
 	gioco.scena_livello = "res://scenes/livello3.tscn"
 	gioco.set("_stage", gioco.sequenza().find("res://scenes/livello3.tscn"))
 	gioco._carica_livello()
