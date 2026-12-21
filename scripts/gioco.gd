@@ -139,6 +139,8 @@ func _process(delta: float) -> void:
 		Partita.Stato.TITOLO:
 			if Input.is_action_just_pressed("pausa") or Input.is_action_just_pressed("salto"):
 				Partita.nuova_partita()
+				if livello.has_method("registra_in_partita"):
+					livello.registra_in_partita()
 				livello.hud.visible = true
 				_nascondi()
 				get_tree().paused = false

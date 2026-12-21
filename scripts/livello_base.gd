@@ -41,8 +41,7 @@ func _ready() -> void:
 	sfondo.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(sfondo)
 	_costruisci()
-	var segreti := get_children().filter(func(n): return n.is_in_group("segreto")).size()
-	Partita.inizia_livello(scene_file_path if scene_file_path != "" else String(name), segreti, armi_da_trovare)
+	registra_in_partita()
 	nives = Giocatrice.new()
 	nives.name = "Nives"
 	add_child(nives)
@@ -63,6 +62,13 @@ func _ready() -> void:
 	hud.nives = nives
 	hud.cartelli = cartelli
 	add_child(hud)
+
+
+## Dice a Partita quanti segreti ha il livello e quali armi vi si ricompongono.
+## Va richiamata anche dopo Partita.nuova_partita() (dalla schermata del titolo).
+func registra_in_partita() -> void:
+	var segreti := get_children().filter(func(n): return n.is_in_group("segreto")).size()
+	Partita.inizia_livello(scene_file_path if scene_file_path != "" else String(name), segreti, armi_da_trovare)
 
 
 ## Da ridefinire: costruisce il livello.
