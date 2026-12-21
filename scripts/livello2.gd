@@ -52,6 +52,7 @@ func _crea_sfondo() -> Node:
 
 
 func _dopo_nives() -> void:
+	_vesti_tutto()
 	nives.limite_caduta = 30.0 * U
 	Partita.vita_persa.connect(_azzera_arena)
 	Partita.fine_partita.connect(_azzera_arena)
@@ -62,6 +63,170 @@ func inizio() -> void:
 	_zona = -1
 
 
+# --- L'aspetto dei blocchi: le tavole di Francesco -------------------------------------------
+# I blocchi nascono col materiale disegnato da shader di LivelloBase; qui, a livello costruito,
+# prendono i terreni ritagliati da tools/ritaglia_porto.py (assets/porto/scena): riempimento
+# ripetuto in due varianti, cima irregolare che sporge e cola, bordi laterali sbriciolati dove
+# il blocco è scoperto, piccoli oggetti sparsi sopra. Le collisioni non cambiano.
+
+const SCENA := "res://assets/porto/scena/"
+const MATERIALI := {"sale": "sale", "sabbia": "sale", "fragile": "fragile", "pietra": "pietra"}
+const DECORI_SALE := [0, 1, 2, 3, 4, 10, 10, 3, 9]
+const DECORI_PIETRA := [5, 6, 7, 8, 11, 4, 0]
+var _blocchi: Array = []  # [corpo, misura in unità, tipo]
+
+
+func _blocco(centro: Vector2, misura: Vector2, tipo := "sabbia", angolo := 0.0) -> StaticBody2D:
+	var corpo := super._blocco(centro, misura, tipo, angolo)
+	_blocchi.append([corpo, misura, tipo])
+	return corpo
+
+
+func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro := 0.42) -> Polygon2D:
+	var poli := super._fondo(x0, y0, x1, y1, tipo, scuro)
+	poli.material = null
+	poli.texture = _tex(_riempimento(tipo, poli.position.x))
+	poli.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	poli.texture_offset = poli.position
+	var k := clampf(scuro * 1.25, 0.0, 1.0)
+	poli.color = Color(k, k * 0.9, k * 1.05)
+	return poli
+
+
+static func _tex(nome: String) -> Texture2D:
+	return load(SCENA + nome + ".png")
+
+
+func _riempimento(tipo: String, x: float) -> String:
+	if tipo == "relitto":
+		return "ponte_nave"
+	var m: String = MATERIALI.get(tipo, "sale")
+	return m + ("_a" if posmod(int(x / (7.0 * U)), 2) == 0 else "_b")
+
+
+## Una striscia che ripete la sua immagine (in orizzontale o in verticale).
+static func striscia(padre: Node, tex: Texture2D, pos: Vector2, misura: Vector2) -> TextureRect:
+	var r := TextureRect.new()
+	r.texture = tex
+	r.stretch_mode = TextureRect.STRETCH_TILE
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.position = pos
+	r.size = misura
+	padre.add_child(r)
+	return r
+
+
+func _vesti_tutto() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2026
+	for b in _blocchi:
+		if is_instance_valid(b[0]):
+			_vesti(b[0], b[1], b[2], rng)
+
+
+## Quanto del lato del blocco resta scoperto in alto (pixel): i blocchi vicini lo coprono.
+func _scoperto(corpo: StaticBody2D, misura: Vector2, verso: float) -> float:
+	var bordo := corpo.position.x + verso * misura.x * U * 0.5
+	var cima := corpo.position.y - misura.y * U * 0.5
+	var fondo := corpo.position.y + misura.y * U * 0.5
+	var coperto := fondo  # fin dove scende il lato scoperto
+	for b in _blocchi:
+		var c: StaticBody2D = b[0]
+		if c == corpo or not is_instance_valid(c) or c.rotation != 0.0 or b[1].y < 0.6:
+			continue
+		var m: Vector2 = b[1] * U * 0.5
+		if bordo < c.position.x - m.x - 2.0 or bordo > c.position.x + m.x + 2.0:
+			continue
+		var ccima := c.position.y - m.y
+		if ccima > fondo or c.position.y + m.y < cima:
+			continue
+		coperto = minf(coperto, maxf(ccima, cima))
+	return coperto - cima
+
+
+func _vesti(corpo: StaticBody2D, misura: Vector2, tipo: String, rng: RandomNumberGenerator) -> void:
+	var poli: Polygon2D = corpo.get_child(1)
+	var forma: CollisionShape2D = corpo.get_child(0)
+	var w := misura.x * U
+	var h := misura.y * U
+	var mezzo := Vector2(w, h) * 0.5
+	poli.material = null
+	# passerelle e ponti di nave
+	if h <= 0.6 * U + 0.1 and (tipo == "relitto" or forma.one_way_collision or tipo == "fragile"):
+		poli.color = Color(1, 1, 1, 0)
+		var nome := "pontile" if forma.one_way_collision else "ponte_nave"
+		var t := _tex(nome)
+		var r := striscia(poli, t, Vector2(-mezzo.x - 2.0, -mezzo.y - 3.0), Vector2(w + 4.0, t.get_height()))
+		if tipo == "fragile":
+			r.modulate = Color(1.0, 0.86, 0.8)
+		return
+	poli.texture = _tex(_riempimento(tipo, corpo.position.x))
+	poli.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	poli.texture_offset = corpo.position
+	if tipo == "relitto":
+		poli.color = Color(0.85, 0.8, 0.8)
+		return
+	var m: String = MATERIALI.get(tipo, "sale")
+	# lati scoperti: il bordo diritto si stringe e un pezzo sbriciolato lo copre
+	var sx := 0.0
+	var dx := 0.0
+	var lato_sx: Texture2D = _tex(m + "_sx")
+	var lato_dx: Texture2D = _tex(m + "_dx")
+	var alto_lato := float(lato_sx.get_height())
+	if corpo.rotation == 0.0 and h > 0.6 * U:
+		sx = minf(_scoperto(corpo, misura, -1.0), alto_lato - 4.0)
+		dx = minf(_scoperto(corpo, misura, 1.0), alto_lato - 4.0)
+	var dentro := 14.0
+	var p := PackedVector2Array()
+	var colori := PackedColorArray()
+	var scuro := Color(0.62, 0.56, 0.6)
+	var a_fondo := scuro if h > 6.0 * U else Color(1, 1, 1).lerp(scuro, h / (6.0 * U))
+	p.append(Vector2(-mezzo.x + (dentro if sx > 6.0 else 0.0), -mezzo.y))
+	p.append(Vector2(mezzo.x - (dentro if dx > 6.0 else 0.0), -mezzo.y))
+	if dx > 6.0:
+		p.append(Vector2(mezzo.x - dentro, -mezzo.y + dx))
+		p.append(Vector2(mezzo.x, -mezzo.y + dx))
+	p.append(Vector2(mezzo.x, mezzo.y))
+	p.append(Vector2(-mezzo.x, mezzo.y))
+	if sx > 6.0:
+		p.append(Vector2(-mezzo.x, -mezzo.y + sx))
+		p.append(Vector2(-mezzo.x + dentro, -mezzo.y + sx))
+	for v in p:
+		colori.append(Color(1, 1, 1).lerp(a_fondo, clampf((v.y + mezzo.y) / maxf(h, 1.0), 0.0, 1.0)))
+	poli.polygon = p
+	poli.vertex_colors = colori
+	# cima: crosta irregolare che sporge di qualche pixel e cola sul davanti
+	var cima: Texture2D = _tex(m + ("_cima_a" if rng.randf() < 0.5 else "_cima_b"))
+	var su := 4.0 if m == "pietra" else 7.0
+	if h < float(cima.get_height()) - su:
+		poli.color = Color(1, 1, 1, 0) if m == "fragile" else Color(1, 1, 1)
+	var c := striscia(poli, cima, Vector2(-mezzo.x - 3.0, -mezzo.y - su), Vector2(w + 6.0, cima.get_height()))
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# i lati sbriciolati, sopra la cima
+	if sx > 6.0:
+		var r := striscia(poli, lato_sx, Vector2(-mezzo.x - 5.0, -mezzo.y - su * 0.5), Vector2(lato_sx.get_width(), sx + su))
+		r.stretch_mode = TextureRect.STRETCH_KEEP
+		r.clip_contents = true
+	if dx > 6.0:
+		var r := striscia(poli, lato_dx, Vector2(mezzo.x + 5.0 - lato_dx.get_width(), -mezzo.y - su * 0.5), Vector2(lato_dx.get_width(), dx + su))
+		r.stretch_mode = TextureRect.STRETCH_KEEP
+		r.clip_contents = true
+	# qualche oggetto sopra, dietro a Nives e ai nemici
+	if corpo.rotation == 0.0 and w >= 3.0 * U and m != "fragile" and not corpo.is_in_group("crosta"):
+		var elenco: Array = DECORI_PIETRA if m == "pietra" else DECORI_SALE
+		var n := int(w / (6.0 * U)) + (1 if rng.randf() < 0.5 else 0)
+		for i in n:
+			var d := Sprite2D.new()
+			d.texture = _tex("decoro_%02d" % elenco[rng.randi() % elenco.size()])
+			d.centered = false
+			d.flip_h = rng.randf() < 0.5
+			var x := rng.randf_range(-mezzo.x + 10.0, mezzo.x - 10.0 - d.texture.get_width())
+			d.position = Vector2(x, -mezzo.y - d.texture.get_height() + 3.0)
+			d.z_index = -1
+			poli.add_child(d)
+
+
 # --- Costruttori del porto ------------------------------------------------------
 
 ## Vasca di evaporazione: una conca bassa coperta da una crosta di sale che cede sotto i piedi.
@@ -70,13 +235,6 @@ func _vasca(x0: float, x1: float, y: float, fondo := 2.0) -> void:
 	var b := _rett(x0, y - 0.4, x1, y, "sale")
 	var c := PortoOggetti.Crosta.new()
 	b.add_child(c)
-	# il bordo della vasca: due cordoli di terra
-	for x in [x0, x1]:
-		var cordolo := Polygon2D.new()
-		var p := u(x, y)
-		cordolo.polygon = PackedVector2Array([p + Vector2(-5, 0), p + Vector2(-3, -5), p + Vector2(3, -5), p + Vector2(5, 0)])
-		cordolo.color = Color(0.58, 0.46, 0.42)
-		add_child(cordolo)
 
 
 func _sfiato(x: float, y: float, scarto := 0.0) -> PortoOggetti.Sfiato:
@@ -101,22 +259,16 @@ func _creatura(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 func _telaio(x0: float, x1: float, y0: float, y1: float) -> void:
 	for x in [x0, x1]:
 		_palo(x, y0, y1)
-	var l := Line2D.new()
-	l.points = PackedVector2Array([u(x0 - 0.3, y1), u(x1 + 0.3, y1)])
-	l.width = 7.0
-	l.default_color = Color(0.32, 0.22, 0.16)
-	l.z_index = -1
-	add_child(l)
+	var t := PortoOggetti.tex("trave_bassa")
+	var r := PortoOggetti.tre_pezzi(self, t, u(x0 - 0.4, y1) - Vector2(0, t.get_height() * 0.5), Vector2((x1 - x0 + 0.8) * U, t.get_height()), 12)
+	r.z_index = -1
 
 
 func _palo(x: float, y0: float, y1: float) -> void:
-	for d in [[6.0, Color(0.32, 0.22, 0.16)], [2.0, Color(0.5, 0.36, 0.26)]]:
-		var l := Line2D.new()
-		l.points = PackedVector2Array([u(x, y0), u(x, y1)])
-		l.width = d[0]
-		l.default_color = d[1]
-		l.z_index = -1
-		add_child(l)
+	var t := PortoOggetti.tex("palo")
+	var alto := (y1 - y0) * U + 6.0
+	var r := PortoOggetti.tre_pezzi(self, t, u(x, y1) - Vector2(t.get_width() * 0.5, 6.0), Vector2(t.get_width(), maxf(alto, 30.0)), 14, true)
+	r.z_index = -1
 
 
 # --- Zona 1: le saline a terrazze --------------------------------------------------
@@ -188,7 +340,7 @@ func _zona2() -> void:
 	_baratro(148, 237, -18)
 	_rett(146, -30, 148, -5, "sale")
 	_rett(237, -30, 239, -5, "sale")
-	_fondo(148, -24, 237, -9, "sale", 0.34)
+	_fondo(148, -24, 237, -12, "sale", 0.26)
 	_ponte_di_legno()
 	carrello = PortoOggetti.Carrello.new()
 	var punti := PackedVector2Array()
@@ -250,20 +402,17 @@ func _magazzino_nascosto() -> void:
 
 ## Il ponte di legno sopra la gola: solo disegno, i binari su cui corre il carrello.
 func _ponte_di_legno() -> void:
-	var binario := Line2D.new()
-	var traversine := Line2D.new()
-	for p in ROTAIA:
-		binario.add_point(u(p.x, p.y) + Vector2(0, 1))
-	binario.width = 4.0
-	binario.default_color = Color(0.42, 0.56, 0.5)
-	binario.z_index = -1
-	traversine.width = 6.0
-	traversine.default_color = Color(0.36, 0.25, 0.18)
-	traversine.z_index = -1
-	for p in ROTAIA:
-		traversine.add_point(u(p.x, p.y) + Vector2(0, 5))
-	add_child(traversine)
-	add_child(binario)
+	# i binari: la striscia dei binari, inclinata lungo ogni tratto
+	var t := PortoOggetti.tex("rotaia")
+	for i in ROTAIA.size() - 1:
+		var a := u(ROTAIA[i].x, ROTAIA[i].y)
+		var b := u(ROTAIA[i + 1].x, ROTAIA[i + 1].y)
+		var tratto := Node2D.new()
+		tratto.position = a
+		tratto.rotation = (b - a).angle()
+		tratto.z_index = -1
+		add_child(tratto)
+		striscia(tratto, t, Vector2(-2, -7), Vector2(a.distance_to(b) + 4.0, t.get_height()))
 	# cavalletti di legno che scendono nella gola
 	var x := 150.0
 	while x < 236.0:
@@ -298,12 +447,9 @@ func _trave(x: float, y: float) -> void:
 		l.default_color = Color(0.3, 0.26, 0.26)
 		l.z_index = -1
 		add_child(l)
-	var passerella := Line2D.new()
-	passerella.points = PackedVector2Array([u(x - 3, 3), u(x + 3, 3)])
-	passerella.width = 6.0
-	passerella.default_color = Color(0.32, 0.22, 0.16)
-	passerella.z_index = -1
-	add_child(passerella)
+	var tp := PortoOggetti.tex("pontile")
+	var r := striscia(self, tp, u(x - 3, 3) - Vector2(0, 6), Vector2(6 * U, tp.get_height()))
+	r.z_index = -1
 
 
 ## Dopo una vita persa il carrello torna all'inizio delle rotaie.
@@ -328,18 +474,22 @@ func _zona3() -> void:
 	_baratro(318, 338, -16)
 	_rett(318, -30, 319, 0, "pietra")
 	_rett(337, -30, 338, 0, "pietra")
+	# due gru, una per banchina, coi bracci uniti da una trave: il carico scorre sotto
 	var gru := PortoOggetti.Gru.new()
-	gru.position = Vector2.ZERO
-	gru.base = u(315, 0)
-	gru.cima = u(0, 12).y
-	gru.da_x = u(321.5, 0).x
-	gru.a_x = u(334.5, 0).x
+	gru.base = u(315.5, 0)
+	gru.a_destra = true
 	add_child(gru)
+	var gru2 := PortoOggetti.Gru.new()
+	gru2.base = u(340.2, 0)
+	add_child(gru2)
+	var trave := PortoOggetti.tex("trave_ferro")
+	var tr := striscia(self, trave, Vector2(u(322.5, 0).x, gru.braccio() - 6.0), Vector2(9.5 * U, trave.get_height()))
+	tr.z_index = -1
 	var carico := PortoOggetti.Carico.new()
 	carico.da = u(321, 0)
 	carico.a = u(335, 0)
 	carico.periodo = 7.0
-	carico.quota_braccio = u(0, 12).y
+	carico.quota_braccio = gru.braccio() + 8.0
 	add_child(carico)
 	_creatura("tessitore", Vector2(328, 11.6), {"filo_max": 9.5})
 	_mostro("falena", Vector2(326, 5))
@@ -405,6 +555,11 @@ func _arena() -> void:
 func _inizia_boss() -> void:
 	combattimento = true
 	_cancello = _rett(ARENA_X0 - 1.0, ARENA_Y, ARENA_X0, ARENA_Y + 10, "pietra")
+	var grata: Polygon2D = _cancello.get_child(1)
+	grata.material = null
+	grata.color = Color(1, 1, 1, 0)
+	var t := PortoOggetti.tex("cancello")
+	PortoOggetti.tre_pezzi(grata, t, Vector2(-t.get_width() * 0.5, -5.0 * U), Vector2(t.get_width(), 10.0 * U), 14, true)
 	var quota := _cancello.position.y
 	_cancello.position.y -= 12 * U
 	create_tween().tween_property(_cancello, "position:y", quota, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
