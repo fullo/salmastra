@@ -82,6 +82,11 @@ func _blocco(centro: Vector2, misura: Vector2, tipo := "sabbia", angolo := 0.0) 
 	return corpo
 
 
+## I blocchi del porto hanno i loro bordi e i loro decori (vedi _vesti): niente massi né margini dello shader.
+func _rifinisci_blocchi() -> void:
+	pass
+
+
 func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro := 0.42) -> Polygon2D:
 	var poli := super._fondo(x0, y0, x1, y1, tipo, scuro)
 	poli.material = null
