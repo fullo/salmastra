@@ -98,6 +98,16 @@ def terreno():
         px0, px1 = PIENO_X
         pieno = rgb[y0 + 6:y1 - 6, px0:px1]
         pieno = riduci(np.dstack([pieno, np.full(pieno.shape[:2], 255, np.uint8)]), S_TERRENO, 40)[..., :3]
+        # via le colonne ai lati con le colature bianche della cima accanto: ripetute in basso
+        # sembravano stalattiti in mezzo alla roccia
+        chiari = (pieno.mean(2) > 215).sum(0)
+        w = pieno.shape[1]
+        molte = nome == "sale"  # solo lì le colature della cima accanto finiscono nel ritaglio
+        bordo_sx = np.nonzero(chiari[:50] > 1)[0] if molte else []
+        bordo_dx = np.nonzero(chiari[w - 50:] > 1)[0] if molte else []
+        sx = bordo_sx.max() + 3 if len(bordo_sx) else 0
+        dx = w - 50 + bordo_dx.min() - 3 if len(bordo_dx) else w
+        pieno = pieno[:, sx:dx]
         pieno = ripetibile(ripetibile(pieno, 12, 1), 8, 0)
         Image.fromarray(pieno, "RGB").save(cartella / f"{nome}_pieno.png")
         info[nome] = {"cima_h": cima.shape[0], "cima_bordo": bordo}

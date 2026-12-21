@@ -307,6 +307,21 @@ func _rampa(da: Vector2, a: Vector2, spessore := 12.0, tipo := "sabbia") -> void
 	# la superficie scende di un pixel: così il bordo del terreno vicino non fa da gradino
 	var centro := (da + a) * 0.5 - normale * (spessore * 0.5 + 0.03)
 	_blocco(centro, Vector2(dir.length() + 0.05, spessore), tipo, ang)
+	# riempimento sotto la rampa, in verticale: il blocco ruotato lascia dei cunei vuoti
+	# alle due estremità, dove la rampa incontra i blocchi piani
+	var sotto := Polygon2D.new()
+	var basso := minf(da.y, a.y) - spessore
+	# un pixel in più per lato: sotto i blocchi piani accanto, così fra i due non resta una riga vuota
+	var e := 0.05 * signf(a.x - da.x)
+	sotto.polygon = PackedVector2Array([u(da.x - e, da.y - 0.3), u(a.x + e, a.y - 0.3), u(a.x + e, basso), u(da.x - e, basso)])
+	var mat: ShaderMaterial = _materiale(tipo, 29.0, false).duplicate()
+	mat.set_shader_parameter("riempimento", true)
+	var p0 := u(da.x, da.y)
+	var p1 := u(a.x, a.y)
+	mat.set_shader_parameter("linea_cima", Vector4(p0.x, p0.y, p1.x, p1.y))
+	sotto.material = mat
+	sotto.z_index = -2
+	add_child(sotto)
 
 
 func _mostro(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
@@ -373,7 +388,7 @@ func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro
 	var mat: ShaderMaterial = _materiale(tipo, m.y, false).duplicate()
 	mat.set_shader_parameter("tinta", Color(scuro, scuro * 0.92, scuro * 1.08))
 	poli.material = mat
-	poli.z_index = -2
+	poli.z_index = -4
 	add_child(poli)
 	return poli
 
@@ -462,7 +477,7 @@ func _decoro(nome: String, x: float, y: float, scala := 0.8, specchia := false, 
 	s.position = u(x, y)
 	s.scale = Vector2(scala, scala)
 	s.flip_h = specchia
-	s.z_index = 2 if davanti else -1
+	s.z_index = 2 if davanti else -3  # dietro al terreno e ai riempimenti delle rampe
 	# dietro al percorso: un po' smorzato e più freddo, perché si stacchi dal terreno su cui si cammina
 	s.modulate = Color(0.55, 0.45, 0.5) if davanti else Color(0.86, 0.8, 0.84)
 	add_child(s)

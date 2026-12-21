@@ -327,7 +327,7 @@ func _zona5() -> void:
 	m.shader = load("res://shaders/torre.gdshader")
 	m.set_shader_parameter("misura", torre.size)
 	torre.material = m
-	torre.z_index = -2
+	torre.z_index = -4
 	torre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(torre)
 	# rampe a spirale, sottili: si attraversano saltando da sotto
