@@ -54,6 +54,8 @@ func _dopo_nives() -> void:
 	bufera.livello = self
 	bufera.x0 = -20 * U
 	bufera.x1 = ARENA_X0 * U
+	# sul ponte di catene, in salto sopra il vuoto, il vento non spinge: si cade solo per un salto sbagliato
+	bufera.calma_in_aria.append(Vector2(330 * U, 453 * U))
 	# stive e stanze al riparo dal vento
 	for r in [[164, -2, 195, 2.4], [215, -2, 257, 7.4], [301.5, -2, 308, 0], [121, -2, 129.5, -0.7], [514, -2, 522, 1.5]]:
 		bufera.ripari.append(Rect2(u(r[0], r[3]), Vector2((r[2] - r[0]) * U, (r[3] - r[1]) * U)))
@@ -227,24 +229,32 @@ const ISOLE := [
 	[434.0, 440.0, -2.0], [444.0, 449.0, -1.0],
 ]
 
+const LARGO := 0.75
+
 func _zona3() -> void:
 	_cartello(328, "Il ponte di catene: con la bufera il vento butta giù. Attraversa nella calma, o rotolando.")
 	_baratro(330, 453, -16)
+	# una lanterna prima del ponte e una sull'isola 4, oltre a quella dell'isola 5 (x 400)
+	_salvataggio(Vector2(325, -2))
 	var prec := Vector2(330, -2)
 	for i in ISOLE.size():
 		var isola: Array = ISOLE[i]
-		_rett(isola[0], isola[2] - 1.2, isola[1], isola[2], "relitto")
-		_pilone(isola[0] + 0.6, isola[2] - 1.2)
-		_pilone(isola[1] - 0.6, isola[2] - 1.2)
-		_catena(prec, Vector2(isola[0], isola[2] - 0.3))
-		prec = Vector2(isola[1], isola[2] - 0.3)
+		# ogni isola è allargata di LARGO per lato: i salti fra le isole sono di 2,5 unità
+		var a: float = isola[0] - LARGO
+		var b: float = isola[1] + LARGO
+		_rett(a, isola[2] - 1.2, b, isola[2], "relitto")
+		_pilone(a + 0.6, isola[2] - 1.2)
+		_pilone(b - 0.6, isola[2] - 1.2)
+		_catena(prec, Vector2(a, isola[2] - 0.3))
+		prec = Vector2(b, isola[2] - 0.3)
 		if i == 3:
+			_salvataggio(Vector2(365, isola[2]))
 			# il ponte di pennoni tra le isole 4 e 5
-			_piattaforma(372, 380, -1, "pennone")
-			_piattaforma(384, 392, -1, "pennone")
-			_catena(prec, Vector2(372, -1.3))
-			_catena(Vector2(380, -1.3), Vector2(384, -1.3))
-			prec = Vector2(392, -1.3)
+			_piattaforma(372 - LARGO, 380 + LARGO, -1, "pennone")
+			_piattaforma(384 - LARGO, 392 + LARGO, -1, "pennone")
+			_catena(prec, Vector2(372 - LARGO, -1.3))
+			_catena(Vector2(380 + LARGO, -1.3), Vector2(384 - LARGO, -1.3))
+			prec = Vector2(392 + LARGO, -1.3)
 	_catena(prec, Vector2(453, -2.3))
 	_palo(356, 0, 9)
 	_fanale(Vector2(357.2, 7.0), 1.6)

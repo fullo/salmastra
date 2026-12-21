@@ -16,6 +16,7 @@ var livello: Node  # LivelloBase
 var x0 := -INF  # tratto in cui soffia (pixel)
 var x1 := INF
 var ripari: Array[Rect2] = []  # in pixel
+var calma_in_aria: Array[Vector2] = []  # tratti (x0, x1 in pixel) sopra il vuoto: chi è in aria non viene spinto
 var attiva := false  # bufera forzata (per esempio durante il boss)
 var spinta_extra := 0.0  # vento aggiunto dal boss, pixel/s²
 var verso := 1.0  # -1 verso sinistra, +1 verso destra
@@ -73,6 +74,15 @@ func al_riparo(p: Vector2) -> bool:
 
 
 ## Secondi alla prossima bufera (0 se è in corso): per le prove e per l'interfaccia.
+func _in_aria_sul_vuoto(n: Node2D) -> bool:
+	if not n.has_method("is_on_floor") or n.is_on_floor():
+		return false
+	for t in calma_in_aria:
+		if n.global_position.x > t.x and n.global_position.x < t.y:
+			return true
+	return false
+
+
 func fase_ciclo() -> float:
 	return fmod(_t, CALMA + AVVISO + DURATA)
 
@@ -99,7 +109,7 @@ func _process(delta: float) -> void:
 			meta = maxf(meta, 0.55)
 	intensita = move_toward(intensita, meta, delta * 0.8)
 	var vento := verso * FORZA * intensita + spinta_extra
-	if al_riparo(n.global_position):
+	if al_riparo(n.global_position) or _in_aria_sul_vuoto(n):
 		vento = 0.0
 	n.vento = vento
 	_sabbia.emitting = intensita > 0.3 or absf(spinta_extra) > 0.0
