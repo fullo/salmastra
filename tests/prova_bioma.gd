@@ -1,5 +1,6 @@
 extends SceneTree
-## Prova della sequenza del primo bioma: dal titolo ai livelli 1, 2, 3 fino allo stage del Paguro.
+## Prova della sequenza dei biomi: dal titolo ai livelli 1, 2, 3 e allo stage del Paguro (bioma A),
+## poi i tre livelli della montagna e lo stage del Gipeto (bioma B).
 ## Fra uno stage e l'altro restano vite, punteggio, armi, pezzi e segreti già trovati;
 ## i segreti del livello e il tempo ripartono.
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_bioma.gd
@@ -16,6 +17,8 @@ func _initialize() -> void:
 	await _attendi(40)  # la schermata del titolo ignora i tasti per 0,4 s
 	var seq: Array = gioco.sequenza()
 	_verifica("il bioma A ha quattro stage, il quarto è lo stage del Paguro", seq.size() >= 4 and seq[3].ends_with("stage_boss_a.tscn"), seq)
+	var attesi_b := ["b_livello1.tscn", "b_livello2.tscn", "b_livello3.tscn", "stage_boss_b.tscn"]
+	_verifica("dopo il Paguro vengono i quattro stage della montagna", seq.size() == 8 and seq.slice(4).map(func(x): return x.get_file()) == attesi_b, seq)
 
 	# dal titolo si parte
 	await _premi("salto")
@@ -38,7 +41,14 @@ func _initialize() -> void:
 		Partita.pezzi["prova%d" % i] = i
 		if not "fascio" in Partita.armi_possedute:
 			Partita.armi_possedute.append("fascio")
+			Partita.armi_da_assemblare.erase("fascio")
 		Partita.segreti_trovati += 1
+		# nei Tornanti si trovano due pezzi della Valanga su tre: il terzo si ritrova nel livello dopo
+		if seq[i - 1].ends_with("b_livello1.tscn"):
+			_verifica("i Tornanti annunciano la Valanga", "valanga" in Partita.armi_da_assemblare, Partita.armi_da_assemblare)
+			Partita.scopri_segreto("b1_cumulo", "rosa")
+			Partita.scopri_segreto("b1_muretto", "dischi")
+			_verifica("due segreti danno due pezzi della Valanga", Partita.pezzi.get("valanga", 0) == 2 and not "valanga" in Partita.armi_possedute, Partita.pezzi)
 		Partita.tempo = 100.0
 		var prima := {"vite": Partita.vite, "pezzi": Partita.pezzi.duplicate(), "armi": Partita.armi_possedute.duplicate(),
 			"segreti": Partita.segreti_trovati, "livelli_armi": Partita.livelli_armi.duplicate()}
@@ -62,13 +72,20 @@ func _initialize() -> void:
 			[Partita.vite, Partita.punteggio, Partita.armi_possedute, Partita.pezzi, Partita.segreti_trovati])
 		_verifica("stage %d: tempo pieno, segreti del livello azzerati" % (i + 1),
 			Partita.tempo > 800.0 and Partita.segreti_livello.is_empty() and Partita.livello_corrente == seq[i], [Partita.tempo, Partita.segreti_livello, Partita.livello_corrente])
+		if seq[i].ends_with("b_livello2.tscn"):
+			_verifica("le Teleferiche: i pezzi della Valanga sono arrivati", Partita.pezzi.get("valanga", 0) == 2 and "valanga" in Partita.armi_da_assemblare, [Partita.pezzi, Partita.armi_da_assemblare])
+			var r: Dictionary = Partita.scopri_segreto("prova_b2", "rosa")
+			_verifica("le Teleferiche: il primo segreto dà il pezzo mancato e la Valanga è completa",
+				r.get("tipo") == "pezzo" and r.get("completa", false) and "valanga" in Partita.armi_possedute, [r, Partita.armi_possedute])
+		if i >= 6:
+			_verifica("stage %d: la Valanga resta in mano" % (i + 1), "valanga" in Partita.armi_possedute, Partita.armi_possedute)
 
 	# alla fine del bioma si torna al titolo
 	Partita.vinci()
 	await _attendi(200)
 	await _premi("salto")
 	await _attendi(10)
-	_verifica("dopo il Paguro si torna al titolo", gioco.livello.scene_file_path == seq[0] and Partita.stato == Partita.Stato.TITOLO, [gioco.livello.scene_file_path, Partita.stato])
+	_verifica("dopo il Gipeto si torna al titolo", gioco.livello.scene_file_path == seq[0] and Partita.stato == Partita.Stato.TITOLO, [gioco.livello.scene_file_path, Partita.stato])
 
 	print("RISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "FALLITO", falliti])
 	quit(1 if falliti else 0)
