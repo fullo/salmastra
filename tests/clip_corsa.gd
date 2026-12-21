@@ -17,5 +17,11 @@ func _initialize():
 	Input.action_press("sinistra")
 	for i in 60 * 3: await physics_frame
 	Input.action_release("sinistra")
-	for i in 40: await physics_frame
+	for i in 50: await physics_frame
+	# due salti sul posto: stacco e atterraggio
+	for k in 2:
+		Input.action_press("salto")
+		for i in 14: await physics_frame
+		Input.action_release("salto")
+		for i in 70: await physics_frame
 	quit()
