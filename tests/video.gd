@@ -239,7 +239,8 @@ func _scontro() -> void:
 					else:
 						_mira_verso(lx, true)
 			3:
-				var riparo: float = liv.ARENA_X0 + 13.0
+				# riparo: dietro il pilastro, dalla parte opposta al paguro
+				var riparo: float = liv.ARENA_X0 + 13.0 if b._lato > 0.0 else liv.ARENA_X0 + 8.0
 				if b.stato == "appiglio":
 					var lx: float = b.lente_globale().x / U
 					if absf(x - lx) > 0.5:
@@ -252,7 +253,9 @@ func _scontro() -> void:
 						Input.action_press("destra" if riparo > x else "sinistra")
 				else:
 					var lx: float = b.lente_globale().x / U
-					var meta: float = lx - 5.6
+					var meta: float = lx - 5.6 * b._lato
+					if b.stato in ["balzo", "corda", "atterraggio"]:
+						meta = x  # aspetta che atterri
 					if absf(x - meta) > 0.6:
 						Input.action_press("destra" if meta > x else "sinistra")
 					elif b.lente_aperta:
