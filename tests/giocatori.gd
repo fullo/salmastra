@@ -163,6 +163,13 @@ func _conta() -> void:
 	_controlla_ripartenza()
 	if frame_tot % 30 == 0 and not _livello_cambiato and Partita.segreti_livello.size() > dati[stage_corrente]["segreti"].size():
 		dati[stage_corrente]["segreti"] = Partita.segreti_livello.keys()
+	if OS.get_environment("TRACCIA4") != "" and frame_tot % 15 == 0 and stage_corrente == "stage_boss_a" and is_instance_valid(liv.get("boss")) and (liv.boss.lente_aperta or liv.boss.corpo_vulnerabile):
+		var pr := []
+		for a in ["destra", "sinistra", "su", "giu", "sparo", "mira_ferma"]:
+			if Input.is_action_pressed(a): pr.append(a)
+		print("   f%d %s lente %s %s corpo %s %s  Nives %s mira %s %s vita %d" % [frame_tot, liv.boss.stato, liv.boss.lente_aperta, (liv.boss.lente_globale() / U).snappedf(0.1), liv.boss.corpo_vulnerabile, (liv.boss._corpo.global_position / U).snappedf(0.1), (nives.global_position / U).snappedf(0.1), nives.mira, pr, liv.boss.vita])
+	if OS.get_environment("TRACCIA3") != "" and frame_tot % 600 == 0 and stage_corrente == "stage_boss_a" and is_instance_valid(liv.get("boss")):
+		print("   t%d fase %s vita %s stato %s  Nives %s E%.0f arma %s" % [frame_tot / 60, liv.boss.fase, liv.boss.vita, liv.boss.stato, P().snappedf(0.1), Partita.energia, Partita.arma])
 	if OS.get_environment("TRACCIA2") != "" and frame_tot % 6 == 0 and stage_corrente == "livello1" and liv.get("combattimento"):
 		var bb = liv.get("sentinella")
 		var premuti := []
@@ -237,11 +244,25 @@ func _su_vita_persa() -> void:
 	var d: Dictionary = dati[stage_corrente]
 	d["vite_perse"] += 1
 	var causa := _ultima_fonte
-	if nives.global_position.y > nives.limite_caduta - 2.0:
+	if nives.global_position.y > nives.limite_caduta - 2.0 or _energia_prima > 30.0:
+		# nessun colpo toglie più di 30: una vita persa con l'energia alta è una caduta nel vuoto
 		causa = "caduta"
 		d["cadute"] += 1
-	d["morti"].append({"x": snappedf(P().x, 0.1), "y": snappedf(P().y, 0.1), "causa": causa, "secondo": snappedf(d["frame"] / 60.0, 0.1), "tappa": _tappa_nome})
-	print("[%s]   vita persa a %s per %s (tappa %s)" % [nome_profilo, P().snappedf(0.1), causa, _tappa_nome])
+	var m := {"x": snappedf(P().x, 0.1), "y": snappedf(P().y, 0.1), "causa": causa, "secondo": snappedf(d["frame"] / 60.0, 0.1), "tappa": _tappa_nome}
+	var extra := ""
+	if stage_corrente == "stage_boss_a" and is_instance_valid(liv.get("boss")):
+		var bb = liv.boss
+		m["fase"] = bb.get("fase")
+		m["stato_boss"] = str(bb.get("stato"))
+		m["boss_x"] = snappedf(bb.global_position.x / U, 0.1)
+		var viste := []
+		for o in _ombre_decise.keys():
+			if is_instance_valid(o) and o.get("grande") != null:
+				viste.append("%.1f:%s" % [o.global_position.x / U, "schiva" if _ombre_decise[o] else "ignora"])
+		m["ombre"] = viste
+		extra = "  [fase %s, %s, boss a x %.1f, ombre %s]" % [m["fase"], m["stato_boss"], m["boss_x"], viste]
+	d["morti"].append(m)
+	print("[%s]   vita persa a %s per %s (tappa %s)%s" % [nome_profilo, P().snappedf(0.1), causa, _tappa_nome, extra])
 
 
 func _su_fine_partita() -> void:
@@ -301,11 +322,22 @@ func _percorso() -> Array:
 
 
 func _gioca_stage() -> String:
+	var esito: String = await _gioca_tappe(false)
+	var giri := 0
+	while esito == "ricomincia" and giri < 60:
+		giri += 1
+		esito = await _gioca_tappe(true)
+	return esito
+
+
+func _gioca_tappe(ripresa: bool) -> String:
 	var tappe := _percorso()
 	_pos_prima = nives.global_position
 	var i := 0
+	if ripresa:
+		i = _indice_da_lanterna(tappe)
 	# per le prove: si parte da una tappa, spostando Nives a PARTENZA="x,y"
-	if OS.get_environment("TAPPA_DA") != "" and stage_corrente == gioco.sequenza()[int(OS.get_environment("STAGE_DA") if OS.get_environment("STAGE_DA") != "" else "0")].get_file().get_basename():
+	if not ripresa and OS.get_environment("TAPPA_DA") != "" and stage_corrente == gioco.sequenza()[int(OS.get_environment("STAGE_DA") if OS.get_environment("STAGE_DA") != "" else "0")].get_file().get_basename():
 		i = int(OS.get_environment("TAPPA_DA"))
 		var pp := OS.get_environment("PARTENZA").split(",")
 		await _aiuto(Vector2(float(pp[0]), float(pp[1])), "partenza di prova")
@@ -315,6 +347,7 @@ func _gioca_stage() -> String:
 	while i < tappe.size() and guardia < 2000:
 		guardia += 1
 		if Partita.stato == Partita.Stato.VINTO or _livello_cambiato:
+			print("[%s]   esito: stato %d, livello cambiato %s" % [nome_profilo, Partita.stato, _livello_cambiato])
 			return "superato"
 		if Partita.tempo < 1.0 and dati[stage_corrente]["frame"] > 60 * 3600:
 			return "non finito"
@@ -362,8 +395,16 @@ func _gioca_stage() -> String:
 			print("[%s]   un passaggio porta avanti: salta %s" % [nome_profilo, saltate])
 			dati[stage_corrente]["saltate"] = dati[stage_corrente].get("saltate", []) + saltate
 	# dopo l'ultima tappa: aspetta la vittoria
+	var dopo_fine := false
 	for k in 60 * 30:
+		if not Partita.in_gioco() and Partita.stato != Partita.Stato.VINTO:
+			dopo_fine = true
+			await physics_frame
+			continue
+		if dopo_fine or _ripartenze != _rip_inizio:
+			return "ricomincia"  # dopo «Partita finita» (o una vita persa) si rifà il percorso dalla lanterna
 		if Partita.stato == Partita.Stato.VINTO or paused or _livello_cambiato:
+			print("[%s]   esito finale: stato %d, pausa %s, livello cambiato %s" % [nome_profilo, Partita.stato, paused, _livello_cambiato])
 			return "superato"
 		await _passo_generico(Vector2(P().x + 3.0, P().y), {})
 	return "non finito"
@@ -1401,6 +1442,24 @@ func _mira_a_punto(tasti: Dictionary, p: Vector2, ferma := true) -> void:
 	tasti["sparo"] = true
 
 
+## Il posto a distanza d dal boss, dalla parte di Nives se c'è spazio, altrimenti dall'altra.
+func _lato_con_spazio(bx: float, x: float, d: float, x0: float, x1: float) -> float:
+	var lato := 1.0 if x > bx else -1.0
+	if bx + lato * d < x0 + 1.0 or bx + lato * d > x1 - 1.0:
+		lato = -lato
+	return clampf(bx + lato * d, x0 + 1.0, x1 - 1.0)
+
+
+## Spostandosi verso il posto scelto si spara lo stesso, se il bersaglio è dalla parte verso cui si va.
+func _spara_camminando(tasti: Dictionary, p: Vector2) -> void:
+	var avanti := 1.0 if tasti.has("destra") else (-1.0 if tasti.has("sinistra") else 0.0)
+	var dx := p.x - nives.global_position.x
+	if avanti == 0.0 or signf(dx) == avanti:
+		tasti["sparo"] = true
+		if p.y < nives.global_position.y - 2.0 * U and absf(dx) < 6.0 * U:
+			tasti["su"] = true
+
+
 func _vai_x(tasti: Dictionary, x: float, tol := 0.6) -> bool:
 	if stage_corrente == "stage_boss_a" and _pericolo(x):
 		for k in range(1, 8):
@@ -1649,6 +1708,10 @@ func _turno_paguro(tasti: Dictionary, chiave: String) -> bool:
 	var bx: float = v["bx"]
 	# addosso al guscio il contatto fa male: chi lo sa resta a sfera e si allontana
 	var addosso: bool = b.get("_urto") != null and b._urto.overlaps_body(nives)
+	if b.stato == "stordito" and v["corpo"] and not (addosso and b._contatto):
+		# stordito contro la parete: si spara da dove si è, anche da vicino
+		_mira_a_punto(tasti, b._corpo.global_position)
+		return false
 	if (addosso or (absf(b.global_position.x / U - x) < 3.6 and absf(-b.global_position.y / U - P().y) < 4.0)) and b._contatto and not (v["lente"] and not addosso) and (nives.raccolta or rng.randf() < profilo["rotola_contatto"]):
 		tasti["rotola"] = true
 		var via := "sinistra" if b.global_position.x / U > x else "destra"
@@ -1660,7 +1723,9 @@ func _turno_paguro(tasti: Dictionary, chiave: String) -> bool:
 	# non si ferma sopra un'ombra
 	_ombre_paguro.clear()
 	for o in liv.get_children():
-		if o.get("grande") != null and o.get("_fatto") == false and o.get("_t") != null and o._t > profilo["reazione"]:
+		# un'ombra resta pericolosa anche dopo lo sparo, finché il mortaio non è caduto (un secondo)
+		var viva: bool = o.get("grande") != null and o.get("_t") != null and (o._fatto == false or (not o.grande and o._t < float(o.get("preavviso") if o.get("preavviso") != null else 1.0) + 1.0))
+		if viva and o._t > profilo["reazione"]:
 			if not _ombre_decise.has(o):
 				_ombre_decise[o] = rng.randf() < profilo["schivata"] + 0.1
 			if _ombre_decise[o]:
@@ -1682,14 +1747,23 @@ func _turno_paguro(tasti: Dictionary, chiave: String) -> bool:
 			if v["stato"] in ["carica", "chela"] and v["t"] > 0.4:
 				if rng.randf() < profilo["rotola_contatto"] or nives.raccolta:
 					tasti["rotola"] = true
+					if v["stato"] == "carica" and profilo["schivata"] >= 0.5:
+						# in sfera si passa attraverso il paguro che carica: si finisce dalla parte libera
+						tasti["destra" if bx > x else "sinistra"] = true
 			elif v["lente"]:
-				var meta: float = clampf(bx + (3.2 if x > bx else -3.2), x0 + 1.0, x1 - 1.0)
+				# la lente sta in alto: si spara in diagonale, da tanto lontano quanto è alta
+				var alta: float = maxf(3.2, -b.lente_globale().y / U - (P().y + 1.0))
+				var meta: float = _lato_con_spazio(b.lente_globale().x / U, x, alta, x0, x1)
 				if _vai_x(tasti, meta):
-					_mira_a_punto(tasti, Vector2(bx * U, nives.global_position.y - 3.0 * U))
+					_mira_a_punto(tasti, b.lente_globale())
+				else:
+					_spara_camminando(tasti, b.lente_globale())
 			elif v["corpo"]:
-				var meta: float = clampf(bx + (5.0 if x > bx else -5.0), x0 + 1.0, x1 - 1.0)
+				var meta: float = _lato_con_spazio(bx, x, 5.0, x0, x1)
 				if _vai_x(tasti, meta, 1.0):
-					_mira_a_punto(tasti, Vector2(bx * U, nives.global_position.y - 1.0 * U))
+					_mira_a_punto(tasti, b._corpo.global_position)
+				else:
+					_spara_camminando(tasti, b._corpo.global_position)
 			else:
 				var meta: float = x0 + 3.0 if bx > (x0 + x1) * 0.5 else x1 - 3.0
 				_vai_x(tasti, meta, 1.0)
