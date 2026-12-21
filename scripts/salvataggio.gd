@@ -11,9 +11,10 @@ func _ready() -> void:
 	collision_mask = 2
 	var f := CollisionShape2D.new()
 	var b := RectangleShape2D.new()
-	b.size = Vector2(40, 80)
+	# alta dieci unità: si accende anche passandoci sopra in salto, con lo slancio
+	b.size = Vector2(40, 290)
 	f.shape = b
-	f.position.y = -40
+	f.position.y = -145
 	add_child(f)
 	body_entered.connect(_su_corpo)
 	add_to_group("luce")
