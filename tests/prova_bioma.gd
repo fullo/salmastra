@@ -15,7 +15,7 @@ func _initialize() -> void:
 	root.add_child(gioco)
 	await _attendi(40)  # la schermata del titolo ignora i tasti per 0,4 s
 	var seq: Array = gioco.sequenza()
-	_verifica("il bioma ha quattro stage, l'ultimo è lo stage del Paguro", seq.size() == 4 and seq[3].ends_with("stage_boss_a.tscn"), seq)
+	_verifica("il bioma A ha quattro stage, il quarto è lo stage del Paguro", seq.size() >= 4 and seq[3].ends_with("stage_boss_a.tscn"), seq)
 
 	# dal titolo si parte
 	await _premi("salto")

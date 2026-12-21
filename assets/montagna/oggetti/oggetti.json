@@ -1,0 +1,151 @@
+{
+ "lanterna_spenta": [
+  26,
+  77
+ ],
+ "lanterna_1": [
+  26,
+  77
+ ],
+ "lanterna_2": [
+  26,
+  77
+ ],
+ "lanterna_3": [
+  26,
+  77
+ ],
+ "ometto_basso": [
+  34,
+  41
+ ],
+ "ometto_alto": [
+  38,
+  63
+ ],
+ "palo": [
+  33,
+  66
+ ],
+ "masso_grande_1": [
+  49,
+  48
+ ],
+ "masso_grande_2": [
+  49,
+  48
+ ],
+ "masso_grande_3": [
+  49,
+  48
+ ],
+ "masso_grande_4": [
+  49,
+  48
+ ],
+ "mucchio": [
+  117,
+  50
+ ],
+ "masso_medio_1": [
+  33,
+  30
+ ],
+ "masso_medio_2": [
+  33,
+  32
+ ],
+ "masso_medio_3": [
+  33,
+  32
+ ],
+ "masso_medio_4": [
+  33,
+  29
+ ],
+ "masso_piccolo_1": [
+  26,
+  22
+ ],
+ "masso_piccolo_2": [
+  26,
+  22
+ ],
+ "cespuglio": [
+  37,
+  34
+ ],
+ "arbusto": [
+  37,
+  34
+ ],
+ "teschio": [
+  38,
+  30
+ ],
+ "cristalli_1": [
+  20,
+  23
+ ],
+ "cristalli_2": [
+  28,
+  32
+ ],
+ "cristalli_3": [
+  34,
+  39
+ ],
+ "cassa_rotta": [
+  36,
+  36
+ ],
+ "corda": [
+  36,
+  26
+ ],
+ "scrigno": [
+  47,
+  41
+ ],
+ "scrigno_aperto": [
+  51,
+  51
+ ],
+ "valanga_1": [
+  15,
+  15
+ ],
+ "valanga_2": [
+  15,
+  15
+ ],
+ "valanga_3": [
+  15,
+  15
+ ],
+ "valanga_4": [
+  15,
+  15
+ ],
+ "pezzo_canna": [
+  35,
+  27
+ ],
+ "pezzo_tamburo": [
+  33,
+  28
+ ],
+ "pezzo_nucleo": [
+  30,
+  23
+ ],
+ "icona_valanga": [
+  35,
+  26
+ ],
+ "impatto_valanga": [
+  26,
+  25,
+  4
+ ]
+}
