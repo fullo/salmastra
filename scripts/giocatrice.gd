@@ -195,11 +195,13 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	if _salto_in_memoria > 0.0:
 		if _coyote > 0.0:
 			velocity.y = -velocita_salto
+			Suoni.suona("salto", -8.0)
 			_coyote = 0.0
 			_salto_in_memoria = 0.0
 		elif _muro_dir != 0:
 			velocity.y = -velocita_salto
 			velocity.x = -_muro_dir * spinta_muro
+			Suoni.suona("salto", -8.0, 1.15)
 			verso = -_muro_dir
 			_muro_dir = 0
 			_muro_timer = 0.0
@@ -214,6 +216,7 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 			balzo_disponibile = false
 			_salto_in_memoria = 0.0
 			_t_balzo = 0.25
+			Suoni.suona("balzo", -6.0)
 
 	if Input.is_action_just_released("salto") and velocity.y < 0.0:
 		velocity.y *= taglio_salto
@@ -255,6 +258,8 @@ func bocca() -> Vector2:
 func _spara() -> void:
 	var dir := Vector2(mira.x, -mira.y)
 	var livello: int = Partita.livelli_armi[Partita.arma]
+	if Partita.arma != "fascio":
+		Suoni.suona("sparo" if Partita.arma == "rosa" else "disco", -12.0)
 	match Partita.arma:
 		"rosa":
 			# Rosa di schegge: ventaglio di 3, 5 o 7 colpi secondo il livello
@@ -293,11 +298,13 @@ func lampo_del_faro() -> void:
 		p.queue_free()
 	Effetti.lampo_schermo(get_parent())
 	Effetti.scuoti(0.8)
+	Suoni.suona("lampo")
 
 
 # --- Forma raccolta ------------------------------------------------------------
 
 func _raccogli() -> void:
+	Suoni.suona("raccolta", -8.0)
 	raccolta = true
 	colpo_a_terra = false
 	_forma_piedi.disabled = true
@@ -393,6 +400,7 @@ func _atterraggio_colpo() -> void:
 		if c and c.is_in_group("fragile"):
 			sfonda(c)
 	onda_urto(global_position, 2.5 * U)
+	Suoni.suona("colpo_a_terra", -3.0)
 	Effetti.polvere(get_parent(), global_position)
 	Effetti.scuoti(0.5)
 	velocity.y = 0.0
@@ -406,6 +414,7 @@ func _lascia_mina(scarto: Vector2) -> bool:
 	get_parent().add_child(m)
 	m.global_position = global_position + scarto
 	_mine.append(m)
+	Suoni.suona("posa_mina", -6.0)
 	return true
 
 
@@ -460,6 +469,7 @@ func ferisci(quanto: float, da: Vector2) -> void:
 		call_deferred("_alzati_se_puoi")
 	velocity = Vector2(lato * 8.0 * U, -8.0 * U)
 	_blocco_input = 0.25
+	Suoni.suona("ferita", -4.0)
 	Partita.danno(quanto)
 
 
