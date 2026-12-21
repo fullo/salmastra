@@ -109,6 +109,18 @@ func _zona1() -> void:
 	_fanale(Vector2(131.2, 5.0), 1.6)
 	_creatura("razza", Vector2(136, 4))
 	_mostro("scarabeo", Vector2(142, -2))
+	# scena: relitti piccoli nella sabbia
+	_oggetto("ancora", Vector2(4, 0), -2, false, Color(0.85, 0.8, 0.82))
+	_oggetto("conchiglie", Vector2(9, 0))
+	_oggetto("erba", Vector2(23, 0))
+	_oggetto("lisca", Vector2(37, 0))
+	_oggetto("viola_cristalli", Vector2(55, 4))
+	_oggetto("cannone", Vector2(66, 1.0), -2, true, Color(0.85, 0.8, 0.82))
+	_oggetto("stella", Vector2(80, -2))
+	_oggetto("mucchio_sale", Vector2(92, -2), -2, false, Color(0.88, 0.84, 0.86))
+	_oggetto("barile_steso", Vector2(109, -2))
+	_oggetto("sale_cristalli", Vector2(134, -2))
+	_oggetto("polena", Vector2(146, -2), -2, false, Color(0.85, 0.8, 0.82))
 
 
 # --- Zona 2: la flotta arenata ---------------------------------------------------------
@@ -117,7 +129,7 @@ func _zona2() -> void:
 	_suolo(150, 267, -2)
 	_suolo(270, 330, -2)
 	# segreto 3: la sabbia incrinata tra le navi nasconde una buca (colpo a terra)
-	_rett(267, -2.6, 270, -2, "fragile")
+	_rett(267, -2.6, 270, -2, "fragile_sale")
 	_rett(267, -16, 270, -4.8, "sale")
 	_fondo(267, -4.8, 270, -2.6, "sale", 0.35)
 	_segreto(Vector2(268.5, -4.8), "l3_buca", "dischi")
@@ -137,6 +149,10 @@ func _zona2() -> void:
 	_creatura("velaio", Vector2(186, -2))
 	_premio(Vector2(178, -1.4), "punti")
 	_premio(Vector2(181, -1.4), "punti")
+	_ringhiera(166, 195, 3)
+	_oggetto("barile", Vector2(167, -2))
+	_oggetto("cassa_rotta", Vector2(192, -2))
+	_oggetto("cima_arrotolata", Vector2(174, 3))
 	# tra le navi
 	_creatura("velaio", Vector2(201, -2))
 	_creatura("razza", Vector2(205, 4))
@@ -157,8 +173,8 @@ func _zona2() -> void:
 	_palo(232, 8, 18)
 	_fanale(Vector2(233.2, 14.5), 2.0)
 	# la coffa: segreto con una vita
-	_piattaforma(228, 234, 12, "relitto")
-	_piattaforma(230, 236, 15.2, "relitto")
+	_piattaforma(228, 234, 12, "pennone")
+	_piattaforma(230, 236, 15.2, "pennone")
 	_segreto(Vector2(233, 15.2), "l3_coffa", "rosa")
 	_premio(Vector2(235, 16.1), "vita")
 	# nella stiva
@@ -167,6 +183,13 @@ func _zona2() -> void:
 	_creatura("medusa", Vector2(247, 2))
 	_cristalli_luce(Vector2(218, -2), 0.8)
 	_cristalli_luce(Vector2(252, -2), 0.8)
+	_ringhiera(216, 256, 8)
+	_oggetto("barile", Vector2(216.5, -2))
+	_oggetto("barile", Vector2(217.6, -2))
+	_oggetto("cassa", Vector2(255, -2))
+	_oggetto("secchio", Vector2(239, -2))
+	_oggetto("campana", Vector2(247, 8))
+	_oggetto("scala_corda", Vector2(212.6, 7.1), -2)
 	_cartello(244, "La Corazza para i colpi davanti: il colpo a terra o una mina le strappano lo scudo.")
 	# dopo le navi: campo di meduse
 	_salvataggio(Vector2(264, -2))
@@ -190,6 +213,9 @@ func _zona2() -> void:
 	_palo(318, 1.5, 9)
 	_fanale(Vector2(319.2, 7.0), 1.6)
 	_creatura("razza", Vector2(326, 4))
+	_oggetto("conchiglie", Vector2(285, -2))
+	_oggetto("lisca", Vector2(297, -2))
+	_oggetto("ancora", Vector2(324, -2), -2, true, Color(0.85, 0.8, 0.82))
 
 
 # --- Zona 3: il ponte di catene ---------------------------------------------------------
@@ -214,8 +240,8 @@ func _zona3() -> void:
 		prec = Vector2(isola[1], isola[2] - 0.3)
 		if i == 3:
 			# il ponte di pennoni tra le isole 4 e 5
-			_piattaforma(372, 380, -1, "relitto")
-			_piattaforma(384, 392, -1, "relitto")
+			_piattaforma(372, 380, -1, "pennone")
+			_piattaforma(384, 392, -1, "pennone")
 			_catena(prec, Vector2(372, -1.3))
 			_catena(Vector2(380, -1.3), Vector2(384, -1.3))
 			prec = Vector2(392, -1.3)
@@ -234,28 +260,36 @@ func _zona3() -> void:
 	_mostro("scarabeo", Vector2(437, -2))
 
 
-## Pilone di legno che regge un'isola sopra il crepaccio (solo disegno).
+## Pilone di legno che regge un'isola sopra il crepaccio (dalla tavola del sartiame).
 func _pilone(x: float, y: float) -> void:
-	var l := Line2D.new()
-	l.points = PackedVector2Array([u(x, y), u(x + 0.4, -16)])
-	l.width = 7.0
-	l.default_color = Color(0.3, 0.2, 0.15)
-	l.z_index = -2
-	add_child(l)
+	var tex: Texture2D = load(OGG + "pilone.png")
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	s.region_enabled = true
+	s.centered = false
+	var alto := (y + 16.0) * U
+	s.region_rect = Rect2(0, 0, tex.get_width(), alto)
+	s.position = u(x, y) - Vector2(tex.get_width() * 0.5, 0)
+	s.modulate = Color(0.62, 0.55, 0.55)
+	s.z_index = -2
+	add_child(s)
 
 
-## Catena tesa tra due punti, un po' cadente (solo disegno).
+## Catena tesa tra due punti, un po' cadente: gli anelli della tavola ripetuti lungo la linea.
 func _catena(a: Vector2, b: Vector2) -> void:
 	var l := Line2D.new()
 	var punti := PackedVector2Array()
-	for i in 13:
-		var k := i / 12.0
+	for i in 17:
+		var k := i / 16.0
 		var p := a.lerp(b, k)
 		punti.append(u(p.x, p.y - sin(k * PI) * 0.9))
 	l.points = punti
-	l.width = 3.0
-	l.default_color = Color(0.36, 0.3, 0.3)
-	l.texture_mode = Line2D.LINE_TEXTURE_NONE
+	var tex: Texture2D = load(OGG + "catena.png")
+	l.texture = tex
+	l.width = tex.get_height()
+	l.texture_mode = Line2D.LINE_TEXTURE_TILE
+	l.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	l.z_index = -1
 	add_child(l)
 
@@ -296,6 +330,14 @@ func _zona4() -> void:
 	_cassa(Vector2(551, ARENA_Y + 1.8), "energia")
 	_creatura("razza", Vector2(556, ARENA_Y + 4))
 	_mostro("cannoniere", Vector2(560, ARENA_Y))
+	_oggetto("cassa", Vector2(458, -2))
+	_oggetto("mucchio_sale", Vector2(466, -2), -2, false, Color(0.88, 0.84, 0.86))
+	_oggetto("cannone", Vector2(478, -2), -2, false, Color(0.85, 0.8, 0.82))
+	_oggetto("botola", Vector2(519.5, -2))
+	_oggetto("barile", Vector2(515, -2))
+	_ringhiera(511, 539, 6)
+	_ringhiera(541, ARENA_X0 - 1, ARENA_Y)
+	_oggetto("timone", Vector2(548.5, ARENA_Y), -2)
 
 
 # --- Arena della Manta ----------------------------------------------------------------------
@@ -395,21 +437,113 @@ func _fanale(pos: Vector2, corda := 1.0) -> Node2D:
 	return f
 
 
-## Albero spezzato con un pennone corto in cima (solo disegno).
-func _palo(x: float, y0: float, y1: float) -> void:
-	for spessore in [7.0, 3.0]:
-		var l := Line2D.new()
-		l.points = PackedVector2Array([u(x, y0), u(x, y1)])
-		l.width = spessore
-		l.default_color = Color(0.3, 0.2, 0.15) if spessore > 5.0 else Color(0.48, 0.34, 0.24)
-		l.z_index = -1
-		add_child(l)
-	var pennone := Line2D.new()
-	pennone.points = PackedVector2Array([u(x - 0.5, y1 - 0.6), u(x + 1.6, y1 - 0.6)])
-	pennone.width = 4.0
-	pennone.default_color = Color(0.3, 0.2, 0.15)
-	pennone.z_index = -1
-	add_child(pennone)
+## Albero spezzato con un pennone e una vela strappata in cima (pezzi della tavola del sartiame).
+func _palo(x: float, y0: float, y1: float, vela := -1) -> void:
+	var fusto: Texture2D = load(OGG + "fusto.png")
+	var s := Sprite2D.new()
+	s.texture = fusto
+	s.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	s.region_enabled = true
+	s.centered = false
+	s.region_rect = Rect2(0, 0, fusto.get_width(), (y1 - y0) * U - 30.0)
+	s.position = u(x, y1) + Vector2(-fusto.get_width() * 0.5, 30.0)
+	s.z_index = -2
+	add_child(s)
+	var cima := _oggetto("cima_spezzata", Vector2(x, y1 - 30.0 / U), -2)
+	cima.offset.y += 0.0
+	_oggetto("piede_sabbia" if y0 <= 0.5 else "piede_ponte", Vector2(x, y0 - 0.15), -2)
+	# la vela pende dal pennone, che porta il fanale a destra dell'albero
+	if vela < 0:
+		vela = int(absf(x * 7.0)) % 3 + 1
+	var v := _oggetto("vela_%d" % vela, Vector2(x + 0.55, y1 - 0.6), -2)
+	v.offset.y = v.texture.get_height() * 0.5 - 4.0
+
+
+## Oggetto di scena dalle tavole di Francesco (assets/livello3/oggetti): base in pos.
+func _oggetto(nome: String, pos: Vector2, z := -1, specchia := false, tinta := Color(1, 1, 1)) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load(OGG + nome + ".png")
+	s.offset = Vector2(0, -s.texture.get_height() * 0.5 + 2.0)
+	s.position = u(pos.x, pos.y)
+	s.flip_h = specchia
+	s.z_index = z
+	s.modulate = tinta
+	add_child(s)
+	return s
+
+
+## Ringhiera del ponte di una nave, dietro il percorso.
+func _ringhiera(x0: float, x1: float, y: float) -> void:
+	var tex: Texture2D = load(TER + "ringhiera.png")
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	s.region_enabled = true
+	s.centered = false
+	s.region_rect = Rect2(0, 0, (x1 - x0) * U, tex.get_height())
+	s.position = u(x0, y) - Vector2(0, tex.get_height() - 3.0)
+	s.z_index = -1
+	add_child(s)
+
+
+# --- Materiali dalle tavole del livello 3 ----------------------------------------------------
+
+const TER := "res://assets/livello3/terreno/"
+const OGG := "res://assets/livello3/oggetti/"
+## materiale del gioco -> [cima, riempimento] nelle tavole del livello 3
+const MATERIALI3 := {
+	"sabbia": ["duna", "duna"], "sale": ["duna", "duna"], "relitto": ["scafo", "scafo"],
+	"fragile": ["fragile", "fragile"], "fragile_sale": ["duna", "sale_incrinato"],
+}
+## pareti di fondo (senza cima)
+const FONDI3 := {"relitto": "stiva", "sale": "duna_scura", "sabbia": "duna_scura"}
+static var _info3 := {}
+
+static func _terreno3() -> Dictionary:
+	if _info3.is_empty():
+		_info3 = JSON.parse_string(FileAccess.get_file_as_string(TER + "terreno.json"))
+	return _info3
+
+
+func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
+	var mat := super._materiale(tipo, mezza, crosta)
+	if not MATERIALI3.has(tipo):
+		return mat
+	var nomi: Array = MATERIALI3[tipo]
+	mat.set_shader_parameter("usa_tavole", true)
+	mat.set_shader_parameter("tex_cima", load(TER + nomi[0] + "_cima.png"))
+	var pieno: String = nomi[1] if crosta else FONDI3.get(tipo, nomi[1])
+	mat.set_shader_parameter("tex_pieno", load(TER + pieno + "_pieno.png"))
+	mat.set_shader_parameter("cima_bordo", float(_terreno3()[nomi[0]]["cima_bordo"]))
+	return mat
+
+
+## Le pareti delle stive di Francesco sono già scure: si scuriscono meno di quelle disegnate.
+func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro := 0.42) -> Polygon2D:
+	return super._fondo(x0, y0, x1, y1, tipo, clampf(scuro * 2.2, 0.6, 0.85))
+
+
+## Piattaforme: assi legate ("relitto") o pennoni di bronzo ("pennone"), dalla tavola del sartiame.
+func _piattaforma(x0: float, x1: float, y: float, tipo := "relitto") -> StaticBody2D:
+	var corpo := _blocco(Vector2((x0 + x1) * 0.5, y - 0.25), Vector2(x1 - x0, 0.5), "relitto")
+	var forma: CollisionShape2D = corpo.get_child(0)
+	forma.one_way_collision = true
+	forma.one_way_collision_margin = 6.0
+	var nome := "pennone" if tipo == "pennone" else "ponte"
+	var poli: Polygon2D = corpo.get_meta("blocco")
+	corpo.remove_meta("blocco")
+	var tex: Texture2D = load(TER + nome + "_piattaforma.png")
+	var mat: ShaderMaterial = poli.material
+	mat.set_shader_parameter("usa_tavole", true)
+	mat.set_shader_parameter("piattaforma", true)
+	mat.set_shader_parameter("tex_cima", tex)
+	var d: Dictionary = _terreno3()[nome]
+	var bordo: float = d["piattaforma_bordo"]
+	mat.set_shader_parameter("cima_bordo", bordo)
+	mat.set_shader_parameter("estremi", minf(float(d["estremi"]), (x1 - x0) * U * 0.4))
+	var m := Vector2((x1 - x0) * U * 0.5, 0.25 * U)
+	poli.polygon = PackedVector2Array([Vector2(-m.x, -m.y - bordo), Vector2(m.x, -m.y - bordo), Vector2(m.x, -m.y - bordo + tex.get_height()), Vector2(-m.x, -m.y - bordo + tex.get_height())])
+	return corpo
 
 
 # --- Andamento ---------------------------------------------------------------------------
@@ -426,6 +560,9 @@ func _physics_process(delta: float) -> void:
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
 		if Partita.in_gioco() and not combattimento:
 			Suoni.musica("tempesta")
+	# sul cassero, dietro l'arena, il ponte dell'ammiraglia
+	var sopra := nives.global_position.y < -(ARENA_Y - 3.0) * U
+	sfondo.ammiraglia(clampf((x - 541.0) / 5.0, 0.0, 1.0) if sopra else 0.0, 579.0 * U)
 	_riarmo -= delta
 	var sul_cassero := nives.global_position.y < -(ARENA_Y - 0.5) * U
 	if _riarmo <= 0.0 and not combattimento and not vinto and sul_cassero and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():

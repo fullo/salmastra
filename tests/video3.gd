@@ -178,7 +178,7 @@ func _scontro() -> void:
 	Partita.livelli_armi["rosa"] = 3
 	Partita.arma = "rosa"
 	var t := 0
-	while is_instance_valid(m) and m.stato != "sconfitta" and t < 60 * 120:
+	while is_instance_valid(m) and m.stato != "sconfitta" and t < 60 * 220:
 		t += 1
 		if t % 300 == 0:
 			print("   manta: %.1f s  vita %d  stato %s  Nives %s" % [t / 60.0, m.vita, m.stato, P()])

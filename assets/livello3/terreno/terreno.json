@@ -1,0 +1,22 @@
+{
+ "duna": {
+  "cima_h": 46,
+  "cima_bordo": 3
+ },
+ "scafo": {
+  "cima_h": 43,
+  "cima_bordo": 0
+ },
+ "fragile": {
+  "cima_h": 44,
+  "cima_bordo": 1
+ },
+ "ponte": {
+  "piattaforma_bordo": 15,
+  "estremi": 52
+ },
+ "pennone": {
+  "piattaforma_bordo": 5,
+  "estremi": 54
+ }
+}

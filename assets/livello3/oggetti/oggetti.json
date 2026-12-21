@@ -1,0 +1,182 @@
+{
+ "cassa": [
+  25,
+  26
+ ],
+ "cassa_rotta": [
+  25,
+  24
+ ],
+ "barile": [
+  19,
+  26
+ ],
+ "barile_steso": [
+  26,
+  20
+ ],
+ "cima_arrotolata": [
+  17,
+  12
+ ],
+ "campana": [
+  22,
+  30
+ ],
+ "timone": [
+  37,
+  34
+ ],
+ "secchio": [
+  16,
+  18
+ ],
+ "ancora": [
+  79,
+  74
+ ],
+ "cannone": [
+  67,
+  36
+ ],
+ "polena": [
+  78,
+  60
+ ],
+ "mucchio_sale": [
+  73,
+  40
+ ],
+ "cristalli_1": [
+  16,
+  10
+ ],
+ "cristalli_2": [
+  25,
+  16
+ ],
+ "cristalli_3": [
+  28,
+  22
+ ],
+ "cristalli_4": [
+  35,
+  30
+ ],
+ "lisca": [
+  23,
+  14
+ ],
+ "stella": [
+  17,
+  14
+ ],
+ "conchiglie": [
+  20,
+  12
+ ],
+ "increspatura": [
+  27,
+  16
+ ],
+ "forziere": [
+  33,
+  24
+ ],
+ "forziere_aperto": [
+  33,
+  28
+ ],
+ "botola": [
+  38,
+  16
+ ],
+ "botola_aperta": [
+  36,
+  24
+ ],
+ "fusto": [
+  21,
+  45
+ ],
+ "cima_spezzata": [
+  19,
+  44
+ ],
+ "piede_sabbia": [
+  44,
+  44
+ ],
+ "piede_ponte": [
+  44,
+  44
+ ],
+ "crocetta": [
+  44,
+  44
+ ],
+ "coffa": [
+  47,
+  44
+ ],
+ "vela_1": [
+  47,
+  46
+ ],
+ "vela_2": [
+  49,
+  46
+ ],
+ "vela_3": [
+  46,
+  46
+ ],
+ "vela_raccolta": [
+  36,
+  22
+ ],
+ "carrucola": [
+  15,
+  34
+ ],
+ "scala_corda": [
+  33,
+  40
+ ],
+ "cima_pendente": [
+  13,
+  34
+ ],
+ "anello": [
+  9,
+  30
+ ],
+ "catena_rotta": [
+  24,
+  34
+ ],
+ "catena": [
+  32,
+  7
+ ],
+ "catena_verticale": [
+  31,
+  27
+ ],
+ "pilone": [
+  21,
+  45
+ ],
+ "sale_cristalli": [
+  34,
+  22
+ ],
+ "viola_cristalli": [
+  35,
+  22
+ ],
+ "erba": [
+  33,
+  22
+ ]
+}
