@@ -23,9 +23,9 @@ var x_sinistra := 0.0  # bordi dell'arena (pixel)
 var x_destra := 0.0
 var suolo := 0.0  # quota del pavimento (pixel)
 var fase := 1
-var vita := 150
-var vita_max := 150
-const VITA_FASI := {1: 150, 2: 120, 3: 100}
+var vita := 80
+var vita_max := 80
+const VITA_FASI := {1: 80, 2: 70, 3: 45}
 
 var stato := ""
 var lente_aperta := false
@@ -46,6 +46,8 @@ var _raggio: Node2D
 var _aggrappato_y := 0.0
 var _vinto := false
 var _scala := 1.0
+var _ultimo_colpo := {}
+var _orologio := 0.0
 
 const OFFSET_LENTE := {1: Vector2(1, -112), 2: Vector2(-3, -96), 3: Vector2(-17, -46)}
 
@@ -139,6 +141,7 @@ func _physics_process(delta: float) -> void:
 	if _vinto:
 		return
 	_t += delta
+	_orologio += delta
 	_attesa -= delta
 	_sprite.flip_h = _dir > 0.0
 	# le parti colpibili seguono l'animazione
@@ -373,7 +376,7 @@ func _inizia_fase3() -> void:
 	Suoni.suona("schianto")
 	Effetti.scuoti(1.2)
 	_frammenti_guscio()
-	livello.pilastri()
+	livello.pilastri.call_deferred()
 	livello.hud.avviso("Il guscio si spacca!", 2.0)
 
 
@@ -475,6 +478,10 @@ func ferisci(danno: int, parte: String) -> void:
 		return
 	if stato == "appiglio":
 		return  # ora conta solo il colpo a terra sulla lente
+	# ogni parte accusa al più un colpo ogni 0,05 s: la Rosa al massimo non lo scioglie in un attimo
+	if parte != "falena" and _orologio - float(_ultimo_colpo.get(parte, -1.0)) < 0.05:
+		return
+	_ultimo_colpo[parte] = _orologio
 	var vale := 0
 	if parte == "lente" and lente_aperta:
 		vale = danno * (2 if stato == "fragile" else 1)

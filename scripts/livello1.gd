@@ -361,6 +361,7 @@ func _arena() -> void:
 	_mostro("cannoniere", Vector2(668, 23))
 	_cartello(684, "Il pianerottolo del faro. Si sente solo il vento.")
 	_cartello(694, "La porta della lanterna. Dentro, qualcosa respira.")
+	cartelli[-1][2] = (ARENA_X0 - 1.0) * U  # dentro l'arena il cartello sparisce
 	_rett(ARENA_X1, 21, ARENA_X1 + 12, 60, "pietra")
 
 
@@ -427,7 +428,7 @@ func _azzera_arena() -> void:
 ## Fase 3: due pilastri di pietra cadono dall'alto, riparo dal raggio della lente.
 func pilastri() -> void:
 	for x in [ARENA_X0 + 7.0, ARENA_X0 + 14.0]:
-		var p := _rett(x - 0.6, ARENA_Y, x + 0.6, ARENA_Y + 3.0, "pietra")
+		var p := _rett(x - 0.6, ARENA_Y, x + 0.6, ARENA_Y + 2.2, "pietra")
 		p.add_to_group("boss_pezzo")
 		var quota := p.position.y
 		p.position.y -= 12 * U
