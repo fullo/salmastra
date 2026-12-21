@@ -55,6 +55,15 @@ func nuova_partita() -> void:
 	cambiato.emit()
 
 
+## Si passa allo stage successivo: vite, punteggio, armi e frammenti restano; tempo ed energia ripartono pieni.
+func prossimo_stage() -> void:
+	energia = ENERGIA_MAX
+	tempo = TEMPO_LIMITE
+	lanterna = lanterna_max
+	stato = Stato.GIOCO
+	cambiato.emit()
+
+
 ## Dopo la fine della partita si riparte dall'ultima lanterna con le vite piene (come in un metroidvania).
 func continua() -> void:
 	vite = VITE_INIZIALI

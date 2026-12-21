@@ -12,7 +12,7 @@ var Partita: Node:
 
 
 func _initialize() -> void:
-	liv = load("res://scenes/livello1.tscn").instantiate()
+	liv = load("res://scenes/stage_boss_a.tscn").instantiate()
 	root.add_child(liv)
 	await _attendi(5)
 	nives = liv.nives
