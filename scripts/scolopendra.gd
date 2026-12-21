@@ -420,8 +420,7 @@ func _sconfitta() -> void:
 	aperta = false
 	for n in get_tree().get_nodes_in_group("proiettile_nemico"):
 		n.queue_free()
-	_testa.sprite.play("testa_abbagliata")
-	_testa.sprite.modulate = Color(0.6, 0.55, 0.6)
+	_testa.sprite.play("testa_vinta")
 	Suoni.musica("")
 	Suoni.suona("stridio", 0.0, 0.7)
 	Partita.punti(10000)
