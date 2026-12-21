@@ -63,6 +63,12 @@ var _mine: Array[Node] = []
 var _t_balzo := 0.0
 var _t_salto_muro := 0.0
 var _t_trasforma := 0.0
+var _t_alzata := 0.0  # rialzarsi dalla sfera: la raccolta rigiocata al contrario
+var _schiaccia := Vector2.ONE  # schiacciamento e allungamento allo stacco e all'atterraggio
+var _in_piedi_a_terra := true
+var _vy_prima := 0.0
+var _respiro := 0.0
+var _gradino := 0.0  # pixel di un gradino appena salito: lo sprite lo recupera piano invece di scattare
 var _t_impatto := 0.0
 var _t_colpita := 0.0
 var _mira_ferma := false
@@ -131,7 +137,7 @@ func _physics_process(delta: float) -> void:
 	if _blocco_input > 0.0:
 		ix = 0.0
 		_blocco_input -= delta
-	for t in ["_t_posa", "_ricarica", "_invulnerabile", "_salto_in_memoria", "_t_balzo", "_t_salto_muro", "_t_trasforma", "_t_impatto", "_t_colpita"]:
+	for t in ["_t_posa", "_ricarica", "_invulnerabile", "_salto_in_memoria", "_t_balzo", "_t_salto_muro", "_t_trasforma", "_t_impatto", "_t_colpita", "_t_alzata"]:
 		set(t, get(t) - delta)
 	if Input.is_action_just_pressed("salto"):
 		_salto_in_memoria = memoria_salto
@@ -163,6 +169,13 @@ func _physics_process(delta: float) -> void:
 
 func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	var a_terra := is_on_floor()
+	# atterraggio: più forte la caduta, più si schiaccia
+	if a_terra and not _in_piedi_a_terra and _vy_prima > 4.0 * U:
+		var k := clampf(_vy_prima / (22.0 * U), 0.25, 1.0)
+		_schiaccia = Vector2(1.0 + 0.2 * k, 1.0 - 0.2 * k)
+	_in_piedi_a_terra = a_terra
+	_vy_prima = velocity.y
+	var verso_prima := verso
 	if a_terra:
 		_coyote = tempo_coyote
 		balzo_disponibile = true
@@ -176,6 +189,8 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	velocity.x = move_toward(velocity.x, obiettivo, (accel_terra if a_terra else accel_aria) * delta)
 	if absf(ix) > 0.3:
 		verso = 1 if ix > 0 else -1
+	if verso != verso_prima and a_terra:
+		_schiaccia = Vector2(0.88, 1.04)  # girata: un attimo più stretta
 
 	velocity.y += gravita * delta
 
@@ -195,11 +210,13 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	if _salto_in_memoria > 0.0:
 		if _coyote > 0.0:
 			velocity.y = -velocita_salto
+			_schiaccia = Vector2(0.86, 1.14)
 			Suoni.suona("salto", -8.0)
 			_coyote = 0.0
 			_salto_in_memoria = 0.0
 		elif _muro_dir != 0:
 			velocity.y = -velocita_salto
+			_schiaccia = Vector2(0.86, 1.14)
 			velocity.x = -_muro_dir * spinta_muro
 			Suoni.suona("salto", -8.0, 1.15)
 			verso = -_muro_dir
@@ -257,6 +274,7 @@ func _scalino(vx: float) -> void:
 			return
 		if not test_move(global_transform.translated(su), Vector2(lato * 3.0, 0)):
 			global_position += su + Vector2(lato * 2.0, 0)
+			_gradino += alto
 			velocity.x = vx
 			return
 
@@ -340,6 +358,7 @@ func _alzati() -> void:
 	velocity.x = clampf(velocity.x, -velocita_corsa * 1.3, velocita_corsa * 1.3)
 	floor_stop_on_slope = true
 	floor_snap_length = 0.3 * U
+	_t_alzata = 5.0 / 24.0
 
 
 ## C'è spazio per tornare in piedi? (nel cunicolo no)
@@ -524,10 +543,19 @@ func _mostra(nome: String, fotogramma := -1) -> void:
 	elif not _sprite.is_playing():
 		_sprite.play(nome)
 	var d: Dictionary = _misure[nome]
-	_sprite.position = Vector2(0, -RAGGIO_SFERA) if d["sfera"] else Vector2(0, -d["altezza"] * 0.5)
+	_sprite.position = Vector2(0, -RAGGIO_SFERA) if d["sfera"] else Vector2(0, -d["altezza"] * 0.5 * _sprite.scale.y + roundf(_gradino))
 
 
 func _scegli_animazione() -> void:
+	# lo schiacciamento torna piano alla forma normale; da ferma, un respiro lento
+	var dt := get_physics_process_delta_time()
+	_schiaccia = _schiaccia.lerp(Vector2.ONE, minf(1.0, dt * 12.0))
+	_respiro += dt
+	var sc := _schiaccia
+	if not raccolta and _sprite.animation == "ferma":
+		sc.y *= 1.0 + 0.025 * (0.5 + 0.5 * sin(_respiro * 2.6))
+	_sprite.scale = Vector2.ONE if raccolta else sc
+	_gradino = move_toward(_gradino, 0.0, dt * 90.0)
 	_sprite.flip_h = verso < 0
 	_sprite.speed_scale = 1.0
 	_sprite.visible = not (_invulnerabile > 0.0 and int(_invulnerabile * 12.0) % 2 == 0)
@@ -545,13 +573,17 @@ func _scegli_animazione() -> void:
 		return
 	var a_terra := is_on_floor()
 	var sparando := Input.is_action_pressed("sparo")
-	if _t_colpita > 0.0:
+	if _t_alzata > 0.0:
+		_mostra("raccolta", clampi(int(_t_alzata / (5.0 / 24.0) * 5.0), 0, 4))
+	elif _t_colpita > 0.0:
 		_mostra("colpita", 0)
 	elif _t_posa > 0.0:
 		_mostra("lascia_mina")
 	elif a_terra:
 		if absf(velocity.x) > 0.8 * U:
 			_mostra("corsa_spara" if sparando else "corsa")
+			# il passo segue la velocità: in salita o col vento contro le gambe rallentano
+			_sprite.speed_scale = clampf(absf(velocity.x) / velocita_corsa, 0.55, 1.25)
 		elif mira.y > 0.5 and mira.x == 0.0:
 			_mostra("mira", 2)
 		elif mira.y > 0.1:
