@@ -169,6 +169,8 @@ func _rifinisci_blocchi() -> void:
 		var ra: Rect2 = a[1]
 		var sx := MARGINE_LATI
 		var dx := MARGINE_LATI
+		var fino_sx := 1e6  # un vicino più basso che tocca il fianco: sotto la sua cima niente sporgenza né contorno
+		var fino_dx := 1e6
 		for b in vicini:
 			if b[0] == a[0]:
 				continue
@@ -176,6 +178,12 @@ func _rifinisci_blocchi() -> void:
 			# un vicino che copre la parte alta del fianco
 			var alto := rb.position.y <= ra.position.y + 4.0 and rb.end.y > ra.position.y + 2.0
 			if not alto:
+				if rb.position.y < ra.end.y and rb.end.y > ra.position.y:
+					var giu := rb.position.y - ra.position.y
+					if absf(rb.end.x - ra.position.x) < 3.0:
+						fino_sx = minf(fino_sx, giu)
+					if absf(rb.position.x - ra.end.x) < 3.0:
+						fino_dx = minf(fino_dx, giu)
 				continue
 			if absf(rb.end.x - ra.position.x) < 3.0 or (rb.position.x < ra.position.x - 1.0 and rb.end.x > ra.position.x + 1.0):
 				sx = 0.0
@@ -183,6 +191,7 @@ func _rifinisci_blocchi() -> void:
 				dx = 0.0
 		var poli: Polygon2D = a[0].get_meta("blocco")
 		_margini(poli, ra.size * 0.5, Vector3(sx, dx, MARGINE_SU))
+		(poli.material as ShaderMaterial).set_shader_parameter("libero_fino", Vector2(fino_sx, fino_dx))
 		# massi di sale sugli spigoli liberi e sulle giunture: rompono il profilo dritto
 		if ra.size.y < 0.9 * U:
 			continue
