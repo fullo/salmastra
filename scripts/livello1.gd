@@ -253,7 +253,7 @@ func _zona3() -> void:
 	_cristalli_luce(Vector2(395, -14))
 	_cristalli_luce(Vector2(405, -14), 0.7)
 	# il muro di sale incrinato: si apre con una mina
-	_rett(420, -14, 422, -1, "fragile")
+	_rett(420, -14, 422, -1, "fragile_sale")
 	_cartello(414, "Il sale incrinato si apre con una mina: in piedi Giù + Sparo.")
 	_mostro("scarabeo", Vector2(430, -14))
 	_mostro("scarabeo", Vector2(440, -14))

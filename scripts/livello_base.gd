@@ -41,6 +41,7 @@ func _ready() -> void:
 	sfondo.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(sfondo)
 	_costruisci()
+	_rifinisci_blocchi()
 	registra_in_partita()
 	nives = Giocatrice.new()
 	nives.name = "Nives"
@@ -120,13 +121,85 @@ func _blocco(centro: Vector2, misura: Vector2, tipo := "sabbia", angolo := 0.0) 
 	corpo.add_child(forma)
 	var poli := Polygon2D.new()
 	var m := misura * U * 0.5
-	poli.polygon = PackedVector2Array([Vector2(-m.x, -m.y), Vector2(m.x, -m.y), Vector2(m.x, m.y), Vector2(-m.x, m.y)])
-	poli.material = _materiale(tipo, m.y)
+	var mat: ShaderMaterial = _materiale(tipo, m.y).duplicate()
+	mat.set_shader_parameter("mezza", m)
+	mat.set_shader_parameter("seme", fmod(absf(centro.x * 7.31 + centro.y * 3.17), 97.0))
+	poli.material = mat
 	corpo.add_child(poli)
-	if tipo == "fragile":
+	# i fianchi sporgono solo dove non tocca un altro blocco (lo decide _rifinisci_blocchi)
+	var lati := MARGINE_LATI if angolo == 0.0 else 0.0
+	if angolo != 0.0:
+		poli.z_index = -1  # le rampe passano dietro i blocchi piani: le loro punte non si vedono
+	corpo.set_meta("blocco", poli)
+	corpo.set_meta("tipo", tipo)
+	_margini(poli, m, Vector3(lati, lati, MARGINE_SU))
+	if tipo.begins_with("fragile"):
 		corpo.add_to_group("fragile")
 	add_child(corpo)
 	return corpo
+
+
+const MARGINE_LATI := 5.0
+const MARGINE_SU := 6.0
+
+func _margini(poli: Polygon2D, m: Vector2, mg: Vector3) -> void:
+	poli.polygon = PackedVector2Array([Vector2(-m.x - mg.x, -m.y - mg.z), Vector2(m.x + mg.y, -m.y - mg.z), Vector2(m.x + mg.y, m.y), Vector2(-m.x - mg.x, m.y)])
+	(poli.material as ShaderMaterial).set_shader_parameter("margine", mg)
+
+
+## Dopo la costruzione: dove due blocchi si toccano di fianco, niente sporgenza né contorno,
+## così il terreno continua senza giunture disegnate.
+func _rifinisci_blocchi() -> void:
+	var blocchi: Array = []
+	for n in get_children():
+		if n is StaticBody2D and n.has_meta("blocco") and n.rotation == 0.0:
+			var r: RectangleShape2D = n.get_child(0).shape
+			blocchi.append([n, Rect2(n.position - r.size * 0.5, r.size)])
+	for a in blocchi:
+		var ra: Rect2 = a[1]
+		var sx := MARGINE_LATI
+		var dx := MARGINE_LATI
+		for b in blocchi:
+			if b == a:
+				continue
+			var rb: Rect2 = b[1]
+			# un vicino che copre la parte alta del fianco
+			var alto := rb.position.y <= ra.position.y + 4.0 and rb.end.y > ra.position.y + 2.0
+			if not alto:
+				continue
+			if absf(rb.end.x - ra.position.x) < 3.0 or (rb.position.x < ra.position.x - 1.0 and rb.end.x > ra.position.x + 1.0):
+				sx = 0.0
+			if absf(rb.position.x - ra.end.x) < 3.0 or (rb.position.x < ra.end.x - 1.0 and rb.end.x > ra.end.x + 1.0):
+				dx = 0.0
+		var poli: Polygon2D = a[0].get_meta("blocco")
+		_margini(poli, ra.size * 0.5, Vector3(sx, dx, MARGINE_SU))
+		# massi di sale sugli spigoli liberi e sulle giunture: rompono il profilo dritto
+		if ra.size.y < 0.9 * U:
+			continue
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(ra.position.x * 13.0 + ra.position.y * 7.0)
+		var cima := ra.position.y
+		var minerale: bool = a[0].get_meta("tipo", "") == "miniera"
+		for lato in [[ra.position.x, sx, 1.0], [ra.end.x, dx, -1.0]]:
+			var libero: bool = lato[1] > 0.0
+			if rng.randf() < (0.75 if libero else 0.5):
+				var d := Masso.new()
+				d.rng_seme = rng.randi()
+				d.viola = minerale
+				d.position = Vector2(lato[0] + float(lato[2]) * rng.randf_range(4.0, 12.0) * (1.0 if libero else 0.0), cima + 2.0)
+				d.larghezza = rng.randf_range(12.0, 22.0)
+				add_child(d)
+		# lungo le cime più larghe, ogni tanto un masso più piccolo
+		var x := ra.position.x + rng.randf_range(4.0, 9.0) * U
+		while x < ra.end.x - 3.0 * U:
+			if rng.randf() < 0.35:
+				var d := Masso.new()
+				d.rng_seme = rng.randi()
+				d.viola = minerale
+				d.position = Vector2(x, cima + 2.0)
+				d.larghezza = rng.randf_range(9.0, 15.0)
+				add_child(d)
+			x += rng.randf_range(6.0, 12.0) * U
 
 
 ## Piattaforma sottile che si attraversa da sotto (si sale saltando).
@@ -148,38 +221,39 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	if not crosta:
 		mat.set_shader_parameter("crosta", 0.0)
 	match tipo:
-		"sale":
-			mat.set_shader_parameter("col_chiaro", Color(0.86, 0.80, 0.72))
-			mat.set_shader_parameter("col_medio", Color(0.74, 0.66, 0.58))
-			mat.set_shader_parameter("col_scuro", Color(0.56, 0.48, 0.42))
-			mat.set_shader_parameter("col_crepa", Color(0.3, 0.22, 0.2))
-			mat.set_shader_parameter("cella", 0.6)
-		"fragile":
-			mat.set_shader_parameter("col_chiaro", Color(0.84, 0.72, 0.64))
-			mat.set_shader_parameter("col_medio", Color(0.72, 0.6, 0.54))
+		"relitto", "fragile":
+			# assi e lamiere dei relitti, con verderame e chiodi
+			mat.set_shader_parameter("stile", 1)
+			mat.set_shader_parameter("col_chiaro", Color(0.66, 0.48, 0.34))
+			mat.set_shader_parameter("col_medio", Color(0.5, 0.34, 0.25))
+			mat.set_shader_parameter("col_scuro", Color(0.3, 0.2, 0.16))
+			mat.set_shader_parameter("col_crepa", Color(0.16, 0.1, 0.09))
+			if tipo == "fragile":
+				# assi marce: più scure e incrinate
+				mat.set_shader_parameter("col_chiaro", Color(0.56, 0.42, 0.32))
+				mat.set_shader_parameter("col_medio", Color(0.42, 0.3, 0.23))
+				mat.set_shader_parameter("crepe", 1.0)
+		"fragile_sale":
 			mat.set_shader_parameter("crepe", 1.0)
-			mat.set_shader_parameter("cella", 0.5)
-		"relitto":
-			# legno e ferro dei relitti, con verderame
-			mat.set_shader_parameter("col_chiaro", Color(0.42, 0.56, 0.5))
-			mat.set_shader_parameter("col_medio", Color(0.4, 0.3, 0.24))
-			mat.set_shader_parameter("col_scuro", Color(0.27, 0.19, 0.16))
-			mat.set_shader_parameter("col_crepa", Color(0.14, 0.09, 0.08))
-			mat.set_shader_parameter("cella", 0.9)
+			mat.set_shader_parameter("cella", 0.6)
 		"miniera":
 			# sale grigio violaceo delle miniere, al buio
-			mat.set_shader_parameter("col_chiaro", Color(0.66, 0.6, 0.7))
-			mat.set_shader_parameter("col_medio", Color(0.48, 0.42, 0.52))
-			mat.set_shader_parameter("col_scuro", Color(0.32, 0.27, 0.36))
-			mat.set_shader_parameter("col_crepa", Color(0.16, 0.12, 0.2))
-			mat.set_shader_parameter("cella", 0.55)
+			mat.set_shader_parameter("col_chiaro", Color(0.62, 0.55, 0.66))
+			mat.set_shader_parameter("col_medio", Color(0.46, 0.4, 0.52))
+			mat.set_shader_parameter("col_scuro", Color(0.3, 0.26, 0.36))
+			mat.set_shader_parameter("col_crepa", Color(0.14, 0.11, 0.18))
+			mat.set_shader_parameter("cella", 0.65)
 		"pietra":
-			# mattoni della torre del faro
-			mat.set_shader_parameter("col_chiaro", Color(0.78, 0.6, 0.5))
-			mat.set_shader_parameter("col_medio", Color(0.6, 0.44, 0.38))
-			mat.set_shader_parameter("col_scuro", Color(0.42, 0.3, 0.27))
-			mat.set_shader_parameter("col_crepa", Color(0.22, 0.14, 0.13))
-			mat.set_shader_parameter("cella", 0.45)
+			# conci della torre del faro, coi colori del parapetto della terrazza
+			mat.set_shader_parameter("stile", 2)
+			mat.set_shader_parameter("col_chiaro", Color(0.84, 0.73, 0.6))
+			mat.set_shader_parameter("col_medio", Color(0.64, 0.55, 0.46))
+			mat.set_shader_parameter("col_scuro", Color(0.43, 0.36, 0.29))
+			mat.set_shader_parameter("col_crepa", Color(0.25, 0.19, 0.17))
+			mat.set_shader_parameter("cella", 0.5)
+		_:
+			# "sale" e "sabbia": rupi di arenaria a colonne, come nell'immagine di riferimento
+			mat.set_shader_parameter("cella", 0.75)
 	_materiali[chiave] = mat
 	return mat
 
@@ -334,6 +408,47 @@ class Cristalli extends Node2D:
 		rng.seed = int(position.x * 7.0 + position.y)
 		Sfondo.cristalli(self, Vector2.ZERO, scala, rng)
 		draw_circle(Vector2(0, -10 * scala), 16 * scala, Color(0.7, 0.5, 1.0, 0.12))
+
+
+## Masso di sale sul bordo del terreno (solo decoro, senza collisioni).
+class Masso extends Node2D:
+	var rng_seme := 0
+	var larghezza := 16.0
+	var viola := false
+
+	func _draw() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = rng_seme
+		var n := 9
+		var pts := PackedVector2Array()
+		var h := larghezza * rng.randf_range(0.45, 0.7)
+		for i in n + 1:
+			var t := float(i) / n
+			var ang := PI + t * PI
+			var r := rng.randf_range(0.8, 1.1)
+			pts.append(Vector2(cos(ang) * larghezza * 0.5 * r, sin(ang) * h * r).round())
+		var bordo := Color(0.24, 0.15, 0.12) if not viola else Color(0.14, 0.11, 0.18)
+		var corpo := Color(0.68, 0.5, 0.36) if not viola else Color(0.46, 0.4, 0.52)
+		var luce := Color(0.85, 0.68, 0.5) if not viola else Color(0.62, 0.55, 0.66)
+		draw_colored_polygon(pts, bordo)
+		var dentro := PackedVector2Array()
+		for q in pts:
+			dentro.append((q * 0.86).round() + Vector2(0, 1))
+		draw_colored_polygon(dentro, corpo)
+		var faccia := PackedVector2Array()
+		for i in range(0, n / 2 + 1):
+			faccia.append((dentro[i] * 0.9).round() + Vector2(-1, 0))
+		faccia.append(Vector2(0, 0))
+		draw_colored_polygon(faccia, luce)
+		# cappello di sale
+		var sale := PackedVector2Array()
+		for i in range(2, n - 1):
+			sale.append(pts[i] + Vector2(0, -1))
+		for i in range(n - 2, 1, -1):
+			sale.append((pts[i] * 0.7).round())
+		draw_colored_polygon(sale, Color(0.93, 0.92, 0.88))
+		if viola and rng.randf() < 0.6:
+			Sfondo.cristalli(self, Vector2(rng.randf_range(-4, 4), -h * 0.5), 0.45, rng)
 
 
 ## Sabbia trasportata dal vento, davanti a tutto.
