@@ -13,6 +13,7 @@ uniform vec3 col_sale : source_color = vec3(0.93, 0.92, 0.88);
 uniform vec3 col_sale_ombra : source_color = vec3(0.68, 0.71, 0.82);
 uniform vec3 col_verde : source_color = vec3(0.40, 0.58, 0.50);
 uniform vec2 mezza = vec2(10000.0, 29.0);  // mezza larghezza e mezza altezza della collisione, in pixel
+uniform vec2 libero_fino = vec2(1e6);  // fin dove (pixel sotto la cima) il fianco sinistro/destro è libero
 uniform vec3 margine = vec3(0.0);  // quanto il disegno può uscire: a sinistra, a destra, in alto (pixel)
 uniform float mezza_altezza = 29.0;        // compatibilità: pareti di fondo
 uniform float crosta = 1.0;
@@ -135,6 +136,7 @@ void fragment() {
 	vec2 p = floor(wpos) / 29.0 * vec2(1.0, -1.0);
 	float my = margine.z > 0.0 ? mezza.y : mezza_altezza;
 	float mx = lp.x < 0.0 ? margine.x : margine.y;
+	if (lp.y + (margine.z > 0.0 ? mezza.y : mezza_altezza) > (lp.x < 0.0 ? libero_fino.x : libero_fino.y)) mx = 0.0;
 	float dal_top = lp.y + my;               // pixel sotto il bordo vero (negativo: sopra)
 	float fuori = abs(lp.x) - mezza.x;        // pixel fuori dal fianco vero
 	float g = crosta > 0.5 ? gobba(floor(wpos.x)) : 0.0;
