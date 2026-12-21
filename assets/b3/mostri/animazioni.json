@@ -1,0 +1,126 @@
+{
+ "slittone": {
+  "pivot": "bottom-center",
+  "animations": {
+   "camminata": {
+    "file": "slittone/camminata.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": true
+   },
+   "scivolata": {
+    "file": "slittone/scivolata.png",
+    "frames": 4,
+    "fps": 14,
+    "loop": true
+   },
+   "colpito": {
+    "file": "slittone/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "slittone/distruzione.png",
+    "frames": 6,
+    "fps": 12,
+    "loop": false
+   }
+  },
+  "frame_w": 53,
+  "frame_h": 42
+ },
+ "mantice": {
+  "pivot": "bottom-center",
+  "animations": {
+   "attesa": {
+    "file": "mantice/attesa.png",
+    "frames": 6,
+    "fps": 6,
+    "loop": true
+   },
+   "gonfia": {
+    "file": "mantice/gonfia.png",
+    "frames": 6,
+    "fps": 6,
+    "loop": false
+   },
+   "soffia": {
+    "file": "mantice/soffia.png",
+    "frames": 6,
+    "fps": 6,
+    "loop": false
+   },
+   "colpito": {
+    "file": "mantice/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "mantice/distruzione.png",
+    "frames": 5,
+    "fps": 12,
+    "loop": false
+   }
+  },
+  "frame_w": 45,
+  "frame_h": 40
+ },
+ "soffio": {
+  "pivot": "center",
+  "animations": {
+   "soffio": {
+    "file": "soffio/soffio.png",
+    "frames": 3,
+    "fps": 12,
+    "loop": true
+   }
+  },
+  "frame_w": 188,
+  "frame_h": 60
+ },
+ "pendente": {
+  "pivot": "top-center",
+  "animations": {
+   "appeso": {
+    "file": "pendente/appeso.png",
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "sveglia": {
+    "file": "pendente/sveglia.png",
+    "frames": 4,
+    "fps": 8,
+    "loop": false
+   },
+   "caduta": {
+    "file": "pendente/caduta.png",
+    "frames": 2,
+    "fps": 10,
+    "loop": true
+   },
+   "colpito": {
+    "file": "pendente/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "pendente/distruzione.png",
+    "frames": 6,
+    "fps": 12,
+    "loop": false
+   },
+   "cammina": {
+    "file": "pendente/cammina.png",
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   }
+  },
+  "frame_w": 36,
+  "frame_h": 43
+ }
+}

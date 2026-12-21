@@ -1,0 +1,22 @@
+{
+ "neve": {
+  "cima_h": 46,
+  "cima_bordo": 3
+ },
+ "lastra": {
+  "cima_h": 54,
+  "cima_bordo": 2
+ },
+ "fragile_neve": {
+  "cima_h": 45,
+  "cima_bordo": 5
+ },
+ "cornice": {
+  "piattaforma_bordo": 1,
+  "estremi": 18
+ },
+ "cornice_incrinata": {
+  "piattaforma_bordo": 1,
+  "estremi": 18
+ }
+}
