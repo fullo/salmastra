@@ -78,7 +78,7 @@ var _fascio: Node2D
 
 func _ready() -> void:
 	collision_layer = 2
-	collision_mask = 1
+	collision_mask = 1 | 8  # 8: sporgenze su cui si sta in piedi ma che non fermano gli spari
 	floor_snap_length = 0.3 * U
 	floor_max_angle = deg_to_rad(50)
 	add_to_group("giocatrice")

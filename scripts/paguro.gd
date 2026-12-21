@@ -128,8 +128,25 @@ func _area(misura: Vector2, cerchio: bool, parte: String) -> Area2D:
 func _anima(nome: String, velocita := 1.0) -> void:
 	_sprite.play(nome)
 	_sprite.speed_scale = velocita
-	var m: Vector2 = _misure.get(nome, Vector2(268, 212))
-	_sprite.position.y = -m.y * 0.5
+	_appoggia()
+
+
+## I piedi del disegno restano sul punto d'appoggio anche quando lo sprite è rimpicciolito.
+func _appoggia() -> void:
+	var m: Vector2 = _misure.get(_sprite.animation, Vector2(268, 212))
+	var vuoto := 9.0 if fase == 3 and _sprite.animation in ["f3_aggrappato", "f3_carica_raggio", "f3_raggio"] else 0.0
+	_sprite.position.y = (-m.y * 0.5 + vuoto) * _sprite.scale.y
+
+
+## Ombra a terra sotto il paguro: lo tiene appoggiato al pavimento (o al cornicione).
+func _draw() -> void:
+	if _vinto and stato == "":
+		return
+	var w := 120.0 * _scala
+	draw_set_transform(Vector2(0, -2), 0.0, Vector2(1.0, 0.22))
+	draw_circle(Vector2.ZERO, w * 0.5, Color(0.08, 0.02, 0.08, 0.35))
+	draw_circle(Vector2.ZERO, w * 0.36, Color(0.08, 0.02, 0.08, 0.3))
+	draw_set_transform(Vector2.ZERO)
 
 
 func _cambia(s: String) -> void:
@@ -142,6 +159,8 @@ func _physics_process(delta: float) -> void:
 		return
 	_t += delta
 	_orologio += delta
+	queue_redraw()
+	_appoggia()
 	_attesa -= delta
 	_sprite.flip_h = _dir > 0.0
 	# le parti colpibili seguono l'animazione
@@ -285,12 +304,14 @@ func _inizia_fase2() -> void:
 	Suoni.suona("ruggito")
 	livello.hud.avviso("Il paguro si ritira nella tempesta", 2.5)
 	if livello.tempesta:
+		livello.tempesta.velo_max = 0.1
 		livello.tempesta.attiva = true
+	# si ritira in fondo alla sala: i piedi sul pavimento del fondale, più piccolo e un po' in ombra
 	var tw := create_tween().set_parallel()
-	tw.tween_property(self, "position", Vector2((x_sinistra + x_destra) * 0.5, suolo - 2.2 * U), 1.5)
+	tw.tween_property(self, "position", Vector2((x_sinistra + x_destra) * 0.5 + 2.0 * U, suolo - 1.35 * U), 1.5)
 	tw.tween_property(self, "_scala", 0.6, 1.5)
 	tw.tween_property(_sprite, "scale", Vector2(0.6, 0.6), 1.5)
-	tw.tween_property(self, "modulate", Color(0.62, 0.55, 0.68), 1.5)
+	tw.tween_property(self, "modulate", Color(0.82, 0.76, 0.8), 1.5)
 	z_index = -1
 	_attesa = 2.0
 
@@ -365,6 +386,7 @@ func _inizia_fase3() -> void:
 	_contatto = false
 	if livello.tempesta:
 		livello.tempesta.attiva = false
+		livello.tempesta.velo_max = 0.42
 	z_index = 0
 	_scala = 1.0
 	_sprite.scale = Vector2.ONE
@@ -403,9 +425,9 @@ func _fase3(delta: float) -> void:
 				_cambia("salita")
 				_anima("f3_salita")
 				_dir = -1.0
-				_aggrappato_y = suolo - 4.5 * U
+				_aggrappato_y = suolo - 4.5 * U  # il cornicione di pietra sulla parete destra
 		"salita":
-			position.x = move_toward(position.x, x_destra - 2.2 * U, 5.0 * U * delta)
+			position.x = move_toward(position.x, x_destra - 3.0 * U, 5.0 * U * delta)
 			position.y = move_toward(position.y, _aggrappato_y, 3.0 * U * delta)
 			if absf(position.y - _aggrappato_y) < 1.0:
 				_cambia("aggrappato")

@@ -39,6 +39,7 @@ var combattimento := false
 var vinto := false
 var _cancello: StaticBody2D
 var _pilastri: Array[StaticBody2D] = []
+var cornicione: StaticBody2D
 var _riarmo := 0.0  # dopo una vita persa il varco si riarma solo quando Nives è tornata alla lanterna
 
 
@@ -363,6 +364,17 @@ func _arena() -> void:
 	_cartello(694, "La porta della lanterna. Dentro, qualcosa respira.")
 	cartelli[-1][2] = (ARENA_X0 - 1.0) * U  # dentro l'arena il cartello sparisce
 	_rett(ARENA_X1, 21, ARENA_X1 + 12, 60, "pietra")
+	# cornicione di pietra sulla parete destra: nella terza fase il paguro ci sale sopra
+	cornicione = _piattaforma(ARENA_X1 - 6.5, ARENA_X1, ARENA_Y + 4.5, "pietra")
+	cornicione.z_index = -1
+	cornicione.collision_layer = 8  # solo per i piedi: spari e raggio ci passano attraverso
+	for x in [ARENA_X1 - 5.5, ARENA_X1 - 2.0]:
+		var mensola := Polygon2D.new()
+		var a := u(x, ARENA_Y + 4.5)
+		mensola.polygon = PackedVector2Array([a + Vector2(-8, 4), a + Vector2(8, 4), a + Vector2(2, 34), a + Vector2(-2, 34)])
+		mensola.color = Color(0.36, 0.3, 0.3)
+		mensola.z_index = -1
+		add_child(mensola)
 
 
 ## Si entra nella lanterna: il cancello si chiude alle spalle e il paguro esce dalla sabbia.
@@ -418,6 +430,7 @@ func _azzera_arena() -> void:
 	if is_instance_valid(_cancello):
 		_cancello.queue_free()
 	tempesta.attiva = false
+	tempesta.velo_max = 0.42
 	camera.limit_left = int(limiti.position.x)
 	camera.limit_right = int(limiti.end.x)
 	camera.limit_top = int(limiti.position.y)
