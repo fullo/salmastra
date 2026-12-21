@@ -13,6 +13,7 @@ uniform vec3 col_sale : source_color = vec3(0.93, 0.92, 0.88);
 uniform vec3 col_sale_ombra : source_color = vec3(0.68, 0.71, 0.82);
 uniform vec3 col_verde : source_color = vec3(0.40, 0.58, 0.50);
 uniform vec2 mezza = vec2(10000.0, 29.0);  // mezza larghezza e mezza altezza della collisione, in pixel
+uniform vec2 libero_fino = vec2(1e6);  // fin dove (pixel sotto la cima) il fianco sinistro/destro è libero
 uniform vec3 margine = vec3(0.0);  // quanto il disegno può uscire: a sinistra, a destra, in alto (pixel)
 uniform float mezza_altezza = 29.0;        // compatibilità: pareti di fondo
 uniform float crosta = 1.0;
@@ -27,7 +28,9 @@ uniform vec4 tinta : source_color = vec4(1.0);
 // vengono dalle sue texture invece che dal disegno procedurale.
 uniform bool usa_tavole = false;
 uniform bool piattaforma = false;
-uniform bool locale = false;  // rampe: texture lungo il blocco ruotato
+uniform bool locale = false;
+uniform bool riempimento = false;
+uniform vec4 linea_cima = vec4(0.0);  // riempimento: superficie della rampa (x0, y0, x1, y1) in pixel del mondo  // sotto le rampe: solo il riempimento, senza bordi né cima  // rampe: texture lungo il blocco ruotato
 uniform sampler2D tex_cima : filter_nearest, repeat_enable;
 uniform sampler2D tex_pieno : filter_nearest, repeat_enable;
 uniform float cima_bordo = 2.0;   // righe della cima sopra il bordo della collisione
@@ -133,6 +136,7 @@ void fragment() {
 	vec2 p = floor(wpos) / 29.0 * vec2(1.0, -1.0);
 	float my = margine.z > 0.0 ? mezza.y : mezza_altezza;
 	float mx = lp.x < 0.0 ? margine.x : margine.y;
+	if (lp.y + (margine.z > 0.0 ? mezza.y : mezza_altezza) > (lp.x < 0.0 ? libero_fino.x : libero_fino.y)) mx = 0.0;
 	float dal_top = lp.y + my;               // pixel sotto il bordo vero (negativo: sopra)
 	float fuori = abs(lp.x) - mezza.x;        // pixel fuori dal fianco vero
 	float g = crosta > 0.5 ? gobba(floor(wpos.x)) : 0.0;
@@ -152,13 +156,24 @@ void fragment() {
 			vec4 t = texelFetch(tex_cima, ivec2(int(ux), int(vy)), 0);
 			if (t.a < 0.5) discard;
 			COLOR = vec4(t.rgb * tinta.rgb, 1.0);
+		} else if (riempimento) {
+			vec2 tp = vec2(textureSize(tex_pieno, 0));
+			vec2 yy = floor(wpos);
+			float k = clamp((wpos.x - linea_cima.x) / max(linea_cima.z - linea_cima.x, 1.0), 0.0, 1.0);
+			float sotto = wpos.y - mix(linea_cima.y, linea_cima.w, k);
+			vec3 c = texelFetch(tex_pieno, ivec2(int(mod(yy.x, tp.x)), int(mod(yy.y, tp.y))), 0).rgb;
+			c *= mix(1.0, 0.62, smoothstep(2.5, 9.0, sotto / 29.0));
+			COLOR = vec4(c * tinta.rgb, 1.0);
 		} else {
 			if (fuori > sp) discard;
+			// rampe: sotto la superficie disegna solo una fascia; il resto lo copre il riempimento
+			// verticale (così gli angoli del blocco ruotato non spuntano accanto ai blocchi piani)
+			if (locale && dal_top > 58.0) discard;
 			float xx = locale ? lp.x + 4096.0 : floor(wpos.x);
 			float ry = dal_top + cima_bordo;
 			if (crosta > 0.5 && ry < 0.0) discard;
 			vec2 tp = vec2(textureSize(tex_pieno, 0));
-			vec2 yy = locale ? vec2(xx, lp.y + 4096.0) : floor(wpos);
+			vec2 yy = floor(wpos);  // il riempimento segue il mondo, come i blocchi piani e il riempimento delle rampe
 			vec3 c = texelFetch(tex_pieno, ivec2(int(mod(yy.x, tp.x)), int(mod(yy.y, tp.y))), 0).rgb;
 			if (crosta > 0.5 && ry < tc.y) {
 				vec4 t = texelFetch(tex_cima, ivec2(int(mod(xx, tc.x)), int(ry)), 0);
