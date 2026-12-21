@@ -746,6 +746,12 @@ class Ombra extends Node2D:
 			# anello acceso che pulsa sempre più in fretta: dice dove e quando cade il cristallo
 			var lampo := 0.5 + 0.5 * sin(_t * (8.0 + 14.0 * k))
 			draw_arc(Vector2.ZERO, w * 0.55, 0.0, TAU, 28, Color(1.0, 0.6, 0.3, 0.45 + 0.45 * lampo), 3.0)
+			# e una lama di luce dall'alto, che si vede anche quando il pavimento è coperto
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			var lw := 0.5 * U * (0.6 + 0.4 * k)
+			draw_rect(Rect2(-lw * 0.5, -10.0 * U, lw, 10.0 * U), Color(1.0, 0.65, 0.35, 0.06 + 0.12 * k + 0.06 * lampo))
+			var punta := -1.6 * U - 4.0 * sin(_t * 6.0)
+			draw_colored_polygon(PackedVector2Array([Vector2(-7, punta - 9), Vector2(7, punta - 9), Vector2(0, punta)]), Color(1.0, 0.7, 0.35, 0.5 + 0.4 * lampo))
 
 
 ## Chela radente: spazza il terreno a mezz'altezza. Rotolando si passa sotto.
