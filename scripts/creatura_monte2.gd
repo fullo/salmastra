@@ -51,6 +51,8 @@ var _x_prima := 0.0
 var _vx := 0.0
 const RUOTA_C := Vector2(29.5, 12.0)  # centro della ruota nella cella 61x61 della tavola
 const RUOTA_R := 8.5
+# rocchetto: quanto avanza a ogni fotogramma della camminata (media 1)
+const PASSO_ROCCHETTO := [0.3, 0.5, 1.0, 2.0, 1.9, 0.3]
 
 const VITA := {"manutentore": 4, "rocchetto": 7}
 const PUNTI := {"manutentore": 250, "rocchetto": 350}
@@ -238,7 +240,10 @@ func _rocchetto(delta: float) -> void:
 	var d := _nives.global_position - global_position
 	match stato:
 		"cammina":
-			position.x += verso * 1.3 * U * delta
+			# avanza solo mentre il piede è alzato (fotogrammi 2-4 della tavola): così i
+			# piedi non strisciano sul terreno
+			var f := _sprite.frame if _sprite.animation == "cammina" else 0
+			position.x += verso * PASSO_ROCCHETTO[f] * 1.05 * U * delta
 			if position.x < x_min:
 				position.x = x_min
 				verso = 1.0

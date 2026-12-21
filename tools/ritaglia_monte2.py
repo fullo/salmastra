@@ -49,7 +49,7 @@ GRIGLIE = {
               ("impatto", [(2, 2), (2, 3)], 12, False),
               ("distruzione", [(3, c) for c in range(6)], 12, False)]),
     "rocchetto": dict(file="rocchetto_tavola.jpg", passo=(360, 360), scala=0.15, fune=None,
-        anim=[("cammina", [(0, c) for c in range(6)], 9, True),
+        anim=[("cammina", [(0, c) for c in range(6)], 12, True),
               ("carica", [(1, 0), (1, 1)], 10, True),
               ("frusta", [(1, 2), (1, 3), (1, 4), (1, 5)], 10, False),
               ("colpito", [(2, 0), (2, 1)], 14, False),
