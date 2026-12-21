@@ -225,6 +225,8 @@ func _prove_regole() -> void:
 	_verifica("al livello 2 escono due dischi", dischi == 2, dischi)
 
 	# Fascio della lanterna: consuma la carica
+	if not Partita.possiede("fascio"):
+		Partita.armi_possedute.append("fascio")
 	Partita.arma = "fascio"
 	await _metti(Vector2(-13, 0.05))
 	var carica = Partita.lanterna

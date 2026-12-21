@@ -12,7 +12,7 @@ var Partita: Node:
 
 
 func _initialize() -> void:
-	liv = load("res://scenes/livello1.tscn").instantiate()
+	liv = load("res://scenes/stage_boss_a.tscn").instantiate()
 	root.add_child(liv)
 	await _attendi(5)
 	nives = liv.nives
@@ -122,6 +122,12 @@ func _prove() -> void:
 	await _prossima(b, "falene")
 	await _attendi(240)
 	_verifica("senza Fascio le falene attaccano Nives", Partita.energia < 100.0 and b.vita == v0, [Partita.energia, b.vita])
+	var falene_boss: Array = get_nodes_in_group("creatura").filter(func(n): return n.get("boss") != null and n.vita > 0)
+	for f in falene_boss:
+		f.colpisci(4)
+	await _attendi(2)
+	_verifica("senza Fascio le falene si abbattono con le altre armi", falene_boss.size() > 0 and falene_boss.all(func(f): return not is_instance_valid(f) or f.vita <= 0), falene_boss.size())
+	_verifica("mentre le falene volano la lente è scoperta", b.lente_aperta or b.stato != "falene", [b.lente_aperta, b.stato])
 	await _fino_a_stato(b, "attesa", 400)
 	_pulisci_falene()
 	# falene col Fascio puntato sulla lente: lo seguono e scoppiano sulla lente

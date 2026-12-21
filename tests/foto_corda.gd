@@ -5,7 +5,7 @@ var k := 0
 
 
 func _initialize():
-	var liv = load("res://scenes/livello1.tscn").instantiate()
+	var liv = load("res://scenes/stage_boss_a.tscn").instantiate()
 	root.add_child(liv)
 	for i in 10: await physics_frame
 	liv.nives._invulnerabile = 9999.0
