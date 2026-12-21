@@ -37,6 +37,10 @@ var stato := ""
 var aperta := false  # porte aperte: il nucleo si può ferire
 var calo := 0.0  # quanto è scesa sotto la sua quota normale (pixel)
 var inclina := 0.0
+# oscillazione da cabina appesa: quando parte resta indietro, quando frena va avanti
+var _ondeggia := 0.0
+var _v_ondeggia := 0.0
+var _x_prima := NAN
 
 var _t := 0.0
 var _attesa := 0.0
@@ -191,6 +195,7 @@ func _physics_process(delta: float) -> void:
 				_chiudi()
 				_cambia("pausa")
 				_attesa = 0.5
+	_oscilla(delta)
 	_porte = move_toward(_porte, 1.0 if aperta else 0.0, delta * 4.0)
 	_controlla_fascio(delta)
 	_aggiorna_parti()
@@ -200,6 +205,23 @@ func _physics_process(delta: float) -> void:
 
 
 var _dopo_sposta := ""
+
+
+## La cabina pende dal carrello: segue la velocità con una molla smorzata, così si vede che
+## è appesa e non scivola rigida sulla fune. Nel pendolo l'inclinazione è già disegnata.
+func _oscilla(delta: float) -> void:
+	if is_nan(_x_prima):
+		_x_prima = position.x
+	var vx := (position.x - _x_prima) / maxf(delta, 0.001)
+	_x_prima = position.x
+	var meta := 0.0
+	if stato in ["pendolo", "pendolo_carica"]:
+		_ondeggia = move_toward(_ondeggia, 0.0, delta)
+		_v_ondeggia = 0.0
+		return
+	meta = clampf(-vx / (6.5 * U), -1.2, 1.2) * 0.09
+	_v_ondeggia += (-(_ondeggia - meta) * 22.0 - _v_ondeggia * 2.2) * delta
+	_ondeggia += _v_ondeggia * delta
 
 
 func _vai_verso(x: float, v: float, delta: float) -> bool:
@@ -349,7 +371,7 @@ func _controlla_fascio(delta: float) -> void:
 func _aggiorna_parti() -> void:
 	var c := centro() - global_position
 	_scheletro.position = c
-	_scheletro.rotation = 0.0 if stato == "pendolo" else inclina
+	_scheletro.rotation = 0.0 if stato == "pendolo" else inclina + _ondeggia
 	_nucleo.attivo = aperta
 
 
@@ -456,7 +478,7 @@ func _anima(delta: float) -> void:
 		_sprite.play(nome)
 	var w := _sprite.sprite_frames.get_frame_texture(_sprite.animation, 0).get_width()
 	# il pendolo ha già l'inclinazione disegnata
-	_sprite.rotation = 0.0 if stato == "pendolo" or _vinto else inclina
+	_sprite.rotation = 0.0 if stato == "pendolo" or _vinto else inclina + _ondeggia
 	_sprite.offset = Vector2(-w * 0.5, -RIGA_FUNE)
 	_sprite.position = Vector2(0, calo)
 
