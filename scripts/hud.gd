@@ -84,7 +84,7 @@ func _process(delta: float) -> void:
 		var testo := ""
 		for c in cartelli:
 			if nives.global_position.x >= c[0]:
-				testo = c[1]
+				testo = c[1] if nives.global_position.x < c[2] else ""
 		_consiglio.text = testo
 	_punteggio.text = "%07d" % Partita.punteggio
 	var s := int(ceil(Partita.tempo))

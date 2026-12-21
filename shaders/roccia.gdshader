@@ -14,6 +14,7 @@ uniform float crosta = 1.0;
 uniform float cella = 0.75;
 uniform float crepe = 0.0;
 uniform float livelli = 9.0;
+uniform vec4 tinta : source_color = vec4(1.0);  // per le pareti di fondo, più scure
 
 varying vec2 lpos;
 varying vec2 wpos;
@@ -72,5 +73,5 @@ void fragment() {
 		float linea = 1.0 - smoothstep(0.0, 0.08, k);
 		c = mix(c, vec3(0.85, 0.6, 1.0), linea);
 	}
-	COLOR = vec4(c, 1.0);
+	COLOR = vec4(c * tinta.rgb, 1.0);
 }

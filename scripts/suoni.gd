@@ -9,6 +9,7 @@ var _prossima := 0
 var _musica: AudioStreamPlayer
 var _brano := ""
 var muto := false
+var _vento: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -21,6 +22,9 @@ func _ready() -> void:
 	_musica = AudioStreamPlayer.new()
 	_musica.volume_db = -6.0
 	_musica.finished.connect(_ripeti)
+	_vento = AudioStreamPlayer.new()
+	_vento.volume_db = -80.0
+	add_child(_vento)
 	add_child(_musica)
 
 
@@ -64,3 +68,18 @@ func musica(nome: String) -> void:
 func _ripeti() -> void:
 	if _brano != "":
 		_musica.play()
+
+
+## Rumore continuo del vento della tempesta (0 = zitto, 1 = forte).
+func vento(k: float) -> void:
+	if k <= 0.01 or muto:
+		if _vento.playing:
+			_vento.stop()
+		return
+	if not _vento.playing:
+		var s := _flusso("vento_continuo")
+		if s == null:
+			return
+		_vento.stream = s
+		_vento.play()
+	_vento.volume_db = linear_to_db(k) - 4.0

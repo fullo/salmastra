@@ -20,6 +20,7 @@ func _ready() -> void:
 	cielo.material = m
 	cielo_strato.add_child(cielo)
 	_piano(-9, 0.05, 0.03, PianoMese.new())
+	_piano(-9, 0.015, 0.03, PianoFaro.new())
 	_piano(-8, 0.16, 0.08, PianoScheletri.new())
 	_piano(-7, 0.4, 0.2, PianoRelitti.new())
 	_piano(4, 1.25, 0.0, PianoDetriti.new())
@@ -31,6 +32,15 @@ func _piano(strato: int, fx: float, fy: float, disegno: Node2D) -> void:
 	add_child(cl)
 	cl.add_child(disegno)
 	_piani.append([disegno, fx, fy])
+
+
+## Tempesta di sabbia: i piani lontani spariscono nella polvere (k da 0 a 1).
+func polvere(k: float) -> void:
+	for i in _piani.size():
+		var p = _piani[i]
+		if p[1] < 1.0:
+			var quanto: float = k * (1.0 - float(p[1]))
+			p[0].modulate = Color(1, 1, 1).lerp(Color(1.0, 0.82, 0.6, 1.0 - quanto * 0.9), quanto)
 
 
 func _process(_delta: float) -> void:
@@ -101,7 +111,7 @@ class PianoMese extends Node2D:
 		var col := Color(0.52, 0.32, 0.32)
 		var luce := Color(0.64, 0.4, 0.36)
 		var x := -700.0
-		while x < 900.0:
+		while x < 1700.0:
 			var w := rng.randf_range(60, 150)
 			var h := rng.randf_range(18, 60)
 			var base := 25.0
@@ -112,9 +122,14 @@ class PianoMese extends Node2D:
 				draw_rect(Rect2(x + w * 0.3, base - h - 12, w * 0.3, 12), col)
 				draw_rect(Rect2(x + w * 0.3, base - h - 12, w * 0.3, 2), luce)
 			x += w + rng.randf_range(-20, 40)
-		draw_rect(Rect2(-700, 25, 1600, 300), Color(0.7, 0.5, 0.4))
-		# il faro spento, controluce davanti al sole
-		var f := Vector2(-110, 25)
+		draw_rect(Rect2(-700, 25, 2400, 300), Color(0.7, 0.5, 0.4))
+
+
+## Il faro spento, controluce davanti al sole: si sposta pochissimo, così resta
+## all'orizzonte per tutto il livello e si avvicina al centro man mano che si avanza.
+class PianoFaro extends Node2D:
+	func _draw() -> void:
+		var f := Vector2(170, 25)
 		var scuro := Color(0.27, 0.15, 0.17)
 		Sfondo.poligono(self, PackedVector2Array([f + Vector2(-9, 0), f + Vector2(-6, -62), f + Vector2(6, -62), f + Vector2(9, 0)]), scuro)
 		draw_rect(Rect2(f.x - 9, f.y - 66, 18, 4), scuro)
@@ -128,24 +143,24 @@ class PianoScheletri extends Node2D:
 	func _draw() -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 21
-		Sfondo.duna(self, -800, 1600, 45, 30, Color(0.84, 0.64, 0.44), 3)
+		Sfondo.duna(self, -800, 4200, 45, 30, Color(0.84, 0.64, 0.44), 3)
 		var osso := Color(0.66, 0.52, 0.42)
 		var bordo := Color(0.36, 0.24, 0.2)
 		var x := -650.0
-		while x < 1500.0:
+		while x < 4000.0:
 			Sfondo.scheletro(self, Vector2(x, 36 + rng.randf_range(-6, 6)), rng.randf_range(90, 150), rng.randf_range(45, 80), osso, bordo, 3)
 			x += rng.randf_range(260, 420)
-		Sfondo.duna(self, -800, 1600, 62, 24, Color(0.78, 0.58, 0.4), 7)
+		Sfondo.duna(self, -800, 4200, 62, 24, Color(0.78, 0.58, 0.4), 7)
 
 
 class PianoRelitti extends Node2D:
 	func _draw() -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 31
-		Sfondo.duna(self, -700, 2600, 70, 40, Color(0.76, 0.56, 0.37), 5)
+		Sfondo.duna(self, -700, 10000, 70, 40, Color(0.76, 0.56, 0.37), 5)
 		var x := -500.0
 		var i := 0
-		while x < 2400.0:
+		while x < 9800.0:
 			if i % 2 == 0:
 				_relitto(Vector2(x, 62 + rng.randf_range(-6, 6)), rng.randf_range(0.8, 1.15), rng)
 			else:
@@ -154,7 +169,7 @@ class PianoRelitti extends Node2D:
 				Sfondo.cristalli(self, Vector2(x + rng.randf_range(-150, 150), 80 + rng.randf_range(0, 15)), rng.randf_range(0.8, 1.3), rng)
 			x += rng.randf_range(380, 520)
 			i += 1
-		Sfondo.duna(self, -700, 2600, 100, 22, Color(0.7, 0.5, 0.33), 9)
+		Sfondo.duna(self, -700, 10000, 100, 22, Color(0.7, 0.5, 0.33), 9)
 
 	func _relitto(b: Vector2, s: float, rng: RandomNumberGenerator) -> void:
 		var ruggine := Color(0.48, 0.32, 0.22)
@@ -202,7 +217,7 @@ class PianoDetriti extends Node2D:
 		var scuro := Color(0.2, 0.11, 0.09)
 		var medio := Color(0.3, 0.17, 0.12)
 		var x := -400.0
-		while x < 6000.0:
+		while x < 30000.0:
 			var w := rng.randf_range(50, 120)
 			var h := rng.randf_range(20, 50)
 			var base := 172.0

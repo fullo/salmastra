@@ -50,6 +50,7 @@ var punto_ripartenza := Vector2.ZERO
 var colpi_subiti := 0
 var bersagli_abbattuti := 0
 var scivola := false
+var vento := 0.0  # spinta della tempesta, pixel/s² (negativa = verso sinistra)
 
 var _coyote := 0.0
 var _salto_in_memoria := 0.0
@@ -170,6 +171,8 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 
 	_mira_ferma = Input.is_action_pressed("mira_ferma") and a_terra
 	var obiettivo := 0.0 if _mira_ferma else ix * velocita_corsa
+	# il vento della tempesta: in piedi frena (o spinge) la corsa
+	obiettivo += vento * 0.4
 	velocity.x = move_toward(velocity.x, obiettivo, (accel_terra if a_terra else accel_aria) * delta)
 	if absf(ix) > 0.3:
 		verso = 1 if ix > 0 else -1
@@ -347,6 +350,9 @@ func _fisica_raccolta(delta: float, ix: float) -> void:
 			verso = 1 if ix > 0 else -1
 		else:
 			velocita_rotola = move_toward(velocita_rotola, 0.0, rotola_attrito * delta)
+		# la sfera resiste al vento contrario e accelera col vento alle spalle
+		var spinta_vento := vento * (0.9 if signf(vento) == signf(velocita_rotola) else 0.25)
+		velocita_rotola += spinta_vento * delta
 		velocita_rotola = clampf(velocita_rotola, -rotola_tetto, rotola_tetto)
 		velocity = t * velocita_rotola
 		if _salto_in_memoria > 0.0:
