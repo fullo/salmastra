@@ -393,3 +393,152 @@ class Manica extends Node2D:
 		# il disegno punta a destra: col vento verso sinistra si gira attorno al palo
 		_sp.flip_h = v < 0.0
 		_sp.offset = Vector2(-_sp.texture.get_width() + 2.0 if v < 0.0 else -2.0, -48.0)
+
+
+## Contrappeso chiodato (dalla tavola in più di Francesco): pende da un cavo sopra il passaggio,
+## trema (preavviso), cade di colpo fino al suolo, resta giù un attimo e risale piano.
+## Schiaccia chi sta sotto quando cade o è a terra, anche a sfera: si passa quando è su.
+class Maglio extends Node2D:
+	var alto := 4.0  # unità: altezza del contrappeso sopra il suolo quando è su
+	var scarto := 0.0  # 0..1: fase del ciclo
+	const ATTESA := 1.8
+	const SCUOTE := 0.55
+	const GIU := 0.8
+	const SALE := 1.3
+	var fase := "su"
+	var _t := 0.0
+	var _y := 0.0  # pixel sopra il suolo del fondo del contrappeso
+	var _v := 0.0
+	var _sp: Sprite2D
+	var _n: Node2D
+
+	func _ready() -> void:
+		z_index = 1
+		_y = alto * U
+		_t = scarto * (ATTESA + SCUOTE + GIU + SALE)
+		_sp = Sprite2D.new()
+		_sp.texture = Teleferica.tex("contrappeso_appeso")
+		_sp.centered = false
+		_sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(_sp)
+
+	func _physics_process(delta: float) -> void:
+		if _n == null:
+			_n = get_tree().get_first_node_in_group("giocatrice")
+		_t += delta
+		var scossa := 0.0
+		match fase:
+			"su":
+				if _t >= ATTESA:
+					fase = "scuote"
+					_t = 0.0
+					Suoni.suona("carica", -10.0, 0.5)
+			"scuote":
+				scossa = sin(_t * 60.0) * 1.5
+				if _t >= SCUOTE:
+					fase = "cade"
+					_t = 0.0
+					_v = 0.0
+			"cade":
+				_v += 60.0 * U * delta
+				_y = maxf(_y - _v * delta, 0.0)
+				if _y <= 0.0:
+					fase = "giu"
+					_t = 0.0
+					Suoni.suona("schianto", -6.0, 0.7)
+					Effetti.polvere(get_parent(), global_position)
+					Effetti.scuoti(0.25)
+			"giu":
+				if _t >= GIU:
+					fase = "sale"
+					_t = 0.0
+			"sale":
+				_y = minf(_y + alto * U / SALE * delta, alto * U)
+				if _y >= alto * U:
+					fase = "su"
+					_t = 0.0
+		var tex := _sp.texture
+		_sp.position = Vector2(-tex.get_width() * 0.5 + scossa, -_y - tex.get_height())
+		if fase in ["cade", "giu"] and _n and _schiaccia():
+			_n.ferisci(20.0, global_position + Vector2(0, -_y - 20.0))
+		queue_redraw()
+
+	## Nives sotto il contrappeso che cade (o appena caduto): la sagoma del ferro la tocca.
+	func _schiaccia() -> bool:
+		var w := _sp.texture.get_width() * 0.5 - 4.0
+		var dx := absf(_n.global_position.x - global_position.x)
+		var testa: float = global_position.y - _n.global_position.y + (0.9 if _n.raccolta else 1.8) * U
+		return dx < w + 6.0 and _y < testa and _n.global_position.y > global_position.y - _y - 4.0 * U
+
+	func _draw() -> void:
+		# il cavo che sale fuori dallo schermo
+		var cima := -_y - _sp.texture.get_height() + 4.0
+		draw_line(Vector2(0, cima), Vector2(0, cima - 14.0 * U), BORDO, 3.0)
+		draw_line(Vector2(0, cima), Vector2(0, cima - 14.0 * U), Color(0.42, 0.36, 0.4), 1.0)
+
+	func pericoloso() -> bool:
+		return fase in ["cade", "giu"]
+
+
+## Passerella di assi (dalla tavola in più): regge, ma poco dopo che ci si sale si crepa e si
+## spezza; qualche secondo dopo è di nuovo intera (le assi di ricambio della stazione).
+class Passerella extends StaticBody2D:
+	var larga := 3.2  # unità
+	var _forma: CollisionShape2D
+	var _sp: Sprite2D
+	var _n: Node2D
+	var _t := -1.0  # da quando Nives ci sta sopra
+	var _rotta := 0.0  # secondi che mancano al ripristino
+
+	func _ready() -> void:
+		add_to_group("passerella")
+		_forma = CollisionShape2D.new()
+		var r := RectangleShape2D.new()
+		r.size = Vector2(larga * U, 0.4 * U)
+		_forma.shape = r
+		_forma.position.y = 0.2 * U
+		_forma.one_way_collision = true
+		_forma.one_way_collision_margin = 6.0
+		add_child(_forma)
+		_sp = Sprite2D.new()
+		_sp.centered = false
+		_sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(_sp)
+		_mostra("passerella_intera")
+
+	func _mostra(nome: String) -> void:
+		var t := Teleferica.tex(nome)
+		_sp.texture = t
+		_sp.scale = Vector2(larga * U / t.get_width(), 1.0)
+		_sp.position = Vector2(-larga * U * 0.5, -3.0)
+
+	func rotta() -> bool:
+		return _rotta > 0.0
+
+	func _physics_process(delta: float) -> void:
+		if _n == null:
+			_n = get_tree().get_first_node_in_group("giocatrice")
+		if _rotta > 0.0:
+			_rotta -= delta
+			_sp.modulate.a = clampf(_sp.modulate.a - delta * 1.5, 0.0, 1.0)
+			if _rotta <= 0.0:
+				_forma.set_deferred("disabled", false)
+				_mostra("passerella_intera")
+				_sp.modulate.a = 1.0
+			return
+		if _t < 0.0:
+			if Teleferica.nives_sopra(_n, self, larga * U * 0.5, global_position.y):
+				_t = 0.0
+				Suoni.suona("sgretola", -10.0, 1.3)
+			return
+		_t += delta
+		if _t > 0.35 and _sp.texture != Teleferica.tex("passerella_crepata"):
+			_mostra("passerella_crepata")
+			Suoni.suona("sgretola", -8.0, 1.0)
+		if _t > 0.8:
+			_t = -1.0
+			_rotta = 4.0
+			_mostra("passerella_rotta")
+			_forma.set_deferred("disabled", true)
+			Suoni.suona("schianto", -10.0, 1.5)
+			Effetti.polvere(get_parent(), global_position)

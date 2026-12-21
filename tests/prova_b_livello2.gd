@@ -64,6 +64,41 @@ func _prove() -> void:
 	await _attendi(20)
 	_verifica("dalla cima del pilone si salta sullo spuntone del segreto", _segreto("spuntone_del_pilone").aperto, P())
 
+	# la passerella della stazione regge un attimo, poi si spezza; di corsa si passa
+	await _metti(Vector2(55.2, 15.1))
+	await _attendi(20)
+	_verifica("la passerella regge un attimo", P().y > 14.9, P())
+	await _attendi(50)
+	_verifica("poi si spezza e si cade", P().y < 14.0, P())
+	await _metti(Vector2(47.0, 15.1))
+	await _attendi(300)
+	_verifica("dopo qualche secondo la passerella torna intera", not get_nodes_in_group("passerella")[0].rotta(), P())
+	await _metti(Vector2(51.0, 15.1))
+	Input.action_press("destra")
+	await _attendi(70)
+	Input.action_release("destra")
+	await _attendi(10)
+	_verifica("di corsa la passerella si passa prima che si spezzi", P().x > 57.0 and absf(P().y - 15.0) < 0.1, P())
+	# il contrappeso chiodato: schiaccia chi ci sta sotto, si passa quando è su
+	var maglio: Node2D = _maglio_vicino(29.5)
+	await _metti(Vector2(29.5, 5.1))
+	var colpi: int = nives.colpi_subiti
+	for i in 400:
+		await physics_frame
+		if nives.colpi_subiti > colpi:
+			break
+	_verifica("il contrappeso schiaccia chi resta sotto", nives.colpi_subiti > colpi, nives.colpi_subiti - colpi)
+	await _metti(Vector2(26.5, 5.1))
+	for i in 600:
+		if maglio.fase == "su" and maglio._y >= maglio.alto * U - 1.0:
+			break
+		await physics_frame
+	colpi = nives.colpi_subiti
+	Input.action_press("destra")
+	await _attendi(60)
+	Input.action_release("destra")
+	_verifica("passando quando il contrappeso è su non si viene colpiti", nives.colpi_subiti == colpi and P().x > 32.0, [P(), nives.colpi_subiti - colpi])
+
 	# la prima cabina: si sale quando arriva al bordo e porta alla piattaforma di monte
 	var cabina: Node2D = liv.vagoni[0]
 	await _metti(Vector2(64.5, 15.1))
@@ -362,6 +397,13 @@ func _rompi_parete(da: Vector2, x_segreto: float, id: String, verso := 1) -> voi
 	await _attendi(20)
 	var s: Node = _segreto(id)
 	_verifica("la parete incrinata si rompe a colpi e dentro c'è «%s»" % id, s != null and s.aperto, P())
+
+
+func _maglio_vicino(x: float) -> Node2D:
+	for c in liv.get_children():
+		if c.has_method("pericoloso") and absf(c.global_position.x / U - x) < 0.5:
+			return c
+	return null
 
 
 func _sopra(v: Node2D) -> bool:

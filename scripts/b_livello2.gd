@@ -317,6 +317,32 @@ func _pilone(x: float, y: float, alto: float, traverse: Array, larghe := 3.0) ->
 		_piattaforma(x - w, x + w, y + float(q), "relitto")
 
 
+## Contrappeso chiodato che cade sul passaggio a intervalli (alto: unità sopra il suolo).
+func _maglio(x: float, y: float, alto: float, scarto: float) -> void:
+	var m := Teleferica.Maglio.new()
+	m.position = u(x, y)
+	m.alto = alto
+	m.scarto = scarto
+	add_child(m)
+
+
+func _passerella(x: float, y: float) -> void:
+	var p := Teleferica.Passerella.new()
+	p.position = u(x, y)
+	add_child(p)
+
+
+## Oggetto di scena dalla tavola in più, appoggiato al suolo, dietro a Nives.
+func _oggetto(nome: String, x: float, y: float) -> void:
+	var sp := Sprite2D.new()
+	sp.texture = Teleferica.tex(nome)
+	sp.centered = false
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.position = u(x, y) + Vector2(-sp.texture.get_width() * 0.5, -sp.texture.get_height() + 2.0)
+	sp.z_index = -1
+	add_child(sp)
+
+
 func _manica(x: float, y: float) -> void:
 	var m := Teleferica.Manica.new()
 	m.position = u(x, y)
@@ -378,6 +404,7 @@ var fune1: Dictionary
 func _zona1() -> void:
 	_rett(-20, -12, -12, 26, "roccia")
 	_suolo(-14, 16, 0, "roccia")
+	_oggetto("cancello_lucchetto", 1.5, 0)
 	_salvataggio(Vector2(-3, 0))
 	_cartello(-6, "La teleferica della miniera sale fino alla vetta. Le funi reggono ancora: le cabine vanno e vengono.")
 	# segreto: la biglietteria murata, nel fianco del primo rilievo
@@ -385,18 +412,23 @@ func _zona1() -> void:
 	_rampa(Vector2(16, 0), Vector2(26, 5), 12.0, "roccia")
 	_suolo(26, 44, 5, "roccia")
 	_gracchio(Vector2(32, 9))
-	_cassa(Vector2(30, 7.6), "rosa")
+	_cassa(Vector2(38.5, 7.6), "rosa")
+	_maglio(29.5, 5, 4.0, 0.0)
 	# il primo pilone: si sale di traversa in traversa fino al terrazzo della stazione
 	_pilone(42, 5, 13.0, [2.4, 4.8, 7.2, 9.6, 12.0])
 	_cartello(36, "Il pilone si scala saltando di traversa in traversa.")
 	_rett(44.5, 5, 47, 15, "roccia")
-	_suolo(44.5, 66, 15, "roccia", 10.0)
+	# la stazione: a metà una passerella di assi che si spezza poco dopo che ci si sale
+	_suolo(44.5, 53.6, 15, "roccia", 10.0)
+	_suolo(56.8, 66, 15, "roccia", 10.0)
+	_baratro(53.6, 56.8, 0)
+	_passerella(55.2, 15)
 	# segreto: dalla testa del pilone, a sinistra, uno spuntone con lo scrigno di un manutentore
 	_rett(33, 16.8, 37.5, 17.8, "roccia")
 	_segreto(Vector2(34.5, 17.8), "spuntone_del_pilone", "dischi")
 	_premio(Vector2(36.3, 18.6), "punti")
 	_salvataggio(Vector2(50, 15))
-	_manica(56, 15)
+	_manica(59, 15)
 	_raffiche(50, 61, -1.0)  # sul bordo da cui si sale in cabina non soffia
 	# la prima cabina sopra il burrone, fino alla piattaforma di monte
 	fune1 = _fune(Vector2(58, 18.5), Vector2(104, 22.5), 1.6)
@@ -482,7 +514,8 @@ func _zona2() -> void:
 func _zona3() -> void:
 	var y0 := _quota_inizio_creste()
 	_salvataggio(Vector2(265, y0))
-	_manica(269, y0)
+	_manica(263.5, y0)
+	_maglio(268.0, y0, 4.0, 0.5)
 	_cartello(264, "Le creste del vento. Quando la manica si gonfia arriva la raffica: aspettala ferma su un piano sicuro e avanza nelle pause.")
 	_raffiche(262, 392, -1.0)
 	_rampa(Vector2(272, y0), Vector2(282, y0 + 5.0), 12.0, "roccia")
@@ -537,6 +570,7 @@ func _zona3() -> void:
 	var f7 := _fune(Vector2(366, cima + 6.0), Vector2(394, cima + 6.0), 0.6, false)
 	_manutentore(f7, 380, 372, 391)
 	_cassa(Vector2(377, cima + 2.6), "energia")
+	_oggetto("tubo_vapore", 386.0, cima)
 	_cartello(372, "La stazione di vetta. Dentro, qualcosa fa girare ancora la ruota dell'argano.")
 	cartelli[-1][2] = (ARENA_X0 + 1.0) * U
 
@@ -564,6 +598,9 @@ func _sala_dell_argano() -> void:
 	_rett(596, 6.5, 624, 8, "roccia")
 	_fondo(598, 1, 622, 6.5, "roccia", 0.4)
 	_cartello(600, "La sala dell'argano di riserva. Nessuno ci scende da secoli.")
+	_oggetto("ruota_argano", 601.5, 1)
+	_oggetto("armadio_cristallo", 613.5, 1)
+	_oggetto("carrello_cristalli", 617.0, 1)
 	_segreto(Vector2(608, 1), "sala_dell_argano", "dischi")
 	_premio(Vector2(604, 1.9), "punti")
 	_premio(Vector2(606, 1.9), "punti")

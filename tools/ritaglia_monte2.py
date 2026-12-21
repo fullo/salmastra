@@ -209,6 +209,23 @@ OGGETTI_PICCOLI = [(2285, 2447, 52, 266), (2305, 2444, 322, 497), (2275, 2444, 5
                    (2363, 2444, 923, 1036), (2260, 2444, 1082, 1244), (2275, 2428, 1300, 1410), (2278, 2440, 1463, 1612)]
 
 
+# Tavola in più di Francesco (extra_oggetti.jpg): trappole e decori dell'impianto. Riquadri (y0, y1, x0, x1).
+# Stalattiti, geyser e mine di cristallo restano per la grotta.
+EXTRA = {
+    "contrappeso_appeso": (544, 794, 1275, 1427),
+    "contrappeso_a_terra": (633, 886, 1427, 1637),
+    "passerella_intera": (1766, 1858, 722, 1097),
+    "passerella_crepata": (1899, 2030, 722, 1097),
+    "passerella_rotta": (2033, 2190, 722, 1097),
+    "catena_gancio": (499, 874, 240, 322),
+    "ruota_argano": (571, 886, 571, 811),
+    "carrello_cristalli": (1043, 1248, 731, 972),
+    "tubo_vapore": (999, 1293, 1418, 1627),
+    "cancello_lucchetto": (1382, 1619, 1127, 1248),
+    "armadio_cristallo": (1400, 1619, 1436, 1637),
+}
+
+
 def scena():
     dest = OUT / "scena"
     dest.mkdir(parents=True, exist_ok=True)
@@ -230,6 +247,10 @@ def scena():
         Image.fromarray(_riduci(_pezzo(rgb, fg, box, 2), s), "RGBA").save(dest / f"{nome}.png")
     for i, box in enumerate(OGGETTI_PICCOLI):
         Image.fromarray(_riduci(_pezzo(rgb, fg, box), 0.2, 24), "RGBA").save(dest / f"oggetto_{i:02d}.png")
+    a = np.asarray(Image.open(ORIG / "extra_oggetti.jpg").convert("RGB"))
+    rgb, fg = key(a)
+    for nome, box in EXTRA.items():
+        Image.fromarray(_riduci(_pezzo(rgb, fg, box, 2), 0.25, 32), "RGBA").save(dest / f"{nome}.png")
     print("scena: fatto")
 
 
