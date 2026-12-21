@@ -111,7 +111,7 @@ func _prove() -> void:
 	await _attendi(150)
 	await _vai_a(128.5)
 	await _attendi(20)
-	_verifica("una mina apre il cumulo di sale e dentro c'è un segreto", _segreto("cumulo_di_sale").trovato, P())
+	_verifica("una mina apre il cumulo di sale e dentro c'è un segreto", _segreto("cumulo_di_sale").aperto, P())
 
 	# Zona 2: il carrello parte quando ci si sale e porta in fondo al canale; a sfera sotto le travi
 	await _metti(Vector2(144, 1.1))
@@ -155,7 +155,7 @@ func _prove() -> void:
 	await _attendi(40)
 	_verifica("lo scolo in fondo all'argine porta al magazzino murato", P().x > 596.0, P())
 	await _vai_a(608.0)
-	_verifica("il magazzino murato è un segreto", _segreto("magazzino_murato").trovato, P())
+	_verifica("il magazzino murato è un segreto", _segreto("magazzino_murato").aperto, P())
 	await _tieni(["rotola", "destra"], 120)
 	await _attendi(40)
 	_verifica("dal magazzino si torna all'argine", P().x > 240.0 and P().x < 290.0 and P().y < -4.0, P())
@@ -177,7 +177,7 @@ func _prove() -> void:
 	Partita.arma = "rosa"
 	_verifica("il Fascio rivela la porta del casotto", get_nodes_in_group("falsa").size() == 0, get_nodes_in_group("falsa").size())
 	await _vai_a(310.0)
-	_verifica("nel casotto c'è un segreto", _segreto("casotto_del_dazio").trovato, P())
+	_verifica("nel casotto c'è un segreto", _segreto("casotto_del_dazio").aperto, P())
 	_verifica("il livello ha almeno 5 segreti con un potenziamento d'arma", get_nodes_in_group("segreto").filter(func(x): return x.premio in ["rosa", "fascio", "dischi"]).size() >= 5, get_nodes_in_group("segreto").size())
 	# il carico della gru porta oltre il fondo asciutto
 	await _metti(Vector2(317, 0.1))
@@ -218,7 +218,7 @@ func _prove() -> void:
 	await _colpo_a_terra()
 	_verifica("il ponte marcio si sfonda", P().y < 1.0, P())
 	await _vai_a(349.0)
-	_verifica("la stiva dello scafo è un segreto", _segreto("stiva_dello_scafo").trovato, P())
+	_verifica("la stiva dello scafo è un segreto", _segreto("stiva_dello_scafo").aperto, P())
 	await _metti(Vector2(349.5, 0.1))
 	await _tieni(["rotola", "destra"], 90)
 	await _attendi(40)

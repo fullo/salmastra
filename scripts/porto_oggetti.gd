@@ -446,42 +446,6 @@ class Ponte extends StaticBody2D:
 		tw.tween_callback(func(): Effetti.scuoti(0.4))
 
 
-## Segreto: un punto nascosto del livello. Ha un nome (id) e il premio che contiene;
-## quando Nives ci arriva conta come scoperto. Tutti i segreti stanno nel gruppo "segreto",
-## così il sistema comune dei segreti e delle armi può trovarli e collegarsi al segnale.
-class Segreto extends Area2D:
-	signal scoperto(id: String)
-	var id := ""
-	var premio := ""  # il premio che contiene (potenziamento di un'arma, vita...)
-	var conta := true  # falso se il segreto è già contato da altro (per esempio una parete falsa)
-	var trovato := false
-
-	func _ready() -> void:
-		add_to_group("segreto")
-		collision_layer = 0
-		collision_mask = 2
-		var f := CollisionShape2D.new()
-		var r := RectangleShape2D.new()
-		r.size = Vector2(2.0 * U, 2.0 * U)
-		f.shape = r
-		f.position.y = -1.0 * U
-		add_child(f)
-		body_entered.connect(func(b):
-			if b.is_in_group("giocatrice"):
-				scopri())
-
-	func scopri() -> void:
-		if trovato:
-			return
-		trovato = true
-		if conta:
-			Partita.segreti_trovati += 1
-			Partita.punti(1000)
-			Suoni.suona("segreto")
-			Effetti.testo(get_parent(), global_position + Vector2(0, -2.2 * U), "Segreto!", Color(0.8, 0.95, 1.0))
-		scoperto.emit(id)
-
-
 ## Il fermo della catena che tiene alzato il ponte levatoio: chi non ha il Fascio
 ## lo spezza a colpi (Rosa, Dischi, una mina lanciata vicino) e il ponte cade giù.
 class Fermo extends Area2D:
