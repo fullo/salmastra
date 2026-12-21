@@ -6,35 +6,45 @@
     "file": "tessitore/appeso.png",
     "frames": 4,
     "fps": 4,
-    "loop": true
+    "loop": true,
+    "frame_w": 40,
+    "frame_h": 49
    },
    "cala": {
     "file": "tessitore/cala.png",
     "frames": 2,
     "fps": 8,
-    "loop": true
+    "loop": true,
+    "frame_w": 40,
+    "frame_h": 49
    },
    "morso": {
     "file": "tessitore/morso.png",
     "frames": 4,
     "fps": 10,
-    "loop": false
+    "loop": false,
+    "frame_w": 40,
+    "frame_h": 49
    },
    "colpito": {
     "file": "tessitore/colpito.png",
     "frames": 2,
     "fps": 12,
-    "loop": false
+    "loop": false,
+    "frame_w": 40,
+    "frame_h": 49
    },
    "distruzione": {
     "file": "tessitore/distruzione.png",
-    "frames": 4,
+    "frames": 6,
     "fps": 12,
-    "loop": false
+    "loop": false,
+    "frame_w": 40,
+    "frame_h": 49
    }
   },
   "frame_w": 40,
-  "frame_h": 38
+  "frame_h": 49
  },
  "geode": {
   "pivot": "bottom-center",
@@ -43,47 +53,69 @@
     "file": "geode/chiusa.png",
     "frames": 1,
     "fps": 1,
-    "loop": true
-   },
-   "apertura": {
-    "file": "geode/apertura.png",
-    "frames": 3,
-    "fps": 10,
-    "loop": false
-   },
-   "aperta": {
-    "file": "geode/aperta.png",
-    "frames": 2,
-    "fps": 8,
-    "loop": true
-   },
-   "chiusura": {
-    "file": "geode/chiusura.png",
-    "frames": 3,
-    "fps": 12,
-    "loop": false
+    "loop": true,
+    "frame_w": 70,
+    "frame_h": 45
    },
    "parata": {
     "file": "geode/parata.png",
     "frames": 2,
     "fps": 14,
-    "loop": false
+    "loop": false,
+    "frame_w": 70,
+    "frame_h": 45
+   },
+   "apertura": {
+    "file": "geode/apertura.png",
+    "frames": 3,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 70,
+    "frame_h": 45
+   },
+   "aperta": {
+    "file": "geode/aperta.png",
+    "frames": 2,
+    "fps": 6,
+    "loop": true,
+    "frame_w": 70,
+    "frame_h": 45
+   },
+   "sparo": {
+    "file": "geode/sparo.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 70,
+    "frame_h": 45
+   },
+   "chiusura": {
+    "file": "geode/chiusura.png",
+    "frames": 3,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 70,
+    "frame_h": 45
    },
    "colpito": {
     "file": "geode/colpito.png",
     "frames": 2,
     "fps": 14,
-    "loop": false
+    "loop": false,
+    "frame_w": 70,
+    "frame_h": 45
    },
    "distruzione": {
     "file": "geode/distruzione.png",
-    "frames": 4,
+    "frames": 6,
     "fps": 12,
-    "loop": false
+    "loop": false,
+    "frame_w": 70,
+    "frame_h": 45
    }
   },
-  "frame_w": 44,
-  "frame_h": 40
+  "frame_w": 70,
+  "frame_h": 45
  },
  "scolopendra": {
   "pivot": "center",
@@ -92,47 +124,85 @@
     "file": "scolopendra/testa.png",
     "frames": 1,
     "fps": 1,
-    "loop": true
+    "loop": true,
+    "frame_w": 48,
+    "frame_h": 43
    },
    "testa_aperta": {
     "file": "scolopendra/testa_aperta.png",
     "frames": 1,
     "fps": 1,
-    "loop": true
+    "loop": true,
+    "frame_w": 48,
+    "frame_h": 43
    },
    "testa_abbagliata": {
     "file": "scolopendra/testa_abbagliata.png",
     "frames": 1,
     "fps": 1,
-    "loop": true
+    "loop": true,
+    "frame_w": 48,
+    "frame_h": 43
+   },
+   "testa_vinta": {
+    "file": "scolopendra/testa_vinta.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true,
+    "frame_w": 48,
+    "frame_h": 43
    },
    "segmento": {
     "file": "scolopendra/segmento.png",
     "frames": 4,
-    "fps": 10,
-    "loop": true
+    "fps": 8,
+    "loop": true,
+    "frame_w": 72,
+    "frame_h": 48
    },
    "segmento_rotto": {
     "file": "scolopendra/segmento_rotto.png",
     "frames": 1,
     "fps": 1,
-    "loop": true
+    "loop": true,
+    "frame_w": 72,
+    "frame_h": 48
+   },
+   "scoppio": {
+    "file": "scolopendra/scoppio.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 72,
+    "frame_h": 48
    },
    "coda": {
     "file": "scolopendra/coda.png",
     "frames": 1,
     "fps": 1,
-    "loop": true
+    "loop": true,
+    "frame_w": 48,
+    "frame_h": 24
    },
-   "scoppio": {
-    "file": "scolopendra/scoppio.png",
-    "frames": 4,
-    "fps": 14,
-    "loop": false
+   "zampa": {
+    "file": "scolopendra/zampa.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true,
+    "frame_w": 18,
+    "frame_h": 23
+   },
+   "scheggia": {
+    "file": "scolopendra/scheggia.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true,
+    "frame_w": 14,
+    "frame_h": 19
    }
   },
-  "frame_w": 36,
-  "frame_h": 34
+  "frame_w": 48,
+  "frame_h": 43
  },
  "oggetti": {
   "pivot": "bottom-center",

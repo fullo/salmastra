@@ -180,11 +180,12 @@ func _geode(_delta: float) -> void:
 				Suoni.suona("geode", -4.0)
 		"apertura":
 			if _finita():
-				_anima("aperta")
+				_stato = "aperta"
+				_sprite.play("sparo")
 				_attesa = 1.3
 				_spara(d)
 		"aperta", "colpito":
-			if _stato == "colpito" and _finita():
+			if _finita() and (_stato == "colpito" or _sprite.animation == "sparo"):
 				_anima("aperta")
 			if _attesa <= 0.0:
 				_anima("chiusura")

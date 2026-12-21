@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Pixel art originale del livello 2 (il porto arenato e le saline a terrazze), disegnata da codice.
 
-Crea in assets/porto/:
-  - le strisce animate dei nemici nuovi (tessitore, geode) e dei pezzi della
-    Scolopendra di Quarzo, più il carrello delle saline, la lanterna del molo e lo sfiato di salamoia;
-  - animazioni.json con lo stesso formato di assets/mostri/animazioni.json;
-  - porto.png, un piano di parallasse con gru, magazzini, scafi arenati e saline a terrazze,
-    che si inserisce fra i fondali di Francesco (ripetibile in orizzontale).
+Crea in assets/porto/oggetti le strisce del carrello delle saline, della lanterna del molo e
+dello sfiato di salamoia, e le loro voci in animazioni.json (stesso formato di
+assets/mostri/animazioni.json). Nemici, boss e fondali vengono dalle tavole di Francesco:
+li prepara tools/ritaglia_porto.py.
 
 Lo stile segue le tavole del livello 1: contorno scuro prugna, sale lilla chiaro,
 cristalli viola, zampe e legno bruni, ombreggiatura a 4 toni con luce dall'alto a sinistra.
@@ -169,147 +167,6 @@ def lampo(w, h, raggio, colore=(255, 236, 200)):
 
 # --- Tessitore: ragno di sale appeso a un filo --------------------------------------
 
-def tessitore(posa, t=0):
-    w, h = 40, 38
-    a = tela(w, h)
-    cx, cy = 20, 17
-    # zampe: 4 per lato, ginocchio in alto
-    for lato in (-1, 1):
-        for i in range(4):
-            base = (cx + lato * 5, cy + 1 + i * 2)
-            ang = (-0.9 + i * 0.55)
-            if posa == "cala":
-                ang -= 0.5  # zampe aperte verso l'alto, come un paracadute
-            elif posa == "morso":
-                ang += 0.25
-            ondula = math.sin(t * 1.7 + i) * 0.12
-            ginocchio = (base[0] + lato * 8 * math.cos(ang + ondula), base[1] - 6 + 8 * math.sin(ang + ondula))
-            piede = (ginocchio[0] + lato * 5, ginocchio[1] + 9 + (2 if posa == "morso" else 0))
-            linea(a, [base, ginocchio, piede], BRUNO[2], 2)
-            punto(a, ginocchio[0], ginocchio[1], BRUNO[0])
-    # addome di sale con creste di cristallo
-    ellissoide(a, cx, cy - 2, 9, 8, SALE, 0.05, 3)
-    cristallo(a, cx - 3, cy - 7, 6, 2, -0.2)
-    cristallo(a, cx + 3, cy - 8, 7, 2, 0.15)
-    # testa con quattro occhi accesi
-    ellissoide(a, cx, cy + 6, 6, 4.5, ROCCIA, 0.0, 4)
-    for ox, oy in ((-3, 5), (-1, 4), (1, 4), (3, 5)):
-        punto(a, cx + ox, cy + oy, FUOCO[1])
-    punto(a, cx - 1, cy + 4, FUOCO[0])
-    punto(a, cx + 1, cy + 4, FUOCO[0])
-    # cheliceri
-    apre = 2 if posa == "morso" and t % 2 == 1 else 0
-    linea(a, [(cx - 2, cy + 9), (cx - 3 - apre, cy + 12)], CRISTALLO[1], 2)
-    linea(a, [(cx + 2, cy + 9), (cx + 3 + apre, cy + 12)], CRISTALLO[1], 2)
-    contorna(a)
-    return a
-
-
-# --- Geode: un sasso che si apre e spara cristalli ----------------------------------
-
-def geode(apertura, bagliore=0.0):
-    w, h = 44, 40
-    a = tela(w, h)
-    cx, base = 22, 39
-    taglio = base - 9
-    # conca inferiore, fissa
-    ellissoide(a, cx, taglio, 17, 9, ROCCIA, 0.08, 6, solo_sotto=taglio)
-    # interno: cristalli che brillano (si vedono quando il guscio si alza)
-    if apertura > 0:
-        ellissoide(a, cx, taglio, 14, 3, [(40, 22, 40)] * 4, 0.0, 5)
-        chiari = CRISTALLO if bagliore < 0.5 else [(255, 244, 255), CRISTALLO[0], CRISTALLO[1], CRISTALLO[2]]
-        for dx, alto in ((-9, 6), (-4, 10), (1, 12), (6, 9), (10, 6)):
-            cristallo(a, cx + dx, taglio + 2, alto * min(1.0, apertura + 0.15), 2.5, dx * 0.03, chiari)
-    # guscio superiore: si solleva ruotando sul cardine di destra
-    guscio = tela(w, h)
-    ellissoide(guscio, cx, taglio, 17, 12, ROCCIA, 0.1, 7, solo_sopra=taglio - 1)
-    for x in range(cx - 14, cx + 15, 3):
-        lung = 2 + (x * 7) % 4
-        y0 = taglio - 11 + abs(x - cx) // 2
-        for y in range(y0, y0 + lung):
-            if guscio[y, x, 3]:
-                guscio[y, x] = (*SALE[0 if y % 2 else 1], 255)
-    if apertura > 0:
-        img = Image.fromarray(guscio, "RGBA").rotate(-apertura * 40, resample=Image.NEAREST, center=(cx + 17, taglio))
-        guscio = sposta(np.array(img), 2, -int(apertura * 4))
-    m = guscio[:, :, 3] > 0
-    a[m] = guscio[m]
-    contorna(a)
-    return a
-
-
-# --- Scolopendra di Quarzo: testa, segmenti, coda ------------------------------------
-
-def scolo_testa(aperta, abbagliata=False):
-    w, h = 50, 40
-    a = tela(w, h)
-    cx, cy = 28, 20
-    # mandibole (davanti, a sinistra)
-    ap = 7 if aperta else 1
-    for lato in (-1, 1):
-        punte = [(cx - 8, cy + lato * 4), (cx - 18, cy + lato * (5 + ap)), (cx - 24, cy + lato * (2 + ap * 0.6)),
-                 (cx - 20, cy + lato * (1 + ap * 0.3)), (cx - 12, cy + lato * 1)]
-        poligono(a, punte, CRISTALLO[2])
-        linea(a, [(cx - 10, cy + lato * 3), (cx - 21, cy + lato * (3 + ap * 0.7))], CRISTALLO[0])
-    # bocca accesa quando è aperta
-    if aperta:
-        ellissoide(a, cx - 9, cy, 5, 4, FUOCO, 0.0, 8)
-    # placca della testa
-    ellissoide(a, cx + 2, cy, 13, 11, SALE, 0.05, 9)
-    # cresta di cristallo e antenne
-    cristallo(a, cx + 4, cy - 8, 8, 3, 0.25)
-    cristallo(a, cx + 9, cy - 6, 6, 2, 0.4)
-    linea(a, [(cx - 3, cy - 9), (cx - 10, cy - 17), (cx - 16, cy - 18)], BRUNO[2], 1)
-    linea(a, [(cx - 1, cy + 9), (cx - 8, cy + 16), (cx - 14, cy + 18)], BRUNO[2], 1)
-    # occhi
-    colore = (255, 255, 230) if abbagliata else FUOCO[1]
-    for oy in (-4, 4):
-        ellissoide(a, cx - 4, cy + oy, 2.2, 2.0, [colore, colore, FUOCO[2], FUOCO[3]], 0.0, 10)
-    contorna(a)
-    return a
-
-
-def scolo_segmento(passo, spaccato=False):
-    w, h = 36, 34
-    a = tela(w, h)
-    cx, cy = 18, 17
-    # zampe: due paia, si muovono a onda
-    for i, dx in enumerate((-6, 6)):
-        for lato in (-1, 1):
-            fase = math.sin(passo * math.pi + i * math.pi + (0 if lato < 0 else math.pi * 0.5))
-            g = (cx + dx + fase * 3, cy + lato * 13)
-            p = (cx + dx + fase * 5 - 3, cy + lato * 17)
-            linea(a, [(cx + dx, cy + lato * 7), g, p], BRUNO[1], 2)
-            punto(a, p[0], p[1], BRUNO[3])
-    ellissoide(a, cx, cy, 13, 11, SALE, 0.06, 11 + passo)
-    # cresta di cristallo
-    if not spaccato:
-        cristallo(a, cx - 1, cy - 7, 9, 3, -0.15)
-        cristallo(a, cx + 5, cy - 6, 6, 2, 0.2)
-    else:
-        linea(a, [(cx - 6, cy - 6), (cx - 1, cy), (cx - 4, cy + 5), (cx + 2, cy + 9)], CONTORNO, 1)
-    # bordo della placca
-    linea(a, [(cx - 12, cy + 3), (cx + 12, cy + 3)], SALE[3], 1)
-    contorna(a)
-    return a
-
-
-def scolo_coda():
-    w, h = 36, 30
-    a = tela(w, h)
-    cx, cy = 14, 15
-    ellissoide(a, cx, cy, 10, 8, SALE, 0.06, 12)
-    # pungiglione di cristallo verso destra
-    poligono(a, [(cx + 6, cy - 4), (cx + 20, cy - 1), (cx + 22, cy + 1), (cx + 6, cy + 4)], CRISTALLO[1])
-    linea(a, [(cx + 7, cy - 2), (cx + 20, cy)], CRISTALLO[0])
-    for lato in (-1, 1):
-        linea(a, [(cx - 4, cy + lato * 6), (cx - 7, cy + lato * 12)], BRUNO[1], 2)
-    contorna(a)
-    return a
-
-
-# --- Oggetti della cava ----------------------------------------------------------------
-
 def carrello():
     w, h = 64, 34
     a = tela(w, h)
@@ -390,33 +247,6 @@ def creature():
             d["animations"][anim] = {"file": "%s/%s.png" % (nome, anim), "frames": len(frames), "fps": fps, "loop": loop}
         man[nome] = d
 
-    t = [tessitore("appeso", i) for i in range(4)]
-    specie("tessitore", "center", {
-        "appeso": (t, 4, True),
-        "cala": ([tessitore("cala", 0), tessitore("cala", 1)], 8, True),
-        "morso": ([tessitore("morso", i) for i in range(4)], 10, False),
-        "colpito": ([tinta(t[0], (255, 255, 255), 0.6), t[0]], 12, False),
-        "distruzione": ([frantuma(t[0], k, 1) for k in range(1, 5)], 12, False),
-    })
-    g_chiuso = geode(0.0)
-    specie("geode", "bottom-center", {
-        "chiusa": ([g_chiuso], 1, True),
-        "apertura": ([geode(0.35), geode(0.7), geode(1.0)], 10, False),
-        "aperta": ([geode(1.0, 0.0), geode(1.0, 1.0)], 8, True),
-        "chiusura": ([geode(0.7), geode(0.35), g_chiuso], 12, False),
-        "parata": ([tinta(g_chiuso, (255, 255, 255), 0.35), g_chiuso], 14, False),
-        "colpito": ([tinta(geode(1.0), (255, 255, 255), 0.6), geode(1.0)], 14, False),
-        "distruzione": ([frantuma(geode(1.0, 1.0), k, 2) for k in range(1, 5)], 12, False),
-    })
-    specie("scolopendra", "center", {
-        "testa": ([scolo_testa(False)], 1, True),
-        "testa_aperta": ([scolo_testa(True)], 1, True),
-        "testa_abbagliata": ([scolo_testa(True, True)], 1, True),
-        "segmento": ([scolo_segmento(i / 4.0) for i in range(4)], 10, True),
-        "segmento_rotto": ([scolo_segmento(0, True)], 1, True),
-        "coda": ([scolo_coda()], 1, True),
-        "scoppio": ([frantuma(scolo_segmento(0), k, 3) for k in range(1, 5)], 14, False),
-    })
     specie("oggetti", "bottom-center", {
         "carrello": ([carrello()], 1, True),
         "lanterna_spenta": ([lanterna_molo(False)], 1, True),
@@ -428,128 +258,15 @@ def creature():
         im = Image.open(os.path.join(CARTELLA, "oggetti", anim + ".png"))
         man["oggetti"]["animations"][anim]["frame_w"] = im.width // man["oggetti"]["animations"][anim]["frames"]
         man["oggetti"]["animations"][anim]["frame_h"] = im.height
-    with open(os.path.join(CARTELLA, "animazioni.json"), "w") as f:
-        json.dump(man, f, indent=1, ensure_ascii=False)
+    # le creature vengono dalle tavole di Francesco (tools/ritaglia_porto.py): le loro voci restano
+    percorso = os.path.join(CARTELLA, "animazioni.json")
+    tutto = json.load(open(percorso)) if os.path.exists(percorso) else {}
+    tutto.update(man)
+    with open(percorso, "w") as f:
+        json.dump(tutto, f, indent=1, ensure_ascii=False)
 
-
-# --- Fondali a piani di parallasse --------------------------------------------------------
-
-def rumore_1d(n, scale, seme):
-    rng = np.random.default_rng(seme)
-    out = np.zeros(n)
-    for s, amp in scale:
-        k = max(2, n // s)
-        v = rng.uniform(-1, 1, k)
-        v = np.append(v, v[0])  # ripetibile
-        x = np.linspace(0, k, n, endpoint=False)
-        i = x.astype(int)
-        f = x - i
-        f = f * f * (3 - 2 * f)
-        out += amp * (v[i] * (1 - f) + v[i + 1] * f)
-    return out
-
-
-def quantizza(img, tavolozza):
-    pal = np.array(tavolozza, dtype=np.int32)
-    flat = img[:, :, :3].reshape(-1, 3).astype(np.int32)
-    d = ((flat[:, None, :] - pal[None, :, :]) ** 2).sum(-1)
-    q = pal[d.argmin(1)].reshape(img.shape[0], img.shape[1], 3)
-    out = img.copy()
-    out[:, :, :3] = q.astype(np.uint8)
-    return out
-
-
-def fondali():
-    """Piano del porto: saline a terrazze sui colli, magazzini, gru e scafi arenati, in controluce."""
-    W, H = 960, 240
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    rng = random.Random(5)
-    lontano = (120, 70, 96, 255)
-    lontano_c = (150, 96, 118, 255)
-    vicino = (92, 50, 74, 255)
-    vicino_c = (126, 76, 96, 255)
-    vasca = (214, 176, 184, 255)
-    vasca_s = (176, 132, 148, 255)
-    # colline con le saline a terrazze: il profilo delle colline è fatto a gradoni,
-    # e sul piano di ogni gradone ci sono le vasche (chiare se piene di sale, rosate se secche)
-    profilo = 70 + rumore_1d(W, [(320, 46), (120, 16), (40, 4)], 17)
-    gradone = 9
-    cime = (H - 40 - np.maximum(profilo, 0)) // gradone * gradone
-    a = np.array(img)
-    for x in range(W):
-        y0 = int(cime[x])
-        a[y0:, x] = lontano
-        a[y0, x] = lontano_c
-    # vasche sui piani dei gradoni: in ogni gradone, una fila di rettangoli chiari
-    for y in range(int(cime.min()), H - 40, gradone):
-        x = 0
-        while x < W:
-            if cime[x] <= y:
-                lw = rng.randint(10, 22)
-                fine = min(x + lw, W)
-                ok = all(cime[xx] <= y for xx in range(x, fine))
-                if ok and y + 5 < H:
-                    col = vasca if rng.random() < 0.55 else vasca_s
-                    a[y + 2:y + 5, x + 1:fine - 1] = col
-                    a[y + 2, x + 1:fine - 1] = (236, 214, 220, 255) if col == vasca else vasca
-                x = fine + 2
-            else:
-                x += 1
-    img = Image.fromarray(a, "RGBA")
-    d = ImageDraw.Draw(img)
-    # pompe a mulino abbandonate sui crinali
-    for k in range(4):
-        x = k * 240 + rng.randint(30, 200)
-        y = int(cime[x])
-        d.line([(x, y), (x, y - 26)], fill=lontano, width=2)
-        for ang in (0.3, 1.9, 3.5, 5.1):
-            d.line([(x, y - 26), (x + math.cos(ang) * 11, y - 26 + math.sin(ang) * 11)], fill=lontano, width=1)
-    # magazzini del sale con i tetti a capanna
-    for k in range(5):
-        x = k * 192 + rng.randint(10, 60)
-        lw = rng.randint(40, 70)
-        alto = rng.randint(34, 50)
-        y = H - 40 - alto
-        d.rectangle([x, y, x + lw, H], fill=vicino)
-        d.polygon([(x - 4, y), (x + lw // 2, y - 16), (x + lw + 4, y)], fill=vicino_c)
-        for fx in range(x + 6, x + lw - 6, 12):
-            d.rectangle([fx, y + 10, fx + 5, y + 17], fill=(60, 30, 50, 255))
-    # gru del porto: torre a traliccio e braccio
-    for k in range(3):
-        x = k * 320 + 60 + rng.randint(0, 80)
-        base = H - 40
-        cima = base - 150
-        for lato in (-6, 6):
-            d.line([(x + lato, base), (x + lato * 0.5, cima)], fill=vicino, width=3)
-        for yy in range(cima + 8, base, 14):
-            d.line([(x - 6, yy), (x + 6, yy + 12)], fill=vicino, width=1)
-            d.line([(x + 6, yy), (x - 6, yy + 12)], fill=vicino, width=1)
-        verso = 1 if k % 2 == 0 else -1
-        d.line([(x, cima), (x + verso * 110, cima + 18)], fill=vicino, width=4)
-        d.line([(x, cima - 18), (x + verso * 110, cima + 18)], fill=vicino, width=1)
-        d.line([(x, cima - 18), (x - verso * 30, cima + 6)], fill=vicino, width=1)
-        d.rectangle([x - verso * 34 - 6, cima + 2, x - verso * 34 + 6, cima + 14], fill=vicino)
-        gx = x + verso * 90
-        d.line([(gx, cima + 15), (gx, cima + 70)], fill=vicino, width=1)
-        d.rectangle([gx - 10, cima + 70, gx + 10, cima + 82], fill=vicino_c)
-    # scafi arenati inclinati
-    for k in range(2):
-        x = k * 480 + 250
-        y = H - 30
-        d.polygon([(x - 90, y - 30), (x + 80, y - 44), (x + 100, y - 20), (x + 70, y + 10), (x - 70, y + 10)], fill=vicino)
-        d.line([(x - 90, y - 30), (x + 80, y - 44)], fill=vicino_c, width=2)
-        d.line([(x - 10, y - 38), (x - 22, y - 110)], fill=vicino, width=3)
-        d.line([(x - 40, y - 90), (x + 4, y - 96)], fill=vicino, width=2)
-    # banchina in basso
-    d.rectangle([0, H - 40, W, H], fill=vicino)
-    d.line([(0, H - 40), (W, H - 40)], fill=vicino_c, width=2)
-    for x in range(0, W, 48):
-        d.rectangle([x + 20, H - 48, x + 26, H - 40], fill=vicino)  # bitte d'ormeggio
-    img.save(os.path.join(CARTELLA, "porto.png"))
 
 if __name__ == "__main__":
     os.makedirs(CARTELLA, exist_ok=True)
     creature()
-    fondali()
     print("fatto:", CARTELLA)

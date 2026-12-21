@@ -400,7 +400,6 @@ func _arena() -> void:
 	_rett(398, -3, 400, 0, "pietra")
 	_piattaforma(400, 402, -3, "pietra")
 	_rett(ARENA_X1, ARENA_Y, ARENA_X1 + 12, 20, "pietra")
-	_fondo(398, ARENA_Y, ARENA_X1, 0, "pietra", 0.45)
 
 
 func _inizia_boss() -> void:
@@ -468,34 +467,39 @@ func _physics_process(delta: float) -> void:
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
 		if Partita.in_gioco() and not combattimento:
 			Suoni.musica("porto")
+	# scendendo nel bacino di carenaggio compare il suo quadro
+	sfondo.interno(clampf((x - 394.0) / 5.0, 0.0, 1.0))
 	_riarmo -= delta
 	var nel_bacino := nives.global_position.y > -(ARENA_Y + 0.5) * U
 	if _riarmo <= 0.0 and not combattimento and not vinto and nel_bacino and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
 		_inizia_boss()
 
 
-## Sfondo del porto: i piani della Salina con, in mezzo, gru, magazzini e saline a terrazze.
+## Sfondo del porto, dai fondali di Francesco (assets/porto/fondali, preparati da
+## tools/ritaglia_porto.py): sul cielo e sulle mese della Salina, le saline a terrazze al posto
+## degli scheletri di navi, il porto con le gru al posto dei relitti e la banchina in primo piano.
+## Il bacino di carenaggio è il quadro fisso dell'arena (al posto dell'interno del faro).
 class SfondoPorto extends Sfondo:
 	func _ready() -> void:
 		super._ready()
-		var cl := CanvasLayer.new()
-		cl.layer = -8
-		add_child(cl)
-		# va dopo gli scheletri di navi e prima dei relitti
-		move_child(cl, 3)
-		var tex: Texture2D = load("res://assets/porto/porto.png")
-		var nodo := Node2D.new()
-		cl.add_child(nodo)
-		var sp := Sprite2D.new()
+		_sostituisci(1, "saline", 0.16, 0.08, 10.0)
+		_sostituisci(2, "porto_gru", 0.4, 0.2, 90.0)
+		_sostituisci(3, "banchina", 1.25, 0.0, 205.0)
+		var sf := SpriteFrames.new()
+		sf.add_frame("default", load("res://assets/porto/fondali/bacino.png"))
+		_interno.get_child(0).sprite_frames = sf
+		_interno.get_child(0).play("default")
+
+
+	func _sostituisci(i: int, nome: String, fx: float, fy: float, quota: float) -> void:
+		var nodo: Node2D = _piani[i][0]
+		var sp: Sprite2D = nodo.get_child(0)
+		var tex: Texture2D = load("res://assets/porto/fondali/%s.png" % nome)
 		sp.texture = tex
-		sp.centered = false
-		sp.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-		sp.region_enabled = true
 		sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
-		nodo.add_child(sp)
-		var fondo := ColorRect.new()
-		fondo.color = tex.get_image().get_pixel(10, tex.get_height() - 1)
+		var img := tex.get_image()
+		var fondo: ColorRect = nodo.get_child(1)
+		fondo.color = img.get_pixel(img.get_width() / 2, img.get_height() - 1)
 		fondo.position = Vector2(0, tex.get_height())
 		fondo.size = Vector2(tex.get_width() * 3, 900)
-		nodo.add_child(fondo)
-		_piani.append([nodo, 0.26, 0.12, float(tex.get_width()), 70.0])
+		_piani[i] = [nodo, fx, fy, float(tex.get_width()), quota]
