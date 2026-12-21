@@ -44,6 +44,10 @@ var _misure := {}
 var _raggio_mira := Vector2.ZERO
 var _raggio: Node2D
 var _aggrappato_y := 0.0
+var _lato := 1.0  # fase 3: 1 = cornicione di destra, -1 = cornicione di sinistra
+var _da := Vector2.ZERO  # salto da un cornicione all'altro passando per la corda
+var _a := Vector2.ZERO
+var _oscillazione := 0.0
 var _vinto := false
 var _scala := 1.0
 var _ultimo_colpo := {}
@@ -144,8 +148,8 @@ func _appoggia() -> void:
 
 ## Ombra a terra sotto il paguro: lo tiene appoggiato al pavimento (o al cornicione).
 func _draw() -> void:
-	if _vinto and stato == "":
-		return
+	if (_vinto and stato == "") or stato in ["balzo", "corda", "atterraggio", "caduta"]:
+		return  # in aria niente ombra sotto i piedi
 	var w := 120.0 * _scala
 	draw_set_transform(Vector2(0, -2), 0.0, Vector2(1.0, 0.22))
 	draw_circle(Vector2.ZERO, w * 0.5, Color(0.08, 0.02, 0.08, 0.35))
@@ -432,7 +436,7 @@ func _fase3(delta: float) -> void:
 				_dir = -1.0
 				_aggrappato_y = suolo - 4.5 * U  # il cornicione di pietra sulla parete destra
 		"salita":
-			position.x = move_toward(position.x, x_destra - 3.0 * U, 5.0 * U * delta)
+			position.x = move_toward(position.x, _cornicione(1.0).x, 5.0 * U * delta)
 			position.y = move_toward(position.y, _aggrappato_y, 3.0 * U * delta)
 			if absf(position.y - _aggrappato_y) < 1.0:
 				_cambia("aggrappato")
@@ -477,13 +481,52 @@ func _fase3(delta: float) -> void:
 		"fragile":
 			if _attesa <= 0.0:
 				lente_aperta = false
+				# salta sull'altro cornicione: prima si appende alla corda al centro
+				_cambia("balzo")
+				_anima("f3_salita", 1.5)
+				Suoni.suona("chela", -4.0)
+				_da = position
+				_dir = -_lato  # guarda verso il cornicione d'arrivo
+				_oscillazione = -0.5 * _lato
+				_a = _presa_corda(_oscillazione)
+		"balzo":
+			var k := clampf(_t / 0.6, 0.0, 1.0)
+			position = _da.lerp(_a, k) + Vector2(0, -sin(k * PI) * 2.0 * U)
+			if k >= 1.0:
+				_cambia("corda")
+				# appeso per la chela alzata: fotogramma della salita con la chela più in alto
+				_anima("f3_salita")
+				_sprite.stop()
+				_sprite.frame = 3
+				livello.corda.presa = true
+				Suoni.suona("tintinnio", -6.0, 0.6)
+		"corda":
+			var k := clampf(_t / 1.1, 0.0, 1.0)
+			var ang := lerpf(_oscillazione, -_oscillazione, (1.0 - cos(k * PI)) * 0.5)
+			position = _presa_corda(ang)
+			if k >= 1.0:
+				livello.corda.presa = false
+				_lato = -_lato
+				_cambia("atterraggio")
+				_anima("f3_salita", 1.5)
+				_da = position
+				_a = _cornicione(_lato)
+		"atterraggio":
+			var k := clampf(_t / 0.55, 0.0, 1.0)
+			position = _da.lerp(_a, k) + Vector2(0, -sin(k * PI) * 1.5 * U)
+			if k >= 1.0:
+				Effetti.scuoti(0.6)
+				Suoni.suona("schianto", -6.0)
+				_dir = -_lato
 				_cambia("aggrappato")
+				_anima("f3_aggrappato")
 				_attesa = 1.0
 		"detriti":
 			if _attesa <= 0.0:
 				_cambia("aggrappato")
 				_attesa = 1.0
 		"caduta":
+			livello.corda.presa = false
 			position.y = move_toward(position.y, suolo, 14.0 * U * delta)
 			if position.y >= suolo:
 				Effetti.scuoti(1.0)
@@ -497,11 +540,25 @@ func _fase3(delta: float) -> void:
 			pass
 
 
+## Dove stanno i piedi del paguro su un cornicione (1 destra, -1 sinistra).
+func _cornicione(lato: float) -> Vector2:
+	var x := x_destra - 3.0 * U if lato > 0.0 else x_sinistra + 3.0 * U
+	return Vector2(x, suolo - 4.5 * U)
+
+
+## Posizione dei piedi quando il paguro è appeso alla corda con l'angolo dato.
+func _presa_corda(ang: float) -> Vector2:
+	var c: Node2D = livello.corda
+	var mano: Vector2 = c.position + Vector2(sin(ang), cos(ang)) * c.lunghezza
+	c.angolo = ang
+	return mano + Vector2(-18.0 * _dir, 181.0)  # dalla punta della chela ai piedi
+
+
 # --- Danni ------------------------------------------------------------------------
 
 ## Colpo sulla lente o sul corpo (dalle aree Parte).
 func ferisci(danno: int, parte: String) -> void:
-	if _vinto or stato in ["ingresso", "ritiro", "guscio", "salita", "caduta"]:
+	if _vinto or stato in ["ingresso", "ritiro", "guscio", "salita", "caduta", "balzo", "atterraggio"]:
 		return
 	if stato == "appiglio":
 		return  # ora conta solo il colpo a terra sulla lente

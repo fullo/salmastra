@@ -40,6 +40,7 @@ var vinto := false
 var _cancello: StaticBody2D
 var _pilastri: Array[StaticBody2D] = []
 var cornicione: StaticBody2D
+var corda: Node2D
 var _riarmo := 0.0  # dopo una vita persa il varco si riarma solo quando Nives è tornata alla lanterna
 
 
@@ -364,18 +365,26 @@ func _arena() -> void:
 	_cartello(694, "La porta della lanterna. Dentro, qualcosa respira.")
 	cartelli[-1][2] = (ARENA_X0 - 1.0) * U  # dentro l'arena il cartello sparisce
 	_rett(ARENA_X1, 21, ARENA_X1 + 12, 60, "pietra")
-	# cornicione di pietra sulla parete destra: nella terza fase il paguro ci sale sopra
-	cornicione = _piattaforma(ARENA_X1 - 6.5, ARENA_X1, ARENA_Y + 4.5, "pietra")
-	cornicione.z_index = -1
-	cornicione.collision_layer = 8  # solo per i piedi: spari e raggio ci passano attraverso
-	for x in [ARENA_X1 - 5.5, ARENA_X1 - 2.0]:
-		var mensola := Polygon2D.new()
-		var a := u(x, ARENA_Y + 4.5)
-		mensola.polygon = PackedVector2Array([a + Vector2(-8, 4), a + Vector2(8, 4), a + Vector2(2, 34), a + Vector2(-2, 34)])
-		mensola.color = Color(0.36, 0.3, 0.3)
-		mensola.z_index = -1
-		add_child(mensola)
-
+	# due cornicioni di pietra ai lati e una corda che pende dal centro: nella terza fase il paguro
+	# salta da un cornicione all'altro appendendosi alla corda
+	for lato in [-1.0, 1.0]:
+		var x0: float = ARENA_X1 - 6.5 if lato > 0.0 else ARENA_X0
+		var c := _piattaforma(x0, x0 + 6.5, ARENA_Y + 4.5, "pietra")
+		c.z_index = -1
+		c.collision_layer = 8  # solo per i piedi: spari e raggio ci passano attraverso
+		if lato > 0.0:
+			cornicione = c
+		for x in [x0 + 1.0, x0 + 4.5]:
+			var mensola := Polygon2D.new()
+			var a := u(x, ARENA_Y + 4.5)
+			mensola.polygon = PackedVector2Array([a + Vector2(-8, 4), a + Vector2(8, 4), a + Vector2(2, 34), a + Vector2(-2, 34)])
+			mensola.color = Color(0.36, 0.3, 0.3)
+			mensola.z_index = -1
+			add_child(mensola)
+	corda = Corda.new()
+	corda.position = u((ARENA_X0 + ARENA_X1) * 0.5, ARENA_Y + 15.0)
+	corda.lunghezza = 5.0 * U
+	add_child(corda)
 
 ## Si entra nella lanterna: il cancello si chiude alle spalle e il paguro esce dalla sabbia.
 func _inizia_boss() -> void:
@@ -531,3 +540,28 @@ func _physics_process(delta: float) -> void:
 	_riarmo -= delta
 	if _riarmo <= 0.0 and not combattimento and not vinto and sul_pianerottolo and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
 		_inizia_boss()
+
+
+## La corda che pende dal soffitto della lanterna: oscilla piano, e tesa segue il paguro.
+class Corda extends Node2D:
+	var lunghezza := 200.0
+	var angolo := 0.0
+	var presa := false
+	var _t := 0.0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if not presa:
+			angolo = lerpf(angolo, sin(_t * 1.3) * 0.04, clampf(delta * 2.0, 0.0, 1.0))
+		queue_redraw()
+
+	func _draw() -> void:
+		var fine := Vector2(sin(angolo), cos(angolo)) * lunghezza
+		var curva := Vector2(-fine.y, fine.x).normalized() * (0.0 if presa else 6.0 * sin(_t * 1.3))
+		var punti := PackedVector2Array()
+		for i in 13:
+			var k := i / 12.0
+			punti.append(fine * k + curva * sin(k * PI))
+		draw_polyline(punti, Color(0.2, 0.12, 0.08), 6.0)
+		draw_polyline(punti, Color(0.56, 0.4, 0.26), 3.0)
+		draw_circle(fine, 4.0, Color(0.42, 0.3, 0.2))

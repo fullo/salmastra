@@ -140,8 +140,14 @@ func _prove() -> void:
 	v0 = b.vita
 	b.ferisci(5, "lente")
 	_verifica("la lente fragile subisce il doppio", v0 - b.vita == 10, v0 - b.vita)
+	# finita la finestra, il paguro salta sull'altro cornicione appeso alla corda
+	var lato0: float = b._lato
+	await _fino_a_stato(b, "corda", 400)
+	_verifica("il paguro si appende alla corda al centro", b.stato == "corda" and liv.corda.presa, b.stato)
 	await _fino_a_stato(b, "aggrappato", 400)
-	await _metti(Vector2(liv.ARENA_X0 + 17.0, 23.1))
+	_verifica("e atterra sul cornicione opposto", b._lato == -lato0 and b.position.y < b.suolo - 4.0 * U, [b._lato, b.position / U])
+	# allo scoperto: dalla parte del paguro, oltre il pilastro più vicino a lui
+	await _metti(Vector2(liv.ARENA_X1 - 7.0 if b._lato > 0.0 else liv.ARENA_X0 + 5.0, 23.1))
 	nives._invulnerabile = 0.0
 	await _prossima(b, "raggio")
 	await _fino_a_stato(b, "fragile", 400)
