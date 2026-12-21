@@ -241,7 +241,24 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	if _t_posa > 0.0:
 		velocity.x = 0.0
 
+	var vx_prima := velocity.x
 	move_and_slide()
+	_scalino(vx_prima)
+
+
+## Piccoli gradini (fino a un terzo di unità) si superano camminando, senza bisogno di saltare.
+func _scalino(vx: float) -> void:
+	if not is_on_floor() or not is_on_wall() or absf(vx) < 1.0:
+		return
+	var lato := signf(vx)
+	for alto in [4.0, 8.0, 10.0]:
+		var su := Vector2(0, -alto)
+		if test_move(global_transform, su):
+			return
+		if not test_move(global_transform.translated(su), Vector2(lato * 3.0, 0)):
+			global_position += su + Vector2(lato * 2.0, 0)
+			velocity.x = vx
+			return
 
 
 func _direzione_8(x: float, y: float) -> Vector2:

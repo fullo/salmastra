@@ -1,14 +1,16 @@
-# Salmastra: prototipo di movimento
+# Salmastra
 
-Salmastra è un run-and-gun esplorativo originale in 2D, in pixel art. Questo primo prototipo serve a provare **solo il movimento** di Nives in una piccola zona di prova.
+Salmastra è un run-and-gun esplorativo originale in 2D, in pixel art. Il mare si è prosciugato da secoli e il faro della Salina è spento: Nives Arcà, cercatrice di relitti con una corazza a scaglie che si chiude a sfera, sale verso la lanterna per riaccenderlo.
 
-![Zona di prova](docs/zona-di-prova.jpg)
+Questa versione contiene **il primo livello completo**, *La Salina dei Relitti*: cinque zone, segreti, il boss *Paguro della Lente* in tre fasi, regole classiche del genere, effetti sonori e musica originali.
+
+![Il Paguro della Lente](docs/boss.jpg)
 
 ## Come provarlo
 
 1. Scarica Godot 4.7 o successivo (versione standard, non .NET) da <https://godotengine.org/download>.
 2. Apri Godot, scegli **Importa** e seleziona il file `project.godot` di questa cartella.
-3. Premi **F5** (o il triangolo in alto a destra) per avviare.
+3. Premi **F5** (o il triangolo in alto a destra) per avviare. Sul titolo premi Invio o Spazio.
 
 ## Comandi
 
@@ -20,52 +22,67 @@ Salmastra è un run-and-gun esplorativo originale in 2D, in pixel art. Questo pr
 | Balzo in aria (secondo salto, nella direzione premuta) | Spazio in aria | A in aria |
 | Sparare | J oppure Z | X |
 | Mira ferma (resta ferma e mira) | L oppure C | dorsale destro |
+| Cambiare arma (Rosa, Fascio, Dischi) | Q | dorsale sinistro |
+| Lampo del faro (pulisce lo schermo) | E | Y |
 | Rotolare (tieni premuto, rilascia per rialzarti) | K, Maiusc oppure X | B |
 | Colpo a terra (in aria, in forma raccolta) | Giù | giù |
 | Mina in forma raccolta | J oppure Z | X |
 | Mina posata in piedi, nel punto preciso | Giù + J | giù + X |
-| Ricominciare dall'ultima lanterna | R | Start |
+| Pausa | Esc | Start |
 
-## Che cosa c'è nella zona di prova
+In pausa: R riparte dall'ultima lanterna, Q torna al titolo.
 
-Il percorso è diviso in 7 stazioni; l'indicazione di ognuna compare in alto quando Nives ci arriva.
+## Regole
 
-1. **Corsa, salto e mira**: bersagli a terra e in volo da colpire in 8 direzioni.
-2. **La duna**: in forma raccolta la sfera accelera in discesa, fino a quasi il doppio della velocità di sola spinta.
-3. **Il cunicolo**: più basso di Nives in piedi, si passa solo rotolando. Dentro non ci si può rialzare. Rotolando si travolgono i nemici senza danno.
-4. **Rampa e fossato**: con lo slancio preso sulla duna si salta il fossato; in piedi non si arriva.
-5. **Il pozzo**: scivolata sulla parete e salti da un muro all'altro.
-6. **Colpo a terra**: in cima al pozzo il sale incrinato si sfonda piombando dall'alto.
-7. **Mine**: una mina apre il muro incrinato in fondo alla camera.
+- **Vite** (3, una in più ogni 50.000 punti) ed **energia**; a energia finita si perde una vita e si riparte dall'ultima **lanterna** accesa.
+- **Continue** illimitati: si riparte dall'ultima lanterna con le vite piene e il punteggio azzerato.
+- **Tempo** di 15 minuti; quello avanzato diventa un bonus alla fine.
+- **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Fascio della lanterna, Dischi rimbalzanti (ognuna fino al livello 3), energia, Lampi, vite, punti.
+- **Cinque frammenti di lente** nascosti nel livello: raccolti tutti, la lanterna di Nives dura di più.
 
-Le lanterne sono i punti di salvataggio: passandoci si accendono, e cadendo si riparte dall'ultima accesa.
+## Il livello: la Salina dei Relitti
 
-## Grafica
+1. **L'approdo nelle dune**: corsa, prima arma, la duna da scendere rotolando, la coffa di un albero spezzato.
+2. **Il cimitero di navi**: ponti marci da sfondare col colpo a terra, la "Clementina" con il pozzo che scende sotto la sabbia, una parete falsa e la galleria verso la cabina nascosta del guardiano.
+3. **Le miniere di sale**: buio, il Fascio che fa luce e attira le falene, un cunicolo da fare rotolando, un muro di sale da aprire con una mina.
+4. **Le dune del vento**: tempesta di sabbia a cicli (il vento spinge chi sta in piedi, la sfera resiste meglio), crepacci da saltare con lo slancio, il Verme, la Corazza vuota.
+5. **La torre del faro**: la spirale intorno alla torre che ruota, fino al pianerottolo.
 
-Il riferimento di stile è `docs/riferimento-stile.png`: un tramonto sul mare prosciugato, in pixel art.
+Poi la lanterna del faro e il **Paguro della Lente**:
 
-- **Nives** usa gli sprite generati a partire dal suo design (tavole originali in `assets/nives/originali/`). Lo script `tools/ritaglia_sprite.py` toglie lo sfondo verde, ritaglia i fotogrammi, li porta alla scala del gioco con i piedi allineati e scrive una striscia PNG per animazione più `assets/nives/animazioni.json`. Per rifarlo dopo aver cambiato le tavole: `python3 tools/ritaglia_sprite.py`.
-- **Animazioni collegate**: ferma, corsa, corsa sparando, salto, balzo in aria, scivolata sul muro, salto dal muro, mira in 5 pose, sparo, colpita, trasformazione in sfera, rotolamento (più veloce quanto più va veloce), colpo a terra. Anche "lascia mina": in piedi, Giù + Sparo posa la mina davanti ai piedi.
-- **Creature della Salina**: Scarabeo di sale, Falena lanterna, Rondini di polvere, Cristallo cannoniere, Verme delle dune e Corazza vuota, dalle tavole in `assets/mostri/originali/` (ritagliate con `tools/ritaglia_mostri.py`). Per ora hanno un comportamento minimo (pattuglia, volo, ciclo del verme, raffica del cannoniere) e si possono abbattere; quello vero arriverà con il livello.
-- **Terreno**: scogliere di sabbia compatta a blocchi con crepe scure e crosta di sale che cola dal bordo (`shaders/roccia.gdshader`); il sale incrinato ha crepe viola.
-- **Sfondo** a piani di parallasse disegnati in codice (`scripts/sfondo.gd`): cielo a bande con sole pallido (`shaders/cielo.gdshader`), mese e il faro spento, dune con scheletri di navi, relitti arrugginiti con verderame e cristalli viola, detriti scuri in primo piano.
-- Schermo a 640x360 ingrandito a pixel interi; sabbia nel vento, scintille, esplosioni, polvere e scossa della telecamera.
+- **Fase 1**: carica laterale (dopo l'urto contro la parete resta stordito e il corpo si colpisce), mortai di cristallo (la lente è scoperta mentre spara), chela radente (si passa sotto solo rotolando).
+- **Fase 2**: si ritira nella tempesta. Il pugno dell'ancora resta piantato e si colpisce; le falene che evoca, senza il Fascio, tornano alla sua lente e la feriscono; l'onda di sabbia si salta.
+- **Fase 3**: il guscio si spacca, cadono due pilastri, il paguro si aggrappa alla parete. Il raggio della lente si evita dietro i pilastri, e subito dopo la lente è fragile. A vita finita cade a terra: il colpo finale è un **colpo a terra sulla lente**.
 
-![Rotolamento](docs/rotolamento.jpg)
+Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro riprende dalla fase raggiunta.
+
+## Grafica e suoni
+
+- **Nives** e le **creature** usano le tavole generate a partire dai loro design (originali in `assets/nives/originali/` e `assets/mostri/`), ritagliate con `tools/ritaglia_sprite.py`, `tools/ritaglia_mostri.py` e `tools/ritaglia_paguro.py`.
+- **Fondali**: le tavole originali in `assets/fondali/originali/`, ripulite e rese continue da `tools/prepara_fondali.py` (cielo animato, mese con il faro, scheletri di navi, relitti, primo piano; l'interno del faro è il fondale dell'arena).
+- **Terreno**: blocchi di sabbia, sale, relitti e pietra disegnati da shader (`shaders/roccia.gdshader`); la torre ruota con `shaders/torre.gdshader`.
+- **Suoni e musica**: 38 effetti e 7 brani sintetizzati da zero da `tools/genera_suoni.py` (nessun campione esterno). Per rifarli: `python3 tools/genera_suoni.py`.
 
 ## Come è fatto
 
-- `scripts/giocatrice.gd`: movimento e animazioni di Nives. I valori sono in "unità" (U = 29 pixel) ed esportati, quindi modificabili dall'ispettore di Godot.
-- `scripts/main.gd`: costruisce la zona di prova e la telecamera.
-- `scripts/comandi.gd`: tasti e pulsanti del gamepad.
-- `tests/prova_movimento.gd`: 19 prove automatiche delle stazioni.
+- `scenes/main.tscn` / `scripts/gioco.gd`: schermate di titolo, pausa, fine partita e vittoria; carica il livello.
+- `scripts/livello_base.gd`: costruttori comuni (terreno, piattaforme, rampe, nemici, casse, lanterne, segreti, baratri).
+- `scripts/livello1.gd`: il livello 1 e l'arena del boss. `scripts/paguro.gd`: il boss.
+- `scripts/giocatrice.gd`: movimento, armi e animazioni di Nives (valori in unità, U = 29 pixel).
+- `scripts/mostro.gd`: comportamenti delle creature. `scripts/partita.gd`: regole (autoload). `scripts/suoni.gd`: effetti e musica (autoload).
+- `scenes/palestra.tscn`: la vecchia zona di prova del movimento, usata dalle prove.
 
-Per lanciare le prove senza finestra:
+## Prove automatiche
 
 ```
-godot --headless --path . --fixed-fps 60 -s tests/prova_movimento.gd
+godot --headless --path . --fixed-fps 60 -s tests/prova_movimento.gd   # 37 prove del movimento
+godot --headless --path . --fixed-fps 60 -s tests/prova_nemici.gd      # 16 prove delle creature
+godot --headless --path . --fixed-fps 60 -s tests/prova_livello.gd     # 24 passaggi obbligati del livello
+godot --headless --path . --fixed-fps 60 -s tests/prova_boss.gd        # 29 prove del Paguro
 ```
 
-## Non ancora presenti
+`tests/video.gd` gioca da solo una partita dimostrativa (un passaggio per zona e lo scontro intero col boss) e serve a registrare il video:
 
-Arpione, modalità di fuoco Fascio della lanterna e Dischi rimbalzanti, Lampo del faro, vite ed energia, tempesta di sabbia.
+```
+godot --path . --write-movie salmastra.avi --fixed-fps 30 -s tests/video.gd
+```

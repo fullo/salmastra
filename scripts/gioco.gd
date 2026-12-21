@@ -9,6 +9,7 @@ var nives: Node:
 		return livello.nives if livello else null
 var _strato: CanvasLayer
 var _velo: ColorRect
+var _fascia: ColorRect
 var _titolo: Label
 var _testo: Label
 var _sotto: Label
@@ -45,6 +46,15 @@ func _crea_schermate() -> void:
 	_velo.size = Vector2(640, 360)
 	_velo.color = Color(0.1, 0.03, 0.08, 0.6)
 	_strato.add_child(_velo)
+	# fascia scura dietro i testi, sfumata in alto e in basso
+	_fascia = ColorRect.new()
+	_fascia.position = Vector2(0, 128)
+	_fascia.size = Vector2(640, 150)
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = "shader_type canvas_item;\nvoid fragment(){ float d = abs(UV.y - 0.5) * 2.0; COLOR = vec4(0.07, 0.02, 0.06, 0.72 * (1.0 - smoothstep(0.7, 1.0, d))); }"
+	_fascia.material = m
+	_strato.add_child(_fascia)
 	_titolo = _etichetta(40, Color(1.0, 0.82, 0.55))
 	_titolo.offset_top = 70
 	_testo = _etichetta(12, Color(1.0, 0.93, 0.82))
@@ -82,6 +92,9 @@ func _mostra_titolo() -> void:
 	Partita.stato = Partita.Stato.TITOLO
 	get_tree().paused = true
 	livello.hud.visible = false
+	# inquadratura del titolo: il cielo e il faro all'orizzonte; all'avvio la telecamera scende su Nives
+	livello.camera.global_position = nives.global_position + Vector2(0, -260)
+	livello.camera.reset_smoothing()
 	Suoni.musica("titolo")
 	_schermata("SALMASTRA",
 		"Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.\n\n" +
