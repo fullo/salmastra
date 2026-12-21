@@ -100,6 +100,19 @@ func _prove() -> void:
 	await _tieni(["rotola", "destra"], 150)
 	_verifica("si scende rotolando verso le vasche basse", P().x > 100.0, P())
 
+	# segreto del cumulo di sale: il fronte incrinato si apre con una mina
+	await _metti(Vector2(124.5, 1.1))
+	nives.verso = 1
+	Input.action_press("giu")
+	await _attendi(3)
+	Input.action_press("sparo"); await _attendi(3); Input.action_release("sparo")
+	Input.action_release("giu")
+	await _vai_a(122.0)
+	await _attendi(150)
+	await _vai_a(128.5)
+	await _attendi(20)
+	_verifica("una mina apre il cumulo di sale e dentro c'è un segreto", _segreto("cumulo_di_sale").trovato, P())
+
 	# Zona 2: il carrello parte quando ci si sale e porta in fondo al canale; a sfera sotto le travi
 	await _metti(Vector2(144, 1.1))
 	Input.action_press("destra")
@@ -136,6 +149,16 @@ func _prove() -> void:
 	await _metti(Vector2(246, -4.9))
 	await _tieni(["destra"], 120)
 	_verifica("in piedi il cunicolo non si passa", P().x < 251.0, P())
+	# segreto: lo scolo in fondo all'argine porta al magazzino murato, e si torna indietro
+	await _metti(Vector2(242, -4.9))
+	await _tieni(["rotola", "sinistra"], 80)
+	await _attendi(40)
+	_verifica("lo scolo in fondo all'argine porta al magazzino murato", P().x > 596.0, P())
+	await _vai_a(608.0)
+	_verifica("il magazzino murato è un segreto", _segreto("magazzino_murato").trovato, P())
+	await _tieni(["rotola", "destra"], 120)
+	await _attendi(40)
+	_verifica("dal magazzino si torna all'argine", P().x > 240.0 and P().x < 290.0 and P().y < -4.0, P())
 	# risalita verso il porto
 	await _metti(Vector2(278, -4.9))
 	Input.action_press("destra")
@@ -153,6 +176,9 @@ func _prove() -> void:
 	await _tieni(["sparo"], 60)
 	Partita.arma = "rosa"
 	_verifica("il Fascio rivela la porta del casotto", get_nodes_in_group("falsa").size() == 0, get_nodes_in_group("falsa").size())
+	await _vai_a(310.0)
+	_verifica("nel casotto c'è un segreto", _segreto("casotto_del_dazio").trovato, P())
+	_verifica("il livello ha almeno 5 segreti con un potenziamento d'arma", get_nodes_in_group("segreto").filter(func(x): return x.premio in ["rosa", "fascio", "dischi"]).size() >= 5, get_nodes_in_group("segreto").size())
 	# il carico della gru porta oltre il fondo asciutto
 	await _metti(Vector2(317, 0.1))
 	var carico: Node2D = null
@@ -191,6 +217,8 @@ func _prove() -> void:
 	await _metti(Vector2(348.5, 4.1))
 	await _colpo_a_terra()
 	_verifica("il ponte marcio si sfonda", P().y < 1.0, P())
+	await _vai_a(349.0)
+	_verifica("la stiva dello scafo è un segreto", _segreto("stiva_dello_scafo").trovato, P())
 	await _metti(Vector2(349.5, 0.1))
 	await _tieni(["rotola", "destra"], 90)
 	await _attendi(40)
@@ -208,6 +236,17 @@ func _prove() -> void:
 	await _attendi(100)
 	await _tieni(["destra"], 150)
 	_verifica("il ponte abbassato porta alla banchina del bacino", P().x > 368.0 and P().y > -0.5, P())
+	# senza Fascio: il fermo della catena si spezza con la Rosa sparando in diagonale
+	liv.ponte.rotation = -PI * 0.5
+	liv.ponte.abbassato = false
+	await _metti(Vector2(355.5, 0.1))
+	Partita.arma = "rosa"
+	nives.verso = 1
+	await _tieni(["mira_ferma", "destra", "su", "sparo"], 240)
+	_verifica("con la Rosa si spezza il fermo della catena", not liv.fermo.attivo, liv.fermo.vita)
+	await _attendi(100)
+	await _tieni(["destra"], 150)
+	_verifica("anche così il ponte porta alla banchina del bacino", P().x > 368.0 and P().y > -0.5, P())
 	# si scende nel bacino e parte lo scontro
 	await _metti(Vector2(396, 0.1))
 	await _tieni(["destra"], 150)
@@ -216,6 +255,13 @@ func _prove() -> void:
 
 
 # --- Utilità ---
+
+func _segreto(id: String) -> Node:
+	for s in get_nodes_in_group("segreto"):
+		if s.id == id:
+			return s
+	return null
+
 
 func _aspetta_getto(_x, x: float) -> void:
 	var s: Node2D = null

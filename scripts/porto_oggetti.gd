@@ -167,8 +167,11 @@ class Carrello extends AnimatableBody2D:
 	var _lung := 0.0
 	var _n: Node2D
 	var _rumore := 0.0
+	var _a_bordo := 99.0  # secondi da quando Nives ha lasciato il pianale
+	var _scarto := 0.0  # dove stava Nives sul pianale (pixel, rispetto al centro)
 
 	func _ready() -> void:
+		process_physics_priority = 5  # dopo Nives, per tenerla a bordo nei salti
 		sync_to_physics = true
 		var f := CollisionShape2D.new()
 		var r := RectangleShape2D.new()
@@ -212,6 +215,7 @@ class Carrello extends AnimatableBody2D:
 					_vel = minf(_vel, maxf(resta / (3.0 * U), 0.15) * velocita)
 				_dist = minf(_dist + _vel * delta, _lung)
 				global_position = _punto(_dist)
+				_tieni_a_bordo(delta)
 				_rumore -= delta
 				if _rumore <= 0.0:
 					_rumore = 1.1
@@ -226,7 +230,20 @@ class Carrello extends AnimatableBody2D:
 				if _n.global_position.x < rotaia[0].x + 2.0 * U and _n.global_position.distance_to(global_position) > 20.0 * U:
 					rimetti()
 
+	## Saltando (o se un colpo la sbalza) mentre il carrello corre, Nives resta sopra il pianale:
+	## si muove insieme al carrello finché non riatterra.
+	func _tieni_a_bordo(delta: float) -> void:
+		if PortoOggetti.nives_sopra(_n, self, 29.0, cima()):
+			_a_bordo = 0.0
+			_scarto = clampf(_n.global_position.x - global_position.x, -20.0, 20.0)
+			return
+		_a_bordo += delta
+		if _a_bordo < 1.6 and not _n.is_on_floor() and _n.global_position.y < cima() + 6.0 and _n.global_position.y > cima() - 6.0 * U:
+			_n.global_position.x = global_position.x + _scarto
+			_n.velocity.x = 0.0
+
 	func rimetti() -> void:
+		_a_bordo = 99.0
 		stato = "fermo"
 		_dist = 0.0
 		_vel = 0.0
@@ -427,3 +444,98 @@ class Ponte extends StaticBody2D:
 		var tw := create_tween()
 		tw.tween_property(self, "rotation", 0.0, 1.4).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 		tw.tween_callback(func(): Effetti.scuoti(0.4))
+
+
+## Segreto: un punto nascosto del livello. Ha un nome (id) e il premio che contiene;
+## quando Nives ci arriva conta come scoperto. Tutti i segreti stanno nel gruppo "segreto",
+## così il sistema comune dei segreti e delle armi può trovarli e collegarsi al segnale.
+class Segreto extends Area2D:
+	signal scoperto(id: String)
+	var id := ""
+	var premio := ""  # il premio che contiene (potenziamento di un'arma, vita...)
+	var conta := true  # falso se il segreto è già contato da altro (per esempio una parete falsa)
+	var trovato := false
+
+	func _ready() -> void:
+		add_to_group("segreto")
+		collision_layer = 0
+		collision_mask = 2
+		var f := CollisionShape2D.new()
+		var r := RectangleShape2D.new()
+		r.size = Vector2(2.0 * U, 2.0 * U)
+		f.shape = r
+		f.position.y = -1.0 * U
+		add_child(f)
+		body_entered.connect(func(b):
+			if b.is_in_group("giocatrice"):
+				scopri())
+
+	func scopri() -> void:
+		if trovato:
+			return
+		trovato = true
+		if conta:
+			Partita.segreti_trovati += 1
+			Partita.punti(1000)
+			Suoni.suona("segreto")
+			Effetti.testo(get_parent(), global_position + Vector2(0, -2.2 * U), "Segreto!", Color(0.8, 0.95, 1.0))
+		scoperto.emit(id)
+
+
+## Il fermo della catena che tiene alzato il ponte levatoio: chi non ha il Fascio
+## lo spezza a colpi (Rosa, Dischi, una mina lanciata vicino) e il ponte cade giù.
+class Fermo extends Area2D:
+	signal spezzato
+	var vita := 12
+	var attivo := true
+	var aggancio := Vector2.ZERO  # pixel, dove la catena è legata a terra
+	var _lampo := 0.0
+
+	func _ready() -> void:
+		add_to_group("bersaglio")
+		collision_layer = 4
+		collision_mask = 0
+		var f := CollisionShape2D.new()
+		var c := CircleShape2D.new()
+		c.radius = 9.0
+		f.shape = c
+		add_child(f)
+		z_index = 1
+
+	func _process(delta: float) -> void:
+		_lampo = maxf(_lampo - delta * 6.0, 0.0)
+		queue_redraw()
+
+	func _draw() -> void:
+		if not attivo:
+			return
+		var a := aggancio - global_position
+		var n := int(a.length() / 7.0)
+		for i in n:
+			var p := a * (float(i) + 0.5) / n
+			draw_arc(p, 3.0, 0, TAU, 8, Color(0.3, 0.26, 0.26), 2.0)
+		var col := Color(0.42, 0.56, 0.5).lerp(Color(1, 1, 1), _lampo)
+		draw_rect(Rect2(-7, -8, 14, 16), Color(0.2, 0.14, 0.12))
+		draw_rect(Rect2(-5, -6, 10, 12), col)
+		draw_arc(Vector2(0, -8), 5.0, PI, TAU, 8, Color(0.2, 0.14, 0.12), 3.0)
+		# crepe che crescono coi colpi
+		if vita < 8:
+			draw_line(Vector2(-4, -4), Vector2(1, 2), Color(0.1, 0.06, 0.06), 1.0)
+		if vita < 4:
+			draw_line(Vector2(3, -5), Vector2(-1, 5), Color(0.1, 0.06, 0.06), 1.0)
+
+	func colpisci(danno: int) -> void:
+		if not attivo:
+			return
+		vita -= danno
+		_lampo = 1.0
+		Suoni.suona("parata", -6.0, 0.8)
+		if vita <= 0:
+			attivo = false
+			remove_from_group("bersaglio")
+			Suoni.suona("scudo")
+			Effetti.scintille(get_parent(), global_position, Color(0.8, 0.9, 0.85))
+			spezzato.emit()
+
+	func urto(danno: int) -> void:
+		colpisci(danno)

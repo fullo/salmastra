@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 		"ingresso": _ingresso()
 		"scelta": _scelta()
 		"gonfio": _gonfio_sabbia(delta)
-		"salto": _salto()
+		"salto": _salto(delta)
 		"emersione": _emersione(delta)
 		"corsa": _corsa(delta)
 		"stordita": _stordita()
@@ -199,14 +199,15 @@ func _gonfio_sabbia(_delta: float) -> void:
 			Suoni.suona("stridio", -4.0)
 
 
-func _salto() -> void:
+func _salto(delta: float) -> void:
 	var durata := 1.5
 	var k := clampf(_t / durata, 0.0, 1.0)
 	var alto := 6.5 * U
-	testa = Vector2(lerpf(_da.x, _a.x, k), suolo + SOTTO - sin(k * PI) * (alto + SOTTO))
+	if k < 1.0:
+		testa = Vector2(lerpf(_da.x, _a.x, k), suolo + SOTTO - sin(k * PI) * (alto + SOTTO))
 	if _t > 0.1 and _t < 0.12:
 		Suoni.suona("zampe", -4.0)
-	if k >= 1.0 and _coda_sotto():
+	if k >= 1.0 and _affonda(delta):
 		_buchi.append([_a.x, 0.0])
 		Effetti.polvere(get_parent(), Vector2(_a.x, suolo))
 		_salti += 1
@@ -218,6 +219,12 @@ func _salto() -> void:
 
 func _coda_sotto() -> bool:
 	return _parti[-1].global_position.y > suolo + 20.0
+
+
+## Sotto la crosta la testa continua a scendere, così il corpo la segue giù; vero quando è tutta sotto.
+func _affonda(delta: float) -> bool:
+	testa.y += 9.0 * U * delta
+	return _coda_sotto()
 
 
 func _emersione(delta: float) -> void:
@@ -280,8 +287,9 @@ func _rientro(delta: float) -> void:
 	var meta := Vector2(testa.x, suolo + SOTTO)
 	if not _buchi.any(func(b): return absf(b[0] - testa.x) < 20.0):
 		_buchi.append([testa.x, 0.0])
-	testa = testa.move_toward(meta, 8.0 * U * delta)
-	if testa.distance_to(meta) < 2.0 and _coda_sotto():
+	if testa.distance_to(meta) > 2.0 and testa.y < meta.y:
+		testa = testa.move_toward(meta, 8.0 * U * delta)
+	elif _affonda(delta):
 		_cambia("scelta")
 		_attesa = 0.3
 
