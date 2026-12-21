@@ -6,7 +6,7 @@ extends Area2D
 const U := 29.0
 static var _fotogrammi := {}
 
-var aspetto := "cristallo"  # cristallo, dardo, onda, mortaio
+var aspetto := "cristallo"  # cristallo, dardo, onda, mortaio, sasso (Gracchio dei sassi, bioma B)
 var velocita := Vector2(-10 * U, 0)
 var gravita := 0.0
 var durata := 3.0
@@ -26,7 +26,7 @@ func _ready() -> void:
 	add_child(f)
 	body_entered.connect(_su_corpo)
 	_sprite = AnimatedSprite2D.new()
-	_sprite.sprite_frames = _frames()
+	_sprite.sprite_frames = _frames() if aspetto != "sasso" else load("res://scripts/montagna/creatura_montagna.gd").fotogrammi("sasso")
 	add_child(_sprite)
 	match aspetto:
 		"cristallo":
@@ -44,6 +44,9 @@ func _ready() -> void:
 		"mortaio":
 			_sprite.play("cristallo_grande")
 			_sprite.scale = Vector2(0.7, 0.7)
+		"sasso":
+			_sprite.play("intero")
+			return  # il sasso cade in silenzio: il preavviso è l'ombra a terra
 	Suoni.suona("sparo_nemico", -6.0)
 
 
@@ -102,6 +105,8 @@ func _fine() -> void:
 	if is_queued_for_deletion():
 		return
 	Effetti.scintille(get_parent(), global_position, Color(0.8, 0.6, 1.0))
+	if aspetto == "sasso":
+		Suoni.suona("sgretola", -10.0, 1.4)
 	if aspetto == "mortaio":
 		Effetti.esplosione(get_parent(), global_position, Color(0.75, 0.5, 1.0), 0.8)
 	queue_free()
