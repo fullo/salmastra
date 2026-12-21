@@ -6,11 +6,16 @@ extends LivelloBase
 ##   3. Le miniere di sale        (x 318..466)  buio, Fascio, cunicoli, muro da aprire con una mina
 ##   4. Le dune del vento         (x 466..650)  tempesta di sabbia, slancio, Verme, Corazza vuota
 ##   5. La torre del faro         (x 650..705)  spirale intorno alla torre che ruota, pianerottolo
-## Poi l'arena del Paguro della Lente in cima (x 705..740).
+## Poi l'arena del Paguro della Lente in cima (x 714..738), dentro la lanterna del faro.
 ## Coordinate in unità (U = 29 px), Y verso l'alto.
 
 const Buio := preload("res://scripts/buio.gd")
 const Tempesta := preload("res://scripts/tempesta.gd")
+const Paguro := preload("res://scripts/paguro.gd")
+
+const ARENA_X0 := 714.0
+const ARENA_X1 := 738.0
+const ARENA_Y := 23.0
 
 const ZONE := [
 	[-100.0, "L'approdo nelle dune", "salina"],
@@ -27,8 +32,14 @@ var _zona := -1
 var _panoramica := 0.0
 var _panoramica_fatta := false
 var _zoom := 1.0
-var arena_x := 705.0  # inizio dell'arena del boss
+var arena_x := 705.0  # da qui in poi la musica del pianerottolo tace
 var boss: Node2D
+var fase_boss := 1  # fase raggiunta: dopo una vita persa il paguro riprende da qui
+var combattimento := false
+var vinto := false
+var _cancello: StaticBody2D
+var _pilastri: Array[StaticBody2D] = []
+var _riarmo := 0.0  # dopo una vita persa il varco si riarma solo quando Nives è tornata alla lanterna
 
 
 func _costruisci() -> void:
@@ -59,6 +70,8 @@ func _dopo_nives() -> void:
 	tempesta.x1 = 650 * U
 	tempesta.set("_t", 14.0)
 	add_child(tempesta)
+	Partita.vita_persa.connect(_azzera_arena)
+	Partita.fine_partita.connect(_azzera_arena)
 
 
 func hud_senza_aiuto() -> void:
@@ -342,12 +355,105 @@ func _rampa_sottile(da: Vector2, a: Vector2) -> void:
 # --- Pianerottolo e arena del boss ------------------------------------------------------
 
 func _arena() -> void:
-	_rett(664, 21, 750, 23, "pietra")
+	_rett(664, 21, ARENA_X1, 23, "pietra")
 	_piattaforma(657.5, 663.5, 21.4, "pietra")
 	_salvataggio(Vector2(676, 23))
 	_mostro("cannoniere", Vector2(668, 23))
 	_cartello(684, "Il pianerottolo del faro. Si sente solo il vento.")
-	_rett(748, 23, 760, 60, "pietra")
+	_cartello(694, "La porta della lanterna. Dentro, qualcosa respira.")
+	_rett(ARENA_X1, 21, ARENA_X1 + 12, 60, "pietra")
+
+
+## Si entra nella lanterna: il cancello si chiude alle spalle e il paguro esce dalla sabbia.
+func _inizia_boss() -> void:
+	combattimento = true
+	_cancello = _rett(ARENA_X0 - 1.0, ARENA_Y, ARENA_X0, ARENA_Y + 14, "pietra")
+	var quota_cancello := _cancello.position.y
+	_cancello.position.y += 14 * U
+	create_tween().tween_property(_cancello, "position:y", quota_cancello, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	Suoni.suona("schianto", -4.0)
+	camera.limit_left = int(ARENA_X0 * U - U)
+	camera.limit_right = int(ARENA_X1 * U)
+	camera.limit_bottom = int(-(ARENA_Y - 0.7) * U)
+	camera.limit_top = camera.limit_bottom - 360
+	boss = Paguro.new()
+	boss.livello = self
+	boss.fase = fase_boss
+	boss.x_sinistra = ARENA_X0 * U
+	boss.x_destra = ARENA_X1 * U
+	boss.suolo = u(0, ARENA_Y).y
+	boss.position = u(ARENA_X1 - 5.0, ARENA_Y)
+	if fase_boss == 2:
+		boss.position = u((ARENA_X0 + ARENA_X1) * 0.5, ARENA_Y)
+	add_child(boss)
+	boss.sconfitto.connect(_su_boss_sconfitto)
+	hud.boss = boss
+	hud.avviso("Il Paguro della Lente", 2.5)
+	Suoni.musica("boss")
+
+
+## Dopo una vita persa (o un continue) durante lo scontro l'arena torna com'era:
+## il paguro sparisce e riprenderà dalla fase raggiunta.
+func _azzera_arena() -> void:
+	if not combattimento or vinto:
+		return
+	combattimento = false
+	_riarmo = 1.0
+	if is_instance_valid(boss):
+		fase_boss = maxi(fase_boss, boss.fase)
+		boss.queue_free()
+	boss = null
+	hud.boss = null
+	for g in ["proiettile_nemico", "boss_pezzo"]:
+		for n in get_tree().get_nodes_in_group(g):
+			n.queue_free()
+	for c in get_tree().get_nodes_in_group("creatura"):
+		if c.global_position.x > (ARENA_X0 - 1.0) * U:
+			c.queue_free()
+	for p in _pilastri:
+		if is_instance_valid(p):
+			p.queue_free()
+	_pilastri.clear()
+	if is_instance_valid(_cancello):
+		_cancello.queue_free()
+	tempesta.attiva = false
+	camera.limit_left = int(limiti.position.x)
+	camera.limit_right = int(limiti.end.x)
+	camera.limit_top = int(limiti.position.y)
+	camera.limit_bottom = int(limiti.end.y)
+	Suoni.musica("")
+
+
+## Fase 3: due pilastri di pietra cadono dall'alto, riparo dal raggio della lente.
+func pilastri() -> void:
+	for x in [ARENA_X0 + 7.0, ARENA_X0 + 14.0]:
+		var p := _rett(x - 0.6, ARENA_Y, x + 0.6, ARENA_Y + 3.0, "pietra")
+		p.add_to_group("boss_pezzo")
+		var quota := p.position.y
+		p.position.y -= 12 * U
+		var tw := create_tween()
+		tw.tween_interval(0.3 if x < ARENA_X0 + 10.0 else 0.7)
+		tw.tween_property(p, "position:y", quota, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.tween_callback(func(): Effetti.scuoti(0.6); Suoni.suona("schianto", -6.0))
+		_pilastri.append(p)
+
+
+## La lente torna al suo posto: il faro si riaccende e il livello è superato.
+func faro_acceso() -> void:
+	vinto = true
+	hud.boss = null
+	var luce := Node2D.new()
+	luce.position = u((ARENA_X0 + ARENA_X1) * 0.5, ARENA_Y + 9.0)
+	luce.add_to_group("luce")
+	luce.set_meta("raggio", 400.0)
+	add_child(luce)
+	hud.avviso("Il faro di Salmastra è di nuovo acceso", 4.0)
+	await get_tree().create_timer(1.5).timeout
+	Partita.vinci()
+
+
+func _su_boss_sconfitto() -> void:
+	tempesta.attiva = false
 
 
 # --- Decorazioni ------------------------------------------------------------------
@@ -401,5 +507,13 @@ func _physics_process(delta: float) -> void:
 	if torre:
 		torre.material.set_shader_parameter("giro", nives.global_position.x / U * 0.09 + nives.global_position.y / U * -0.05)
 	# sul pianerottolo la musica si spegne
-	if x > 664.0 and x < arena_x and nives.global_position.y < -20.5 * U:
+	var sul_pianerottolo := nives.global_position.y < -20.5 * U
+	if x > 664.0 and x < arena_x and sul_pianerottolo and not combattimento:
 		Suoni.musica("")
+	# l'interno della lanterna prende il posto del cielo
+	if sfondo and sfondo.has_method("interno"):
+		var k := clampf((x - (ARENA_X0 - 8.0)) / 6.0, 0.0, 1.0) if sul_pianerottolo and x < 880.0 else 0.0
+		sfondo.interno(k)
+	_riarmo -= delta
+	if _riarmo <= 0.0 and not combattimento and not vinto and sul_pianerottolo and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
+		_inizia_boss()
