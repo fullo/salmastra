@@ -48,6 +48,7 @@ var _vinto := false
 var _scala := 1.0
 var _ultimo_colpo := {}
 var _orologio := 0.0
+var _segnale: Segnale
 
 const OFFSET_LENTE := {1: Vector2(1, -112), 2: Vector2(-3, -96), 3: Vector2(-17, -46)}
 
@@ -72,6 +73,9 @@ func _ready() -> void:
 	add_child(_urto)
 	vita_max = VITA_FASI[fase]
 	vita = vita_max
+	_segnale = Segnale.new()
+	_segnale.boss = self
+	add_child(_segnale)
 	_raggio = Raggio.new()
 	_raggio.boss = self
 	add_child(_raggio)
@@ -330,6 +334,7 @@ func _fase2(_delta: float) -> void:
 				match m:
 					"pugno":
 						_anima("f2_pugno", 0.6)
+						lente_aperta = true  # mentre alza la chela ad ancora la lente resta scoperta
 						var o := Ombra.new()
 						o.grande = true
 						o.boss = self
@@ -513,6 +518,7 @@ func ferisci(danno: int, parte: String) -> void:
 		vale = danno
 	if vale <= 0:
 		Suoni.suona("parata", -6.0)
+		_segnale.parata(_lente.global_position if parte == "lente" else _corpo.global_position)
 		return
 	vita -= vale
 	_sprite.modulate = Color(2.0, 1.8, 2.0)
@@ -768,3 +774,49 @@ class Raggio extends Node2D:
 			draw_line(da, a, Color(1, 1, 1), 5.0)
 			draw_circle(a, 18.0 * tremo, Color(0.9, 0.85, 1.0, 0.8))
 			draw_circle(da, 20.0, Color(1, 1, 1, 0.9))
+
+
+## Rende leggibili i punti deboli: un anello che pulsa sulla lente scoperta o sul corpo
+## vulnerabile, e una scintilla grigia quando un colpo viene parato.
+class Segnale extends Node2D:
+	var boss: Node2D
+	var _t := 0.0
+	var _parate: Array = []  # [posizione globale, tempo]
+
+	func _ready() -> void:
+		z_index = 4
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		material = m
+
+	func parata(p: Vector2) -> void:
+		if _parate.size() < 6:
+			_parate.append([p, 0.0])
+
+	func _process(delta: float) -> void:
+		_t += delta
+		for q in _parate:
+			q[1] += delta
+		_parate = _parate.filter(func(q): return q[1] < 0.25)
+		queue_redraw()
+
+	func _draw() -> void:
+		if boss._vinto:
+			return
+		var k := 0.5 + 0.5 * sin(_t * 9.0)
+		if boss.lente_aperta or boss.stato == "appiglio":
+			var c := to_local(boss.lente_globale())
+			var r: float = 26.0 * boss._scala
+			var forte: bool = boss.stato in ["fragile", "appiglio"]
+			var col := Color(1.0, 0.85, 0.35) if not forte else Color(1.0, 0.45, 0.3)
+			draw_arc(c, r + 4.0 * k, 0, TAU, 32, Color(col, 0.55 + 0.35 * k), 2.5)
+			draw_arc(c, r + 10.0 + 6.0 * k, 0, TAU, 32, Color(col, 0.25 * (1.0 - k)), 1.5)
+		if boss.corpo_vulnerabile:
+			var c := to_local(boss._corpo.global_position)
+			draw_arc(c, 60.0 + 6.0 * k, 0, TAU, 40, Color(1.0, 0.85, 0.35, 0.35 + 0.3 * k), 3.0)
+		for q in _parate:
+			var p := to_local(q[0])
+			var a: float = 1.0 - q[1] / 0.25
+			for i in 4:
+				var d: Vector2 = Vector2.RIGHT.rotated(i * PI / 2 + PI / 4) * (6.0 + 20.0 * float(q[1]))
+				draw_line(p + d * 0.5, p + d, Color(0.75, 0.8, 0.9, a), 1.5)
