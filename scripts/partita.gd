@@ -135,6 +135,11 @@ func danno(quanto: float) -> bool:
 	return true
 
 
+## Caduta in un baratro o fuori dallo schermo: si perde una vita intera (e si riparte dall'ultima lanterna).
+func precipita() -> bool:
+	return danno(energia + 1.0)
+
+
 func cura(quanto: float) -> void:
 	energia = minf(energia + quanto, ENERGIA_MAX)
 	cambiato.emit()
