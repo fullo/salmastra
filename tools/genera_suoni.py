@@ -502,6 +502,90 @@ def musica():
     b.esporta("vittoria")
 
 
+# --- Livello 2: il porto arenato e le saline a terrazze ------------------------------------------------
+
+def effetti_porto():
+    E = {}
+    # carrello sulle rotaie: sferragliare a colpi regolari (in loop mentre corre)
+    colpi = np.zeros(int(SR * 1.2))
+    for k in range(8):
+        c = passa_basso_fisso(rumore(0.06, 40 + k), 2200) * decadimento(int(SR * 0.06), 0.02) * (1.0 if k % 2 == 0 else 0.6)
+        a = int(SR * 0.15 * k)
+        colpi[a:a + len(c)] += c
+    E["carrello"] = mescola(colpi, passa_basso_fisso(rumore(1.2, 48), 300) * 0.8)
+    E["frenata"] = mescola(
+        seno(scivola(2400, 1800, 0.6), 0.6) * inviluppo(int(SR * 0.6), 0.02, 0.3) * 0.3,
+        passa_basso_fisso(rumore(0.6, 49), 5000) * inviluppo(int(SR * 0.6), 0.02, 0.3) * 0.6)
+    # soffione: un gorgoglio e poi il getto di sale
+    E["soffione"] = mescola(
+        passa_basso(rumore(0.9, 50), scivola(500, 6000, 0.9, 0.5)) * inviluppo(int(SR * 0.9), 0.05, 0.5) * 1.6,
+        seno(scivola(70, 140, 0.9), 0.9) * decadimento(int(SR * 0.9), 0.4) * 0.5)
+    E["gorgoglio"] = mescola(*[
+        np.concatenate([np.zeros(int(SR * 0.09 * k)), seno(scivola(180 + 40 * k, 420 + 50 * k, 0.07), 0.07) * decadimento(int(SR * 0.07), 0.03) * 0.5])
+        for k in range(5)])
+    # prisma che si accende: accordo cristallino che sale
+    E["prisma"] = ritardo(mescola(*[
+        np.concatenate([np.zeros(int(SR * 0.08 * i)), seno(f, 0.9) * decadimento(int(SR * 0.9), 0.35) * 0.35])
+        for i, f in enumerate((784, 988, 1175, 1568))]), 0.11, 0.35, 3)
+    E["cancello"] = mescola(
+        passa_basso(rumore(1.1, 51), 900) * inviluppo(int(SR * 1.1), 0.05, 0.3) * 2.0,
+        seno(scivola(60, 45, 1.1), 1.1) * inviluppo(int(SR * 1.1), 0.05, 0.3) * 0.6)
+    # tessitore: zampette che ticchettano
+    E["tessitore"] = mescola(*[
+        np.concatenate([np.zeros(int(SR * 0.035 * k)), quadra(2600 + 300 * (k % 3), 0.012, 0.3) * 0.3])
+        for k in range(7)])
+    E["filo"] = triangolo(scivola(1500, 400, 0.3), 0.3) * decadimento(int(SR * 0.3), 0.12) * 0.4
+    # geode che si apre
+    E["geode"] = mescola(
+        passa_basso_fisso(rumore(0.3, 52), 1800) * decadimento(int(SR * 0.3), 0.08) * 1.2,
+        seno(scivola(1200, 2400, 0.3), 0.3) * inviluppo(int(SR * 0.3), 0.1, 0.1) * 0.3)
+    # Scolopendra: stridio di quarzo e passi a raffica
+    vib = 1 + 0.05 * np.sin(2 * np.pi * 23 * t_(0.9))
+    E["stridio"] = passa_basso(dente(scivola(700, 420, 0.9) * vib, 0.9) + 0.6 * dente(scivola(1050, 610, 0.9) * vib, 0.9), 3500) * inviluppo(int(SR * 0.9), 0.04, 0.4) * 0.6
+    E["zampe"] = mescola(*[
+        np.concatenate([np.zeros(int(SR * 0.05 * k)), passa_basso_fisso(rumore(0.03, 60 + k), 2500) * decadimento(int(SR * 0.03), 0.01) * 0.6])
+        for k in range(12)])
+    E["abbaglio"] = ritardo(seno(scivola(2000, 3000, 0.25), 0.25) * decadimento(int(SR * 0.25), 0.1) * 0.5, 0.06, 0.4, 3)
+    for nome, x in E.items():
+        x = normalizza(x, 0.85)
+        rms = np.sqrt(np.mean(x ** 2))
+        if rms > 0.22:
+            x *= 0.22 / rms
+        salva_wav(nome, x * inviluppo(len(x), 0.002, 0.01))
+    print("effetti del porto:", len(E))
+
+
+def musica_porto():
+    # Porto arenato: si bemolle frigio, passo cadenzato, campane come gocce sui cristalli
+    b = Brano(96, 16, "Bb", "dorico", 81)
+    giro = [0, 0, 1, 1, 0, 0, 6, 5]
+    for i, g in enumerate(giro * 2):
+        b.tappeto(i * 4, 4, b.accordo(g, -1), 0.35)
+        for k in (0, 1.5, 2, 3.5):
+            b.basso(i * 4 + k, 0.45, b.grado(g, -1), 0.45)
+        acc = b.accordo(g, 1)
+        for k in range(8):
+            if (k + i) % 3 != 2:
+                b.campana(i * 4 + k * 0.5, 0.5, acc[(k * 2) % 3] + (12 if k == 5 else 0), 0.05)
+    b.melodia(2, giro, 1, 0.55, b.guida, 0.16)
+    ritmo_batteria(b, 16, "marcia")
+    b.esporta("porto")
+
+    # Boss del porto (Scolopendra di Quarzo): sol minore armonico, terzine di basso incalzanti
+    b = Brano(148, 16, "G", "armonico", 91)
+    giro = [0, 0, 5, 5, 3, 3, 4, 4]
+    for i, g in enumerate(giro * 2):
+        for k in range(12):
+            b.basso(i * 4 + k / 3.0, 0.3, b.grado(g, -1) + (7 if k % 3 == 2 else 0), 0.4)
+        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.28)
+        acc = b.accordo(g, 2)
+        for k in range(4):
+            b.campana(i * 4 + k + 0.5, 0.5, acc[k % 3], 0.05)
+    b.melodia(2, giro, 1, 0.8, lambda p, d, m, v: b.guida(p, d, m, v, 0.125), 0.15)
+    ritmo_batteria(b, 16, "boss")
+    b.esporta("boss_porto")
+
+
 if __name__ == "__main__":
     os.makedirs(CARTELLA, exist_ok=True)
     cosa = sys.argv[1] if len(sys.argv) > 1 else "tutto"
@@ -509,3 +593,6 @@ if __name__ == "__main__":
         effetti()
     if cosa in ("tutto", "musica"):
         musica()
+    if cosa in ("tutto", "porto"):
+        effetti_porto()
+        musica_porto()
