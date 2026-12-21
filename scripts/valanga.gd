@@ -14,6 +14,7 @@ var _giro := 0.0
 var _colpiti := {}  # bersaglio -> secondi prima di poterlo colpire di nuovo
 var _rimbalzi_muro := 2
 var raggio := 6.0
+var _sprite: Sprite2D
 
 
 func _ready() -> void:
@@ -25,6 +26,12 @@ func _ready() -> void:
 	floor_constant_speed = false
 	floor_snap_length = 6.0
 	floor_max_angle = deg_to_rad(50.0)
+	# la palla disegnata da Francesco (tavola degli oggetti della montagna), girata mentre rotola
+	if ResourceLoader.exists("res://assets/montagna/oggetti/valanga_1.png"):
+		_sprite = Sprite2D.new()
+		_sprite.texture = load("res://assets/montagna/oggetti/valanga_1.png")
+		_sprite.scale = Vector2.ONE * (2.4 * raggio / float(_sprite.texture.get_width()))
+		add_child(_sprite)
 	var f := CollisionShape2D.new()
 	var c := CircleShape2D.new()
 	c.radius = raggio
@@ -89,6 +96,9 @@ func _fine() -> void:
 
 
 func _draw() -> void:
+	if _sprite:
+		_sprite.rotation = _giro
+		return
 	var r := raggio
 	draw_circle(Vector2.ZERO, r + 1.5, Color(0.2, 0.15, 0.22))
 	draw_circle(Vector2.ZERO, r, Color(0.66, 0.62, 0.72))
