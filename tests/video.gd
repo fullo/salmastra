@@ -68,6 +68,13 @@ func _dimostrazione() -> void:
 	Input.action_release("destra")
 
 	print("zona 1 fatta ", P())
+	# il primo segreto: lo scrigno sulla coffa, primo pezzo del Fascio
+	await _taglio(Vector2(39.6, 6.6))
+	await _attendi(30)
+	Input.action_press("destra")
+	await _fino_a(41.6)
+	Input.action_release("destra")
+	await _attendi(110)
 	# 2. Il cimitero di navi: si sale sulla prua, colpo a terra sul ponte marcio, fuori rotolando
 	await _taglio(Vector2(158, -2.9))
 	Input.action_press("destra")
@@ -92,11 +99,26 @@ func _dimostrazione() -> void:
 	Input.action_release("sparo"); Input.action_release("destra")
 
 	print("zona 2 fatta ", P())
+	# secondo segreto in fondo al pozzo della Clementina
+	await _taglio(Vector2(237.5, -29.9))
+	Input.action_press("destra")
+	await _fino_a(240.9)
+	Input.action_release("destra")
+	await _attendi(100)
+	# la parete della rupe luccica: la Rosa la sbriciola, dietro c'è il terzo segreto
+	await _taglio(Vector2(296.5, -2.9))
+	nives.verso = 1
+	Input.action_press("sparo")
+	await _attendi(80)
+	Input.action_release("sparo")
+	Input.action_press("destra")
+	await _fino_a(306.5)
+	Input.action_release("destra")
+	await _attendi(130)
+	print("segreti ", Partita.segreti_livello.keys(), " Fascio: ", Partita.possiede("fascio"))
 	# 3. Le miniere al buio: il Fascio fa luce e attira le falene
 	await _taglio(Vector2(352, -11.9))
-	Partita.livelli_armi["fascio"] = 2
-	Partita.arma = "fascio"
-	Partita.cambiato.emit()
+	_arma("fascio")
 	Input.action_press("destra")
 	Input.action_press("sparo")
 	await _fino_a(378.0)
@@ -327,7 +349,7 @@ func _scontro() -> void:
 
 
 func _arma(nome: String) -> void:
-	if Partita.arma != nome:
+	if Partita.arma != nome and Partita.possiede(nome):
 		Partita.arma = nome
 		Partita.cambiato.emit()
 

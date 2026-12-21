@@ -45,6 +45,7 @@ var _riarmo := 0.0
 func _costruisci() -> void:
 	partenza = Vector2(-7, 0)
 	tratto_cartelli = 22.0
+	armi_da_trovare = ["fascio"]  # il Fascio si ricompone qui: fa da guida ai segreti
 	limiti = Rect2(-14 * U, -100000, 200000, 200000)
 	_zona1()
 	_zona2()
@@ -98,11 +99,13 @@ func _zona1() -> void:
 	# la duna: si sale e poi si scende rotolando
 	_rampa(Vector2(30, 0), Vector2(38, 3))
 	_suolo(38, 44, 3)
-	_cartello(36, "Tieni premuto K per raccoglierti a sfera: in discesa la sfera accelera. In aria premi di nuovo Spazio per il balzo.")
+	_cartello(29, "Vedi quel filo di luce sulla coffa? Lì c'è un segreto. Nives parte con la Rosa e i Dischi: il Fascio della lanterna va ricomposto con i pezzi nascosti nei segreti.")
+	_cartello(40, "Tieni premuto K per raccoglierti a sfera: in discesa la sfera accelera. In aria premi di nuovo Spazio per il balzo.")
 	# coffa di un albero spezzato, sopra la cima della duna: primo frammento di lente
 	_palo(40.5, 3, 7)
 	_piattaforma(38.5, 42.5, 6.5, "relitto")
 	_premio(Vector2(40.5, 7.5), "lente")
+	_segreto(Vector2(41.9, 6.5), "coffa", "lampo")
 	_rampa(Vector2(44, 3), Vector2(64, -5))
 	_suolo(64, 84, -5)
 	_mostro("scarabeo", Vector2(70, -5))
@@ -171,6 +174,7 @@ func _zona2() -> void:
 	_rett(262, -30, 268, -17, "relitto")
 	_fondo(236, -30, 262, -3, "relitto", 0.28)
 	_premio(Vector2(238.5, -29), "lente")
+	_segreto(Vector2(241.2, -30), "clementina", "dischi")
 	_premio(Vector2(250, -29), "punti")
 	_premio(Vector2(253, -29), "punti")
 	_cristalli_luce(Vector2(245.5, -30), 0.9)
@@ -186,11 +190,13 @@ func _zona2() -> void:
 	_mostro("scarabeo", Vector2(288, -3))
 	# la rupe: alla base una parete falsa nasconde una grotta con la galleria del guardiano
 	_piattaforma(294, 299.5, -0.4, "relitto")
+	_cartello(291, "Quella parete di sale luccica in modo strano: prova a colpirla.")
 	_falsa(300, -3, 301.5, -0.4)
 	_rett(300, -0.4, 318, 1.6, "sale")
 	_rett(310, -3, 318, -0.4, "sale")
 	_fondo(301.5, -3, 310, -0.4, "sale", 0.35)
 	_premio(Vector2(303.5, -2.3), "lente")
+	_segreto(Vector2(306.8, -3), "rupe", "rosa")
 	_passaggio(Vector2(308.5, -3), Vector2(899, 60))
 	_cristalli_luce(Vector2(305.5, -3), 0.6)
 
@@ -204,6 +210,7 @@ func _cabina_del_guardiano() -> void:
 	_fondo(896, 60, 920, 66, "relitto", 0.5)
 	_cartello(902, "Diario del guardiano: «Il paguro ha preso la lente. Senza la luce le carovane si perdono nella tempesta. Chi legge salga sulla torre.»")
 	_premio(Vector2(906, 61), "mine")
+	_segreto(Vector2(914, 60), "cabina", "lampo")
 	_premio(Vector2(910, 61), "punti")
 	_passaggio(Vector2(917.5, 60), Vector2(296, -3))
 	var lume := Node2D.new()
@@ -225,7 +232,7 @@ func _zona3() -> void:
 	_cristalli_luce(Vector2(366, -12), 0.8)
 	_mostro("scarabeo", Vector2(360, -12))
 	_mostro("falena", Vector2(368, -8))
-	_cartello(352, "Al buio la lanterna illumina poco: il Fascio (cambia arma con Q) fa luce lontano, ma attira le falene.")
+	_cartello(352, "Al buio la lanterna illumina poco. Se hai ricomposto il Fascio (Q cambia arma), fa luce lontano, ma attira le falene.")
 	# cunicolo basso: si passa solo rotolando
 	_rett(380, -10.7, 392, -1, "miniera")
 	_rett(380, -12.7, 392, -12, "miniera")
@@ -233,13 +240,13 @@ func _zona3() -> void:
 	# sotto il cunicolo, dietro una parete falsa, un condotto nascosto
 	_falsa(390.5, -14, 392, -12.7, "miniera")
 	_premio(Vector2(383, -13.5), "lente")
-	_premio(Vector2(386, -13.5), "punti")
+	_segreto(Vector2(385.5, -14), "condotto", "lanterna")
 	_premio(Vector2(388.5, -13.5), "punti")
 	# seconda sala, più bassa e alta
 	_suolo(392, 450, -14, "miniera")
 	_piattaforma(398, 404, -10, "relitto")
 	_piattaforma(408, 414, -7, "relitto")
-	_cassa(Vector2(411, -5.4), "fascio")
+	_cassa(Vector2(411, -5.4), "dischi")
 	_mostro("falena", Vector2(400, -6))
 	_mostro("falena", Vector2(414, -10))
 	_mostro("cannoniere", Vector2(417, -14))
@@ -288,7 +295,7 @@ func _zona4() -> void:
 	_salvataggio(Vector2(611, -10))
 	_mostro("verme", Vector2(620, -10))
 	_mostro("verme", Vector2(628, -10), {"raggio_azione": 13.0})
-	_cassa(Vector2(624, -6.5), "fascio")
+	_cassa(Vector2(624, -6.5), "rosa")
 	# la Corazza vuota, esame di metà livello
 	_mostro("corazza", Vector2(642, -10), {"premio": "energia"})
 	_cartello(632, "La Corazza para i colpi davanti: il colpo a terra o una mina le strappano lo scudo.")
@@ -335,6 +342,7 @@ func _zona5() -> void:
 	# frammento sul cornicione esterno
 	_piattaforma(645, 651, 16.5, "pietra")
 	_premio(Vector2(648, 17.4), "lente")
+	_segreto(Vector2(650.2, 16.5), "cornicione", "vita")
 	_cassa(Vector2(690, 7.5), "energia")
 
 

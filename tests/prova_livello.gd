@@ -90,13 +90,11 @@ func _prove() -> void:
 	await _salta(20); await _attendi(60)
 	Input.action_release("destra")
 	_verifica("si sale sulla rupe", P().y > 1.0 and P().x > 300.0, P())
-	# la parete falsa si rivela col Fascio e porta alla cabina del guardiano
+	# la parete falsa cede ai colpi della Rosa (senza Fascio) e porta alla cabina del guardiano
 	await _metti(Vector2(297, -2.9))
-	Partita.arma = "fascio"
 	nives.verso = 1
-	await _tieni(["sparo"], 60)
-	Partita.arma = "rosa"
-	_verifica("il Fascio rivela la parete falsa della rupe", get_nodes_in_group("falsa").size() == 1, get_nodes_in_group("falsa").size())
+	await _tieni(["sparo"], 90)
+	_verifica("la Rosa sbriciola la parete falsa della rupe", get_nodes_in_group("falsa").size() == 1, get_nodes_in_group("falsa").size())
 	Input.action_press("rotola"); Input.action_press("destra")
 	await _attendi(90)
 	Input.action_release("rotola"); Input.action_release("destra")
