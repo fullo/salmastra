@@ -248,7 +248,7 @@ func _fase1(delta: float) -> void:
 		"mortai":
 			if _sprite.frame == 3 and _t > 0.2 and not has_meta("sparato"):
 				set_meta("sparato", true)
-				_mortai(5)
+				_mortai(3)  # una sotto Nives e due lontane: si schiva spostandosi
 			if not _sprite.is_playing():
 				if _t > 2.6:
 					remove_meta("sparato")
@@ -277,15 +277,32 @@ func _guarda_nives() -> void:
 	_dir = -1.0 if _nives.global_position.x < global_position.x else 1.0
 
 
-## Cinque ombre a terra (una sotto Nives): dopo un secondo vi cadono cristalli.
+## Ombre a terra (una sotto Nives): dopo un preavviso vi cadono cristalli. Le altre cadono
+## lontane da lei e fra loro, così chi si sposta dall'ombra sotto i piedi trova sempre un tratto libero.
 func _mortai(n: int) -> void:
-	var xs := [_nives.global_position.x]
-	for i in n - 1:
-		xs.append(randf_range(x_sinistra + 1.5 * U, x_destra - 1.5 * U))
+	var xs := _posti_liberi(n - 1, [_nives.global_position.x])
+	xs.push_front(_nives.global_position.x)
 	for x in xs:
 		var o := Ombra.new()
+		o.preavviso = 1.5
 		o.position = Vector2(x, suolo)
 		get_parent().add_child(o)
+
+
+## Fino a n punti a caso nell'arena, almeno 3,5 unità lontani da quelli già presi.
+func _posti_liberi(n: int, presi: Array) -> Array:
+	var xs := []
+	for tentativo in 40:
+		if xs.size() >= n:
+			break
+		var x := randf_range(x_sinistra + 1.5 * U, x_destra - 1.5 * U)
+		var ok := true
+		for y in presi + xs:
+			if absf(x - y) < 3.5 * U:
+				ok = false
+		if ok:
+			xs.append(x)
+	return xs
 
 
 func _sabbia(p: Vector2, scala: float) -> void:
@@ -455,16 +472,13 @@ func _fase3(delta: float) -> void:
 					livello.hud.avviso("La lente si carica: riparati dietro un pilastro!", 2.0)
 				else:
 					_anima("f3_aggrappato")
-					for i in 4:
-						var p := ProiettileNemico.new()
-						p.aspetto = "mortaio"
-						p.velocita = Vector2(0, 2.0 * U)
-						p.gravita = 20.0 * U
-						p.danno = 15.0
-						p.durata = 4.0
-						get_parent().add_child(p)
-						p.global_position = Vector2(randf_range(x_sinistra + U, x_destra - 3.0 * U), suolo - 12.0 * U - i * 40)
-					_attesa = 2.5
+					# i detriti cadono dove prima compare un'ombra, come i mortai
+					for x in _posti_liberi(3, []):
+						var o := Ombra.new()
+						o.preavviso = 1.5
+						o.position = Vector2(x, suolo)
+						get_parent().add_child(o)
+					_attesa = 2.8
 		"raggio":
 			if _t > 2.0 and _sprite.animation == "f3_carica_raggio":
 				_anima("f3_raggio")
@@ -665,6 +679,7 @@ class Parte extends Area2D:
 ## Ombra a terra: dopo un secondo vi cade un cristallo (o, grande, l'ancora del paguro).
 class Ombra extends Node2D:
 	var grande := false
+	var preavviso := 1.0  # secondi fra l'ombra e il colpo (i mortai ne hanno di più)
 	var boss: Node
 	var _t := 0.0
 	var _fatto := false
@@ -676,7 +691,7 @@ class Ombra extends Node2D:
 	func _physics_process(delta: float) -> void:
 		_t += delta
 		queue_redraw()
-		if _t > 1.0 and not _fatto:
+		if _t > preavviso and not _fatto:
 			_fatto = true
 			if grande:
 				_pianta_ancora()
@@ -688,7 +703,7 @@ class Ombra extends Node2D:
 				p.durata = 2.0
 				get_parent().add_child(p)
 				p.global_position = global_position + Vector2(0, -12.0 * U)
-		if _fatto and not grande and _t > 2.0:
+		if _fatto and not grande and _t > preavviso + 1.0:
 			queue_free()
 
 	func _pianta_ancora() -> void:
@@ -722,11 +737,15 @@ class Ombra extends Node2D:
 	func _draw() -> void:
 		if _fatto and grande:
 			return
-		var k := clampf(_t / 1.0, 0.0, 1.0)
-		var w := (2.6 if grande else 1.2) * U * (0.5 + 0.5 * k)
+		var k := clampf(_t / preavviso, 0.0, 1.0)
+		var w := (2.6 if grande else 1.4) * U * (0.5 + 0.5 * k)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.3))
 		draw_circle(Vector2.ZERO, w * 0.5, Color(0.1, 0.02, 0.1, 0.25 + 0.35 * k))
 		draw_circle(Vector2.ZERO, w * 0.3, Color(0.1, 0.02, 0.1, 0.3 + 0.4 * k))
+		if not grande and not _fatto:
+			# anello acceso che pulsa sempre più in fretta: dice dove e quando cade il cristallo
+			var lampo := 0.5 + 0.5 * sin(_t * (8.0 + 14.0 * k))
+			draw_arc(Vector2.ZERO, w * 0.55, 0.0, TAU, 28, Color(1.0, 0.6, 0.3, 0.45 + 0.45 * lampo), 3.0)
 
 
 ## Chela radente: spazza il terreno a mezz'altezza. Rotolando si passa sotto.

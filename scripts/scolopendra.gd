@@ -266,18 +266,29 @@ func _sputo(delta: float) -> void:
 	if testa.distance_to(meta) > 2.0:
 		return
 	aperta = true
-	if _sputi < 3 and _t > 0.8 + _sputi * 0.9:
+	# tre salve di tre cristalli lanciati a parabola: ognuno cade su un segno acceso a terra,
+	# uno dove sta Nives e due a 2,4 unità. Chi esce dal segno prima che arrivino li evita.
+	if _sputi < 3 and _t > 0.9 + _sputi * 1.4:
 		_sputi += 1
-		var verso := Vector2(_nives.global_position + Vector2(0, -0.8 * U) - testa).normalized()
-		for i in 5:
+		var volo := 1.3  # arco alto: i cristalli scendono quasi dritti sul segno
+		var g := 26.0 * U
+		for i in 3:
+			var arrivo := Vector2(clampf(_nives.global_position.x + (i - 1) * 2.4 * U, x_sinistra + 0.5 * U, x_destra - 0.5 * U), suolo)
 			var p := ProiettileNemico.new()
 			p.aspetto = "cristallo"
-			p.velocita = verso.rotated(deg_to_rad((i - 2) * 13.0)) * 8.5 * U
-			p.danno = 12.0
-			p.position = testa + verso * 18.0
+			var da := testa + Vector2(0, -10)
+			p.velocita = Vector2((arrivo.x - da.x) / volo, (arrivo.y - da.y) / volo - 0.5 * g * volo)
+			p.gravita = g
+			p.danno = 10.0
+			p.durata = volo + 1.0
+			p.position = da
 			get_parent().add_child(p)
+			var segno := Segno.new()
+			segno.durata = volo
+			segno.position = arrivo
+			get_parent().add_child(segno)
 		Suoni.suona("sparo_nemico", -2.0)
-	if _sputi >= 3 and _t > 4.0:
+	if _sputi >= 3 and _t > 5.6:
 		aperta = false
 		_cambia("rientro")
 
@@ -526,3 +537,26 @@ class Segnale extends Node2D:
 			for i in 4:
 				var d: Vector2 = Vector2.RIGHT.rotated(i * PI / 2 + PI / 4) * (6.0 + 20.0 * float(q[1]))
 				draw_line(p + d * 0.5, p + d, Color(0.75, 0.8, 0.9, a), 1.5)
+
+
+## Segno a terra dove cadrà un cristallo: un anello che pulsa sempre più in fretta.
+class Segno extends Node2D:
+	var durata := 1.0
+	var _t := 0.0
+
+	func _ready() -> void:
+		z_index = 1
+		add_to_group("segno_cristallo")
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t > durata + 0.1:
+			queue_free()
+		queue_redraw()
+
+	func _draw() -> void:
+		var k := clampf(_t / durata, 0.0, 1.0)
+		var lampo := 0.5 + 0.5 * sin(_t * (8.0 + 16.0 * k))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.3))
+		draw_circle(Vector2.ZERO, 14.0 + 6.0 * k, Color(0.12, 0.02, 0.14, 0.2 + 0.3 * k))
+		draw_arc(Vector2.ZERO, 16.0 + 6.0 * k, 0.0, TAU, 24, Color(0.85, 0.6, 1.0, 0.4 + 0.5 * lampo), 3.0)
