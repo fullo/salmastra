@@ -21,6 +21,7 @@ var _testo: Label
 var _sotto: Label
 var _t := 0.0
 var _attesa := 0.0  # evita che il tasto che apre una schermata la chiuda subito
+var _vittoria_pronta := false  # la schermata di fine livello è comparsa: solo allora Spazio fa proseguire
 
 
 func _ready() -> void:
@@ -172,7 +173,10 @@ func _process(delta: float) -> void:
 			elif Input.is_action_just_pressed("rotola"):
 				_torna_al_primo()
 		Partita.Stato.VINTO:
-			if Input.is_action_just_pressed("salto") or Input.is_action_just_pressed("pausa"):
+			# nei 2,5 s prima della schermata il tasto non conta: altrimenti il livello dopo partirebbe
+			# e la schermata, arrivando in ritardo, lo lascerebbe in pausa
+			if _vittoria_pronta and (Input.is_action_just_pressed("salto") or Input.is_action_just_pressed("pausa")):
+				_vittoria_pronta = false
 				var seq := sequenza()
 				if _stage + 1 < seq.size():
 					_vai_allo_stage(_stage + 1)
@@ -209,7 +213,12 @@ func _su_fine_partita() -> void:
 
 
 func _su_livello_superato() -> void:
+	_vittoria_pronta = false
+	var vinto := livello
 	await get_tree().create_timer(2.5).timeout
+	if livello != vinto or Partita.stato != Partita.Stato.VINTO:
+		return
+	_vittoria_pronta = true
 	get_tree().paused = true
 	Suoni.musica("vittoria")
 	var bonus_tempo := int(Partita.tempo) * 50
