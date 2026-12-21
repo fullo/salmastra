@@ -129,6 +129,7 @@ func _blocco(centro: Vector2, misura: Vector2, tipo := "sabbia", angolo := 0.0) 
 	# i fianchi sporgono solo dove non tocca un altro blocco (lo decide _rifinisci_blocchi)
 	var lati := MARGINE_LATI if angolo == 0.0 else 0.0
 	if angolo != 0.0:
+		mat.set_shader_parameter("locale", true)
 		poli.z_index = -1  # le rampe passano dietro i blocchi piani: le loro punte non si vedono
 	corpo.set_meta("blocco", poli)
 	corpo.set_meta("tipo", tipo)
@@ -208,7 +209,31 @@ func _piattaforma(x0: float, x1: float, y: float, tipo := "relitto") -> StaticBo
 	var forma: CollisionShape2D = corpo.get_child(0)
 	forma.one_way_collision = true
 	forma.one_way_collision_margin = 6.0
+	var nome: String = TAVOLE.get(tipo, "")
+	if nome != "" and ResourceLoader.exists("res://assets/scenario/terreno/%s_piattaforma.png" % nome):
+		# la piattaforma disegnata da Francesco, in tre parti (estremità e centro ripetuto)
+		var poli: Polygon2D = corpo.get_meta("blocco")
+		corpo.remove_meta("blocco")  # niente sporgenze né massi: ha già le sue estremità
+		var tex: Texture2D = load("res://assets/scenario/terreno/%s_piattaforma.png" % nome)
+		var mat: ShaderMaterial = poli.material
+		mat.set_shader_parameter("piattaforma", true)
+		mat.set_shader_parameter("tex_cima", tex)
+		var bordo: float = _tavole()[nome].get("piattaforma_bordo", 2)
+		mat.set_shader_parameter("cima_bordo", bordo)
+		mat.set_shader_parameter("estremi", minf(14.0, (x1 - x0) * U * 0.25))
+		var m := Vector2((x1 - x0) * U * 0.5, 0.25 * U)
+		poli.polygon = PackedVector2Array([Vector2(-m.x, -m.y - bordo), Vector2(m.x, -m.y - bordo), Vector2(m.x, -m.y - bordo + tex.get_height()), Vector2(-m.x, -m.y - bordo + tex.get_height())])
 	return corpo
+
+
+## Le tavole di terreno di Francesco: materiale del gioco -> nome nelle texture.
+const TAVOLE := {"sale": "sale", "sabbia": "sale", "relitto": "relitto", "miniera": "miniera", "pietra": "pietra", "fragile": "fragile", "fragile_sale": "sale"}
+static var _info_tavole := {}
+
+static func _tavole() -> Dictionary:
+	if _info_tavole.is_empty() and FileAccess.file_exists("res://assets/scenario/terreno/terreno.json"):
+		_info_tavole = JSON.parse_string(FileAccess.get_file_as_string("res://assets/scenario/terreno/terreno.json"))
+	return _info_tavole
 
 
 func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
@@ -254,6 +279,13 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 		_:
 			# "sale" e "sabbia": rupi di arenaria a colonne, come nell'immagine di riferimento
 			mat.set_shader_parameter("cella", 0.75)
+	var nome: String = TAVOLE.get(tipo, "")
+	if nome != "" and _tavole().has(nome):
+		mat.set_shader_parameter("usa_tavole", true)
+		mat.set_shader_parameter("tex_cima", load("res://assets/scenario/terreno/%s_cima.png" % nome))
+		var pieno := "fragile_sale" if tipo == "fragile_sale" else nome
+		mat.set_shader_parameter("tex_pieno", load("res://assets/scenario/terreno/%s_pieno.png" % pieno))
+		mat.set_shader_parameter("cima_bordo", float(_tavole()[nome]["cima_bordo"]))
 	_materiali[chiave] = mat
 	return mat
 
@@ -404,10 +436,28 @@ class Cristalli extends Node2D:
 		modulate = Color(1, 1, 1).lerp(Color(1.3, 1.2, 1.5), 0.5 + 0.5 * sin(_t * 2.0))
 
 	func _draw() -> void:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = int(position.x * 7.0 + position.y)
-		Sfondo.cristalli(self, Vector2.ZERO, scala, rng)
 		draw_circle(Vector2(0, -10 * scala), 16 * scala, Color(0.7, 0.5, 1.0, 0.12))
+		# i cristalli disegnati da Francesco: il gruppo grande o quello piccolo secondo la scala
+		if scala >= 0.8:
+			Scenario.disegna(self, "cristalli_grandi", 0, Vector2(0, 2), Color.WHITE, scala)
+		else:
+			Scenario.disegna(self, "cristalli_piccoli", 0, Vector2(0, 2), Color.WHITE, scala * 1.3)
+
+
+## Oggetto di scena dalla tavola dei decori di Francesco (assets/scenario/decori), appoggiato
+## sul terreno in x (unità) a quota y. Davanti=true lo mette davanti al percorso (primo piano).
+func _decoro(nome: String, x: float, y: float, scala := 0.8, specchia := false, davanti := false) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = load("res://assets/scenario/decori/%s.png" % nome)
+	s.offset = Vector2(0, -s.texture.get_height() * 0.5 + 3)
+	s.position = u(x, y)
+	s.scale = Vector2(scala, scala)
+	s.flip_h = specchia
+	s.z_index = 2 if davanti else -1
+	# dietro al percorso: un po' smorzato e più freddo, perché si stacchi dal terreno su cui si cammina
+	s.modulate = Color(0.55, 0.45, 0.5) if davanti else Color(0.86, 0.8, 0.84)
+	add_child(s)
+	return s
 
 
 ## Masso di sale sul bordo del terreno (solo decoro, senza collisioni).

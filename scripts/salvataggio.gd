@@ -3,6 +3,7 @@ extends Area2D
 
 var acceso := false
 var _t := 0.0
+var _t_acceso := 0.0
 
 
 func _ready() -> void:
@@ -23,23 +24,19 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	if acceso:
+		_t_acceso += delta
 		queue_redraw()
 
 
 func _draw() -> void:
-	var legno := Color(0.36, 0.24, 0.16)
-	var bordo := Color(0.18, 0.1, 0.08)
-	draw_rect(Rect2(-2, -44, 4, 44), bordo)
-	draw_rect(Rect2(-1, -44, 2, 44), legno)
-	draw_rect(Rect2(-6, -48, 12, 3), bordo)
-	draw_rect(Rect2(-5, -58, 10, 11), bordo)
-	var vetro := Color(1.0, 0.75, 0.3) if acceso else Color(0.4, 0.36, 0.38)
-	draw_rect(Rect2(-4, -57, 8, 9), vetro)
-	draw_rect(Rect2(-6, -61, 12, 3), bordo)
+	# la lanterna su palo disegnata da Francesco: spenta, scintilla, accesa (due pose che tremolano)
+	var posa := 0
+	if acceso:
+		posa = 1 if _t_acceso < 0.15 else (2 + int(_t * 6.0) % 2)
+	Scenario.disegna(self, "lanterna", posa, Vector2(8, 1))
 	if acceso:
 		var f := 0.85 + 0.15 * sin(_t * 9.0)
-		draw_circle(Vector2(0, -52), 16 * f, Color(1.0, 0.7, 0.3, 0.18))
-		draw_circle(Vector2(0, -52), 9 * f, Color(1.0, 0.8, 0.4, 0.25))
+		draw_circle(Vector2(14, -34), 16 * f, Color(1.0, 0.7, 0.3, 0.14))
 
 
 func _su_corpo(corpo: Node) -> void:
