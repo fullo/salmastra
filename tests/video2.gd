@@ -16,7 +16,6 @@ var Partita: Node:
 
 func _initialize() -> void:
 	gioco = load("res://scenes/main.tscn").instantiate()
-	gioco.scena_livello = "res://scenes/livello2.tscn"
 	root.add_child(gioco)
 	var strato := CanvasLayer.new()
 	strato.layer = 30
@@ -39,13 +38,20 @@ func _salvagente() -> void:
 
 func _dimostrazione() -> void:
 	await _attendi(10)
+	# si parte dal livello 2, come arrivandoci dal livello 1
+	Partita.nuova_partita()
+	gioco._vai_allo_stage(gioco.sequenza().find("res://scenes/livello2.tscn"))
+	root.get_node("/root/Suoni").musica("porto")
+	await _attendi(4)
 	liv = gioco.livello
 	nives = liv.nives
+	liv.camera.global_position = nives.global_position + Vector2(0, -46)
+	liv.camera.reset_smoothing()
 	await _dissolvi(0.0, 40)
-	await _attendi(90)  # titolo
-	await _premi("pausa")
-	await _attendi(30)
-	# il Fascio completato nel livello 1
+	await _attendi(60)
+	# il Fascio ricomposto nel livello 1
+	if not Partita.possiede("fascio"):
+		Partita.armi_possedute.append("fascio")
 	Partita.livelli_armi["rosa"] = 2
 	Partita.cambiato.emit()
 
@@ -124,6 +130,10 @@ func _dimostrazione() -> void:
 	Partita.cambiato.emit()
 	await _vai_a(310.0)
 	await _attendi(40)
+	await _vai_a(305.0)
+	Input.action_press("destra")
+	await _salto_doppio(18)
+	Input.action_release("destra")
 	await _vai_a(317.0)
 	var carico: Node2D = null
 	for c in liv.get_children():

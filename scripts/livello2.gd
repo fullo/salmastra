@@ -87,18 +87,6 @@ func _sfiato(x: float, y: float, scarto := 0.0) -> PortoOggetti.Sfiato:
 	return s
 
 
-## Segreto: il premio e il segno che lo marca (vedi PortoOggetti.Segreto).
-func _segreto(id: String, pos: Vector2, premio: String, conta := true) -> void:
-	var s := PortoOggetti.Segreto.new()
-	s.id = id
-	s.premio = premio
-	s.conta = conta
-	s.position = u(pos.x, pos.y)
-	add_child(s)
-	if premio != "":
-		_premio(pos + Vector2(0, 0.9), premio)
-
-
 func _creatura(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 	var c := CreaturaPorto.new()
 	c.specie = specie
@@ -163,7 +151,7 @@ func _zona1() -> void:
 	_piattaforma(78, 83, 14.5, "relitto")
 	_palo(78.5, 9, 14.5)
 	_premio(Vector2(79.5, 15.4), "lente")
-	_segreto("cornicione_dello_sfiato", Vector2(81.5, 14.5), "dischi")
+	_segreto(Vector2(81.5, 14.5), "cornicione_dello_sfiato", "dischi")
 	# discesa rotolando verso le vasche basse
 	_rampa(Vector2(84, 9), Vector2(100, 1))
 	_suolo(100, 106, 1)
@@ -178,7 +166,7 @@ func _zona1() -> void:
 	_rett(130, 1, 131, 3.2, "sale")
 	_rett(126, 1, 127, 3.2, "fragile")
 	_fondo(127, 1, 130, 3.2, "sale", 0.35)
-	_segreto("cumulo_di_sale", Vector2(128.5, 1), "rosa")
+	_segreto(Vector2(128.5, 1), "cumulo_di_sale", "rosa")
 	_stormo(124, 1, 8)
 	_mostro("falena", Vector2(132, 6))
 	_creatura("geode", Vector2(136, 1))
@@ -249,7 +237,7 @@ func _magazzino_nascosto() -> void:
 	_rett(596, 5.5, 620, 7, "sale")
 	_fondo(598, 1, 618, 5.5, "sale", 0.4)
 	_cartello(600, "Un vecchio magazzino delle saline, murato da secoli. Sugli scaffali, attrezzi dei cercatori.")
-	_segreto("magazzino_murato", Vector2(608, 1), "fascio")
+	_segreto(Vector2(608, 1), "magazzino_murato", "fascio")
 	_premio(Vector2(611, 1.9), "punti")
 	_premio(Vector2(613, 1.9), "punti")
 	_passaggio(Vector2(616, 1), Vector2(246, -5))
@@ -336,7 +324,7 @@ func _zona3() -> void:
 	_falsa(307, 0, 308, 2.6, "pietra")
 	_fondo(308, 0, 311, 2.6, "pietra", 0.35)
 	_premio(Vector2(308.8, 0.9), "lente")
-	_segreto("casotto_del_dazio", Vector2(310.2, 0), "dischi", false)
+	_segreto(Vector2(310.2, 0), "casotto_del_dazio", "dischi")
 	_baratro(318, 338, -16)
 	_rett(318, -30, 319, 0, "pietra")
 	_rett(337, -30, 338, 0, "pietra")
@@ -369,10 +357,10 @@ func _zona3() -> void:
 	_palo(351.5, 4, 8.2)
 	_piattaforma(350, 353, 8.2, "relitto")
 	_premio(Vector2(350.8, 9.1), "lente")
-	_segreto("coffa_dello_scafo", Vector2(352.2, 8.2), "vita")
+	_segreto(Vector2(352.2, 8.2), "coffa_dello_scafo", "vita")
 	_premio(Vector2(345, 0.9), "lente")
 	_premio(Vector2(347, 0.9), "punti")
-	_segreto("stiva_dello_scafo", Vector2(349, 0), "rosa")
+	_segreto(Vector2(349, 0), "stiva_dello_scafo", "rosa")
 	_passaggio(Vector2(351.5, 0), Vector2(356, 0))
 	_cartello(340, "Ponte marcio: colpo a terra per entrare nello scafo, poi esci a sfera dal portello.")
 	# la lanterna del molo abbassa il ponte levatoio
@@ -412,7 +400,7 @@ func _arena() -> void:
 	_rett(398, -3, 400, 0, "pietra")
 	_piattaforma(400, 402, -3, "pietra")
 	_rett(ARENA_X1, ARENA_Y, ARENA_X1 + 12, 20, "pietra")
-	_fondo(398, ARENA_Y, ARENA_X1, 2, "pietra", 0.45)
+	_fondo(398, ARENA_Y, ARENA_X1, 0, "pietra", 0.45)
 
 
 func _inizia_boss() -> void:
@@ -424,7 +412,7 @@ func _inizia_boss() -> void:
 	Suoni.suona("schianto", -4.0)
 	camera.limit_left = int((ARENA_X0 - 1.0) * U)
 	camera.limit_right = int(ARENA_X1 * U)
-	camera.limit_bottom = int(-(ARENA_Y - 1.2) * U)
+	camera.limit_bottom = int(-(ARENA_Y - 2.4) * U)
 	camera.limit_top = camera.limit_bottom - 360
 	boss = Scolopendra.new()
 	boss.livello = self
