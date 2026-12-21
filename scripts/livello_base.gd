@@ -12,6 +12,9 @@ const Salvataggio := preload("res://scripts/salvataggio.gd")
 const Cassa := preload("res://scripts/cassa.gd")
 const Premio := preload("res://scripts/premio.gd")
 const Hud := preload("res://scripts/hud.gd")
+const Falsa := preload("res://scripts/falsa.gd")
+const Passaggio := preload("res://scripts/passaggio.gd")
+const Stormo := preload("res://scripts/stormo.gd")
 
 var nives: CharacterBody2D
 var camera: Camera2D
@@ -125,13 +128,15 @@ func _piattaforma(x0: float, x1: float, y: float, tipo := "relitto") -> StaticBo
 	return corpo
 
 
-func _materiale(tipo: String, mezza: float) -> ShaderMaterial:
-	var chiave := "%s_%d" % [tipo, int(mezza)]
+func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
+	var chiave := "%s_%d_%s" % [tipo, int(mezza), crosta]
 	if _materiali.has(chiave):
 		return _materiali[chiave]
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/roccia.gdshader")
 	mat.set_shader_parameter("mezza_altezza", mezza)
+	if not crosta:
+		mat.set_shader_parameter("crosta", 0.0)
 	match tipo:
 		"sale":
 			mat.set_shader_parameter("col_chiaro", Color(0.86, 0.80, 0.72))
@@ -215,9 +220,100 @@ func _salvataggio(pos: Vector2) -> Node2D:
 	return s
 
 
-## Le indicazioni compaiono in alto quando Nives arriva in x (unità).
+## Le indicazioni compaiono in alto quando Nives arriva in x (unità) e restano
+## per `tratto` unità (0 = finché non arriva l'indicazione successiva).
+var tratto_cartelli := 0.0
+
 func _cartello(x: float, testo: String) -> void:
-	cartelli.append([x * U - 4.0 * U, testo])
+	var fine := INF if tratto_cartelli <= 0.0 else (x + tratto_cartelli) * U
+	cartelli.append([x * U - 4.0 * U, testo, fine])
+
+
+## Parete di fondo (senza collisioni) per l'interno di miniere e scafi: stesso materiale, più scuro.
+func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro := 0.42) -> Polygon2D:
+	var poli := Polygon2D.new()
+	var m := Vector2(absf(x1 - x0), absf(y1 - y0)) * U * 0.5
+	poli.polygon = PackedVector2Array([Vector2(-m.x, -m.y), Vector2(m.x, -m.y), Vector2(m.x, m.y), Vector2(-m.x, m.y)])
+	poli.position = u((x0 + x1) * 0.5, (y0 + y1) * 0.5)
+	var mat: ShaderMaterial = _materiale(tipo, m.y, false).duplicate()
+	mat.set_shader_parameter("tinta", Color(scuro, scuro * 0.92, scuro * 1.08))
+	poli.material = mat
+	poli.z_index = -2
+	add_child(poli)
+	return poli
+
+
+## Parete falsa: si rivela col Fascio.
+func _falsa(x0: float, y0: float, x1: float, y1: float, tipo := "sale") -> StaticBody2D:
+	var b := _rett(x0, y0, x1, y1, tipo)
+	b.set_script(Falsa)
+	b._ready()
+	return b
+
+
+## Galleria verso un altro punto (si entra rotolando).
+func _passaggio(da: Vector2, a: Vector2) -> Node2D:
+	var p := Passaggio.new()
+	p.position = u(da.x, da.y)
+	p.destinazione = u(a.x, a.y)
+	add_child(p)
+	return p
+
+
+## Baratro: chi ci cade perde un po' di energia e torna all'ultima lanterna.
+func _baratro(x0: float, x1: float, y: float) -> void:
+	var a := Area2D.new()
+	a.collision_layer = 0
+	a.collision_mask = 2
+	var f := CollisionShape2D.new()
+	var r := RectangleShape2D.new()
+	r.size = Vector2((x1 - x0) * U, 2.0 * U)
+	f.shape = r
+	a.add_child(f)
+	a.position = u((x0 + x1) * 0.5, y)
+	a.body_entered.connect(func(b):
+		if b.is_in_group("giocatrice"):
+			Suoni.suona("caduta")
+			if not Partita.danno(25.0):
+				b.riparti())
+	add_child(a)
+
+
+func _stormo(x: float, y: float, quante := 10, da_destra := true) -> void:
+	var s := Stormo.new()
+	s.quante = quante
+	s.da_destra = da_destra
+	s.position = u(x, y)
+	add_child(s)
+
+
+## Cristalli viola che brillano al buio (sono anche luci per le miniere).
+func _cristalli_luce(pos: Vector2, scala := 1.0) -> void:
+	var c := Cristalli.new()
+	c.scala = scala
+	c.position = u(pos.x, pos.y)
+	c.add_to_group("luce")
+	c.set_meta("raggio", 46.0 * scala)
+	c.set_meta("intensita", 0.75)
+	add_child(c)
+
+
+class Cristalli extends Node2D:
+	var scala := 1.0
+	var _t := randf() * 5.0
+
+	func _ready() -> void:
+		z_index = -1
+
+	func _process(delta: float) -> void:
+		_t += delta
+		modulate = Color(1, 1, 1).lerp(Color(1.3, 1.2, 1.5), 0.5 + 0.5 * sin(_t * 2.0))
+
+	func _draw() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(position.x * 7.0 + position.y)
+		Sfondo.cristalli(self, Vector2.ZERO, scala, rng)
+		draw_circle(Vector2(0, -10 * scala), 16 * scala, Color(0.7, 0.5, 1.0, 0.12))
 
 
 ## Sabbia trasportata dal vento, davanti a tutto.

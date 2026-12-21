@@ -15,6 +15,9 @@ func _ready() -> void:
 	f.position.y = -40
 	add_child(f)
 	body_entered.connect(_su_corpo)
+	add_to_group("luce")
+	set_meta("raggio", 30.0)
+	set_meta("intensita", 0.6)
 
 
 func _process(delta: float) -> void:
@@ -44,4 +47,9 @@ func _su_corpo(corpo: Node) -> void:
 		corpo.punto_ripartenza = global_position + Vector2(0, -2)
 		if not acceso:
 			acceso = true
+			set_meta("raggio", 70.0)
+			set_meta("intensita", 1.0)
+			Partita.cura(Partita.ENERGIA_MAX)
+			Suoni.suona("lanterna")
+			Effetti.testo(get_parent(), global_position + Vector2(0, -70), "Lanterna accesa", Color(1.0, 0.85, 0.5))
 			queue_redraw()

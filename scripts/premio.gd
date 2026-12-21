@@ -14,7 +14,7 @@ var _quota := 0.0
 const COLORI := {
 	"rosa": Color(1.0, 0.55, 0.35), "fascio": Color(1.0, 0.92, 0.55), "dischi": Color(0.45, 0.9, 0.75),
 	"energia": Color(0.55, 0.8, 1.0), "lampo": Color(1.0, 0.98, 0.85), "vita": Color(1.0, 0.78, 0.3),
-	"punti": Color(0.8, 0.65, 1.0), "lente": Color(0.7, 0.95, 1.0), "lanterna": Color(1.0, 0.7, 0.3),
+	"punti": Color(0.8, 0.65, 1.0), "lente": Color(0.7, 0.95, 1.0), "lanterna": Color(1.0, 0.7, 0.3), "mine": Color(1.0, 0.6, 0.4),
 }
 const PUNTI := {"punti": 500, "lente": 2000, "vita": 1000}
 
@@ -65,9 +65,15 @@ func _su_corpo(corpo: Node) -> void:
 			Partita.vite += 1
 		"lente":
 			Partita.frammenti_lente += 1
+			if Partita.frammenti_lente == 5:
+				# lente ricomposta: la lanterna diventa più capiente e più luminosa
+				Partita.lanterna_max += 50.0
+				Partita.lanterna = Partita.lanterna_max
 		"lanterna":
 			Partita.lanterna_max += 25.0
 			Partita.lanterna = Partita.lanterna_max
+		"mine":
+			corpo.mine_max += 2
 	Partita.punti(PUNTI.get(tipo, 100))
 	Suoni.suona("premio")
 	Effetti.scintille(get_parent(), global_position, COLORI.get(tipo, Color.WHITE))
@@ -84,6 +90,7 @@ func _nome() -> String:
 		"vita": return "Vita +1"
 		"lente": return "Frammento di lente %d/5" % Partita.frammenti_lente
 		"lanterna": return "Lanterna più capiente"
+		"mine": return "Mine a scaglia: due in più"
 	return "+%d" % PUNTI.get(tipo, 100)
 
 
@@ -154,6 +161,13 @@ func _draw() -> void:
 			draw_line(Vector2(-3, 1), Vector2(1, 4), chiaro, 1.0)
 			var b := 0.5 + 0.5 * sin(_t * 8.0)
 			draw_circle(Vector2(3, -6), 1.5 + b, Color(1, 1, 1, 0.8))
+		"mine":
+			# mina a scaglia con la miccia accesa
+			draw_circle(Vector2(0, 2), 7.0, bordo)
+			draw_circle(Vector2(0, 2), 5.5, c)
+			_px(-4, -1, 3, 3, chiaro)
+			_px(-1, -8, 2, 4, bordo)
+			draw_circle(Vector2(1, -9), 1.5 + 0.8 * sin(_t * 14.0), Color(1, 0.95, 0.6))
 		"lanterna":
 			# ampolla d'olio
 			_px(-6, -2, 12, 10, bordo)
