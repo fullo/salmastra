@@ -10,6 +10,7 @@ const Premio := preload("res://scripts/premio.gd")
 @export var premio := "rosa"  # premio dello scrigno quando non mancano pezzi di armi
 var aperto := false
 var _t := 0.0
+var _t_aperto := 0.0
 
 
 func _ready() -> void:
@@ -29,6 +30,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if aperto:
+		_t_aperto += delta
 	queue_redraw()
 	for b in get_overlapping_bodies():
 		_su_corpo(b)
@@ -66,18 +69,10 @@ func _draw() -> void:
 		for i in 6:
 			var a := (0.16 - i * 0.025) * (0.6 + 0.4 * k)
 			draw_rect(Rect2(-3 - i, -90, 6 + i * 2, 76), Color(1.0, 0.85, 0.45, a))
-	# scrigno: bronzo con verderame e crosta di sale
-	var scuro := Color(0.24, 0.15, 0.12)
-	draw_rect(Rect2(-12, -14, 24, 14), scuro)
-	draw_rect(Rect2(-11, -13, 22, 12), Color(0.55, 0.38, 0.22))
-	draw_rect(Rect2(-11, -13, 22, 2), Color(0.42, 0.62, 0.52))
-	draw_rect(Rect2(-2, -10, 4, 5), Color(0.95, 0.8, 0.4))
+	# lo scrigno disegnato da Francesco: chiuso, coperchio che si alza, luce, vuoto
+	var posa := 0
 	if aperto:
-		draw_rect(Rect2(-12, -22, 24, 6), scuro)
-		draw_rect(Rect2(-11, -21, 22, 4), Color(0.45, 0.3, 0.18))
-	else:
-		draw_rect(Rect2(-12, -19, 24, 6), scuro)
-		draw_rect(Rect2(-11, -18, 22, 4), Color(0.62, 0.44, 0.26))
-		draw_rect(Rect2(-12, -19, 7, 2), Color(0.93, 0.93, 0.95))  # sale sul coperchio
-		draw_rect(Rect2(3, -19, 9, 2), Color(0.93, 0.93, 0.95))
-		draw_rect(Rect2(-1, -17, 2, 2), Color(1.0, 0.95, 0.7, 0.6 + 0.4 * k))
+		posa = mini(1 + int(_t_aperto * 8.0), 3) if _t_aperto < 0.9 else 3
+		if _t_aperto > 0.25 and _t_aperto < 0.9:
+			posa = 2
+	Scenario.disegna(self, "scrigno", posa, Vector2(0, 1))

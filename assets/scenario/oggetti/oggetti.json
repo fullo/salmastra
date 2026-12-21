@@ -1,0 +1,62 @@
+{
+ "scrigno": {
+  "fotogrammi": 4,
+  "w": 28,
+  "h": 26
+ },
+ "lanterna": {
+  "fotogrammi": 4,
+  "w": 46,
+  "h": 62
+ },
+ "cassa": {
+  "fotogrammi": 5,
+  "w": 33,
+  "h": 40
+ },
+ "cancello": {
+  "fotogrammi": 2,
+  "w": 132,
+  "h": 131
+ },
+ "porta": {
+  "fotogrammi": 2,
+  "w": 138,
+  "h": 133
+ },
+ "pilastro": {
+  "fotogrammi": 1,
+  "w": 30,
+  "h": 64
+ },
+ "cristalli_piccoli": {
+  "fotogrammi": 1,
+  "w": 21,
+  "h": 18
+ },
+ "cristalli_grandi": {
+  "fotogrammi": 1,
+  "w": 33,
+  "h": 34
+ },
+ "cartello": {
+  "fotogrammi": 1,
+  "w": 32,
+  "h": 40
+ },
+ "coffa": {
+  "fotogrammi": 1,
+  "w": 45,
+  "h": 70
+ },
+ "corda": {
+  "fotogrammi": 1,
+  "w": 24,
+  "h": 131
+ },
+ "staffa": {
+  "fotogrammi": 1,
+  "w": 52,
+  "h": 30
+ }
+}

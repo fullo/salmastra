@@ -23,6 +23,16 @@ uniform float seme = 0.0;
 uniform float livelli = 10.0;
 uniform vec4 tinta : source_color = vec4(1.0);
 
+// Tavole di Francesco (assets/scenario/terreno): se usa_tavole, la cima e il riempimento
+// vengono dalle sue texture invece che dal disegno procedurale.
+uniform bool usa_tavole = false;
+uniform bool piattaforma = false;
+uniform bool locale = false;  // rampe: texture lungo il blocco ruotato
+uniform sampler2D tex_cima : filter_nearest, repeat_enable;
+uniform sampler2D tex_pieno : filter_nearest, repeat_enable;
+uniform float cima_bordo = 2.0;   // righe della cima sopra il bordo della collisione
+uniform float estremi = 14.0;     // piattaforme: pixel delle due estremità da non ripetere
+
 varying vec2 lpos;
 varying vec2 wpos;
 
@@ -127,6 +137,42 @@ void fragment() {
 	float fuori = abs(lp.x) - mezza.x;        // pixel fuori dal fianco vero
 	float g = crosta > 0.5 ? gobba(floor(wpos.x)) : 0.0;
 	float sp = sporgenza(floor(wpos.y), mx);
+	if (usa_tavole) {
+		vec2 tc = vec2(textureSize(tex_cima, 0));
+		if (piattaforma) {
+			// tre parti: estremità sinistra, centro ripetuto, estremità destra
+			float lx = lp.x + mezza.x;
+			float w = 2.0 * mezza.x;
+			float ux;
+			if (lx < estremi) ux = lx;
+			else if (lx > w - estremi) ux = tc.x - (w - lx);
+			else ux = estremi + mod(lx - estremi, tc.x - 2.0 * estremi);
+			float vy = dal_top + cima_bordo;
+			if (vy < 0.0 || vy >= tc.y) discard;
+			vec4 t = texelFetch(tex_cima, ivec2(int(ux), int(vy)), 0);
+			if (t.a < 0.5) discard;
+			COLOR = vec4(t.rgb * tinta.rgb, 1.0);
+		} else {
+			if (fuori > sp) discard;
+			float xx = locale ? lp.x + 4096.0 : floor(wpos.x);
+			float ry = dal_top + cima_bordo;
+			if (crosta > 0.5 && ry < 0.0) discard;
+			vec2 tp = vec2(textureSize(tex_pieno, 0));
+			vec2 yy = locale ? vec2(xx, lp.y + 4096.0) : floor(wpos);
+			vec3 c = texelFetch(tex_pieno, ivec2(int(mod(yy.x, tp.x)), int(mod(yy.y, tp.y))), 0).rgb;
+			if (crosta > 0.5 && ry < tc.y) {
+				vec4 t = texelFetch(tex_cima, ivec2(int(mod(xx, tc.x)), int(ry)), 0);
+				// in fondo alla cima si passa al riempimento, con una retinatura a scacchi
+				float sfuma = clamp((ry - (tc.y - 10.0)) / 10.0, 0.0, 1.0);
+				float soglia = mod(lp.x + lp.y, 2.0) * 0.5 + 0.25;
+				if (t.a > 0.5 && sfuma < soglia) c = t.rgb;
+				else if (ry < cima_bordo) discard;
+			}
+			c *= mix(1.0, 0.62, smoothstep(2.5, 9.0, dal_top / 29.0));
+			if (mx > 0.0 && fuori + 1.0 > sp) c *= 0.45;   // contorno sul fianco libero
+			COLOR = vec4(c * tinta.rgb, 1.0);
+		}
+	} else {
 	if (margine.z > 0.0 && dal_top < -g) discard;
 	if (fuori > sp) discard;
 
@@ -171,4 +217,5 @@ void fragment() {
 		c = mix(c, col_crepa * 0.8, l);
 	}
 	COLOR = vec4(c * tinta.rgb, 1.0);
+	}
 }

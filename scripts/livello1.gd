@@ -40,6 +40,7 @@ var vinto := false  # Sentinella abbattuta: la porta è aperta
 var finito := false
 var _cancello: StaticBody2D
 var _porta: StaticBody2D
+var _porta_vista: Sprite2D
 var _riarmo := 0.0
 
 func _costruisci() -> void:
@@ -53,6 +54,7 @@ func _costruisci() -> void:
 	_zona3()
 	_zona4()
 	_zona5()
+	_decori()
 	_arena()
 
 
@@ -379,6 +381,12 @@ func _arena() -> void:
 	arco.z_index = -1
 	add_child(arco)
 	_porta = _rett(ARENA_X1, ARENA_Y, ARENA_X1 + 0.6, ARENA_Y + 4.5, "relitto")
+	# la porta di bronzo disegnata da Francesco (il blocco resta solo per la collisione)
+	_porta.get_meta("blocco").visible = false
+	_porta_vista = Scenario.sprite("porta")
+	_porta_vista.position = u(ARENA_X1 + 1.0, ARENA_Y) + Vector2(0, 2)
+	_porta_vista.z_index = 1
+	add_child(_porta_vista)
 
 
 ## Si sale sul pianerottolo: il passaggio alle spalle si chiude e la Sentinella si mette in guardia.
@@ -437,9 +445,9 @@ func _sentinella_vinta() -> void:
 	hud.avviso("La porta della lanterna è aperta", 3.0)
 	if is_instance_valid(_cancello):
 		_cancello.queue_free()
-	var quota := _porta.position.y
-	create_tween().tween_property(_porta, "position:y", quota - 4.6 * U, 1.2).set_trans(Tween.TRANS_SINE)
 	_porta.get_child(0).set_deferred("disabled", true)
+	var d := Scenario.info("porta")
+	_porta_vista.region_rect = Rect2(float(d["w"]), 0, d["w"], d["h"])  # porta aperta, con la luce dentro
 
 
 # --- Decorazioni ------------------------------------------------------------------
@@ -458,6 +466,27 @@ func _palo(x: float, y0: float, y1: float) -> void:
 	l2.default_color = Color(0.5, 0.36, 0.26)
 	l2.z_index = -1
 	add_child(l2)
+
+
+## Oggetti di scena dalla tavola di Francesco, dietro al percorso.
+func _decori() -> void:
+	_decoro("costole", 3, 0)
+	_decoro("ancora", 23, 0, 0.6)
+	_decoro("barca", 70, -5, 0.75)
+	_decoro("teschio", 91, -3, 0.7)
+	_decoro("vertebre", 155, -3, 0.65)
+	_decoro("barili", 263, -3, 0.6)
+	_decoro("catene", 286, -3, 0.6)
+	_decoro("albero", 316, 1.6, 0.8, true)
+	_decoro("cristalli", 372, -12, 0.55)
+	_decoro("catene", 404, -14, 0.55, true)
+	_decoro("cristalli", 437, -14, 0.5, true)
+	_decoro("guglie", 470, -3, 0.7)
+	_decoro("prua", 540, -8, 0.8)
+	_decoro("teschio", 636, -10, 0.7, true)
+	_decoro("poppa", 644, -10, 0.75)
+	_decoro("barili", 668, 23, 0.55)
+	_decoro("catene", 702, 23, 0.5)
 
 
 # --- Andamento: zone, musica, telecamera --------------------------------------------

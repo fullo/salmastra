@@ -1,0 +1,26 @@
+{
+ "sale": {
+  "cima_h": 67,
+  "cima_bordo": 4,
+  "piattaforma_bordo": 2
+ },
+ "relitto": {
+  "cima_h": 66,
+  "cima_bordo": 1,
+  "piattaforma_bordo": 1
+ },
+ "miniera": {
+  "cima_h": 73,
+  "cima_bordo": 14,
+  "piattaforma_bordo": 10
+ },
+ "pietra": {
+  "cima_h": 65,
+  "cima_bordo": 2,
+  "piattaforma_bordo": 2
+ },
+ "fragile": {
+  "cima_h": 65,
+  "cima_bordo": 1
+ }
+}

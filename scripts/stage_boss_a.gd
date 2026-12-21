@@ -44,10 +44,9 @@ func _costruisci() -> void:
 		if lato > 0.0:
 			cornicione = c
 		for x in [x0 + 1.0, x0 + 4.5]:
-			var mensola := Polygon2D.new()
-			var a := u(x, ARENA_Y + 4.5)
-			mensola.polygon = PackedVector2Array([a + Vector2(-8, 4), a + Vector2(8, 4), a + Vector2(2, 34), a + Vector2(-2, 34)])
-			mensola.color = Color(0.36, 0.3, 0.3)
+			var mensola := Scenario.sprite("staffa")
+			mensola.position = u(x, ARENA_Y + 4.5) + Vector2(0, 34)
+			mensola.flip_h = lato < 0.0
 			mensola.z_index = -1
 			add_child(mensola)
 	corda = Corda.new()
@@ -140,6 +139,10 @@ func pilastri() -> void:
 	for x in [ARENA_X0 + 7.0, ARENA_X0 + 14.0]:
 		var p := _rett(x - 0.6, ARENA_Y, x + 0.6, ARENA_Y + 2.2, "pietra")
 		p.add_to_group("boss_pezzo")
+		p.get_meta("blocco").visible = false  # al posto dei conci, il pilastro disegnato da Francesco
+		var vista := Scenario.sprite("pilastro")
+		vista.position.y = 1.1 * U
+		p.add_child(vista)
 		var quota := p.position.y
 		p.position.y -= 12 * U
 		var tw := create_tween()
