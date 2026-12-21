@@ -150,7 +150,7 @@ func _process(delta: float) -> void:
 				Partita.stato = Partita.Stato.PAUSA
 				get_tree().paused = true
 				Suoni.suona("pausa")
-				_schermata("PAUSA", "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_trovati],
+				_schermata("PAUSA", "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali],
 					"Esc riprendi   ·   R torna all'ultima lanterna   ·   Q torna al titolo")
 		Partita.Stato.PAUSA:
 			if Input.is_action_just_pressed("pausa"):
@@ -214,6 +214,7 @@ func _su_livello_superato() -> void:
 	var ultimo := _stage + 1 >= sequenza().size()
 	var nome: String = livello.get("nome_livello") if livello.get("nome_livello") else "Livello"
 	_schermata("IL FARO È ACCESO" if livello.has_method("faro_acceso") else "LIVELLO SUPERATO",
-		"%s superata\n\nPunteggio %07d\n(bonus tempo %d)\nFrammenti della lente %d/5\nSegreti trovati %d" % [
-			nome, Partita.punteggio, bonus_tempo, Partita.frammenti_lente, Partita.segreti_trovati],
+		"%s superata\n\nPunteggio %07d\n(bonus tempo %d)\nFrammenti della lente %d/5%s" % [
+			nome, Partita.punteggio, bonus_tempo, Partita.frammenti_lente,
+			("\nSegreti trovati %d/%d" % [Partita.segreti_livello.size(), Partita.segreti_totali]) if Partita.segreti_totali > 0 else ""],
 		"Premi Spazio per tornare al titolo" if ultimo else "Premi Spazio per proseguire", 0.65)

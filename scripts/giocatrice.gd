@@ -448,6 +448,9 @@ func onda_urto(centro: Vector2, raggio: float) -> void:
 	for f in get_tree().get_nodes_in_group("fragile"):
 		if _distanza_da_blocco(f, centro) < raggio:
 			sfonda(f)
+	for f in get_tree().get_nodes_in_group("falsa"):
+		if _distanza_da_blocco(f, centro) < raggio:
+			f.rivela()
 
 
 func _distanza_da_blocco(blocco: Node2D, p: Vector2) -> float:

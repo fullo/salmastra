@@ -44,8 +44,8 @@ func _ready() -> void:
 	_tempo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_tempo)
 	_arma = _etichetta(9)
-	_arma.position = Vector2(440, 1)
-	_arma.size = Vector2(194, 12)
+	_arma.position = Vector2(330, 1)
+	_arma.size = Vector2(304, 12)
 	_arma.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_arma)
 	_consiglio = _etichetta(10, Color(1.0, 0.9, 0.7))
@@ -91,6 +91,9 @@ func _process(delta: float) -> void:
 	_tempo.text = "TEMPO %d:%02d" % [s / 60, s % 60]
 	_tempo.add_theme_color_override("font_color", Color(1.0, 0.4, 0.3) if s < 60 and s % 2 == 0 else Color(1.0, 0.85, 0.6))
 	_arma.text = "%s %s" % [Partita.NOMI_ARMI[Partita.arma], "I".repeat(Partita.livelli_armi[Partita.arma])]
+	for a in Partita.armi_da_assemblare:
+		if Partita.pezzi.get(a, 0) > 0:
+			_arma.text = "Pezzi %s %d/%d   %s" % [Partita.NOMI_ARMI[a].split(" ")[0], Partita.pezzi[a], Partita.PEZZI_ARMI[a], _arma.text]
 	_pannello.queue_redraw()
 
 
