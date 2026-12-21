@@ -7,6 +7,13 @@ extends Sfondo
 
 
 func _ready() -> void:
+	# i piani speciali della Salina (interno del faro, terrazza) qui non ci sono: restano vuoti e nascosti
+	_interno = CanvasLayer.new()
+	_interno.visible = false
+	add_child(_interno)
+	_terrazza = CanvasLayer.new()
+	_terrazza.visible = false
+	add_child(_terrazza)
 	_piano(-10, "tempesta/cielo", 0.0, 0.0, 0.0)
 	_piano(-9, "tempesta/flotta_lontana", 0.06, 0.04, -40.0)
 	_piano(-8, "tempesta/flotta", 0.22, 0.1, 30.0)
@@ -23,4 +30,8 @@ func polvere(k: float) -> void:
 
 
 func interno(_k: float) -> void:
+	pass
+
+
+func terrazza(_k: float, _centro_x: float) -> void:
 	pass

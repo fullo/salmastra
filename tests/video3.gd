@@ -15,8 +15,13 @@ var Partita: Node:
 
 
 func _initialize() -> void:
-	gioco = load("res://scenes/main_livello3.tscn").instantiate()
+	gioco = load("res://scenes/main.tscn").instantiate()
 	root.add_child(gioco)
+	# si parte direttamente dal livello 3 della sequenza degli stage
+	gioco.scena_livello = "res://scenes/livello3.tscn"
+	gioco.set("_stage", gioco.sequenza().find("res://scenes/livello3.tscn"))
+	gioco._carica_livello()
+	gioco._mostra_titolo()
 	var strato := CanvasLayer.new()
 	strato.layer = 30
 	strato.process_mode = Node.PROCESS_MODE_ALWAYS

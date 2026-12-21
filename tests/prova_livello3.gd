@@ -245,15 +245,15 @@ func _prove_segreti() -> void:
 	_verifica("nel livello ci sono almeno cinque segreti", segreti.size() >= 5, segreti.size())
 	var nomi := {}
 	for sg in segreti:
-		nomi[sg.nome_segreto] = sg
+		nomi[sg.id] = sg
 	# 1. la duna cava: solo rotolando
 	await _metti(Vector2(117, -1.9))
 	await _tieni(["destra"], 50)
-	_verifica("in piedi non si entra nella duna cava", not nomi["l3_duna_cava"].preso, P())
+	_verifica("in piedi non si entra nella duna cava", not nomi["l3_duna_cava"].aperto, P())
 	await _metti(Vector2(117, -1.9))
 	await _tieni(["destra", "rotola"], 70)
-	_verifica("rotolando si trova il segreto della duna cava", nomi["l3_duna_cava"].preso, P())
-	_verifica("il segreto conta e potenzia l'arma", Partita.segreti_trovati == 1 and Partita.livelli_armi["fascio"] == 2, [Partita.segreti_trovati, Partita.livelli_armi])
+	_verifica("rotolando si trova il segreto della duna cava", nomi["l3_duna_cava"].aperto, P())
+	_verifica("il segreto si conta (e dà un pezzo del Fascio o un premio)", Partita.segreti_trovati == 1, [Partita.segreti_trovati, Partita.pezzi])
 	Input.action_press("rotola"); Input.action_press("sinistra")
 	await _attendi(60)
 	Input.action_release("rotola"); Input.action_release("sinistra")
@@ -267,12 +267,12 @@ func _prove_segreti() -> void:
 	await _attendi(14)
 	Input.action_release("destra")
 	await _attendi(20)
-	_verifica("in cima alla coffa c'è il segreto", nomi["l3_coffa"].preso, P())
+	_verifica("in cima alla coffa c'è il segreto", nomi["l3_coffa"].aperto, P())
 	# 3. la buca nella sabbia incrinata: colpo a terra
 	await _metti(Vector2(268.5, -1.9))
 	await _colpo_a_terra()
 	await _attendi(20)
-	_verifica("col colpo a terra si apre la buca del segreto", nomi["l3_buca"].preso, P())
+	_verifica("col colpo a terra si apre la buca del segreto", nomi["l3_buca"].aperto, P())
 	await _attendi(30)
 	Input.action_press("destra")
 	await _salto_doppio("", 20)
@@ -288,11 +288,11 @@ func _prove_segreti() -> void:
 	await _attendi(150)
 	await _vai_a(303.0)
 	await _attendi(10)
-	_verifica("una mina apre la murata dello scafo sepolto", nomi["l3_scafo_sepolto"].preso, P())
+	_verifica("una mina apre la murata dello scafo sepolto", nomi["l3_scafo_sepolto"].aperto, P())
 	# 5. la cabina dell'ammiraglia: solo rotolando
 	await _metti(Vector2(506, -1.9))
 	await _tieni(["destra", "rotola"], 70)
-	_verifica("rotolando nel varco della fiancata si trova la cabina", nomi["l3_cabina"].preso, P())
+	_verifica("rotolando nel varco della fiancata si trova la cabina", nomi["l3_cabina"].aperto, P())
 	Input.action_press("rotola"); Input.action_press("sinistra")
 	await _attendi(70)
 	Input.action_release("rotola"); Input.action_release("sinistra")

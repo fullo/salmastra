@@ -350,7 +350,7 @@ func _fase2(_delta: float) -> void:
 						lente_aperta = true
 						_attesa = 5.0
 						Suoni.suona("falene")
-						livello.hud.avviso("Guida le falene sulla lente con il Fascio (Q cambia arma)", 3.0)
+						livello.hud.avviso("Guida le falene sulla lente con il Fascio (Q cambia arma)" if Partita.possiede("fascio") else "Abbatti le falene e colpisci la lente scoperta", 3.0)
 						for i in 5:
 							var f := Mostro.new()
 							f.specie = "falena"
