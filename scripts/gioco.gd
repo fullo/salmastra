@@ -6,6 +6,8 @@ extends Node
 ## che esistono già, così gli ecosistemi successivi si aggiungono in coda senza toccare altro.
 const ECOSISTEMI := [
 	["res://scenes/livello1.tscn", "res://scenes/livello2.tscn", "res://scenes/livello3.tscn", "res://scenes/stage_boss_a.tscn"],
+	# bioma B, la montagna: sconfitto il suo mega boss si entra nella grotta
+	["res://scenes/b_livello1.tscn", "res://scenes/b_livello2.tscn", "res://scenes/b_livello3.tscn", "res://scenes/stage_boss_b.tscn"],
 ]
 @export var scena_livello := "res://scenes/livello1.tscn"
 var _stage := 0

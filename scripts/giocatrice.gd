@@ -8,6 +8,7 @@ const Proiettile := preload("res://scripts/proiettile.gd")
 const Mina := preload("res://scripts/mina.gd")
 const Disco := preload("res://scripts/disco.gd")
 const Fascio := preload("res://scripts/fascio.gd")
+const Valanga := preload("res://scripts/valanga.gd")
 
 # --- In piedi ---
 @export var velocita_corsa := 7.5 * U
@@ -298,7 +299,7 @@ func _spara() -> void:
 	var dir := Vector2(mira.x, -mira.y)
 	var livello: int = Partita.livelli_armi[Partita.arma]
 	if Partita.arma != "fascio":
-		Suoni.suona("sparo" if Partita.arma == "rosa" else "disco", -12.0)
+		Suoni.suona({"rosa": "sparo", "dischi": "disco"}.get(Partita.arma, "colpo_a_terra"), -12.0)
 	match Partita.arma:
 		"rosa":
 			# Rosa di schegge: ventaglio di 3, 5 o 7 colpi secondo il livello
@@ -319,6 +320,16 @@ func _spara() -> void:
 				d.livello = livello
 				get_parent().add_child(d)
 				d.global_position = bocca()
+		"valanga":
+			# Valanga: 1 palla pesante (2 al livello III) che cade e rotola lungo i pendii
+			_ricarica = 0.55 - livello * 0.05
+			var quante := 2 if livello >= 3 else 1
+			for i in quante:
+				var v := Valanga.new()
+				v.direzione = dir.rotated(deg_to_rad((i - (quante - 1) * 0.5) * 14.0))
+				v.livello = livello
+				get_parent().add_child(v)
+				v.global_position = bocca()
 		"fascio":
 			pass  # il Fascio è continuo, lo gestisce il suo nodo
 
