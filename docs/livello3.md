@@ -21,13 +21,30 @@ boss stage, che non fa parte di questo livello.
    Velai e Razze di sabbia. Si impara che rotolando si resiste al vento.
 2. **La flotta arenata** (x 140..330): ponti di navi una dopo l'altra, ponti marci da
    sfondare, stive al riparo dal vento, Meduse di polvere che vanno alla deriva col vento.
-   Corazza vuota nella stiva della seconda nave. Segreto: stiva nascosta con una vita.
+   Corazza vuota nella stiva della seconda nave.
 3. **Il ponte di catene** (x 330..470): crepacci attraversati da pennoni e catene tese; con
    la bufera il vento butta giù: si passa nella calma o rotolando. Stormi di rondini.
 4. **L'ammiraglia** (x 470..566): si sale lungo la fiancata e il sartiame fino al ponte di
    coperta, in alto.
 
 Poi l'arena sul ponte dell'ammiraglia (x 566..592, quota 18).
+
+## Segreti (scripts/segreto.gd, gruppo "segreto")
+
+Cinque moduli d'arma nascosti; ognuno alza di un livello un'arma che Nives ha già (niente armi
+nuove in questo livello). Hanno un nome stabile per il sistema comune dei segreti: se Partita offre
+`premio_segreto(nome, arma)` (pezzo mancante, altrimenti potenziamento) si usa quello.
+
+| Nome | Dove | Come | Arma |
+|---|---|---|---|
+| l3_duna_cava | zona 1, x 121 | varco basso nella duna, solo rotolando | Fascio |
+| l3_coffa | zona 2, nave B | sulla coffa dell'albero, col doppio salto | Rosa |
+| l3_buca | zona 2, x 267 | sabbia incrinata, colpo a terra | Dischi |
+| l3_scafo_sepolto | zona 2, x 300 | murata incrinata, una mina | Rosa |
+| l3_cabina | zona 4, fiancata | varco basso alla base, solo rotolando | Dischi |
+
+Nessun passaggio obbligato e nemmeno il boss richiedono il Fascio: i fanali si accendono con
+qualsiasi arma, e il Fascio serve solo a vedere meglio nel velo.
 
 ## Nemici nuovi (pixel art originale, scripts/creatura3.gd)
 
@@ -42,7 +59,7 @@ Tornano scarabei, cannonieri, rondini e una Corazza vuota.
 
 ## Boss intermedio: la Manta della tempesta (scripts/manta.gd)
 
-Una manta enorme fatta di sabbia compatta che nuota nella bufera. Una sola fase, vita 90,
+Una manta enorme fatta di sabbia compatta che nuota nella bufera. Una sola fase, vita 120,
 animata a pezzi (corpo, due ali, coda, occhi, branchie) come il Paguro.
 Il punto debole sono le branchie luminose sul ventre, con l'anello di segnale.
 

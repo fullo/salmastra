@@ -185,6 +185,7 @@ func _prove_percorso() -> void:
 	await _attendi(40)
 	Input.action_release("destra")
 	_verifica("si sale sullo scafo sepolto", P().y > 1.0, P())
+	await _prove_segreti()
 	# Zona 3: tutte le isole del ponte di catene, nella calma
 	await _metti(Vector2(327, -1.9))
 	var ok := true
@@ -237,6 +238,66 @@ func _prove_percorso() -> void:
 	await _vai_a(569.0)
 	await _attendi(10)
 	_verifica("sul cassero compare la Manta", liv.boss != null and liv.combattimento, liv.boss)
+
+
+func _prove_segreti() -> void:
+	var segreti := root.get_tree().get_nodes_in_group("segreto")
+	_verifica("nel livello ci sono almeno cinque segreti", segreti.size() >= 5, segreti.size())
+	var nomi := {}
+	for sg in segreti:
+		nomi[sg.nome_segreto] = sg
+	# 1. la duna cava: solo rotolando
+	await _metti(Vector2(117, -1.9))
+	await _tieni(["destra"], 50)
+	_verifica("in piedi non si entra nella duna cava", not nomi["l3_duna_cava"].preso, P())
+	await _metti(Vector2(117, -1.9))
+	await _tieni(["destra", "rotola"], 70)
+	_verifica("rotolando si trova il segreto della duna cava", nomi["l3_duna_cava"].preso, P())
+	_verifica("il segreto conta e potenzia l'arma", Partita.segreti_trovati == 1 and Partita.livelli_armi["fascio"] == 2, [Partita.segreti_trovati, Partita.livelli_armi])
+	Input.action_press("rotola"); Input.action_press("sinistra")
+	await _attendi(60)
+	Input.action_release("rotola"); Input.action_release("sinistra")
+	await _attendi(10)
+	_verifica("dalla duna cava si esce rotolando", P().x < 121.0, P())
+	# 2. la coffa: arrivandoci (provato nel percorso) si prende
+	await _metti(Vector2(231.5, 12.1))
+	await _salto_doppio("", 20)
+	await _attendi(20)
+	Input.action_press("destra")
+	await _attendi(14)
+	Input.action_release("destra")
+	await _attendi(20)
+	_verifica("in cima alla coffa c'è il segreto", nomi["l3_coffa"].preso, P())
+	# 3. la buca nella sabbia incrinata: colpo a terra
+	await _metti(Vector2(268.5, -1.9))
+	await _colpo_a_terra()
+	await _attendi(20)
+	_verifica("col colpo a terra si apre la buca del segreto", nomi["l3_buca"].preso, P())
+	await _attendi(30)
+	Input.action_press("destra")
+	await _salto_doppio("", 20)
+	await _attendi(30)
+	Input.action_release("destra")
+	_verifica("dalla buca si risale", P().y > -2.2, P())
+	# 4. la murata incrinata: una mina
+	await _metti(Vector2(298.5, -1.9))
+	Input.action_press("giu"); Input.action_press("sparo")
+	await _attendi(4)
+	Input.action_release("sparo"); Input.action_release("giu")
+	await _vai_a(295.5)
+	await _attendi(150)
+	await _vai_a(303.0)
+	await _attendi(10)
+	_verifica("una mina apre la murata dello scafo sepolto", nomi["l3_scafo_sepolto"].preso, P())
+	# 5. la cabina dell'ammiraglia: solo rotolando
+	await _metti(Vector2(506, -1.9))
+	await _tieni(["destra", "rotola"], 70)
+	_verifica("rotolando nel varco della fiancata si trova la cabina", nomi["l3_cabina"].preso, P())
+	Input.action_press("rotola"); Input.action_press("sinistra")
+	await _attendi(70)
+	Input.action_release("rotola"); Input.action_release("sinistra")
+	await _attendi(10)
+	_verifica("dalla cabina si esce rotolando", P().x < 510.0, P())
 
 
 func _bordo_davanti() -> bool:

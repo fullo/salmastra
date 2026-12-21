@@ -17,7 +17,7 @@ signal sconfitta
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const Creatura3 := preload("res://scripts/creatura3.gd")
-const VITA := 90
+const VITA := 120
 const MOSSE := ["radente", "meduse", "battito"]
 
 var nome_boss := "La Manta della tempesta"
