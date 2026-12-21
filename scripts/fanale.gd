@@ -6,6 +6,7 @@ const U := 29.0
 const Creatura3 := preload("res://scripts/creatura3.gd")
 
 var acceso := false
+var attivo := true  # come le creature: le mine e il Lampo lo leggono
 var raggio_luce := 120.0
 var corda := 1.0  # in unità: lunghezza della cima a cui è appeso
 var _sprite: AnimatedSprite2D

@@ -11,6 +11,7 @@ const Bufera := preload("res://scripts/bufera.gd")
 const Creatura3 := preload("res://scripts/creatura3.gd")
 const Fanale := preload("res://scripts/fanale.gd")
 const Manta := preload("res://scripts/manta.gd")
+const Segreto := preload("res://scripts/segreto.gd")
 
 const ARENA_X0 := 566.0
 const ARENA_X1 := 592.0
@@ -55,7 +56,7 @@ func _dopo_nives() -> void:
 	bufera.x0 = -20 * U
 	bufera.x1 = ARENA_X0 * U
 	# stive e stanze al riparo dal vento
-	for r in [[164, -2, 195, 2.4], [215, -2, 257, 7.4], [301.5, -2, 308, 0]]:
+	for r in [[164, -2, 195, 2.4], [215, -2, 257, 7.4], [301.5, -2, 308, 0], [121, -2, 129.5, -0.7], [514, -2, 522, 1.5]]:
 		bufera.ripari.append(Rect2(u(r[0], r[3]), Vector2((r[2] - r[0]) * U, (r[3] - r[1]) * U)))
 	# riparo dietro il parapetto dell'arena
 	bufera.ripari.append(Rect2(u(576.0, ARENA_Y + 3.0), Vector2(6.0 * U, 3.0 * U)))
@@ -83,6 +84,7 @@ func _zona1() -> void:
 	_palo(14, 0, 8)
 	_fanale(Vector2(15.2, 6.0), 1.6)
 	_cartello(10, "Spara al fanale per accenderlo: nella bufera fa luce.")
+	_cartello(30, "In questo livello ci sono cinque segreti: cerca varchi bassi, sabbia e murate incrinate, cime degli alberi.")
 	_cassa(Vector2(20, 1.8), "rosa")
 	_creatura("velaio", Vector2(26, 0))
 	_creatura("razza", Vector2(34, 4))
@@ -97,9 +99,15 @@ func _zona1() -> void:
 	_suolo(104.5, 150, -2)
 	_salvataggio(Vector2(112, -2))
 	_cassa(Vector2(118, -0.2), "energia")
-	_creatura("razza", Vector2(126, 3))
-	_palo(130, -2, 6)
-	_fanale(Vector2(131.2, 4.0), 1.6)
+	# segreto 1: la duna cava, si entra solo rotolando
+	_rett(121, -0.7, 131, 0.5, "sale")
+	_rett(129.5, -2, 131, -0.7, "sale")
+	_fondo(121, -2, 129.5, -0.7, "sale", 0.4)
+	_cristalli_luce(Vector2(127.5, -2), 0.5)
+	_segreto("l3_duna_cava", Vector2(128, -1.4), "fascio")
+	_creatura("razza", Vector2(126, 4))
+	_palo(130, 0.5, 7)
+	_fanale(Vector2(131.2, 5.0), 1.6)
 	_creatura("razza", Vector2(136, 4))
 	_mostro("scarabeo", Vector2(142, -2))
 
@@ -107,7 +115,13 @@ func _zona1() -> void:
 # --- Zona 2: la flotta arenata ---------------------------------------------------------
 
 func _zona2() -> void:
-	_suolo(150, 330, -2)
+	_suolo(150, 267, -2)
+	_suolo(270, 330, -2)
+	# segreto 3: la sabbia incrinata tra le navi nasconde una buca (colpo a terra)
+	_rett(267, -2.6, 270, -2, "fragile")
+	_rett(267, -16, 270, -4.8, "sale")
+	_fondo(267, -4.8, 270, -2.6, "sale", 0.35)
+	_segreto("l3_buca", Vector2(268.5, -4.1), "dischi")
 	_cartello(152, "Nelle stive il vento non entra. I ponti marci si sfondano col colpo a terra.")
 	# Nave A: si sale da poppa, ponte marcio, si esce rotolando dal varco in fondo alla stiva
 	_rampa(Vector2(156, -2), Vector2(164, 3), 4.0, "relitto")
@@ -146,7 +160,8 @@ func _zona2() -> void:
 	# la coffa: segreto con una vita
 	_piattaforma(228, 234, 12, "relitto")
 	_piattaforma(230, 236, 15.2, "relitto")
-	_premio(Vector2(233, 16.1), "vita")
+	_segreto("l3_coffa", Vector2(233, 16.2), "rosa")
+	_premio(Vector2(235, 16.1), "vita")
 	# nella stiva
 	_mostro("corazza", Vector2(228, -2), {"premio": "energia"})
 	_cassa(Vector2(222, -0.2), "fascio")
@@ -165,9 +180,11 @@ func _zona2() -> void:
 	# lo scafo sepolto: sopra si passa, alla base una parete falsa nasconde una stanza
 	_rett(300, 0, 320, 1.5, "relitto")
 	_rett(308, -2, 320, 0, "relitto")
-	_falsa(300, -2, 301.5, 0, "relitto")
+	# segreto 4: la murata incrinata dello scafo sepolto si apre con una mina
+	_rett(300, -2, 301.5, 0, "fragile")
 	_fondo(301.5, -2, 308, 0, "relitto", 0.34)
-	_premio(Vector2(303, -1.4), "mine")
+	_segreto("l3_scafo_sepolto", Vector2(303, -1.3), "rosa")
+	_premio(Vector2(304.5, -1.4), "mine")
 	_premio(Vector2(305.5, -1.4), "punti")
 	_cristalli_luce(Vector2(306.5, -2), 0.5)
 	_creatura("velaio", Vector2(314, 1.5))
@@ -258,7 +275,14 @@ func _zona4() -> void:
 	_piattaforma(501.5, 506.5, 2.8, "relitto")
 	_piattaforma(505, 509.8, 5.0, "relitto")
 	_catena(Vector2(498, 0.1), Vector2(492, 12))
-	_rett(510, -2, 540, 6, "relitto")
+	# segreto 5: un varco basso alla base della fiancata, solo rotolando, porta a una cabina
+	_rett(510, 1.5, 540, 6, "relitto")
+	_rett(510, -0.7, 514, 1.5, "relitto")
+	_rett(522, -2, 540, 1.5, "relitto")
+	_fondo(514, -2, 522, 1.5, "relitto", 0.38)
+	_cristalli_luce(Vector2(520.5, -2), 0.5)
+	_segreto("l3_cabina", Vector2(518, -1.3), "dischi")
+	_premio(Vector2(516, -1.4), "energia")
 	_creatura("velaio", Vector2(520, 6))
 	_mostro("cannoniere", Vector2(534, 6))
 	_palo(526, 6, 16)
@@ -362,6 +386,16 @@ func _creatura(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 	c.position = u(pos.x, pos.y)
 	add_child(c)
 	return c
+
+
+## Segreto: modulo d'arma nascosto, con un nome stabile per il sistema comune dei segreti.
+func _segreto(nome: String, pos: Vector2, arma: String) -> Node2D:
+	var s := Segreto.new()
+	s.nome_segreto = nome
+	s.arma = arma
+	s.position = u(pos.x, pos.y)
+	add_child(s)
+	return s
 
 
 func _fanale(pos: Vector2, corda := 1.0) -> Node2D:
