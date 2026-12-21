@@ -72,8 +72,8 @@ func _ready() -> void:
 	add_to_group("boss")
 	z_index = -1
 	_nives = get_tree().get_first_node_in_group("giocatrice")
-	_cristallo = _area(Vector2(30, 30), true, "cristallo")
-	_corpo = _area(Vector2(100, 80), false, "corpo")
+	_cristallo = _area(Vector2(40, 40), true, "cristallo")
+	_corpo = _area(Vector2(60, 64), false, "corpo")  # la schiena: non copre il cristallo sul petto
 	_urto = Area2D.new()
 	_urto.collision_layer = 0
 	_urto.collision_mask = 2
@@ -147,10 +147,10 @@ func _physics_process(delta: float) -> void:
 	# le parti colpibili seguono la posa
 	var c := _punto(CRISTALLO)
 	_cristallo.position = c
-	_corpo.position = _punto(Vector2(8, -62))
+	_corpo.position = _punto(Vector2(30, -66))
 	_urto.position = Vector2(0, 0) if not _volo else Vector2(0, -10)
 	# contatto: in piedi fa male, in forma raccolta Nives è immune; da piantato o sfinito non fa male
-	if _contatto and not (stato in ["piantato", "piantato3", "sfinito"]):
+	if _contatto and not (stato in ["piantato", "piantato3", "sfinito", "inciampa"]):
 		for b in _urto.get_overlapping_bodies():
 			if b.is_in_group("giocatrice") and not b.raccolta:
 				b.ferisci(20.0, global_position + Vector2(0, -40))
@@ -318,10 +318,13 @@ func _fase1(delta: float) -> void:
 				cristallo_aperto = true
 				_avviso_una_volta("piantato", "Il becco è piantato nella roccia: colpisci il cristallo!", 2.0)
 		"piantato":
-			_inclina = (0.55 + 0.05 * sin(_t * 18.0)) * (-_dir)
+			# piegato in avanti col becco nella roccia: il petto scende all'altezza degli spari
+			_inclina = (0.35 + 0.05 * sin(_t * 18.0)) * (-_dir)
+			_sdraiato = move_toward(_sdraiato, 0.7, delta * 4.0)
 			_collo = 0.9
 			if _t > 2.6:
 				cristallo_aperto = false
+				_sdraiato = 0.0
 				_inclina = 0.0
 				_collo = 0.0
 				_cambia("ritorno")
@@ -556,6 +559,15 @@ func _fase3(delta: float) -> void:
 				position.x = move_toward(position.x, meta, 2.2 * U * delta)
 			_inclina = sin(_orologio * 6.0) * 0.06
 			position.y = suolo(position.x)
+			# un colpo della Valanga che rotola fra le zampe lo fa inciampare: il cristallo scende a terra
+			for v in get_tree().get_nodes_in_group("colpo_valanga"):
+				if v.global_position.distance_to(global_position + Vector2(0, -12)) < 1.3 * U:
+					_cambia("inciampa")
+					cristallo_aperto = true
+					Suoni.suona("stridio", -6.0)
+					Effetti.polvere(livello, global_position)
+					_avviso_una_volta("inciampa", "La Valanga lo fa inciampare: colpisci il cristallo!", 2.0)
+					return
 			if _attesa <= 0.0:
 				var mosse := ["balzo", "martello", "balzo", "frana", "martello", "balzo", "frana"]
 				var m: String = mosse[_mossa % mosse.size()]
@@ -639,9 +651,11 @@ func _fase3(delta: float) -> void:
 				_cambia("piantato3")
 				cristallo_aperto = true
 		"piantato3":
-			_inclina = (0.45 + 0.04 * sin(_t * 18.0)) * (-_dir)
+			_inclina = (0.35 + 0.04 * sin(_t * 18.0)) * (-_dir)
+			_sdraiato = move_toward(_sdraiato, 0.7, delta * 4.0)
 			if _t > 2.2:
 				cristallo_aperto = false
+				_sdraiato = 0.0
 				_inclina = 0.0
 				_collo = 0.0
 				_cambia("attesa3")
@@ -655,6 +669,14 @@ func _fase3(delta: float) -> void:
 				cristallo_aperto = false
 				_cambia("attesa3")
 				_attesa = 1.4
+		"inciampa":
+			_sdraiato = move_toward(_sdraiato, 0.7 if _t < 1.6 else 0.0, delta * 3.0)
+			_ali = 0.6 * sin(_t * 18.0)
+			if _t > 1.9:
+				cristallo_aperto = false
+				_sdraiato = 0.0
+				_cambia("attesa3")
+				_attesa = 0.8
 		"sfinito":
 			_sdraiato = move_toward(_sdraiato, 1.0, delta * 2.0)
 			_becco = 0.3
@@ -703,6 +725,7 @@ func _posti_liberi(n: int, presi: Array) -> Array:
 
 ## Colpo sul cristallo o sul corpo (dalle aree Parte).
 func ferisci(danno: int, parte: String) -> void:
+	if OS.has_environment("DEBUG_GIPETO"): print("colpo ", parte, " ", stato, " ", cristallo_aperto)
 	if _vinto or stato in ["ingresso", "decollo2", "caduta"]:
 		return
 	if stato == "sfinito":
@@ -964,19 +987,19 @@ class Masso extends Area2D:
 		f.shape = c
 		f.position.y = -raggio
 		add_child(f)
-		_arrivo = global_position
 		if preavviso > 0.0:
 			monitoring = false
-			visible = true
 
-	func colpisci(_danno: int) -> void:
+	func colpisci(danno: int) -> void:
 		if _t < preavviso:
 			return
-		vita -= 1
+		vita -= danno
 		if vita <= 0:
 			_spacca()
 
 	func _physics_process(delta: float) -> void:
+		if _arrivo == Vector2.ZERO:
+			_arrivo = global_position  # il punto segnato: dove è stato messo
 		_t += delta
 		queue_redraw()
 		if _t < preavviso:

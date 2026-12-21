@@ -6,7 +6,8 @@ extends LivelloBase
 ## Coordinate in unità (U = 29 px), Y verso l'alto.
 ##
 ## L'arena ha un pavimento al centro e due pendii ai lati che salgono a due ripiani: i massi
-## del gipeto rotolano giù dai pendii, e Nives può prendere la rincorsa a sfera.
+## del gipeto rotolano giù dai pendii, e Nives può prendere la rincorsa a sfera. I colpi della
+## Valanga (arma del bioma) spaccano i massi e, lanciati giù dal pendio, fanno inciampare il gipeto.
 
 const Gipeto := preload("res://scripts/gipeto.gd")
 const SfondoVetta := preload("res://scripts/sfondo_vetta.gd")
@@ -18,7 +19,7 @@ const RIPIANO := 33.0  # quota dei ripiani in cima ai pendii
 const PENDIO_SX := Vector2(703.5, 707.0)  # da dove a dove scende il pendio di sinistra
 const PENDIO_DX := Vector2(721.0, 724.5)
 const CENTRO := 714.0  # la bocca della grotta
-const NIDO := 35.8  # quota dei piedi del gipeto sul nido
+const NIDO := 35.2  # quota dei piedi del gipeto sul nido
 
 var nome_livello := "La bocca della grotta"
 var boss: Node2D
@@ -222,12 +223,12 @@ class Nido extends Node2D:
 		draw_colored_polygon(PackedVector2Array([Vector2(-150, 4), Vector2(150, 4), Vector2(120, 26), Vector2(-120, 26)]), Color(0.36, 0.22, 0.2))
 		for lato in [-1.0, 1.0]:
 			var off := Vector2(lato * caduta * 0.25, caduta)
-			var giro := lato * minf(_t_rotto, 1.2) * 0.5 if rotto else 0.0
+			var giro: float = lato * minf(_t_rotto, 1.2) * 0.5 if rotto else 0.0
 			draw_set_transform(off, giro, Vector2.ONE)
 			var base := Color(0.55, 0.42, 0.3, a)
 			draw_colored_polygon(PackedVector2Array([Vector2(lato * 130, -6), Vector2(lato * 4, -14), Vector2(lato * 4, 6), Vector2(lato * 110, 6)]), base)
 			for i in 14:
-				var x := lato * rng.randf_range(8, 128)
+				var x: float = lato * rng.randf_range(8, 128)
 				var y := rng.randf_range(-22, 4)
 				var l := rng.randf_range(20, 46)
 				var ang := rng.randf_range(-0.5, 0.5)

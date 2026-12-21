@@ -92,11 +92,11 @@ class Parete extends Node2D:
 	func _draw() -> void:
 		var roccia := Color(0.48, 0.28, 0.24)
 		var scura := Color(0.34, 0.19, 0.19)
-		draw_colored_polygon(PackedVector2Array([Vector2(-520, 60), Vector2(-520, -150), Vector2(-420, -190), Vector2(-300, -250),
-			Vector2(-200, -330), Vector2(-60, -380), Vector2(80, -390), Vector2(220, -330), Vector2(320, -250),
-			Vector2(430, -200), Vector2(520, -150), Vector2(520, 60)]), roccia)
+		draw_colored_polygon(PackedVector2Array([Vector2(-520, 60), Vector2(-520, -110), Vector2(-420, -150), Vector2(-300, -220),
+			Vector2(-200, -290), Vector2(-60, -320), Vector2(80, -310), Vector2(220, -280), Vector2(320, -220),
+			Vector2(430, -160), Vector2(520, -110), Vector2(520, 60)]), roccia)
 		# strati di roccia e vene di sale
-		for i in 8:
+		for i in 6:
 			var y := -40.0 - i * 40.0
 			draw_line(Vector2(-500 + i * 20, y), Vector2(500 - i * 25, y + 8), scura, 3.0)
 			draw_line(Vector2(-380 + i * 30, y - 12), Vector2(-200 + i * 30, y - 20), Color(0.93, 0.9, 0.86, 0.6), 2.0)
