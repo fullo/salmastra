@@ -167,6 +167,7 @@ func _prove() -> void:
 	Input.action_release("salto"); Input.action_release("rotola"); Input.action_release("destra")
 	await _attendi(20)
 	_verifica("con un salto in cima al trampolino si arriva alla piattaforma altissima", y_alta > -3.6, [y_alta, Partita.vite - vite])
+	_verifica("dal trampolino si prende la vita nascosta sulla piattaforma", Partita.vite == vite + 1, Partita.vite - vite)
 
 	# Tempesta: il vento contrario spinge indietro Nives in piedi; la sfera resiste meglio
 	await _metti(Vector2(530, -7.9))
@@ -306,3 +307,4 @@ func _verifica(nome: String, ok: bool, valore) -> void:
 	print("%s  %s  [%s]" % ["OK  " if ok else "NO  ", nome, str(valore)])
 	if not ok:
 		falliti += 1
+

@@ -315,10 +315,8 @@ func _rampa(da: Vector2, a: Vector2, spessore := 12.0, tipo := "sabbia") -> void
 	var normale := Vector2(-sin(ang), cos(ang))
 	# la superficie scende di un pixel: così il bordo del terreno vicino non fa da gradino
 	var centro := (da + a) * 0.5 - normale * (spessore * 0.5 + 0.03)
-	var corpo := _blocco(centro, Vector2(dir.length() + 0.05, spessore), tipo, ang)
-	# gli angoli del blocco ruotato oltre gli estremi della salita sporgerebbero nel cielo
-	var lati := Vector2(u(minf(da.x, a.x), 0).x - 1.0, u(maxf(da.x, a.x), 0).x + 1.0)
-	(corpo.get_meta("blocco").material as ShaderMaterial).set_shader_parameter("limiti_x", lati)
+	# il blocco ruotato si vede intero: lo spigolo in cima fa da trampolino (vedi il livello 1, x 596-599)
+	_blocco(centro, Vector2(dir.length() + 0.05, spessore), tipo, ang)
 	# riempimento sotto la rampa, in verticale: il blocco ruotato lascia dei cunei vuoti
 	# alle due estremità, dove la rampa incontra i blocchi piani
 	var sotto := Polygon2D.new()
