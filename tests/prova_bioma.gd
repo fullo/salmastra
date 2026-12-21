@@ -21,6 +21,16 @@ func _initialize() -> void:
 	await _premi("salto")
 	_verifica("dal titolo si entra nel livello 1", Partita.stato == Partita.Stato.GIOCO and gioco.livello.scene_file_path == seq[0], gioco.livello.scene_file_path)
 
+	# cadere in un baratro costa una vita e riporta all'ultima lanterna
+	var nives = gioco.livello.nives
+	var vite: int = Partita.vite
+	nives.punto_ripartenza = Vector2(474 * 29.0, 3 * 29.0)
+	nives.global_position = Vector2(516 * 29.0, 10 * 29.0)
+	nives.velocity = Vector2.ZERO
+	await _attendi(150)
+	_verifica("caduta nel baratro: una vita in meno e si riparte dalla lanterna", Partita.vite == vite - 1 and nives.global_position.distance_to(nives.punto_ripartenza) < 60.0,
+		[vite, Partita.vite, nives.global_position / 29.0])
+
 	for i in range(1, seq.size()):
 		# stato da portare avanti: punti, una vita in più, un pezzo e un'arma, un segreto contato
 		Partita.punti(1000 * i)

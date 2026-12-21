@@ -30,6 +30,7 @@ uniform bool usa_tavole = false;
 uniform bool piattaforma = false;
 uniform bool locale = false;
 uniform bool riempimento = false;
+uniform vec2 limiti_x = vec2(-1e9, 1e9);  // rampe: il blocco ruotato non esce dai due estremi della salita
 uniform vec4 linea_cima = vec4(0.0);  // riempimento: superficie della rampa (x0, y0, x1, y1) in pixel del mondo  // sotto le rampe: solo il riempimento, senza bordi né cima  // rampe: texture lungo il blocco ruotato
 uniform sampler2D tex_cima : filter_nearest, repeat_enable;
 uniform sampler2D tex_pieno : filter_nearest, repeat_enable;
@@ -132,6 +133,7 @@ vec3 conci(vec2 p, out float linea) {
 }
 
 void fragment() {
+	if (wpos.x < limiti_x.x || wpos.x > limiti_x.y) discard;
 	vec2 lp = floor(lpos);
 	vec2 p = floor(wpos) / 29.0 * vec2(1.0, -1.0);
 	float my = margine.z > 0.0 ? mezza.y : mezza_altezza;

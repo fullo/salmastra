@@ -657,9 +657,5 @@ class SfondoPorto extends Sfondo:
 		var tex: Texture2D = load("res://assets/porto/fondali/%s.png" % nome)
 		sp.texture = tex
 		sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
-		var img := tex.get_image()
-		var fondo: ColorRect = nodo.get_child(1)
-		fondo.color = img.get_pixel(img.get_width() / 2, img.get_height() - 1)
-		fondo.position = Vector2(0, tex.get_height())
-		fondo.size = Vector2(tex.get_width() * 3, 900)
+		_fondo_piano(nodo, tex)
 		_piani[i] = [nodo, fx, fy, float(tex.get_width()), quota]

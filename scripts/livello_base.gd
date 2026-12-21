@@ -315,7 +315,10 @@ func _rampa(da: Vector2, a: Vector2, spessore := 12.0, tipo := "sabbia") -> void
 	var normale := Vector2(-sin(ang), cos(ang))
 	# la superficie scende di un pixel: così il bordo del terreno vicino non fa da gradino
 	var centro := (da + a) * 0.5 - normale * (spessore * 0.5 + 0.03)
-	_blocco(centro, Vector2(dir.length() + 0.05, spessore), tipo, ang)
+	var corpo := _blocco(centro, Vector2(dir.length() + 0.05, spessore), tipo, ang)
+	# gli angoli del blocco ruotato oltre gli estremi della salita sporgerebbero nel cielo
+	var lati := Vector2(u(minf(da.x, a.x), 0).x - 1.0, u(maxf(da.x, a.x), 0).x + 1.0)
+	(corpo.get_meta("blocco").material as ShaderMaterial).set_shader_parameter("limiti_x", lati)
 	# riempimento sotto la rampa, in verticale: il blocco ruotato lascia dei cunei vuoti
 	# alle due estremità, dove la rampa incontra i blocchi piani
 	var sotto := Polygon2D.new()
@@ -419,8 +422,17 @@ func _passaggio(da: Vector2, a: Vector2) -> Node2D:
 	return p
 
 
-## Baratro: chi ci cade perde un po' di energia e torna all'ultima lanterna.
+## Baratro: chi ci cade perde una vita e torna all'ultima lanterna.
+## Il fondo si perde nel buio, così si capisce che è un vuoto e non una buca con un pavimento.
 func _baratro(x0: float, x1: float, y: float) -> void:
+	# su un suo strato, davanti alle rocce in primo piano in fondo allo schermo (che sembrerebbero un pavimento)
+	var strato := CanvasLayer.new()
+	strato.layer = 3
+	strato.follow_viewport_enabled = true
+	add_child(strato)
+	var buio := Abisso.new()
+	buio.rett = Rect2(u(x0, y + 11.0), Vector2((x1 - x0) * U, 40.0 * U))
+	strato.add_child(buio)
 	var a := Area2D.new()
 	a.collision_layer = 0
 	a.collision_mask = 2
@@ -433,8 +445,7 @@ func _baratro(x0: float, x1: float, y: float) -> void:
 	a.body_entered.connect(func(b):
 		if b.is_in_group("giocatrice"):
 			Suoni.suona("caduta")
-			if not Partita.danno(25.0):
-				b.riparti())
+			Partita.precipita())
 	add_child(a)
 
 
@@ -555,3 +566,17 @@ func _vento() -> void:
 	v.scale_amount_max = 2.0
 	v.color = Color(1.0, 0.88, 0.66, 0.55)
 	strato.add_child(v)
+
+
+## Il buio in fondo a un baratro: sfuma dal fondale al nero in sei unità, poi resta nero.
+class Abisso extends Node2D:
+	var rett: Rect2
+
+	func _draw() -> void:
+		var c := Color(0.05, 0.015, 0.04)
+		var sfuma := 6.0 * 29.0
+		var a := rett.position
+		var w := rett.size.x
+		draw_polygon(PackedVector2Array([a, a + Vector2(w, 0), a + Vector2(w, sfuma), a + Vector2(0, sfuma)]),
+			PackedColorArray([Color(c, 0.0), Color(c, 0.0), Color(c, 1.0), Color(c, 1.0)]))
+		draw_rect(Rect2(a + Vector2(0, sfuma), Vector2(w, rett.size.y - sfuma)), c)
