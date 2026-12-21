@@ -1,0 +1,102 @@
+{
+  "velaio": {
+    "frame_w": 44,
+    "frame_h": 40,
+    "pivot": "bottom-center",
+    "animations": {
+      "camminata": {
+        "file": "velaio/camminata.png",
+        "frames": 6,
+        "fps": 10,
+        "loop": true
+      },
+      "vela": {
+        "file": "velaio/vela.png",
+        "frames": 4,
+        "fps": 14,
+        "loop": true
+      },
+      "colpito": {
+        "file": "velaio/colpito.png",
+        "frames": 2,
+        "fps": 12,
+        "loop": false
+      },
+      "distruzione": {
+        "file": "velaio/distruzione.png",
+        "frames": 6,
+        "fps": 12,
+        "loop": false
+      }
+    }
+  },
+  "razza": {
+    "frame_w": 48,
+    "frame_h": 28,
+    "pivot": "center",
+    "animations": {
+      "volo": {
+        "file": "razza/volo.png",
+        "frames": 6,
+        "fps": 10,
+        "loop": true
+      },
+      "picchiata": {
+        "file": "razza/picchiata.png",
+        "frames": 2,
+        "fps": 10,
+        "loop": true
+      },
+      "colpita": {
+        "file": "razza/colpita.png",
+        "frames": 2,
+        "fps": 12,
+        "loop": false
+      },
+      "distruzione": {
+        "file": "razza/distruzione.png",
+        "frames": 6,
+        "fps": 12,
+        "loop": false
+      }
+    }
+  },
+  "medusa": {
+    "frame_w": 30,
+    "frame_h": 34,
+    "pivot": "center",
+    "animations": {
+      "deriva": {
+        "file": "medusa/deriva.png",
+        "frames": 6,
+        "fps": 8,
+        "loop": true
+      },
+      "scoppio": {
+        "file": "medusa/scoppio.png",
+        "frames": 6,
+        "fps": 14,
+        "loop": false
+      }
+    }
+  },
+  "fanale": {
+    "frame_w": 18,
+    "frame_h": 26,
+    "pivot": "center",
+    "animations": {
+      "spento": {
+        "file": "fanale/spento.png",
+        "frames": 1,
+        "fps": 1,
+        "loop": true
+      },
+      "acceso": {
+        "file": "fanale/acceso.png",
+        "frames": 4,
+        "fps": 8,
+        "loop": true
+      }
+    }
+  }
+}
