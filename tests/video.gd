@@ -165,14 +165,25 @@ func _dimostrazione() -> void:
 	if P().y < 22.5:
 		await _salta(20)
 	Input.action_press("sparo")
-	await _fino_a(690.0)
+	await _fino_a(684.0)
 	Input.action_release("sparo")
-	await _fino_a(712.0)
+	await _fino_a(690.0)
 	Input.action_release("destra")
-	await _attendi(30)
-
 	print("torre fatta ", P())
-	# Il Paguro della Lente
+
+	# La Sentinella di Sale, poi la porta della lanterna
+	await _sentinella()
+	Input.action_press("destra")
+	await _fino_a(713.5)
+	Input.action_release("destra")
+	await _attendi(330)  # schermata di livello superato
+	await _premi("salto")
+	await _attendi(20)
+	liv = gioco.livello
+	nives = liv.nives
+	await _attendi(60)
+
+	# Lo stage del boss: il Paguro della Lente
 	Input.action_press("destra")
 	await _fino_a(717.0)
 	Input.action_release("destra")
@@ -180,6 +191,34 @@ func _dimostrazione() -> void:
 	await _scontro()
 	await _attendi(420)  # il faro si accende, poi la schermata finale
 	await _dissolvi(1.0, 60)
+
+
+## La Sentinella: colpo a terra vicino per strapparle lo scudo, poi spari finché è senza.
+func _sentinella() -> void:
+	var t := 0
+	await _attendi(30)
+	var s: Node2D = liv.sentinella
+	while is_instance_valid(s) and s.attivo and t < 60 * 120:
+		t += 1
+		_rilascia_tutto([])
+		var sx: float = s.global_position.x / U
+		var x := P().x
+		if s.con_scudo and s._stato != "scudo_strappato":
+			if absf(x - (sx - 3.0)) > 0.5:
+				Input.action_press("destra" if sx - 3.0 > x else "sinistra")
+			else:
+				await _colpo_a_terra()
+				continue
+		else:
+			var meta: float = sx - 6.0
+			if absf(x - meta) > 1.0:
+				Input.action_press("destra" if meta > x else "sinistra")
+			else:
+				_mira_verso(sx, false)
+		await physics_frame
+	_rilascia_tutto([])
+	print("   Sentinella finita dopo %.1f s" % (t / 60.0), " valida ", is_instance_valid(s), " ", s.attivo if is_instance_valid(s) else "-", " vita ", s.vita if is_instance_valid(s) else -1, " stato ", Partita.stato, " comb ", liv.combattimento)
+	await _attendi(90)
 
 
 # --- Lo scontro col boss: un giocatore automatico semplice ------------------------

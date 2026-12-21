@@ -28,7 +28,7 @@ func _prove() -> void:
 	_verifica("prima del pianerottolo la Sentinella non c'è", liv.sentinella == null, liv.sentinella)
 	await _vai_a(690.0)
 	var s: Node2D = liv.sentinella
-	_verifica("sul pianerottolo compare la Sentinella", s != null and s.sentinella and s.vita == 60, s)
+	_verifica("sul pianerottolo compare la Sentinella", s != null and s.sentinella and s.vita == 100, s)
 	_verifica("il passaggio alle spalle si chiude", is_instance_valid(liv._cancello), liv._cancello)
 	_verifica("la barra del boss è nell'interfaccia", liv.hud.boss == s, liv.hud.boss)
 	await _attendi(30)
@@ -64,7 +64,7 @@ func _prove() -> void:
 	await _metti(Vector2(688, 23.1))
 	await _vai_a(690.0)
 	s = liv.sentinella
-	_verifica("rientrando la Sentinella è di nuovo intera", s != null and s.vita == 60, s.vita if s else 0)
+	_verifica("rientrando la Sentinella è di nuovo intera", s != null and s.vita == 100, s.vita if s else 0)
 	# abbattuta: la porta della lanterna si apre e il livello è superato
 	s.con_scudo = false
 	s.colpisci(100)
