@@ -41,8 +41,9 @@ func _prove_segreti() -> void:
 	_verifica("i segreti hanno nomi diversi", ids.size() == _unici(ids).size(), ids)
 	_verifica("Partita conta i segreti del livello", Partita.segreti_totali == ids.size(), Partita.segreti_totali)
 	# un segreto dà il potenziamento di un'arma posseduta (nessun pezzo mancante)
-	await _metti(Vector2(62.2, 13.4))
+	await _metti(Vector2(59, 10.6))
 	var liv_rosa: int = Partita.livelli_armi["rosa"]
+	nives.global_position = Vector2(62.2 * U, -13.4 * U)
 	await _attendi(60)
 	var s: Node = _piu_vicino("segreto", Vector2(62.2, 13.2))
 	_verifica("lo scrigno del cumulo si apre", s.aperto, s.aperto)
@@ -135,6 +136,8 @@ func _prove_creature() -> void:
 func _prove_cornici() -> void:
 	var c: Node = _piu_vicino("cornice", Vector2(128.5, 0))
 	await _metti(Vector2(128.5, 0.2))
+	nives.punto_ripartenza = Vector2(113 * U, -0.1 * U)
+	await _attendi(4)
 	_verifica("Nives sta sulla cornice", nives.is_on_floor(), P())
 	await _attendi(20)
 	_verifica("la cornice si incrina", c.passo() > 0, c.passo())
@@ -180,9 +183,12 @@ func _prove_valanga() -> void:
 			break
 	Input.action_release("rotola")
 	Input.action_release("destra")
-	await _attendi(20)
+	for i in 900:
+		await physics_frame
+		if v.finita:
+			break
 	_verifica("a sfera si sfugge alla valanga", Partita.vite == vite and P().x > 474, [P(), Partita.vite])
-	_verifica("la valanga si schianta contro lo sperone", v.finita, v.finita)
+	_verifica("la valanga si schianta contro lo sperone", v.finita, [v.finita, v.attiva, v.x / U])
 
 
 # --- Percorso intero ---
@@ -191,16 +197,22 @@ func _prove_valanga() -> void:
 func _prove_percorso() -> void:
 	liv.valanga.azzera()
 	await _metti(Vector2(-7, 0.1))
-	var tappe := [124.0, 146.0, 167.0, 216.0, 240.0, 272.0, 300.0, 333.0, 352.0]
+	var tappe := [122.0, 148.0, 170.0, 218.0, 245.0, 272.0, 300.0, 333.0, 352.0]
 	var vite: int = Partita.vite
 	var ok := true
 	for t in tappe:
+		traccia = false
 		var arrivato: bool = await _corri_fino(t)
 		print("   tappa %.0f -> %s  vite %d" % [t, str(P().snapped(Vector2(0.1, 0.1))), Partita.vite])
 		if not arrivato or Partita.vite < vite:
 			ok = false
 			break
 	_verifica("dall'inizio alla valanga senza perdere vite", ok, P())
+	# dopo la valanga (provata a parte): dallo sperone all'ultima sella
+	await _metti(Vector2(478, -24.9))
+	vite = Partita.vite
+	ok = await _corri_fino(546.0)
+	_verifica("dallo sperone all'ultima sella senza perdere vite", ok and Partita.vite == vite and P().y > -34.5, P())
 	await _prove_salita_lastre()
 
 
@@ -211,12 +223,16 @@ func _prove_salita_lastre() -> void:
 
 
 ## Corre a destra fino a x saltando i vuoti e i muri; ritorna false se non ci arriva.
+var traccia := false
+
 func _corri_fino(x: float) -> bool:
 	Input.action_press("destra")
 	var bloccata := 0
 	var ultima := P().x
 	for i in 2400:
 		await physics_frame
+		if traccia and i % 10 == 0:
+			print("      ", P().snapped(Vector2(0.1, 0.1)), " a terra ", nives.is_on_floor())
 		if P().x >= x:
 			Input.action_release("destra")
 			await _attendi(6)
@@ -255,7 +271,7 @@ func _salto_lungo() -> void:
 
 func _bordo_davanti() -> bool:
 	var spazio := nives.get_world_2d().direct_space_state
-	var davanti := nives.global_position + Vector2(0.9 * U, -4)
+	var davanti := nives.global_position + Vector2(0.55 * U, -4)
 	var q := PhysicsRayQueryParameters2D.create(davanti, davanti + Vector2(0, 40), 1)
 	return spazio.intersect_ray(q).is_empty()
 
