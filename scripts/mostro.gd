@@ -32,6 +32,8 @@ var sentinella := false  # boss intermedio del livello 1: una Corazza gigante in
 var nome_boss := ""
 var _scudo_t := 0.0
 var _evocati := false
+var _ultimo_colpo := -1.0
+var _ultimo_contatto := -1.0
 var boss: Node = null  # falene evocate dal Paguro: senza il Fascio tornano alla sua lente
 
 var _sprite: AnimatedSprite2D
@@ -64,7 +66,7 @@ func _ready() -> void:
 	vita = vita_max
 	danno_contatto = DANNO.get(specie, 15.0)
 	if sentinella:
-		vita_max = 60
+		vita_max = 100
 		vita = vita_max
 		danno_contatto = 25.0
 		raggio_azione = 30.0
@@ -464,6 +466,11 @@ func _lancia_dardo(d: Vector2) -> void:
 # --- Contatti e danni ------------------------------------------------------------
 
 func _su_corpo(corpo: Node) -> void:
+	if sentinella and corpo.get("raccolta"):
+		# la sfera che le rimbalza addosso conta al più un colpo ogni 0,7 s
+		if _t - _ultimo_contatto < 0.7:
+			return
+		_ultimo_contatto = _t
 	if attivo and _esposto and corpo.has_method("tocca_nemico"):
 		corpo.tocca_nemico(self)
 
@@ -478,6 +485,11 @@ func _da_davanti() -> bool:
 func colpisci(danno: int) -> void:
 	if not attivo or not _esposto:
 		return
+	if sentinella:
+		# un colpo ogni 0,08 s: la Rosa al massimo non la scioglie in un attimo
+		if _t - _ultimo_colpo < 0.08:
+			return
+		_ultimo_colpo = _t
 	match specie:
 		"scarabeo":
 			if _stato in ["chiusura", "parata"]:
@@ -526,8 +538,8 @@ func colpisci(danno: int) -> void:
 			if _stato == "morso":
 				_anima("colpito")
 		"corazza":
-			if not con_scudo and _stato != "ns_pugno":
-				_anima("ns_colpita")
+			if not con_scudo and _stato != "ns_pugno" and not sentinella:
+				_anima("ns_colpita")  # la Sentinella non si ferma sotto i colpi, lampeggia soltanto
 
 
 ## Colpo a terra e mine: ribaltano lo scarabeo e strappano lo scudo alla Corazza.
