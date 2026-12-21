@@ -1,9 +1,9 @@
 {
  "ferma": {
-  "fotogrammi": 1,
-  "larghezza": 48,
+  "fotogrammi": 8,
+  "larghezza": 52,
   "altezza": 52,
-  "fps": 1,
+  "fps": 5,
   "ciclo": true,
   "sfera": false
  },
@@ -16,10 +16,10 @@
   "sfera": false
  },
  "corsa": {
-  "fotogrammi": 8,
-  "larghezza": 54,
-  "altezza": 48,
-  "fps": 14,
+  "fotogrammi": 12,
+  "larghezza": 56,
+  "altezza": 50,
+  "fps": 18,
   "ciclo": true,
   "sfera": false
  },
@@ -116,6 +116,38 @@
   "larghezza": 82,
   "altezza": 48,
   "fps": 10,
+  "ciclo": false,
+  "sfera": false
+ },
+ "corsa_salita": {
+  "fotogrammi": 12,
+  "larghezza": 58,
+  "altezza": 49,
+  "fps": 16,
+  "ciclo": true,
+  "sfera": false
+ },
+ "partenza": {
+  "fotogrammi": 3,
+  "larghezza": 56,
+  "altezza": 49,
+  "fps": 16,
+  "ciclo": false,
+  "sfera": false
+ },
+ "frenata": {
+  "fotogrammi": 3,
+  "larghezza": 62,
+  "altezza": 48,
+  "fps": 12,
+  "ciclo": false,
+  "sfera": false
+ },
+ "atterraggio": {
+  "fotogrammi": 3,
+  "larghezza": 50,
+  "altezza": 44,
+  "fps": 16,
   "ciclo": false,
   "sfera": false
  }

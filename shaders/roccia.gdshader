@@ -1,20 +1,40 @@
 shader_type canvas_item;
-// Scogliere di sabbia compatta a grossi blocchi con crepe scure,
-// e crosta di sale bianca sulla cima che cola giù dal bordo.
-// Le coordinate sono in "unità" del gioco (29 pixel), arrotondate al pixel.
+// Terreno di Salmastra, sui colori dei fondali di Francesco.
+// stile 0: roccia a colonne (come le rupi dell'immagine di riferimento), stile 1: scafo di relitto
+// (assi e lamiere con verderame e chiodi), stile 2: conci di pietra del faro.
+// Il poligono è più grande della collisione di `margine` (pixel): così la crosta di sale
+// può gonfiarsi sopra il bordo e i fianchi possono sporgere, irregolari, invece di finire dritti.
 
-uniform vec3 col_chiaro : source_color = vec3(0.80, 0.60, 0.38);
-uniform vec3 col_medio : source_color = vec3(0.64, 0.45, 0.28);
-uniform vec3 col_scuro : source_color = vec3(0.44, 0.29, 0.18);
-uniform vec3 col_crepa : source_color = vec3(0.22, 0.12, 0.09);
-uniform vec3 col_sale : source_color = vec3(0.92, 0.91, 0.87);
-uniform vec3 col_sale_ombra : source_color = vec3(0.70, 0.73, 0.82);
-uniform float mezza_altezza = 29.0;  // in pixel: dov'è la cima nel sistema locale
+uniform vec3 col_chiaro : source_color = vec3(0.85, 0.68, 0.50);
+uniform vec3 col_medio : source_color = vec3(0.68, 0.50, 0.36);
+uniform vec3 col_scuro : source_color = vec3(0.48, 0.33, 0.24);
+uniform vec3 col_crepa : source_color = vec3(0.24, 0.15, 0.12);
+uniform vec3 col_sale : source_color = vec3(0.93, 0.92, 0.88);
+uniform vec3 col_sale_ombra : source_color = vec3(0.68, 0.71, 0.82);
+uniform vec3 col_verde : source_color = vec3(0.40, 0.58, 0.50);
+uniform vec2 mezza = vec2(10000.0, 29.0);  // mezza larghezza e mezza altezza della collisione, in pixel
+uniform vec2 libero_fino = vec2(1e6);  // fin dove (pixel sotto la cima) il fianco sinistro/destro è libero
+uniform vec3 margine = vec3(0.0);  // quanto il disegno può uscire: a sinistra, a destra, in alto (pixel)
+uniform float mezza_altezza = 29.0;        // compatibilità: pareti di fondo
 uniform float crosta = 1.0;
 uniform float cella = 0.75;
 uniform float crepe = 0.0;
-uniform float livelli = 9.0;
-uniform vec4 tinta : source_color = vec4(1.0);  // per le pareti di fondo, più scure
+uniform int stile = 0;
+uniform float seme = 0.0;
+uniform float livelli = 10.0;
+uniform vec4 tinta : source_color = vec4(1.0);
+
+// Tavole di Francesco (assets/scenario/terreno): se usa_tavole, la cima e il riempimento
+// vengono dalle sue texture invece che dal disegno procedurale.
+uniform bool usa_tavole = false;
+uniform bool piattaforma = false;
+uniform bool locale = false;
+uniform bool riempimento = false;
+uniform vec4 linea_cima = vec4(0.0);  // riempimento: superficie della rampa (x0, y0, x1, y1) in pixel del mondo  // sotto le rampe: solo il riempimento, senza bordi né cima  // rampe: texture lungo il blocco ruotato
+uniform sampler2D tex_cima : filter_nearest, repeat_enable;
+uniform sampler2D tex_pieno : filter_nearest, repeat_enable;
+uniform float cima_bordo = 2.0;   // righe della cima sopra il bordo della collisione
+uniform float estremi = 14.0;     // piattaforme: pixel delle due estremità da non ripetere
 
 varying vec2 lpos;
 varying vec2 wpos;
@@ -32,46 +52,185 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
+// gobba della crosta sopra il bordo (pixel) alla colonna x
+float gobba(float x) {
+	return floor(2.5 * noise(vec2(x / 9.0, seme)) + 3.0 * step(0.62, noise(vec2(x / 23.0, seme + 3.0))));
+}
+// sporgenza del fianco (pixel) alla riga y
+float sporgenza(float y, float m) {
+	return floor(m * (0.35 + 0.65 * noise(vec2(y / 7.0, seme + 11.0))));
+}
+// lunghezza della colatura di sale (pixel) alla colonna x
+float colatura(float x) {
+	// crosta spessa e qualche colatura larga che si assottiglia in punta
+	float base = 4.0 + 4.0 * noise(vec2(x / 13.0, seme + 1.0)) + 3.0 * step(0.7, noise(vec2(x / 5.0, seme + 2.0)));
+	float cel = floor(x / 9.0);
+	float h = hash(vec2(cel, seme + 5.0));
+	float centro = cel * 9.0 + 2.0 + 5.0 * hash(vec2(cel, seme + 6.0));
+	float larga = 1.5 + 2.5 * hash(vec2(cel, seme + 8.0));
+	float lunga = step(0.62, h) * (5.0 + 13.0 * hash(vec2(cel, seme + 9.0)));
+	float d = abs(x + 0.5 - centro) / larga;   // 0 al centro della colatura, 1 sul suo bordo
+	return base + max(0.0, lunga * (1.0 - d * d));
+}
+
+float col_seme(float x) { return floor(x / 9.0) * 0.37; }
+
+vec3 roccia(vec2 p, out float linea) {
+	// colonne di larghezza diversa che ondeggiano un po', spezzate a quote diverse
+	float w = cella * 1.5;
+	float xq = p.x / w + (noise(vec2(p.y * 0.45, seme + col_seme(p.x))) - 0.5) * 0.5;
+	float col = floor(xq);
+	float fx = fract(xq);
+	float hc = hash(vec2(col, seme));
+	float yq = p.y / (cella * (1.4 + 1.2 * hc)) + hc * 3.0;
+	float fila = floor(yq);
+	float fy = fract(yq);
+	float r = hash(vec2(col, fila) + seme);
+	vec3 c = mix(col_medio, col_chiaro, smoothstep(0.2, 1.0, r) * 0.65);
+	c = mix(c, col_chiaro, smoothstep(0.3, 0.0, fx) * 0.75);   // faccia illuminata a sinistra
+	c = mix(c, col_scuro, smoothstep(0.6, 1.0, fx) * 0.85);    // ombra a destra
+	c = mix(c, col_scuro, smoothstep(0.7, 1.0, fy) * 0.55);    // sotto ogni masso
+	c = mix(c, col_chiaro, smoothstep(0.12, 0.0, fy) * 0.4);
+	// alcune colonne si fondono con la vicina: niente fessura
+	float fessura = step(0.45, hash(vec2(col, 7.0 + seme)));
+	linea = max((step(fx, 0.03) + step(0.985, fx)) * fessura, step(0.965, fy) * step(0.55, r));
+	return c;
+}
+
+vec3 scafo(vec2 p, out float linea) {
+	float h = 0.36;
+	float fila = floor(p.y / h);
+	float fy = fract(p.y / h);
+	float lung = 1.6 + 1.6 * hash(vec2(fila, seme));
+	float qx = p.x / lung + hash(vec2(fila, seme + 2.0));
+	float fx = fract(qx);
+	float r = hash(vec2(floor(qx), fila));
+	vec3 legno = mix(col_medio, col_chiaro, r * 0.5);
+	vec3 c = mix(legno, col_scuro, smoothstep(0.55, 1.0, fy) * 0.7);
+	c = mix(c, col_chiaro * 1.1, step(fy, 0.14) * 0.5);
+	// chiazze di verderame
+	float v = noise(p * 1.5 + seme);
+	c = mix(c, col_verde, smoothstep(0.62, 0.8, v) * 0.75);
+	// chiodi
+	float chiodo = step(length(vec2(fract(p.x * 2.0) - 0.5, fy - 0.5) * vec2(1.0, 1.4)), 0.12) * step(0.5, hash(vec2(fila, 9.0)));
+	c = mix(c, col_chiaro * 1.15, chiodo);
+	linea = max(step(0.93, fy), step(fx, 0.035) * step(0.15, fy));
+	return c;
+}
+
+vec3 conci(vec2 p, out float linea) {
+	vec2 q = p / vec2(cella * 2.0, cella * 1.1);
+	q.x += 0.5 * mod(floor(q.y), 2.0);
+	vec2 f = fract(q);
+	float r = hash(floor(q) + seme);
+	vec3 c = mix(col_medio, col_chiaro, r * 0.6);
+	c = mix(c, col_chiaro, smoothstep(0.18, 0.0, f.y) * 0.7);
+	c = mix(c, col_scuro, smoothstep(0.7, 1.0, f.y) * 0.7);
+	c = mix(c, col_scuro, smoothstep(0.85, 1.0, f.x) * 0.5);
+	linea = max(step(0.94, f.y), step(f.x, 0.025));
+	return c;
+}
+
 void fragment() {
 	vec2 lp = floor(lpos);
 	vec2 p = floor(wpos) / 29.0 * vec2(1.0, -1.0);
+	float my = margine.z > 0.0 ? mezza.y : mezza_altezza;
+	float mx = lp.x < 0.0 ? margine.x : margine.y;
+	if (lp.y + (margine.z > 0.0 ? mezza.y : mezza_altezza) > (lp.x < 0.0 ? libero_fino.x : libero_fino.y)) mx = 0.0;
+	float dal_top = lp.y + my;               // pixel sotto il bordo vero (negativo: sopra)
+	float fuori = abs(lp.x) - mezza.x;        // pixel fuori dal fianco vero
+	float g = crosta > 0.5 ? gobba(floor(wpos.x)) : 0.0;
+	float sp = sporgenza(floor(wpos.y), mx);
+	if (usa_tavole) {
+		vec2 tc = vec2(textureSize(tex_cima, 0));
+		if (piattaforma) {
+			// tre parti: estremità sinistra, centro ripetuto, estremità destra
+			float lx = lp.x + mezza.x;
+			float w = 2.0 * mezza.x;
+			float ux;
+			if (lx < estremi) ux = lx;
+			else if (lx > w - estremi) ux = tc.x - (w - lx);
+			else ux = estremi + mod(lx - estremi, tc.x - 2.0 * estremi);
+			float vy = dal_top + cima_bordo;
+			if (vy < 0.0 || vy >= tc.y) discard;
+			vec4 t = texelFetch(tex_cima, ivec2(int(ux), int(vy)), 0);
+			if (t.a < 0.5) discard;
+			COLOR = vec4(t.rgb * tinta.rgb, 1.0);
+		} else if (riempimento) {
+			vec2 tp = vec2(textureSize(tex_pieno, 0));
+			vec2 yy = floor(wpos);
+			float k = clamp((wpos.x - linea_cima.x) / max(linea_cima.z - linea_cima.x, 1.0), 0.0, 1.0);
+			float sotto = wpos.y - mix(linea_cima.y, linea_cima.w, k);
+			vec3 c = texelFetch(tex_pieno, ivec2(int(mod(yy.x, tp.x)), int(mod(yy.y, tp.y))), 0).rgb;
+			c *= mix(1.0, 0.62, smoothstep(2.5, 9.0, sotto / 29.0));
+			COLOR = vec4(c * tinta.rgb, 1.0);
+		} else {
+			if (fuori > sp) discard;
+			// rampe: sotto la superficie disegna solo una fascia; il resto lo copre il riempimento
+			// verticale (così gli angoli del blocco ruotato non spuntano accanto ai blocchi piani)
+			if (locale && dal_top > 58.0) discard;
+			float xx = locale ? lp.x + 4096.0 : floor(wpos.x);
+			float ry = dal_top + cima_bordo;
+			if (crosta > 0.5 && ry < 0.0) discard;
+			vec2 tp = vec2(textureSize(tex_pieno, 0));
+			vec2 yy = floor(wpos);  // il riempimento segue il mondo, come i blocchi piani e il riempimento delle rampe
+			vec3 c = texelFetch(tex_pieno, ivec2(int(mod(yy.x, tp.x)), int(mod(yy.y, tp.y))), 0).rgb;
+			if (crosta > 0.5 && ry < tc.y) {
+				vec4 t = texelFetch(tex_cima, ivec2(int(mod(xx, tc.x)), int(ry)), 0);
+				// in fondo alla cima si passa al riempimento, con una retinatura a scacchi
+				float sfuma = clamp((ry - (tc.y - 10.0)) / 10.0, 0.0, 1.0);
+				float soglia = mod(lp.x + lp.y, 2.0) * 0.5 + 0.25;
+				if (t.a > 0.5 && sfuma < soglia) c = t.rgb;
+				else if (ry < cima_bordo) discard;
+			}
+			c *= mix(1.0, 0.62, smoothstep(2.5, 9.0, dal_top / 29.0));
+			if (mx > 0.0 && fuori + 1.0 > sp) c *= 0.45;   // contorno sul fianco libero
+			COLOR = vec4(c * tinta.rgb, 1.0);
+		}
+	} else {
+	if (margine.z > 0.0 && dal_top < -g) discard;
+	if (fuori > sp) discard;
 
-	vec2 q = p / vec2(cella * 1.4, cella);
-	float fila = floor(q.y);
-	q.x += hash(vec2(fila, 3.0)) * 0.9;
-	q += (vec2(noise(p * 1.3), noise(p * 1.3 + 5.0)) - 0.5) * 0.35;
-	vec2 id = floor(q);
-	vec2 f = fract(q);
-	float r = hash(id);
-	vec3 c = mix(col_medio, col_chiaro, smoothstep(0.2, 0.9, r));
-	c = mix(c, col_scuro, step(0.82, r) * 0.7);
-	// luce dall'alto a sinistra in ogni blocco
-	c *= 1.0 + 0.2 * f.y - 0.22 * smoothstep(0.6, 1.0, f.x) * smoothstep(0.5, 0.0, f.y);
-	float bordo = min(min(f.x, 1.0 - f.x) * 1.4, min(f.y, 1.0 - f.y));
-	c = mix(col_crepa, c, smoothstep(0.02, 0.06, bordo));
-	c *= 0.94 + 0.12 * hash(floor(p * 7.0));
+	float linea = 0.0;
+	vec3 c;
+	if (stile == 1) c = scafo(p, linea);
+	else if (stile == 2) c = conci(p, linea);
+	else c = roccia(p, linea);
+	c = mix(c, col_crepa, linea);
+	c *= 0.95 + 0.1 * hash(floor(p * 9.0));
 	// più scuro andando in basso
-	float prof = (lp.y + mezza_altezza) / 29.0;
-	c *= mix(1.0, 0.55, smoothstep(1.5, 8.0, prof));
+	c *= mix(1.0, 0.6, smoothstep(1.5, 8.0, dal_top / 29.0));
 
-	vec3 em = vec3(0.0);
+	// contorno scuro sul profilo (alto e fianchi), come nei disegni di Francesco
+	bool bordo = (margine.z > 0.0 && dal_top - 1.0 < -g) || (mx > 0.0 && fuori + 1.0 > sp);
+
 	if (crosta > 0.5) {
-		float x = p.x;
-		float goccia = 0.16 + 0.22 * pow(noise(vec2(x * 2.3, 1.0)), 2.0) + 0.38 * step(0.78, noise(vec2(x * 5.0, 7.0))) * step(0.5, fract(x * 3.0 + 0.2));
-		float dalla_cima = (lp.y + mezza_altezza) / 29.0;
-		float sale = step(dalla_cima, goccia);
-		vec3 s = mix(col_sale, col_sale_ombra, step(goccia - 0.07, dalla_cima));
-		s = mix(s, vec3(1.0), step(dalla_cima, 0.04));  // filo di luce sul bordo
-		c = mix(c, s, sale);
-		// ombra sotto la crosta
-		c = mix(c, c * 0.65, step(goccia, dalla_cima) * step(dalla_cima, goccia + 0.07));
+		float x = floor(wpos.x);
+		float gc = colatura(x);
+		// sui fianchi la crosta cola più in basso
+		if (mx > 0.0 && fuori > -3.0) gc = max(gc, 4.0 + 10.0 * noise(vec2(floor(wpos.y) / 50.0 + seme, x)));
+		float sale = step(dal_top, gc);
+		if (sale > 0.5) {
+			vec3 s = col_sale;
+			s = mix(s, col_sale_ombra, step(gc - 2.0, dal_top));          // punta della colatura in ombra
+			s = mix(s, col_sale_ombra, step(0.5, fuori) * 0.6);            // fianco in ombra
+			s = mix(s, vec3(1.0), step(dal_top, -g + 1.0));                // filo di luce in cima
+			c = s;
+			if (bordo) c = col_sale_ombra * 0.55;
+		} else {
+			c = mix(c, c * 0.6, step(dal_top, gc + 2.0));                  // ombra sotto la crosta
+			if (bordo) c = col_crepa;
+		}
+	} else if (bordo) {
+		c = col_crepa;
 	}
 	c = floor(c * livelli + 0.5) / livelli;
 	if (crepe > 0.5) {
 		vec2 k2 = p * 1.6;
 		float k = abs(sin(k2.x * 3.0 + noise(k2 * 2.0) * 5.0) * sin(k2.y * 4.0 + noise(p * 3.0) * 6.0));
-		float linea = 1.0 - smoothstep(0.0, 0.08, k);
-		c = mix(c, vec3(0.85, 0.6, 1.0), linea);
+		float l = 1.0 - smoothstep(0.0, 0.08, k);
+		c = mix(c, col_crepa * 0.8, l);
 	}
 	COLOR = vec4(c * tinta.rgb, 1.0);
+	}
 }
