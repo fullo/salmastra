@@ -1,0 +1,176 @@
+{
+ "tessitore": {
+  "pivot": "center",
+  "animations": {
+   "appeso": {
+    "file": "tessitore/appeso.png",
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "cala": {
+    "file": "tessitore/cala.png",
+    "frames": 2,
+    "fps": 8,
+    "loop": true
+   },
+   "morso": {
+    "file": "tessitore/morso.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false
+   },
+   "colpito": {
+    "file": "tessitore/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "tessitore/distruzione.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": false
+   }
+  },
+  "frame_w": 40,
+  "frame_h": 38
+ },
+ "geode": {
+  "pivot": "bottom-center",
+  "animations": {
+   "chiusa": {
+    "file": "geode/chiusa.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true
+   },
+   "apertura": {
+    "file": "geode/apertura.png",
+    "frames": 3,
+    "fps": 10,
+    "loop": false
+   },
+   "aperta": {
+    "file": "geode/aperta.png",
+    "frames": 2,
+    "fps": 8,
+    "loop": true
+   },
+   "chiusura": {
+    "file": "geode/chiusura.png",
+    "frames": 3,
+    "fps": 12,
+    "loop": false
+   },
+   "parata": {
+    "file": "geode/parata.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": false
+   },
+   "colpito": {
+    "file": "geode/colpito.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "geode/distruzione.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": false
+   }
+  },
+  "frame_w": 44,
+  "frame_h": 40
+ },
+ "scolopendra": {
+  "pivot": "center",
+  "animations": {
+   "testa": {
+    "file": "scolopendra/testa.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true
+   },
+   "testa_aperta": {
+    "file": "scolopendra/testa_aperta.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true
+   },
+   "testa_abbagliata": {
+    "file": "scolopendra/testa_abbagliata.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true
+   },
+   "segmento": {
+    "file": "scolopendra/segmento.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": true
+   },
+   "segmento_rotto": {
+    "file": "scolopendra/segmento_rotto.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true
+   },
+   "coda": {
+    "file": "scolopendra/coda.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true
+   },
+   "scoppio": {
+    "file": "scolopendra/scoppio.png",
+    "frames": 4,
+    "fps": 14,
+    "loop": false
+   }
+  },
+  "frame_w": 36,
+  "frame_h": 34
+ },
+ "oggetti": {
+  "pivot": "bottom-center",
+  "animations": {
+   "carrello": {
+    "file": "oggetti/carrello.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true,
+    "frame_w": 64,
+    "frame_h": 34
+   },
+   "lanterna_spenta": {
+    "file": "oggetti/lanterna_spenta.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true,
+    "frame_w": 26,
+    "frame_h": 52
+   },
+   "lanterna_accesa": {
+    "file": "oggetti/lanterna_accesa.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true,
+    "frame_w": 26,
+    "frame_h": 52
+   },
+   "soffione": {
+    "file": "oggetti/soffione.png",
+    "frames": 3,
+    "fps": 8,
+    "loop": false,
+    "frame_w": 40,
+    "frame_h": 16
+   }
+  },
+  "frame_w": 40,
+  "frame_h": 16
+ }
+}
