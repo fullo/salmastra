@@ -16,6 +16,7 @@ var x1 := 0.0
 var attiva := false  # forzata (per esempio durante il boss)
 var verso := -1.0  # -1 contro (verso sinistra), +1 alle spalle
 var intensita := 0.0  # 0..1
+var velo_max := 0.42  # al chiuso (nella lanterna) la sabbia entra solo dalle finestre: velo leggero
 var _t := 12.0
 var _velo: ColorRect
 var _sabbia: CPUParticles2D
@@ -72,10 +73,10 @@ func _process(delta: float) -> void:
 			_avvisato = false
 	intensita = move_toward(intensita, meta, delta * 0.8)
 	n.vento = verso * FORZA * intensita
-	_velo.color.a = 0.42 * intensita
+	_velo.color.a = velo_max * intensita
 	_sabbia.emitting = intensita > 0.3
 	_sabbia.direction = Vector2(verso, 0.05)
-	livello.sfondo.polvere(intensita)
+	livello.sfondo.polvere(intensita * velo_max / 0.42)
 	Suoni.vento(intensita)
 
 
