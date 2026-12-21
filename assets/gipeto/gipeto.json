@@ -1,0 +1,961 @@
+{
+ "f1_attesa": {
+  "file": "gipeto/f1_attesa.png",
+  "frames": 6,
+  "frame_w": 152,
+  "frame_h": 146,
+  "fps": 6,
+  "loop": true,
+  "cristallo": [
+   [
+    -26.0,
+    -68.5
+   ],
+   [
+    -26.0,
+    -69.0
+   ],
+   [
+    -25.5,
+    -68.5
+   ],
+   [
+    -26.0,
+    -69.0
+   ],
+   [
+    -26.0,
+    -69.0
+   ],
+   [
+    -26.0,
+    -69.0
+   ]
+  ]
+ },
+ "f1_grido": {
+  "file": "gipeto/f1_grido.png",
+  "frames": 6,
+  "frame_w": 194,
+  "frame_h": 160,
+  "fps": 8,
+  "loop": false,
+  "cristallo": [
+   [
+    -24.0,
+    -67.0
+   ],
+   [
+    -22.0,
+    -66.0
+   ],
+   [
+    -21.0,
+    -66.0
+   ],
+   [
+    -10.0,
+    -72.0
+   ],
+   [
+    -7.0,
+    -67.0
+   ],
+   [
+    -25.0,
+    -61.0
+   ]
+  ]
+ },
+ "f1_decollo": {
+  "file": "gipeto/f1_decollo.png",
+  "frames": 6,
+  "frame_w": 188,
+  "frame_h": 164,
+  "fps": 10,
+  "loop": false,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "f1_picchiata": {
+  "file": "gipeto/f1_picchiata.png",
+  "frames": 4,
+  "frame_w": 184,
+  "frame_h": 156,
+  "fps": 10,
+  "loop": false,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "f1_impatto": {
+  "file": "gipeto/f1_impatto.png",
+  "frames": 2,
+  "frame_w": 184,
+  "frame_h": 110,
+  "fps": 8,
+  "loop": false,
+  "cristallo": [
+   null,
+   null
+  ]
+ },
+ "f1_piantato": {
+  "file": "gipeto/f1_piantato.png",
+  "frames": 4,
+  "frame_w": 186,
+  "frame_h": 131,
+  "fps": 8,
+  "loop": true,
+  "cristallo": [
+   null,
+   [
+    -4.0,
+    -61.0
+   ],
+   [
+    -6.0,
+    -44.0
+   ],
+   [
+    -8.0,
+    -54.0
+   ]
+  ]
+ },
+ "f1_lampo": {
+  "file": "gipeto/f1_lampo.png",
+  "frames": 1,
+  "frame_w": 160,
+  "frame_h": 142,
+  "fps": 10,
+  "loop": false,
+  "cristallo": [
+   null
+  ]
+ },
+ "f2_volo": {
+  "file": "gipeto/f2_volo.png",
+  "frames": 6,
+  "frame_w": 186,
+  "frame_h": 178,
+  "fps": 10,
+  "loop": true,
+  "cristallo": [
+   [
+    -16.0,
+    -59.5
+   ],
+   [
+    -10.0,
+    -88.0
+   ],
+   [
+    -10.0,
+    -85.0
+   ],
+   [
+    -15.0,
+    -56.0
+   ],
+   [
+    -16.0,
+    -52.0
+   ],
+   [
+    -16.5,
+    -52.0
+   ]
+  ]
+ },
+ "f2_raffica": {
+  "file": "gipeto/f2_raffica.png",
+  "frames": 6,
+  "frame_w": 198,
+  "frame_h": 197,
+  "fps": 10,
+  "loop": true,
+  "cristallo": [
+   [
+    -17.0,
+    -73.0
+   ],
+   [
+    5.0,
+    -89.0
+   ],
+   [
+    12.0,
+    -94.0
+   ],
+   [
+    10.0,
+    -97.0
+   ],
+   [
+    7.0,
+    -92.0
+   ],
+   [
+    -16.0,
+    -81.0
+   ]
+  ]
+ },
+ "f2_ventaglio": {
+  "file": "gipeto/f2_ventaglio.png",
+  "frames": 4,
+  "frame_w": 192,
+  "frame_h": 166,
+  "fps": 8,
+  "loop": false,
+  "cristallo": [
+   [
+    8.0,
+    -72.0
+   ],
+   [
+    -61.0,
+    -73.0
+   ],
+   [
+    17.0,
+    -70.0
+   ],
+   [
+    18.0,
+    -69.0
+   ]
+  ]
+ },
+ "f2_lampo": {
+  "file": "gipeto/f2_lampo.png",
+  "frames": 1,
+  "frame_w": 180,
+  "frame_h": 142,
+  "fps": 10,
+  "loop": false,
+  "cristallo": [
+   null
+  ]
+ },
+ "f2_caduta": {
+  "file": "gipeto/f2_caduta.png",
+  "frames": 6,
+  "frame_w": 184,
+  "frame_h": 158,
+  "fps": 8,
+  "loop": false,
+  "cristallo": [
+   [
+    2.0,
+    -76.0
+   ],
+   [
+    10.0,
+    -75.0
+   ],
+   [
+    14.0,
+    -75.0
+   ],
+   [
+    -8.0,
+    -65.0
+   ],
+   [
+    -2.0,
+    -16.0
+   ],
+   [
+    -11.0,
+    -62.5
+   ]
+  ]
+ },
+ "f3_cammina": {
+  "file": "gipeto/f3_cammina.png",
+  "frames": 6,
+  "frame_w": 178,
+  "frame_h": 134,
+  "fps": 8,
+  "loop": true,
+  "cristallo": [
+   [
+    -19.0,
+    -60.0
+   ],
+   [
+    -18.0,
+    -52.5
+   ],
+   [
+    -19.0,
+    -59.0
+   ],
+   [
+    -17.0,
+    -57.0
+   ],
+   [
+    -21.0,
+    -61.0
+   ],
+   [
+    -21.0,
+    -58.0
+   ]
+  ]
+ },
+ "f3_balzo": {
+  "file": "gipeto/f3_balzo.png",
+  "frames": 6,
+  "frame_w": 188,
+  "frame_h": 154,
+  "fps": 10,
+  "loop": false,
+  "cristallo": [
+   [
+    -15.0,
+    -46.0
+   ],
+   [
+    -15.0,
+    -58.0
+   ],
+   [
+    -15.0,
+    -61.0
+   ],
+   [
+    -17.0,
+    -57.0
+   ],
+   [
+    -13.5,
+    -45.0
+   ],
+   [
+    -10.0,
+    -46.0
+   ]
+  ]
+ },
+ "f3_grido": {
+  "file": "gipeto/f3_grido.png",
+  "frames": 1,
+  "frame_w": 188,
+  "frame_h": 145,
+  "fps": 6,
+  "loop": false,
+  "cristallo": [
+   [
+    -18.0,
+    -61.0
+   ]
+  ]
+ },
+ "f3_martello": {
+  "file": "gipeto/f3_martello.png",
+  "frames": 1,
+  "frame_w": 192,
+  "frame_h": 134,
+  "fps": 6,
+  "loop": false,
+  "cristallo": [
+   [
+    -11.0,
+    -50.0
+   ]
+  ]
+ },
+ "f3_piantato": {
+  "file": "gipeto/f3_piantato.png",
+  "frames": 2,
+  "frame_w": 199,
+  "frame_h": 148,
+  "fps": 6,
+  "loop": true,
+  "cristallo": [
+   [
+    1.5,
+    -48.0
+   ],
+   [
+    3.5,
+    -44.0
+   ]
+  ]
+ },
+ "f3_lampo": {
+  "file": "gipeto/f3_lampo.png",
+  "frames": 1,
+  "frame_w": 188,
+  "frame_h": 134,
+  "fps": 10,
+  "loop": false,
+  "cristallo": [
+   [
+    -13.0,
+    -54.0
+   ]
+  ]
+ },
+ "f3_sfinito": {
+  "file": "gipeto/f3_sfinito.png",
+  "frames": 4,
+  "frame_w": 184,
+  "frame_h": 156,
+  "fps": 6,
+  "loop": true,
+  "cristallo": [
+   [
+    -15.0,
+    -19.0
+   ],
+   [
+    -13.0,
+    -47.0
+   ],
+   [
+    -14.0,
+    -26.0
+   ],
+   [
+    -11.0,
+    -20.0
+   ]
+  ]
+ },
+ "f3_ultimo_grido": {
+  "file": "gipeto/f3_ultimo_grido.png",
+  "frames": 2,
+  "frame_w": 170,
+  "frame_h": 129,
+  "fps": 6,
+  "loop": false,
+  "cristallo": [
+   [
+    -18.0,
+    -42.0
+   ],
+   [
+    -14.0,
+    -48.0
+   ]
+  ]
+ },
+ "f3_sconfitta": {
+  "file": "gipeto/f3_sconfitta.png",
+  "frames": 6,
+  "frame_w": 190,
+  "frame_h": 138,
+  "fps": 6,
+  "loop": false,
+  "cristallo": [
+   [
+    -6.0,
+    -63.0
+   ],
+   [
+    -4.0,
+    -52.0
+   ],
+   [
+    -6.0,
+    -49.0
+   ],
+   [
+    -28.0,
+    -15.5
+   ],
+   [
+    -20.0,
+    -18.0
+   ],
+   [
+    -28.0,
+    -22.0
+   ]
+  ]
+ },
+ "masso": {
+  "file": "gipeto/masso.png",
+  "frames": 8,
+  "frame_w": 56,
+  "frame_h": 56,
+  "fps": 12,
+  "loop": true,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null,
+   [
+    9.0,
+    -15.0
+   ],
+   null,
+   null,
+   null
+  ]
+ },
+ "masso_piccolo": {
+  "file": "gipeto/masso_piccolo.png",
+  "frames": 4,
+  "frame_w": 56,
+  "frame_h": 56,
+  "fps": 12,
+  "loop": true,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "masso_rotto": {
+  "file": "gipeto/masso_rotto.png",
+  "frames": 4,
+  "frame_w": 56,
+  "frame_h": 56,
+  "fps": 12,
+  "loop": false,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "penna": {
+  "file": "gipeto/penna.png",
+  "frames": 2,
+  "frame_w": 50,
+  "frame_h": 50,
+  "fps": 12,
+  "loop": true,
+  "cristallo": [
+   null,
+   null
+  ]
+ },
+ "penna_impatto": {
+  "file": "gipeto/penna_impatto.png",
+  "frames": 3,
+  "frame_w": 50,
+  "frame_h": 50,
+  "fps": 12,
+  "loop": false,
+  "cristallo": [
+   null,
+   null,
+   null
+  ]
+ },
+ "sasso": {
+  "file": "gipeto/sasso.png",
+  "frames": 3,
+  "frame_w": 50,
+  "frame_h": 50,
+  "fps": 8,
+  "loop": false,
+  "cristallo": [
+   null,
+   null,
+   null
+  ]
+ },
+ "polvere_cola": {
+  "file": "gipeto/polvere_cola.png",
+  "frames": 4,
+  "frame_w": 56,
+  "frame_h": 56,
+  "fps": 10,
+  "loop": true,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "polvere_scoppio": {
+  "file": "gipeto/polvere_scoppio.png",
+  "frames": 4,
+  "frame_w": 70,
+  "frame_h": 70,
+  "fps": 12,
+  "loop": false,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "raffica": {
+  "file": "gipeto/raffica.png",
+  "frames": 4,
+  "frame_w": 84,
+  "frame_h": 84,
+  "fps": 10,
+  "loop": true,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "onda_terra": {
+  "file": "gipeto/onda_terra.png",
+  "frames": 4,
+  "frame_w": 62,
+  "frame_h": 62,
+  "fps": 10,
+  "loop": true,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "piuma": {
+  "file": "gipeto/piuma.png",
+  "frames": 4,
+  "frame_w": 34,
+  "frame_h": 34,
+  "fps": 6,
+  "loop": true,
+  "cristallo": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "luccichio": {
+  "file": "gipeto/luccichio.png",
+  "frames": 4,
+  "frame_w": 42,
+  "frame_h": 42,
+  "fps": 12,
+  "loop": true,
+  "cristallo": [
+   [
+    -0.5,
+    -21.0
+   ],
+   [
+    0.0,
+    -21.0
+   ],
+   [
+    -1.0,
+    -21.5
+   ],
+   null
+  ]
+ },
+ "nido": {
+  "file": "arena/nido.png",
+  "frames": 1,
+  "frame_w": 304,
+  "frame_h": 130,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   null
+  ]
+ },
+ "nido_rotto": {
+  "file": "arena/nido_rotto.png",
+  "frames": 1,
+  "frame_w": 304,
+  "frame_h": 137,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   null
+  ]
+ },
+ "frana_0": {
+  "file": "arena/frana_0.png",
+  "frames": 1,
+  "frame_w": 199,
+  "frame_h": 152,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    31.5,
+    -51.0
+   ]
+  ]
+ },
+ "frana_1": {
+  "file": "arena/frana_1.png",
+  "frames": 1,
+  "frame_w": 166,
+  "frame_h": 136,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    34.0,
+    -48.0
+   ]
+  ]
+ },
+ "frana_2": {
+  "file": "arena/frana_2.png",
+  "frames": 1,
+  "frame_w": 166,
+  "frame_h": 136,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    36.0,
+    -48.0
+   ]
+  ]
+ },
+ "frana_3": {
+  "file": "arena/frana_3.png",
+  "frames": 1,
+  "frame_w": 166,
+  "frame_h": 68,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   null
+  ]
+ },
+ "ripiano": {
+  "file": "arena/ripiano.png",
+  "frames": 1,
+  "frame_w": 130,
+  "frame_h": 46,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   null
+  ]
+ },
+ "stalattiti": {
+  "file": "arena/stalattiti.png",
+  "frames": 1,
+  "frame_w": 139,
+  "frame_h": 66,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   null
+  ]
+ },
+ "cima_0": {
+  "file": "arena/cima_0.png",
+  "frames": 1,
+  "frame_w": 70,
+  "frame_h": 72,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    11.0,
+    -25.0
+   ]
+  ]
+ },
+ "pieno_0": {
+  "file": "arena/pieno_0.png",
+  "frames": 1,
+  "frame_w": 72,
+  "frame_h": 70,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    23.0,
+    -22.0
+   ]
+  ]
+ },
+ "cima_1": {
+  "file": "arena/cima_1.png",
+  "frames": 1,
+  "frame_w": 70,
+  "frame_h": 72,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    8.0,
+    -31.0
+   ]
+  ]
+ },
+ "pieno_1": {
+  "file": "arena/pieno_1.png",
+  "frames": 1,
+  "frame_w": 70,
+  "frame_h": 70,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    19.0,
+    -31.0
+   ]
+  ]
+ },
+ "cima_2": {
+  "file": "arena/cima_2.png",
+  "frames": 1,
+  "frame_w": 70,
+  "frame_h": 72,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   null
+  ]
+ },
+ "pieno_2": {
+  "file": "arena/pieno_2.png",
+  "frames": 1,
+  "frame_w": 70,
+  "frame_h": 70,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    19.5,
+    -24.0
+   ]
+  ]
+ },
+ "cima_3": {
+  "file": "arena/cima_3.png",
+  "frames": 1,
+  "frame_w": 70,
+  "frame_h": 70,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    -18.0,
+    -34.0
+   ]
+  ]
+ },
+ "pieno_3": {
+  "file": "arena/pieno_3.png",
+  "frames": 1,
+  "frame_w": 70,
+  "frame_h": 70,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    -24.0,
+    -32.0
+   ]
+  ]
+ },
+ "pendio_su": {
+  "file": "arena/pendio_su.png",
+  "frames": 1,
+  "frame_w": 154,
+  "frame_h": 93,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    38.5,
+    -43.0
+   ]
+  ]
+ },
+ "pendio_giu": {
+  "file": "arena/pendio_giu.png",
+  "frames": 1,
+  "frame_w": 152,
+  "frame_h": 91,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    -30.0,
+    -27.0
+   ]
+  ]
+ },
+ "cristallo_0": {
+  "file": "arena/cristallo_0.png",
+  "frames": 1,
+  "frame_w": 43,
+  "frame_h": 60,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    -0.5,
+    -28.0
+   ]
+  ]
+ },
+ "cristallo_1": {
+  "file": "arena/cristallo_1.png",
+  "frames": 1,
+  "frame_w": 42,
+  "frame_h": 60,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    0.0,
+    -29.0
+   ]
+  ]
+ },
+ "cristallo_2": {
+  "file": "arena/cristallo_2.png",
+  "frames": 1,
+  "frame_w": 50,
+  "frame_h": 60,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    0.0,
+    -29.0
+   ]
+  ]
+ },
+ "cristallo_3": {
+  "file": "arena/cristallo_3.png",
+  "frames": 1,
+  "frame_w": 43,
+  "frame_h": 60,
+  "fps": 1,
+  "loop": false,
+  "cristallo": [
+   [
+    -0.5,
+    -29.0
+   ]
+  ]
+ }
+}

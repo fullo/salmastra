@@ -29,13 +29,16 @@ func _ready() -> void:
 	_parete.position = Vector2(CENTRO * U, -PAVIMENTO * U)
 	_parete.z_index = -8
 	add_child(_parete)
-	var tex := "res://assets/vetta/fondale.png"
+	var tex := "res://assets/gipeto/fondale.png"
 	if ResourceLoader.exists(tex):
-		# il fondale di Francesco prende il posto di cielo, cime e parete
+		# il fondale di Francesco prende il posto delle cime e della parete: fermo nel mondo,
+		# con la bocca della grotta sul centro dell'arena e il suo pavimento sul pavimento
 		var s := Sprite2D.new()
 		s.texture = load(tex)
 		s.centered = false
-		_cielo.add_child(s)
+		s.position = Vector2(CENTRO * U - 391.0, -PAVIMENTO * U - 314.0)
+		s.z_index = -8
+		add_child(s)
 		_lontano.visible = false
 		_parete.visible = false
 

@@ -19,7 +19,7 @@ const RIPIANO := 33.0  # quota dei ripiani in cima ai pendii
 const PENDIO_SX := Vector2(703.5, 707.0)  # da dove a dove scende il pendio di sinistra
 const PENDIO_DX := Vector2(721.0, 724.5)
 const CENTRO := 714.0  # la bocca della grotta
-const NIDO := 35.2  # quota dei piedi del gipeto sul nido
+const NIDO := 35.1  # quota dei piedi del gipeto sul nido
 
 var nome_livello := "La bocca della grotta"
 var boss: Node2D
@@ -202,14 +202,32 @@ class Nido extends Node2D:
 		set(v):
 			rotto = v
 			_t_rotto = 0.0
+			if _vista:
+				_vista.texture = load("res://assets/gipeto/arena/nido_rotto.png")
 	var _t_rotto := 0.0
+	var _vista: Sprite2D
+
+	func _ready() -> void:
+		if ResourceLoader.exists("res://assets/gipeto/arena/nido.png"):
+			# il nido di Francesco: intero, poi spaccato che scivola giù e svanisce
+			_vista = Sprite2D.new()
+			_vista.texture = load("res://assets/gipeto/arena/nido_rotto.png" if rotto else "res://assets/gipeto/arena/nido.png")
+			_vista.position.y = -_vista.texture.get_height() * 0.12
+			add_child(_vista)
 
 	func _process(delta: float) -> void:
 		if rotto:
 			_t_rotto += delta
-			queue_redraw()
+			if _vista:
+				var k := minf(_t_rotto, 1.2)
+				_vista.position.y = -_vista.texture.get_height() * 0.12 + 150.0 * k * k
+				_vista.modulate.a = clampf(1.6 - _t_rotto, 0.0, 1.0)
+			else:
+				queue_redraw()
 
 	func _draw() -> void:
+		if _vista:
+			return
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 7
 		var caduta := 0.0
@@ -219,14 +237,11 @@ class Nido extends Node2D:
 			a = clampf(1.6 - _t_rotto, 0.0, 1.0)
 			if a <= 0.0:
 				return
-		# mensola di roccia sotto il nido (resta anche a nido caduto)
-		draw_colored_polygon(PackedVector2Array([Vector2(-150, 4), Vector2(150, 4), Vector2(120, 26), Vector2(-120, 26)]), Color(0.36, 0.22, 0.2))
 		for lato in [-1.0, 1.0]:
 			var off := Vector2(lato * caduta * 0.25, caduta)
 			var giro: float = lato * minf(_t_rotto, 1.2) * 0.5 if rotto else 0.0
 			draw_set_transform(off, giro, Vector2.ONE)
-			var base := Color(0.55, 0.42, 0.3, a)
-			draw_colored_polygon(PackedVector2Array([Vector2(lato * 130, -6), Vector2(lato * 4, -14), Vector2(lato * 4, 6), Vector2(lato * 110, 6)]), base)
+			draw_colored_polygon(PackedVector2Array([Vector2(lato * 130, -6), Vector2(lato * 4, -14), Vector2(lato * 4, 6), Vector2(lato * 110, 6)]), Color(0.55, 0.42, 0.3, a))
 			for i in 14:
 				var x: float = lato * rng.randf_range(8, 128)
 				var y := rng.randf_range(-22, 4)
@@ -244,7 +259,18 @@ class Frana extends Node2D:
 			crollo = v
 			queue_redraw()
 
+	func _process(_delta: float) -> void:
+		queue_redraw()
+
 	func _draw() -> void:
+		var file := "res://assets/gipeto/arena/frana_%d.png" % crollo
+		if ResourceLoader.exists(file):
+			var tex: Texture2D = load(file)
+			var s := 0.72
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(s, s))
+			draw_texture(tex, Vector2(-tex.get_width() * 0.5, -tex.get_height() + 6))
+			draw_set_transform(Vector2.ZERO)
+			return
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 11
 		var alt := 150.0 * (1.0 - crollo / 3.0) + 22.0

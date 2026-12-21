@@ -18,6 +18,8 @@ signal sconfitto
 
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
+const SCALA := 0.85  # le tavole sono ritagliate a metà; in gioco il gipeto è alto circa 105 px
+const Grafica := preload("res://scripts/gipeto_grafica.gd")
 const VITA_FASI := {1: 90, 2: 80, 3: 50}
 
 var nome_boss := "Il Gipeto delle Frane"
@@ -64,6 +66,9 @@ var _cristallo: Area2D
 var _corpo: Area2D
 var _urto: Area2D
 var _segnale: Segnale
+var _sprite: AnimatedSprite2D  # le tavole di Francesco (assets/gipeto); senza, il disegno provvisorio
+var _misure := {}
+var _cristalli := {}  # animazione -> posizione del cristallo in ogni fotogramma (o null)
 
 const CRISTALLO := Vector2(-22, -60)  # posizione nel disegno (verso sinistra, piedi in 0,0)
 
@@ -86,6 +91,12 @@ func _ready() -> void:
 	add_child(_urto)
 	vita_max = VITA_FASI[fase]
 	vita = vita_max
+	if ResourceLoader.exists("res://assets/gipeto/gipeto.json"):
+		_sprite = AnimatedSprite2D.new()
+		_sprite.sprite_frames = _fotogrammi()
+		_sprite.scale = Vector2(SCALA, SCALA)
+		add_child(_sprite)
+		move_child(_sprite, 0)
 	_segnale = Segnale.new()
 	_segnale.boss = self
 	add_child(_segnale)
@@ -98,6 +109,75 @@ func _ready() -> void:
 		_inizia_fase2()
 	else:
 		_inizia_fase3()
+
+
+func _fotogrammi() -> SpriteFrames:
+	var nomi := []
+	var man := Grafica.manifesto()
+	for nome in man:
+		if nome.begins_with("f"):
+			nomi.append(nome)
+			_misure[nome] = Vector2(man[nome]["frame_w"], man[nome]["frame_h"])
+			_cristalli[nome] = man[nome]["cristallo"]
+	return Grafica.strisce(nomi)
+
+
+## Sceglie l'animazione delle tavole secondo lo stato.
+func _posa() -> void:
+	var nome := "f1_attesa"
+	var fermo := -1  # fotogramma fisso
+	match stato:
+		"ingresso", "attesa": nome = "f1_attesa"
+		"grido": nome = "f1_grido"
+		"decollo", "via": nome = "f1_decollo"
+		"ritorno":
+			nome = "f2_volo" if fase == 2 else "f1_picchiata"
+			if fase == 1:
+				fermo = 3 if fmod(_orologio, 0.4) < 0.2 else 0
+		"mira":
+			nome = "f1_grido"
+			fermo = 2
+		"picchiata":
+			nome = "f1_picchiata"
+			fermo = 2
+		"piantato": nome = "f1_impatto" if _t < 0.25 else "f1_piantato"
+		"decollo2", "volo", "verso_ventaglio", "verso_raffica", "presa_su", "presa_sopra", "presa_mira": nome = "f2_volo"
+		"ventaglio": nome = "f2_ventaglio"
+		"raffica_avviso", "raffica": nome = "f2_raffica"
+		"caduta": nome = "f2_caduta"
+		"attesa3": nome = "f3_cammina"
+		"accovaccia":
+			nome = "f3_balzo"
+			fermo = 0
+		"balzo": nome = "f3_balzo"
+		"martello": nome = "f3_grido" if _t < 0.9 else "f3_martello"
+		"piantato3", "inciampa":
+			nome = "f3_sfinito"
+			fermo = 0
+		"frana": nome = "f3_ultimo_grido"
+		"sfinito": nome = "f3_sfinito"
+	if _vinto:
+		nome = "f3_sconfitta"
+	if _sprite.animation != nome:
+		_sprite.play(nome)
+	if fermo >= 0:
+		_sprite.pause()
+		_sprite.frame = fermo
+	elif not _sprite.is_playing() and _sprite.sprite_frames.get_animation_loop(nome):
+		_sprite.play(nome)
+	_sprite.flip_h = _dir > 0.0
+	var m: Vector2 = _misure.get(nome, Vector2(150, 140))
+	_sprite.position = Vector2(0, (-m.y * 0.5 + 2.0) * SCALA)
+	_sprite.rotation = 0.0
+
+
+## Il cristallo nel fotogramma attuale (coordinate locali), se la tavola lo mostra.
+func _cristallo_sprite() -> Variant:
+	var lista: Array = _cristalli.get(_sprite.animation, [])
+	if _sprite.frame < lista.size() and lista[_sprite.frame] != null:
+		var c: Array = lista[_sprite.frame]
+		return Vector2(-c[0] if _dir > 0.0 else c[0], c[1] + 2.0) * SCALA
+	return null
 
 
 func _area(misura: Vector2, cerchio: bool, parte: String) -> Area2D:
@@ -138,14 +218,21 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 	if _vinto:
 		_sbriciola = minf(_sbriciola + delta * 0.6, 1.0)
+		if _sprite:
+			_posa()
 		return
 	_attesa -= delta
 	match fase:
 		1: _fase1(delta)
 		2: _fase2(delta)
 		3: _fase3(delta)
-	# le parti colpibili seguono la posa
+	# le parti colpibili seguono la posa (con le tavole, il cristallo che si vede nel fotogramma)
 	var c := _punto(CRISTALLO)
+	if _sprite:
+		_posa()
+		var cs = _cristallo_sprite()
+		if cs != null:
+			c = _cristallo.position.lerp(cs, 0.5) if _cristallo.position != Vector2.ZERO else cs
 	_cristallo.position = c
 	_corpo.position = _punto(Vector2(30, -66))
 	_urto.position = Vector2(0, 0) if not _volo else Vector2(0, -10)
@@ -411,6 +498,7 @@ func _fase2(delta: float) -> void:
 					p.velocita = d * 13.0 * U
 					p.danno = 14.0
 					p.durata = 2.2
+					Grafica.veste(p, "penna")
 					livello.add_child(p)
 					p.global_position = global_position + _punto(Vector2(-10, -70))
 				Suoni.suona("raffica", -5.0)
@@ -450,6 +538,7 @@ func _fase2(delta: float) -> void:
 				p.velocita = Vector2(_dir * 15.0 * U, 0)
 				p.danno = 12.0
 				p.durata = 2.0
+				Grafica.veste(p, "penna")
 				livello.add_child(p)
 				p.global_position = Vector2(global_position.x + _dir * 40.0, -(livello.PAVIMENTO + 1.55) * U)
 			if _t > 2.8:
@@ -644,6 +733,7 @@ func _fase3(delta: float) -> void:
 					p.velocita = Vector2(verso * 10.5 * U, 0)
 					p.danno = 16.0
 					p.durata = 1.6
+					Grafica.veste(p, "onda_terra")
 					livello.add_child(p)
 					p.global_position = punto + Vector2(verso * 10.0, -2)
 				if is_instance_valid(_segno):
@@ -741,6 +831,9 @@ func ferisci(danno: int, parte: String) -> void:
 		return
 	vita -= danno
 	_lampo = 1.0
+	if _sprite:
+		_sprite.modulate = Color(2.2, 2.0, 2.2)
+		create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.12)
 	Suoni.suona("colpo_boss", -3.0)
 	Partita.punti(10 * danno)
 	if vita <= 0:
@@ -792,7 +885,7 @@ func _finale() -> void:
 
 func _draw() -> void:
 	var a := 1.0 - _sbriciola
-	if a <= 0.0:
+	if a <= 0.0 and not _sprite:
 		_disegna_cristallo_spento()
 		return
 	var lampo := Color(1, 1, 1, _lampo * 0.8)
@@ -805,14 +898,16 @@ func _draw() -> void:
 	var bordo := Color(0.16, 0.09, 0.08, a)
 	var sx := -1.0 if _dir > 0.0 else 1.0
 	var caduta := _sbriciola * 40.0
-	draw_set_transform(Vector2(0, caduta), 0.0, Vector2(sx, 1.0))
 	# ombra a terra (anche in volo, schiacciata, sul terreno sotto)
-	if livello:
+	if livello and not (_vinto and _sprite):
 		var dy := suolo(global_position.x) - global_position.y
 		var w := 90.0 * (1.0 - clampf(-dy / (12.0 * U), 0.0, 0.7))
 		draw_set_transform(Vector2(0, dy - 2), 0.0, Vector2(1.0, 0.22))
 		draw_circle(Vector2.ZERO, w * 0.5, Color(0.08, 0.02, 0.08, 0.35 * a))
-		draw_set_transform(Vector2(0, caduta), 0.0, Vector2(sx, 1.0))
+	if _sprite:
+		draw_set_transform(Vector2.ZERO)
+		return
+	draw_set_transform(Vector2(0, caduta), 0.0, Vector2(sx, 1.0))
 	var ruota := func(p: Vector2) -> Vector2:
 		var q := p
 		if _sdraiato > 0.0:
@@ -974,8 +1069,15 @@ class Masso extends Area2D:
 	var _rotola := false
 	var _strada := 0.0
 	var _arrivo := Vector2.ZERO
+	var _vista: AnimatedSprite2D
 
 	func _ready() -> void:
+		if ResourceLoader.exists("res://assets/gipeto/gipeto.json"):
+			_vista = AnimatedSprite2D.new()
+			_vista.sprite_frames = Grafica.strisce(["masso"])
+			_vista.animation = "masso"
+			_vista.visible = false
+			add_child(_vista)
 		add_to_group("proiettile_nemico")
 		add_to_group("bersaglio")
 		collision_layer = 4
@@ -1049,6 +1151,7 @@ class Masso extends Area2D:
 			return
 		Effetti.esplosione(livello, global_position + Vector2(0, -raggio), Color(0.75, 0.5, 0.35), 0.7)
 		Suoni.suona("sgretola", -6.0)
+		Grafica.effetto(livello, "masso_rotto", global_position + Vector2(0, -raggio))
 		queue_free()
 
 	func _draw() -> void:
@@ -1069,6 +1172,12 @@ class Masso extends Area2D:
 				draw_colored_polygon(PackedVector2Array([Vector2(x - dirx * 7, y - 6), Vector2(x + dirx * 5, y), Vector2(x - dirx * 7, y + 6)]), Color(1.0, 0.72, 0.36, a))
 			return
 		var c := Vector2(0, -raggio)
+		if _vista:
+			# il masso di Francesco: otto fotogrammi di un giro completo
+			_vista.visible = true
+			_vista.position = c
+			_vista.frame = int(fposmod(_ang / TAU * 8.0, 8.0))
+			return
 		draw_circle(c, raggio + 1.5, Color(0.16, 0.09, 0.08))
 		draw_circle(c, raggio, Color(0.6, 0.38, 0.28))
 		draw_circle(c + Vector2(-4, -5), raggio * 0.55, Color(0.7, 0.48, 0.34))
@@ -1111,6 +1220,7 @@ class Segno extends Node2D:
 			p.velocita = Vector2(0, 17.0 * U)
 			p.danno = 15.0
 			p.durata = 2.0
+			Grafica.veste(p, "sasso")
 			get_parent().add_child(p)
 			p.global_position = global_position + Vector2(0, -12.0 * U)
 		if tipo == "sasso" and _t > preavviso + 1.0:
