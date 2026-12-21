@@ -1,0 +1,89 @@
+{
+ "testuggine": {
+  "pivot": "bottom-center",
+  "animations": {
+   "risveglio": {
+    "file": "testuggine/risveglio.png",
+    "frames": 5,
+    "fps": 8,
+    "loop": false,
+    "frame_w": 146,
+    "frame_h": 121
+   },
+   "attesa": {
+    "file": "testuggine/attesa.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true,
+    "frame_w": 146,
+    "frame_h": 121
+   },
+   "scuote": {
+    "file": "testuggine/scuote.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 146,
+    "frame_h": 121
+   },
+   "chiusura": {
+    "file": "testuggine/chiusura.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 146,
+    "frame_h": 121
+   },
+   "rotola": {
+    "file": "testuggine/rotola.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": true,
+    "frame_w": 146,
+    "frame_h": 121
+   },
+   "ribalta": {
+    "file": "testuggine/ribalta.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 146,
+    "frame_h": 121
+   },
+   "ribaltata": {
+    "file": "testuggine/ribaltata.png",
+    "frames": 2,
+    "fps": 6,
+    "loop": true,
+    "frame_w": 146,
+    "frame_h": 121
+   },
+   "sconfitta": {
+    "file": "testuggine/sconfitta.png",
+    "frames": 6,
+    "fps": 7,
+    "loop": false,
+    "frame_w": 146,
+    "frame_h": 121
+   },
+   "ghiaia": {
+    "file": "testuggine/ghiaia.png",
+    "frames": 3,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 44,
+    "frame_h": 35
+   },
+   "polvere": {
+    "file": "testuggine/polvere.png",
+    "frames": 3,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 44,
+    "frame_h": 34
+   }
+  },
+  "frame_w": 146,
+  "frame_h": 121
+ }
+}

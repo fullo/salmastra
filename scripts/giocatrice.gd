@@ -413,10 +413,19 @@ func _fisica_raccolta(delta: float, ix: float) -> void:
 		velocita_rotola += spinta_vento * delta
 		velocita_rotola = clampf(velocita_rotola, -rotola_tetto, rotola_tetto)
 		velocity = t * velocita_rotola
+		_coyote = tempo_coyote
 		if _salto_in_memoria > 0.0:
-			velocity.y -= velocita_salto * 0.7
+			# sull'orlo la tangente piega in giù: il salto non deve perdere forza
+			velocity.y = minf(velocity.y, 0.0) - velocita_salto * 0.7
 			_salto_in_memoria = 0.0
+			_coyote = 0.0
 	else:
+		# anche la sfera ha un attimo di tolleranza dopo aver lasciato l'orlo
+		_coyote -= delta
+		if _salto_in_memoria > 0.0 and _coyote > 0.0:
+			velocity.y = minf(velocity.y, 0.0) - velocita_salto * 0.7
+			_salto_in_memoria = 0.0
+			_coyote = 0.0
 		velocity.y += gravita * delta
 		velocity.y = minf(velocity.y, velocita_colpo if colpo_a_terra else caduta_max)
 		if not colpo_a_terra:
