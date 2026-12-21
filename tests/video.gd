@@ -39,6 +39,18 @@ func _salvagente() -> void:
 
 func _dimostrazione() -> void:
 	await _attendi(10)
+	# PARTE=boss: solo lo stage del Paguro (per il video del bioma intero); PARTE=1: solo il livello 1
+	var parte := OS.get_environment("PARTE")
+	if parte == "boss":
+		Partita.nuova_partita()
+		gioco._vai_allo_stage(gioco.sequenza().find("res://scenes/stage_boss_a.tscn"))
+		root.get_node("/root/Suoni").musica("salina")
+		await _attendi(4)
+		liv = gioco.livello
+		nives = liv.nives
+		await _dissolvi(0.0, 40)
+		await _stage_boss()
+		return
 	liv = gioco.livello
 	nives = liv.nives
 	await _dissolvi(0.0, 40)
@@ -199,12 +211,19 @@ func _dimostrazione() -> void:
 	await _fino_a(713.5)
 	Input.action_release("destra")
 	await _attendi(330)  # schermata di livello superato
-	await _premi("salto")
+	if parte == "1":
+		await _dissolvi(1.0, 60)
+		return
+	# il livello 1 si collega direttamente allo stage del boss (in mezzo ci sono i livelli 2 e 3)
+	gioco._vai_allo_stage(gioco.sequenza().find("res://scenes/stage_boss_a.tscn"))
 	await _attendi(20)
 	liv = gioco.livello
 	nives = liv.nives
 	await _attendi(60)
+	await _stage_boss()
 
+
+func _stage_boss() -> void:
 	# Lo stage del boss: il Paguro della Lente
 	Input.action_press("destra")
 	await _fino_a(717.0)
