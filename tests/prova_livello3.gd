@@ -186,35 +186,14 @@ func _prove_percorso() -> void:
 	Input.action_release("destra")
 	_verifica("si sale sullo scafo sepolto", P().y > 1.0, P())
 	await _prove_segreti()
-	# Zona 3: tutte le isole del ponte di catene, nella calma
-	await _metti(Vector2(327, -1.9))
-	var ok := true
-	var arrivi := []
-	var isole: Array = liv.ISOLE.duplicate()
-	isole.insert(4, [372.0, 380.0, -1.0])
-	isole.insert(5, [384.0, 392.0, -1.0])
-	isole.append([453.0, 460.0, -2.0])
-	for isola in isole:
-		Input.action_press("destra")
-		await _fino_a(P().x + 0.01)
-		# corre verso il bordo e salta poco prima
-		var bordo := P().x
-		for i in 400:
-			await physics_frame
-			if _bordo_davanti():
-				break
-		await _salta(18)
-		for i in 90:
-			await physics_frame
-			if nives.is_on_floor() and P().x > isola[0]:
-				break
-		Input.action_release("destra")
-		await _attendi(4)
-		arrivi.append(P().snapped(Vector2(0.1, 0.1)))
-		if P().x < isola[0] or P().y < isola[2] - 0.6:
-			ok = false
-			break
-	_verifica("si attraversa il ponte di catene isola per isola", ok, arrivi)
+	# Zona 3: tutte le isole del ponte di catene, nella calma e in piena bufera
+	var esito: Array = await _attraversa_ponte(false)
+	_verifica("si attraversa il ponte di catene isola per isola", esito[0], esito[1])
+	esito = await _attraversa_ponte(true, 1.0)
+	_verifica("in piena bufera col vento alle spalle il ponte si attraversa senza cadere", esito[0], esito[1])
+	esito = await _attraversa_ponte(true, -1.0)
+	_verifica("in piena bufera col vento contro il ponte si attraversa senza cadere", esito[0], esito[1])
+	_verifica("sul ponte ci sono lanterne prima e a metà", _lanterna_vicina(325.0) and _lanterna_vicina(365.0) and _lanterna_vicina(400.0), [_lanterna_vicina(325.0), _lanterna_vicina(365.0)])
 	# Zona 4: sartiame, ponte di coperta, cassero
 	await _metti(Vector2(497, -1.9))
 	for x in [499.5, 502.3, 505.8]:
@@ -428,3 +407,56 @@ func _verifica(nome: String, ok: bool, valore) -> void:
 	print("%s  %s  [%s]" % ["OK  " if ok else "NO  ", nome, str(valore)])
 	if not ok:
 		falliti += 1
+
+
+func _lanterna_vicina(x: float) -> bool:
+	for c in liv.get_children():
+		if c.get_script() == load("res://scripts/salvataggio.gd") and absf(c.position.x / U - x) < 0.5:
+			return true
+	return false
+
+
+func _attraversa_ponte(tempesta: bool, verso := 1.0) -> Array:
+	await _metti(Vector2(327, -1.9))
+	var b: Node = liv.bufera
+	var ok := true
+	var arrivi := []
+	var vite: int = Partita.vite
+	var isole: Array = liv.ISOLE.duplicate()
+	isole.insert(4, [372.0, 380.0, -1.0])
+	isole.insert(5, [384.0, 392.0, -1.0])
+	isole.append([453.0, 460.0, -2.0])
+	var tieni := func():
+		if tempesta:
+			b._t = b.CALMA + b.AVVISO + 5.0
+			b.intensita = 1.0
+			b.verso = verso
+	for isola in isole:
+		Input.action_press("destra")
+		for i in 400:
+			tieni.call()
+			await physics_frame
+			if _bordo_davanti():
+				break
+		Input.action_press("salto")
+		for i in 18:
+			tieni.call()
+			await physics_frame
+		Input.action_release("salto")
+		for i in 90:
+			tieni.call()
+			await physics_frame
+			if nives.is_on_floor() and P().x > isola[0] - 1.0:
+				break
+		Input.action_release("destra")
+		for i in 4:
+			tieni.call()
+			await physics_frame
+		arrivi.append(P().snapped(Vector2(0.1, 0.1)))
+		if P().x < isola[0] - 1.0 or P().y < isola[2] - 0.6 or Partita.vite < vite:
+			ok = false
+			break
+	if tempesta:
+		b._t = 0.0
+		b.intensita = 0.0
+	return [ok, arrivi]
