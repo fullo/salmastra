@@ -68,6 +68,8 @@ var _salto_sbagliato := false
 var _t_distratto := 0.0
 var _mira_dir := Vector2.ZERO
 var _t_mira := 0.0
+var _scena_stage := ""
+var _livello_cambiato := false
 
 
 func _initialize() -> void:
@@ -83,6 +85,7 @@ func _initialize() -> void:
 	Partita.fine_partita.connect(_su_fine_partita)
 	physics_frame.connect(_conta)
 	await _premi("salto")
+	await _attendi(30)
 	var seq: Array = gioco.sequenza()
 	var limite_stage := int(OS.get_environment("STAGE_MAX")) if OS.get_environment("STAGE_MAX") != "" else seq.size()
 	var da := int(OS.get_environment("STAGE_DA")) if OS.get_environment("STAGE_DA") != "" else 0
@@ -93,7 +96,14 @@ func _initialize() -> void:
 		liv = gioco.livello
 		nives = liv.nives
 		stage_corrente = seq[i].get_file().get_basename()
+		_scena_stage = liv.scene_file_path
+		_livello_cambiato = false
 		_inizia_stage()
+		if paused and Partita.stato == Partita.Stato.GIOCO:
+			# difetto del gioco: un salto durante i 2,5 s dopo la porta carica il livello dopo, poi il timer lo mette in pausa
+			print("[%s]   BLOCCO: livello avviato ma in pausa (salto premuto subito dopo la porta), sblocco a mano" % nome_profilo)
+			dati[stage_corrente]["aiuti"].append({"da": "-", "a": "-", "motivo": "gioco fermo in pausa dopo la porta del livello prima", "tappa": "inizio"})
+			paused = false
 		var esito: String = await _gioca_stage()
 		_chiudi_stage(esito)
 		if esito != "superato":
@@ -104,7 +114,7 @@ func _initialize() -> void:
 			if paused and Partita.stato == Partita.Stato.VINTO:
 				break
 		await _attendi(20)
-		if i + 1 < seq.size() and i + 1 < limite_stage:
+		if i + 1 < seq.size() and i + 1 < limite_stage and not _livello_cambiato:
 			await _premi_finche_cambia()
 	_scrivi()
 	quit()
@@ -130,7 +140,9 @@ func _chiudi_stage(esito: String) -> void:
 	d["esito"] = esito
 	d["secondi"] = d["frame"] / 60.0
 	d["tempo_rimasto"] = Partita.tempo
-	d["segreti"] = Partita.segreti_livello.keys()
+	if not _livello_cambiato or d["segreti"].is_empty():
+		if Partita.segreti_livello.size() >= d["segreti"].size():
+			d["segreti"] = Partita.segreti_livello.keys()
 	d["segreti_totali"] = Partita.segreti_totali
 	d["vite_fine"] = Partita.vite
 	d["armi_possedute"] = Partita.armi_possedute.duplicate()
@@ -147,6 +159,8 @@ func _conta() -> void:
 	if not dati.has(stage_corrente) or not nives or not is_instance_valid(nives):
 		return
 	_controlla_ripartenza()
+	if frame_tot % 30 == 0 and not _livello_cambiato and Partita.segreti_livello.size() > dati[stage_corrente]["segreti"].size():
+		dati[stage_corrente]["segreti"] = Partita.segreti_livello.keys()
 	if OS.get_environment("TRACCIA2") != "" and frame_tot % 6 == 0 and stage_corrente == "livello1" and liv.get("combattimento"):
 		var bb = liv.get("sentinella")
 		var premuti := []
@@ -235,10 +249,11 @@ func _su_fine_partita() -> void:
 	_rilascia_tutto()
 	# la schermata ignora i tasti per 0,4 s
 	await create_timer(1.0, true).timeout
-	Input.action_press("salto")
-	await process_frame
-	await process_frame
-	Input.action_release("salto")
+	for k in 10:
+		if Partita.stato != Partita.Stato.FINE:
+			break
+		await _evento("salto")
+		await create_timer(0.3, true).timeout
 
 
 func _aiuto(verso: Vector2, motivo: String) -> void:
@@ -297,7 +312,7 @@ func _gioca_stage() -> String:
 	var guardia := 0
 	while i < tappe.size() and guardia < 2000:
 		guardia += 1
-		if Partita.stato == Partita.Stato.VINTO:
+		if Partita.stato == Partita.Stato.VINTO or _livello_cambiato:
 			return "superato"
 		if Partita.tempo < 1.0 and dati[stage_corrente]["frame"] > 60 * 3600:
 			return "non finito"
@@ -346,7 +361,7 @@ func _gioca_stage() -> String:
 			dati[stage_corrente]["saltate"] = dati[stage_corrente].get("saltate", []) + saltate
 	# dopo l'ultima tappa: aspetta la vittoria
 	for k in 60 * 30:
-		if Partita.stato == Partita.Stato.VINTO or paused:
+		if Partita.stato == Partita.Stato.VINTO or paused or _livello_cambiato:
 			return "superato"
 		await _passo_generico(Vector2(P().x + 3.0, P().y), {})
 	return "non finito"
@@ -1715,7 +1730,7 @@ var _pos_prima := Vector2.ZERO
 
 
 func _interrotto() -> bool:
-	return _ripartenze != _rip_inizio or Partita.stato == Partita.Stato.VINTO
+	return _ripartenze != _rip_inizio or Partita.stato == Partita.Stato.VINTO or _livello_cambiato
 
 
 func _controlla_ripartenza() -> void:
@@ -1732,7 +1747,19 @@ func _controlla_ripartenza() -> void:
 
 
 func P() -> Vector2:
+	_aggancia()
 	return Vector2(nives.global_position.x / U, -nives.global_position.y / U)
+
+
+# il gioco può ricreare il livello (inizio partita, continua): si riprende il riferimento
+func _aggancia() -> void:
+	if is_instance_valid(gioco.livello) and gioco.livello != liv:
+		if gioco.livello.scene_file_path != _scena_stage:
+			_livello_cambiato = true
+		liv = gioco.livello
+		nives = liv.nives
+	elif not is_instance_valid(nives) and is_instance_valid(liv):
+		nives = liv.nives
 
 
 func _rilascia_tutto() -> void:
@@ -1763,10 +1790,25 @@ func _premi(a: String) -> void:
 	await process_frame
 
 
+# sulle schermate (gioco in pausa) un evento d'azione arriva sempre come «appena premuto»
+func _evento(a: String) -> void:
+	var e := InputEventAction.new()
+	e.action = a
+	e.pressed = true
+	Input.parse_input_event(e)
+	await process_frame
+	await process_frame
+	var r := InputEventAction.new()
+	r.action = a
+	r.pressed = false
+	Input.parse_input_event(r)
+	await process_frame
+
+
 func _premi_finche_cambia() -> void:
 	var prima: Node = gioco.livello
 	for k in 20:
-		await _premi("salto")
+		await _evento("salto")
 		await _attendi(10)
 		if gioco.livello != prima:
 			return
