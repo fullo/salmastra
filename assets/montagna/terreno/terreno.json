@@ -1,0 +1,30 @@
+{
+ "roccia": {
+  "cima_h": 30,
+  "cima_bordo": 6
+ },
+ "sentiero": {
+  "cima_h": 36,
+  "cima_bordo": 3
+ },
+ "frana": {
+  "cima_h": 45,
+  "cima_bordo": 0
+ },
+ "muro": {
+  "cima_h": 36,
+  "cima_bordo": 3
+ },
+ "ghiaione": {
+  "cima_h": 38,
+  "cima_bordo": 6
+ },
+ "passerella": {
+  "piattaforma_bordo": 1,
+  "estremi": 32
+ },
+ "ponte_corda": {
+  "piattaforma_bordo": 15,
+  "estremi": 46
+ }
+}
