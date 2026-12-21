@@ -234,7 +234,8 @@ func _physics_process(delta: float) -> void:
 		if cs != null:
 			c = _cristallo.position.lerp(cs, 0.5) if _cristallo.position != Vector2.ZERO else cs
 	_cristallo.position = c
-	_corpo.position = _punto(Vector2(30, -66))
+	# la schiena: dietro il petto a terra, sopra il petto in volo (i colpi da sotto trovano il cristallo)
+	_corpo.position = _punto(Vector2(30, -66)) if not _volo else _punto(Vector2(40, -118))
 	_urto.position = Vector2(0, 0) if not _volo else Vector2(0, -10)
 	# contatto: in piedi fa male, in forma raccolta Nives è immune; da piantato o sfinito non fa male
 	if _contatto and not (stato in ["piantato", "piantato3", "sfinito", "inciampa"]):
@@ -381,7 +382,7 @@ func _fase1(delta: float) -> void:
 				_dir = signf(_bersaglio.x - position.x) if absf(_bersaglio.x - position.x) > 4.0 else _dir
 				_cambia("picchiata")
 				_volo = true
-				_contatto = true
+				_contatto = false  # in picchiata fa male solo dove atterra (il segno a terra)
 				_vola_verso(_bersaglio, 0.42)
 				Suoni.suona("raffica", -4.0)
 		"picchiata":
@@ -431,6 +432,7 @@ func _inizia_fase2() -> void:
 	vita = vita_max
 	cristallo_aperto = false
 	_inclina = 0.0
+	_sdraiato = 0.0
 	_collo = 0.0
 	_volo = true
 	_mossa = 0
@@ -591,7 +593,7 @@ func _mira_ventaglio() -> void:
 	var origine := global_position + _punto(Vector2(-10, -70))
 	var verso := (_nives.global_position + Vector2(0, -20) - origine).normalized()
 	for i in 5:
-		_segno.direzioni.append(verso.rotated((i - 2) * 0.26))
+		_segno.direzioni.append(verso.rotated((i - 2) * 0.34))
 	livello.add_child(_segno)
 	_segno.global_position = origine
 
@@ -608,6 +610,7 @@ func _inizia_fase3() -> void:
 	_contatto = true
 	_volo = false
 	_inclina = 0.0
+	_sdraiato = 0.0
 	if position.y < suolo(position.x) - 10.0:
 		# cade dal cielo con l'ala rotta
 		_cambia("caduta")

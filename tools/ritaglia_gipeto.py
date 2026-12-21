@@ -76,6 +76,23 @@ def pulisci_linee(rgba):
     return Image.fromarray(a, "RGBA")
 
 
+def togli_salti(cri, soglia=35.0):
+    """Un fotogramma il cui cristallo salta lontano dagli altri (un riflesso viola scambiato per il
+    cristallo) prende la media dei vicini validi: il punto debole non deve teletrasportarsi."""
+    validi = [c for c in cri if c is not None]
+    if len(validi) < 3:
+        return cri
+    mx = float(np.median([c[0] for c in validi]))
+    my = float(np.median([c[1] for c in validi]))
+    out = list(cri)
+    for i, c in enumerate(cri):
+        if c is not None and ((c[0] - mx) ** 2 + (c[1] - my) ** 2) ** 0.5 > soglia:
+            vicini = [cri[j] for j in (i - 1, i + 1) if 0 <= j < len(cri) and cri[j] is not None
+                      and ((cri[j][0] - mx) ** 2 + (cri[j][1] - my) ** 2) ** 0.5 <= soglia]
+            out[i] = [sum(v[0] for v in vicini) / len(vicini), sum(v[1] for v in vicini) / len(vicini)] if vicini else [mx, my]
+    return out
+
+
 def cristallo(fot):
     a = np.array(fot).astype(int)
     r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
@@ -102,6 +119,7 @@ def striscia(nome, fotogrammi, scala, fps, loop, cartella="gipeto"):
         c = cristallo(p)
         # rispetto al punto d'appoggio: centro in basso della cella
         cri.append(None if c is None else [c[0] - W / 2, c[1] - H])
+    cri = togli_salti(cri)
     os.makedirs(os.path.join(OUT, cartella), exist_ok=True)
     file = f"{cartella}/{nome}.png"
     tela.save(os.path.join(OUT, file))

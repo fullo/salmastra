@@ -13,6 +13,7 @@ var salvagente := false
 var reazione := 0.35
 var vite_perse := 0
 var _colpi := 0
+var _voglio := {}
 var _rng := RandomNumberGenerator.new()
 var _visti := {}  # pericolo -> secondi da quando il giocatore l'ha notato
 var Partita: Node:
@@ -95,8 +96,15 @@ func _scontro() -> float:
 				if p.global_position.distance_to(nives.global_position) < 2.0 * U:
 					cosa.append(str(p.get("aspetto")))
 			print("      colpita: stato %s  x %.1f  boss %.1f  %s  energia %.0f  sfera %s" % [b.stato, P().x, b.global_position.x / U, cosa, Partita.energia, nives.raccolta])
-		_rilascia()
+		_voglio.clear()
 		_gioca(b, 1.0 / 60.0)
+		# tiene premuti i tasti voluti senza rilasciarli e ripremerli (sarebbe un nuovo "appena premuto")
+		for a in ["destra", "sinistra", "su", "giu", "salto", "sparo", "rotola", "mira_ferma"]:
+			if _voglio.has(a):
+				if not Input.is_action_pressed(a):
+					Input.action_press(a)
+			elif Input.is_action_pressed(a):
+				Input.action_release(a)
 	return t / 60.0
 
 
@@ -109,37 +117,83 @@ func _gioca(b: Node2D, dt: float) -> void:
 	for m in liv.get_children():
 		if m.has_method("_spacca") and not m.is_queued_for_deletion() and m._rotola:
 			var mx: float = m.global_position.x / U
-			if absf(mx - x) < 3.5 and signf(m._v.x) == signf(x - mx):
+			if (absf(mx - x) < 6.0 and signf(m._v.x) == signf(x - mx)) or absf(mx - x) < 1.8:
 				pericolo = "masso%d" % m.get_instance_id()
 		if m.get("tipo") in ["lama", "sasso"] and not m.get("_fatto") and m._t < m.preavviso:
 			var sx: float = m.global_position.x / U
-			if absf(sx - x) < 1.6:
+			if absf(sx - x) < 2.0:
 				pericolo = "segno%d" % m.get_instance_id()
 				lontano_da = sx
 	for p in get_nodes_in_group("proiettile_nemico"):
-		if p.get("aspetto") == "onda" and absf(p.global_position.x / U - x) < 2.4 and signf(p.velocita.x) == signf(x - p.global_position.x / U):
+		if p.get("aspetto") == "onda" and absf(p.global_position.x / U - x) < 7.0 and signf(p.velocita.x) == signf(x - p.global_position.x / U):
 			pericolo = "onda%d" % p.get_instance_id()
+			lontano_da = absf(p.global_position.x / U - x)
+	var scansa := INF
+	if b.stato == "ventaglio" and is_instance_valid(b._segno) and b._segno.get("tipo") == "ventaglio":
+		# dove le linee di mira tagliano l'altezza di Nives: si mette nel varco più vicino
+		var o: Vector2 = b._segno.global_position
+		var tagli := []
+		for d in b._segno.direzioni:
+			if d.y > 0.05:
+				# la linea attraversa Nives tra i piedi e la testa
+				for yn in [nives.global_position.y - 4.0, nives.global_position.y - 36.0]:
+					tagli.append((o.x + d.x * (yn - o.y) / d.y) / U)
+		var vicino := INF
+		for xi in tagli:
+			vicino = minf(vicino, absf(xi - x))
+		if vicino < 0.9 and pericolo == "":
+			var meglio := x
+			var margine := -1.0
+			for k in range(-8, 9):
+				var c := x + k * 0.5
+				if c < liv.PENDIO_SX.y or c > liv.PENDIO_DX.x:
+					continue
+				var m := INF
+				for xi in tagli:
+					m = minf(m, absf(xi - c))
+				m = minf(m, 1.2) - absf(k) * 0.02
+				if m > margine:
+					margine = m
+					meglio = c
+			scansa = meglio
+			pericolo = "ventaglio%d" % b._segno.get_instance_id()
+	if pericolo == "" and b.fase == 2:
+		for p in get_nodes_in_group("proiettile_nemico"):
+			if p.get("aspetto") != "dardo" or p.velocita.y <= 1.0:
+				continue
+			var tt: float = (nives.global_position.y - 20.0 - p.global_position.y) / p.velocita.y
+			var xi: float = (p.global_position.x + p.velocita.x * tt) / U
+			if tt > 0.0 and tt < 0.8 and absf(xi - x) < 1.0:
+				pericolo = "penna%d" % p.get_instance_id()
+				scansa = x + (1.8 if x >= xi else -1.8)
+				if scansa < liv.PENDIO_SX.y or scansa > liv.PENDIO_DX.x:
+					scansa = x - (scansa - x)
 	if b.stato in ["raffica", "raffica_avviso"]:
 		pericolo = "raffica"
-	if b.fase == 3 and b.stato in ["attesa3", "balzo", "accovaccia"] and absf(bx - x) < 2.0:
+	if b.fase == 3 and b.stato in ["attesa3", "balzo", "accovaccia", "martello"] and absf(bx - x) < 2.4:
 		pericolo = "contatto"
 	if pericolo != "":
 		_visti[pericolo] = _visti.get(pericolo, 0.0) + dt
 		if _visti[pericolo] >= reazione:
 			if pericolo.begins_with("masso") or pericolo == "raffica" or pericolo == "contatto":
-				Input.action_press("rotola")
+				_premi("rotola")
 				if pericolo == "contatto":
-					Input.action_press("destra" if x < bx else "sinistra")
+					_premi("destra" if x < bx else "sinistra")
+				return
+			if pericolo.begins_with("ventaglio") or pericolo.begins_with("penna"):
+				if absf(scansa - x) > 0.25:
+					_premi("destra" if scansa > x else "sinistra")
 				return
 			if pericolo.begins_with("onda"):
-				if nives.is_on_floor():
-					Input.action_press("salto")
+				# l'ha vista arrivare: salta quando è a un passo
+				if nives.is_on_floor() and lontano_da < 2.2:
+					_premi("salto")
 				return
 			if pericolo.begins_with("segno"):
 				var verso := 1.0 if x >= lontano_da else -1.0
 				if x + verso * 3.0 > liv.PENDIO_DX.x or x + verso * 3.0 < liv.PENDIO_SX.y:
 					verso = -verso
-				Input.action_press("destra" if verso > 0.0 else "sinistra")
+				_premi("destra" if verso > 0.0 else "sinistra")
 				return
 	# --- colpo finale: rincorsa dal pendio e travolgerlo a sfera ---
 	if b.stato == "sfinito":
@@ -147,11 +201,11 @@ func _gioca(b: Node2D, dt: float) -> void:
 			set_meta("rincorsa", liv.PENDIO_DX.y + 1.0 if bx < 714.0 else liv.PENDIO_SX.x - 1.0)
 		var r: float = get_meta("rincorsa")
 		if absf(x - r) > 0.6 and not has_meta("via"):
-			Input.action_press("destra" if r > x else "sinistra")
+			_premi("destra" if r > x else "sinistra")
 		else:
 			set_meta("via", true)
-			Input.action_press("rotola")
-			Input.action_press("destra" if bx > x else "sinistra")
+			_premi("rotola")
+			_premi("destra" if bx > x else "sinistra")
 		return
 	# --- attacco: davanti al petto, a qualche passo, mira al cristallo ---
 	if b.cristallo_aperto:
@@ -159,24 +213,40 @@ func _gioca(b: Node2D, dt: float) -> void:
 		var cx := c.x / U
 		var meta := clampf(cx + b._dir * 4.0, liv.PENDIO_SX.x, liv.PENDIO_DX.y)
 		if b.fase == 2:
-			meta = clampf(cx - 3.0 if x < cx else cx + 3.0, liv.PENDIO_SX.y, liv.PENDIO_DX.x)
+			# in diagonale (45°) sotto il petto, o proprio sotto se di lato non c'è spazio
+			var h: float = (nives.bocca().y - c.y) / U
+			var prima: float = cx - h if x < cx else cx + h
+			var seconda: float = cx + h if x < cx else cx - h
+			if prima > liv.PENDIO_SX.y and prima < liv.PENDIO_DX.x:
+				meta = prima
+			elif seconda > liv.PENDIO_SX.y and seconda < liv.PENDIO_DX.x:
+				meta = seconda
+			else:
+				meta = cx
 		if absf(x - meta) > 1.0:
-			Input.action_press("destra" if meta > x else "sinistra")
+			_premi("destra" if meta > x else "sinistra")
 		elif _rng.randf() > 0.08:  # ogni tanto si distrae
 			var d: Vector2 = c - nives.bocca()
-			Input.action_press("mira_ferma")
+			_premi("mira_ferma")
 			if absf(d.x) > 0.45 * absf(d.y):
-				Input.action_press("destra" if d.x > 0.0 else "sinistra")
+				_premi("destra" if d.x > 0.0 else "sinistra")
 			if d.y < 0.0 and absf(d.y) > 0.45 * absf(d.x):
-				Input.action_press("su")
-			Input.action_press("sparo")
+				_premi("su")
+			_premi("sparo")
 		return
 	# --- altrimenti tiene le distanze dal gipeto, sul pavimento ---
 	var meta: float = 709.5 if bx > 714.0 else 718.5
 	if b.fase == 1:
 		meta = 711.0 if x < 714.0 else 717.0
+	for s in liv.get_children():
+		if s.get("tipo") in ["lama", "sasso"] and absf(s.global_position.x / U - meta) < 2.4:
+			meta = s.global_position.x / U + (2.6 if meta >= s.global_position.x / U else -2.6)
 	if absf(x - meta) > 1.2:
-		Input.action_press("destra" if meta > x else "sinistra")
+		_premi("destra" if meta > x else "sinistra")
+
+
+func _premi(a: String) -> void:
+	_voglio[a] = true
 
 
 func _rilascia() -> void:
