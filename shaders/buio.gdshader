@@ -8,6 +8,7 @@ uniform float fascio_on = 0.0;
 uniform vec2 fascio_dir = vec2(1.0, 0.0);
 uniform float fascio_lung = 300.0;
 uniform vec4 luci[8];  // x, y, raggio, intensità (in pixel dello schermo)
+uniform float velo = 0.94;  // quanto copre il buio pieno
 uniform vec4 colore : source_color = vec4(0.04, 0.02, 0.06, 1.0);
 
 float alone(vec2 p, vec2 c, float r) {
@@ -33,5 +34,5 @@ void fragment() {
 	}
 	// gradini di luce, come una tavolozza ridotta
 	luce = floor(luce * 4.0 + 0.5) / 4.0;
-	COLOR = vec4(colore.rgb, forza * (1.0 - luce) * 0.94);
+	COLOR = vec4(colore.rgb, forza * (1.0 - luce) * velo);
 }
