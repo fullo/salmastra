@@ -10,6 +10,7 @@ var _t := 0.0
 var _vel := Vector2.ZERO
 var _in_volo := false
 var _quota := 0.0
+var _chiave := ""
 var segue: Node2D  # premio delle lanterne segrete: vola da Nives, ovunque sia
 
 const COLORI := {
@@ -25,6 +26,7 @@ func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 2
 	add_to_group("premio")
+	_chiave = Partita.chiave_preso(tipo, position)
 	var f := CollisionShape2D.new()
 	var c := CircleShape2D.new()
 	c.radius = 12.0
@@ -83,6 +85,8 @@ func _su_corpo(corpo: Node) -> void:
 			Partita.lanterna = Partita.lanterna_max
 		"mine":
 			corpo.mine_max += 2
+	if tipo != "mine":  # le mine in più non si conservano: se si ricarica, il premio torna
+		Partita.presi_livello[_chiave] = true
 	Partita.punti(PUNTI.get(tipo, 100))
 	Suoni.suona("premio")
 	Effetti.scintille(get_parent(), global_position, COLORI.get(tipo, Color.WHITE))

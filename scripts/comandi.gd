@@ -40,21 +40,50 @@ const LEVETTA := {
 }
 
 
+## Comandi dei menu: rispondono sempre sia alla tastiera sia al joypad.
+const MENU := {
+	"menu_su": [[KEY_W, KEY_UP], [JOY_BUTTON_DPAD_UP], [JOY_AXIS_LEFT_Y, -1.0]],
+	"menu_giu": [[KEY_S, KEY_DOWN], [JOY_BUTTON_DPAD_DOWN], [JOY_AXIS_LEFT_Y, 1.0]],
+	"menu_sinistra": [[KEY_A, KEY_LEFT], [JOY_BUTTON_DPAD_LEFT], [JOY_AXIS_LEFT_X, -1.0]],
+	"menu_destra": [[KEY_D, KEY_RIGHT], [JOY_BUTTON_DPAD_RIGHT], [JOY_AXIS_LEFT_X, 1.0]],
+	"conferma": [[KEY_ENTER, KEY_KP_ENTER, KEY_SPACE], [JOY_BUTTON_A, JOY_BUTTON_START], []],
+	"indietro": [[KEY_ESCAPE, KEY_BACKSPACE], [JOY_BUTTON_B], []],
+}
+
+
 func _enter_tree() -> void:
+	usa("entrambi")
+	for azione in MENU:
+		InputMap.add_action(azione, 0.5)
+		_aggiungi(azione, MENU[azione][0], MENU[azione][1], MENU[azione][2])
+
+
+## Sceglie con che cosa si gioca: "tastiera", "joypad" o "entrambi". La pausa risponde sempre a tutti e due.
+func usa(modo: String) -> void:
 	for azione in TASTI:
-		if not InputMap.has_action(azione):
+		if InputMap.has_action(azione):
+			Input.action_release(azione)
+			InputMap.action_erase_events(azione)
+		else:
 			InputMap.add_action(azione, 0.4)
-		for tasto in TASTI[azione]:
-			var ev := InputEventKey.new()
-			ev.physical_keycode = tasto
-			InputMap.action_add_event(azione, ev)
-	for azione in PULSANTI:
-		for p in PULSANTI[azione]:
-			var ev := InputEventJoypadButton.new()
-			ev.button_index = p
-			InputMap.action_add_event(azione, ev)
-	for azione in LEVETTA:
+		var tastiera: bool = modo != "joypad" or azione == "pausa"
+		var joypad: bool = modo != "tastiera" or azione == "pausa"
+		_aggiungi(azione, TASTI[azione] if tastiera else [], PULSANTI.get(azione, []) if joypad else [], LEVETTA.get(azione, []) if joypad else [])
+
+
+func _aggiungi(azione: String, tasti: Array, pulsanti: Array, levetta: Array) -> void:
+	for tasto in tasti:
+		var ev := InputEventKey.new()
+		ev.physical_keycode = tasto
+		InputMap.action_add_event(azione, ev)
+	for p in pulsanti:
+		var ev := InputEventJoypadButton.new()
+		ev.device = -1  # qualunque joypad
+		ev.button_index = p
+		InputMap.action_add_event(azione, ev)
+	if not levetta.is_empty():
 		var ev := InputEventJoypadMotion.new()
-		ev.axis = LEVETTA[azione][0]
-		ev.axis_value = LEVETTA[azione][1]
+		ev.device = -1
+		ev.axis = levetta[0]
+		ev.axis_value = levetta[1]
 		InputMap.action_add_event(azione, ev)

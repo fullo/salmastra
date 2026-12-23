@@ -19,7 +19,7 @@ func _initialize():
 	root.add_child(gioco)
 	for i in 40: await process_frame
 	_scatta("titolo")
-	await _premi("pausa")
+	await _premi("salto")
 	for i in 60: await physics_frame
 	var liv = gioco.livello
 	liv._cassa(Vector2(-4, 1.5), "fascio")

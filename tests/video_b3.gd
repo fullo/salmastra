@@ -48,7 +48,7 @@ func _dimostrazione() -> void:
 	nives = liv.nives
 	await _dissolvi(0.0, 40)
 	await _attendi(100)
-	await _premi("pausa")
+	await _premi("salto")
 	await _attendi(30)
 	# 1. Il crinale: saliscendi, Slittoni, la prima lastra e il Mantice
 	await _corri_fino(110.0, true)

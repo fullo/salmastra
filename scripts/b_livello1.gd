@@ -34,6 +34,7 @@ const MATERIALI := {
 const FONDI := {}
 static var _info := {}
 
+var nome_livello := "I Tornanti"
 var boss: Node2D
 var combattimento := false
 var vinto := false

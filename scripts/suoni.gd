@@ -12,17 +12,32 @@ var muto := false
 var _vento: AudioStreamPlayer
 
 
+## Due canali, "Musica" ed "Effetti", che le opzioni accendono e spengono: ogni lettore usa il suo.
+func _enter_tree() -> void:
+	for canale in ["Musica", "Effetti"]:
+		if AudioServer.get_bus_index(canale) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, canale)
+			AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+
+
+func accendi(canale: String, si: bool) -> void:
+	AudioServer.set_bus_mute(AudioServer.get_bus_index(canale), not si)
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in VOCI:
 		var p := AudioStreamPlayer.new()
-		p.bus = "Master"
+		p.bus = "Effetti"
 		add_child(p)
 		_voci.append(p)
 	_musica = AudioStreamPlayer.new()
+	_musica.bus = "Musica"
 	_musica.volume_db = -6.0
 	_musica.finished.connect(_ripeti)
 	_vento = AudioStreamPlayer.new()
+	_vento.bus = "Effetti"
 	_vento.volume_db = -80.0
 	_vento.finished.connect(func(): _vento.play())
 	add_child(_vento)
