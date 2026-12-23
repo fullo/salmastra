@@ -37,6 +37,15 @@ func _costruisci() -> void:
 	_zona3()
 	_zona4()
 	_arena()
+	_lanterne()
+
+
+## Lanterne segrete (docs/lanterne-segrete.md): le accende solo il Fascio e sono tutte facoltative.
+func _lanterne() -> void:
+	_lanterna(Vector2(89.5, 4.4), "lanterna_dune", "rosa")
+	_lanterna_nel_blocco(Vector2(-11.5, 5.65), "lanterna_grotta", "dischi", "fragile")  # alle spalle della partenza
+	_lanterna(Vector2(216, 8), "lanterna_crinali", "energia")  # sopra il vuoto
+	_lanterna_mostri(Vector2(304, -0.4), [[_del_deserto, "locusta", Vector2(307, -5), {}], [_del_deserto, "stercorario", Vector2(300.5, -5), {}]], "lampo")
 
 
 # --- Zona 1: fuori dalla grotta ----------------------------------------------------------------

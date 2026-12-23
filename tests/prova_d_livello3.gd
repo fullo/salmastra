@@ -21,7 +21,7 @@ func _initialize() -> void:
 	traccia = "traccia" in arg
 	var tutte := not ["meccaniche", "percorso", "segreti"].any(func(q): return q in arg)
 	if tutte or "meccaniche" in arg:
-		_verifica("sei segreti con nomi diversi", _nomi_segreti() == 6 and Partita.segreti_totali == 6, [_nomi_segreti(), Partita.segreti_totali])
+		_verifica("sei segreti con nomi diversi", _nomi_segreti() == 6 and Partita.segreti_totali == 9, [_nomi_segreti(), Partita.segreti_totali])
 		await _prove_correnti()
 		await _prove_vele()
 		await _prove_lenti()
