@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-18 e 20 su 67, livello 1 completo); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-31 e 33 su 67, tranne la 21; livello 1 completo); livelli e finale da costruire.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -209,3 +209,28 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
 - `fondale-primo-piano` (16): tubi continui sui due lati, si ripete bene. Grate e reti racchiudono verde.
 - `siluro-riferimento` (20): guarda già a sinistra. La vescica accesa sul fianco si legge bene. La vista di fronte
   dentro la bocca di tubo serve per l'affaccio dalle quattro bocche dell'arena.
+- `patella-tavola` (19): prompt riscritto con parole più semplici. Il colpo parte in diagonale, non in verticale: il
+  proiettile va disegnato a parte e la direzione la dà il codice. Lineette del tremolio sottili: toglierle.
+- `siluro-momenti` (22): riga 2, il fotogramma 4 (piastre aperte) va dopo il 6. Riga 4: nel primo la bocca è bianca,
+  nel terzo la sacca torna accesa; usare l'ordine 1, 2, 4, 5, 6. La nuvola del fotogramma 2 è semitrasparente.
+- `tavola-condotte` (23): le otto colonne ci sono tutte. Nelle fessure della passerella resta del verde: riempirle di
+  scuro. I tre blocchi fragili sono visti di tre quarti, gli altri di fronte: tagliare la faccia di destra.
+- `tavola-valvole` (24): il volante della valvola è uguale nei quattro disegni: la rotazione va fatta dal codice. Il
+  getto più forte della riga 1 è tagliato in alto: prolungarlo ripetendo la parte centrale. Ombre sul verde sotto la
+  bocchetta che trema e sotto gli attrezzi.
+- Mancano i pezzi separati del Siluro (21), rifiutati da Gemini.
+
+#### Tavole arrivate: livello 3
+
+- `fondale-notte` (25), `fondale-gru` (26), `fondale-primo-piano` (27): si ripetono senza stacchi.
+- `fondale-gru` (26): sagome lontane e fascia all'orizzonte tendono al verde acqua: riportarle verso il viola, anche
+  perché non sembri mare. Nel portone buio al centro si intravedono due figure umane: coprirle. I tralicci sono
+  traforati, quindi il verde va tolto anche dentro.
+- `fondale-arena` (28): pavimento in prospettiva, l'osso in basso a destra è decorativo.
+- `cane-tenaglia-tavola` (29): i denti aperti racchiudono verde. Nella riga 1 il cane si alza già dal quarto fotogramma.
+- `rana-pressa-tavola` (30): in ordine. Un'ombra verdastra sotto i rottami dell'ultimo fotogramma.
+- `gru-riferimento` (31): quattro pose alla stessa scala; il gancio manca quando la camera è aperta.
+- `gru-momenti` (33): due versioni. Dalla prima prendere il lancio delle piume e il colpo di becco (riga 3, fotogramma
+  2: il collo si piega all'indietro ed è un buon preavviso); da `gru-momenti-2` la camminata e la sconfitta, dove la
+  fornace resta spenta.
+- Mancano i pezzi separati della Gru (32), rifiutati da Gemini.
