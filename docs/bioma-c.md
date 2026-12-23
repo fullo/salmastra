@@ -5,7 +5,7 @@ fino al muro che la separa dal deserto di vetro (bioma D). Niente acqua: laghi e
 restano sale, cristalli e creature che vivono senza luce. Questo documento fissa il progetto e
 guida la grafica.
 
-**Stato:** il livello 1 è costruito (vedi «La Gola Buia, com'è fatta» in fondo).
+**Stato:** le quattro tappe sono costruite; in fondo c'è una nota per ciascuna.
 
 **Idea guida: luce e suono.** Nella grotta si vede poco. I cristalli colpiti risuonano e si
 illuminano per qualche secondo, e certe creature si orientano solo con l'udito.
