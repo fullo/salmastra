@@ -129,6 +129,13 @@ esempio minimo di livello: `tests/campo_deserto.gd`.
   (gruppo `"scudo"`), chiama `accendi()` sui nodi del gruppo `"folgorite"`, che devono avere `accesa_ora`.
 - **Boss**: `arena_x0`, `arena_x1`, `arena_y`, `musica_boss`, `testo_vittoria` e la funzione `_nuovo_boss()`.
 
+## Livello 1 nel codice: «Le Dune Lucide»
+
+- `scripts/d_livello1.gd`: quattro zone (Fuori dalla grotta, Le onde ferme, I crinali, Verso la conca) e l'arena x 398-420,6, un imbuto di sabbia. Il vento soffia contro nella zona 2, cambia verso nella 3, spinge verso i baratri nella 4; le onde riparano.
+- Sei segreti: i primi tre danno i pezzi della Folgore (gradino dal fronte falso, lastra sotto l'orlo, salto lungo col vento alle spalle, insegnato dall'ombra guida `vento`); poi la camera sotto il vetro incrinato, la porta di folgorite (chiede la Folgore, non è mai obbligata) e il cunicolo a sfera.
+- `scripts/deserto/formicaleone.gd`: vita 110, al più 30 a ogni uscita. Lancio di zolle con segno a terra, poi mandibole che tremano (1 s; 0,8 sotto metà vita) e scatto da saltare; disteso, la corazza copre solo la testa e la sacca si colpisce da dietro mirando in diagonale o dall'alto. Il giocatore automatico lo batte in 35 s con la sola Rosa al primo livello, perdendo metà dell'energia.
+- Prova: `tests/prova_d_livello1.gd` con `PARTE=percorso|segreti|boss|nemici`; foto con `tests/foto_d_livello1.gd`.
+
 ## Livello 2 nel codice: «Il Bosco dei Fulmini»
 
 Scena `scenes/d_livello2.tscn`, script `scripts/d_livello2.gd`, oggetti in `scripts/vetro2/`, grafica in
