@@ -9,6 +9,7 @@ const Mina := preload("res://scripts/mina.gd")
 const Disco := preload("res://scripts/disco.gd")
 const Fascio := preload("res://scripts/fascio.gd")
 const Valanga := preload("res://scripts/valanga.gd")
+const Eco := preload("res://scripts/eco.gd")
 
 # --- In piedi ---
 @export var velocita_corsa := 7.5 * U
@@ -395,10 +396,11 @@ func _spara() -> void:
 	var dir := Vector2(mira.x, -mira.y)
 	var livello: int = Partita.livelli_armi[Partita.arma]
 	var da := origine_colpo()
+	Rumori.fai(global_position)
 	if not _posa_di_tiro()[0] in ["spara", "corsa_spara"]:  # queste due hanno già la vampata disegnata
 		Effetti.vampa(self, da - global_position, dir.angle())
 	if Partita.arma != "fascio":
-		Suoni.suona({"rosa": "sparo", "dischi": "disco"}.get(Partita.arma, "colpo_a_terra"), -12.0)
+		Suoni.suona({"rosa": "sparo", "dischi": "disco", "eco": "eco"}.get(Partita.arma, "colpo_a_terra"), -12.0)
 	match Partita.arma:
 		"rosa":
 			# Rosa di schegge: ventaglio di 3, 5 o 7 colpi secondo il livello
@@ -429,6 +431,14 @@ func _spara() -> void:
 				v.livello = livello
 				get_parent().add_child(v)
 				v.global_position = da
+		"eco":
+			# Eco: un'onda corta e larga, che cresce mentre avanza
+			_ricarica = 0.46 - livello * 0.04
+			var e := Eco.new()
+			e.direzione = dir
+			e.livello = livello
+			get_parent().add_child(e)
+			e.global_position = da
 		"fascio":
 			pass  # il Fascio è continuo, lo gestisce il suo nodo
 

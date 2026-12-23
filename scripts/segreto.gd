@@ -49,10 +49,10 @@ func _su_corpo(corpo: Node) -> void:
 	if esito.get("tipo") == "pezzo":
 		var nome: String = Partita.NOMI_ARMI[esito["arma"]]
 		if esito["completa"]:
-			testo += "\n%s assemblato!" % nome
+			testo += "\n%s: arma completa!" % nome
 			Suoni.suona("premio")
 		else:
-			testo += "\nPezzo del %s %d/%d" % [nome, esito["n"], esito["di"]]
+			testo += "\nPezzo %s %d/%d" % [Partita.DI_ARMI[esito["arma"]], esito["n"], esito["di"]]
 	elif esito.get("tipo") == "premio":
 		var p := Premio.new()
 		p.tipo = esito["premio"]
