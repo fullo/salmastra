@@ -1,0 +1,489 @@
+{
+ "f1_cumulo": {
+  "file": "talpa/f1_cumulo.png",
+  "frames": 6,
+  "frame_w": 234,
+  "frame_h": 85,
+  "fps": 8,
+  "loop": true,
+  "stella": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "f1_emerge": {
+  "file": "talpa/f1_emerge.png",
+  "frames": 6,
+  "frame_w": 236,
+  "frame_h": 132,
+  "fps": 12,
+  "loop": false,
+  "stella": [
+   null,
+   [
+    -32.3,
+    -92.2
+   ],
+   [
+    -39.1,
+    -103.2
+   ],
+   [
+    -51.1,
+    -99.6
+   ],
+   [
+    -60.3,
+    -94.6
+   ],
+   [
+    -82.1,
+    -68.2
+   ]
+  ]
+ },
+ "f1_annusa": {
+  "file": "talpa/f1_annusa.png",
+  "frames": 6,
+  "frame_w": 240,
+  "frame_h": 124,
+  "fps": 6,
+  "loop": true,
+  "stella": [
+   [
+    -50.8,
+    -51.4
+   ],
+   [
+    -50.3,
+    -78.6
+   ],
+   [
+    -61.5,
+    -94.7
+   ],
+   [
+    -70.2,
+    -86.5
+   ],
+   [
+    -80.2,
+    -54.6
+   ],
+   [
+    -84.5,
+    -76.2
+   ]
+  ]
+ },
+ "f1_scava": {
+  "file": "talpa/f1_scava.png",
+  "frames": 6,
+  "frame_w": 240,
+  "frame_h": 124,
+  "fps": 9,
+  "loop": false,
+  "stella": [
+   [
+    -48.8,
+    -53.6
+   ],
+   [
+    -39.8,
+    -43.3
+   ],
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "f2_parete": {
+  "file": "talpa/f2_parete.png",
+  "frames": 6,
+  "frame_w": 164,
+  "frame_h": 148,
+  "fps": 6,
+  "loop": true,
+  "stella": [
+   [
+    -38.1,
+    -86.7
+   ],
+   [
+    -38.2,
+    -89.7
+   ],
+   [
+    -39.0,
+    -90.9
+   ],
+   [
+    -32.4,
+    -90.2
+   ],
+   [
+    -30.7,
+    -86.2
+   ],
+   [
+    -26.3,
+    -88.7
+   ]
+  ]
+ },
+ "f2_balzo": {
+  "file": "talpa/f2_balzo.png",
+  "frames": 6,
+  "frame_w": 208,
+  "frame_h": 154,
+  "fps": 9,
+  "loop": false,
+  "stella": [
+   [
+    -30.8,
+    -95.2
+   ],
+   [
+    -64.0,
+    -109.6
+   ],
+   [
+    -65.0,
+    -118.7
+   ],
+   [
+    -73.5,
+    -93.5
+   ],
+   [
+    -75.8,
+    -75.2
+   ],
+   [
+    -71.5,
+    -57.2
+   ]
+  ]
+ },
+ "f2_colpo": {
+  "file": "talpa/f2_colpo.png",
+  "frames": 6,
+  "frame_w": 204,
+  "frame_h": 166,
+  "fps": 9,
+  "loop": false,
+  "stella": [
+   [
+    -37.9,
+    -124.8
+   ],
+   [
+    -37.1,
+    -124.4
+   ],
+   [
+    -43.1,
+    -89.8
+   ],
+   [
+    -44.0,
+    -39.2
+   ],
+   [
+    -53.4,
+    -41.1
+   ],
+   [
+    -50.8,
+    -110.8
+   ]
+  ]
+ },
+ "f2_confusa": {
+  "file": "talpa/f2_confusa.png",
+  "frames": 6,
+  "frame_w": 186,
+  "frame_h": 161,
+  "fps": 7,
+  "loop": true,
+  "stella": [
+   [
+    -53.1,
+    -107.3
+   ],
+   [
+    -50.3,
+    -111.6
+   ],
+   [
+    -39.4,
+    -121.8
+   ],
+   [
+    -46.9,
+    -126.4
+   ],
+   [
+    -51.9,
+    -110.1
+   ],
+   [
+    -74.3,
+    -79.3
+   ]
+  ]
+ },
+ "f3_carica": {
+  "file": "talpa/f3_carica.png",
+  "frames": 6,
+  "frame_w": 244,
+  "frame_h": 124,
+  "fps": 12,
+  "loop": true,
+  "stella": [
+   [
+    -61.9,
+    -59.9
+   ],
+   [
+    -68.9,
+    -75.6
+   ],
+   [
+    -75.1,
+    -80.1
+   ],
+   [
+    -83.7,
+    -75.5
+   ],
+   [
+    -91.2,
+    -85.1
+   ],
+   [
+    -96.3,
+    -53.7
+   ]
+  ]
+ },
+ "f3_schianto": {
+  "file": "talpa/f3_schianto.png",
+  "frames": 6,
+  "frame_w": 240,
+  "frame_h": 162,
+  "fps": 7,
+  "loop": false,
+  "stella": [
+   [
+    -48.9,
+    -19.1
+   ],
+   [
+    -46.6,
+    -17.8
+   ],
+   [
+    3.3,
+    -134.8
+   ],
+   [
+    -59.3,
+    -107.2
+   ],
+   [
+    -71.1,
+    -111.4
+   ],
+   [
+    -96.6,
+    -59.7
+   ]
+  ]
+ },
+ "f3_abbagliata": {
+  "file": "talpa/f3_abbagliata.png",
+  "frames": 6,
+  "frame_w": 214,
+  "frame_h": 160,
+  "fps": 6,
+  "loop": true,
+  "stella": [
+   [
+    -12.6,
+    -132.9
+   ],
+   [
+    -38.1,
+    -113.2
+   ],
+   [
+    -36.0,
+    -83.6
+   ],
+   [
+    -43.3,
+    -76.2
+   ],
+   [
+    -52.3,
+    -85.7
+   ],
+   [
+    -65.6,
+    -93.3
+   ]
+  ]
+ },
+ "f3_sconfitta": {
+  "file": "talpa/f3_sconfitta.png",
+  "frames": 6,
+  "frame_w": 234,
+  "frame_h": 166,
+  "fps": 4,
+  "loop": false,
+  "stella": [
+   [
+    -10.6,
+    -138.5
+   ],
+   [
+    -40.6,
+    -116.7
+   ],
+   [
+    -50.9,
+    -21.8
+   ],
+   [
+    -54.3,
+    -18.6
+   ],
+   [
+    -60.7,
+    -17.4
+   ],
+   [
+    -68.3,
+    -34.4
+   ]
+  ]
+ },
+ "zolla": {
+  "file": "effetti/zolla.png",
+  "frames": 7,
+  "frame_w": 54,
+  "frame_h": 36,
+  "fps": 12,
+  "loop": true
+ },
+ "zolla_rotta": {
+  "file": "effetti/zolla_rotta.png",
+  "frames": 1,
+  "frame_w": 46,
+  "frame_h": 32,
+  "fps": 1,
+  "loop": false
+ },
+ "artigliata": {
+  "file": "effetti/artigliata.png",
+  "frames": 4,
+  "frame_w": 108,
+  "frame_h": 93,
+  "fps": 14,
+  "loop": false
+ },
+ "scoppio": {
+  "file": "effetti/scoppio.png",
+  "frames": 4,
+  "frame_w": 104,
+  "frame_h": 82,
+  "fps": 10,
+  "loop": false
+ },
+ "onda_terra": {
+  "file": "effetti/onda_terra.png",
+  "frames": 4,
+  "frame_w": 60,
+  "frame_h": 27,
+  "fps": 10,
+  "loop": true
+ },
+ "onda_suono": {
+  "file": "effetti/onda_suono.png",
+  "frames": 8,
+  "frame_w": 101,
+  "frame_h": 96,
+  "fps": 14,
+  "loop": false
+ },
+ "sasso_rotto": {
+  "file": "effetti/sasso_rotto.png",
+  "frames": 2,
+  "frame_w": 74,
+  "frame_h": 41,
+  "fps": 8,
+  "loop": false
+ },
+ "cristallo_rotto": {
+  "file": "effetti/cristallo_rotto.png",
+  "frames": 3,
+  "frame_w": 104,
+  "frame_h": 86,
+  "fps": 10,
+  "loop": false
+ },
+ "sasso": {
+  "file": "effetti/sasso.png",
+  "frames": 1,
+  "frame_w": 36,
+  "frame_h": 40,
+  "fps": 1,
+  "loop": false
+ },
+ "cristallo": {
+  "file": "arena/cristallo.png",
+  "frames": 4,
+  "frame_w": 57,
+  "frame_h": 78,
+  "fps": 1,
+  "loop": false
+ },
+ "macerie_0": {
+  "file": "arena/macerie_0.png",
+  "frames": 1,
+  "frame_w": 99,
+  "frame_h": 33,
+  "fps": 1,
+  "loop": false
+ },
+ "macerie_1": {
+  "file": "arena/macerie_1.png",
+  "frames": 1,
+  "frame_w": 116,
+  "frame_h": 45,
+  "fps": 1,
+  "loop": false
+ },
+ "macerie_2": {
+  "file": "arena/macerie_2.png",
+  "frames": 1,
+  "frame_w": 141,
+  "frame_h": 57,
+  "fps": 1,
+  "loop": false
+ },
+ "galleria": {
+  "file": "arena/galleria.png",
+  "frames": 1,
+  "frame_w": 122,
+  "frame_h": 122,
+  "fps": 1,
+  "loop": false
+ }
+}

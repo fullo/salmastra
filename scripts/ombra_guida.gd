@@ -19,6 +19,12 @@ const PASSI := {
 		["corsa", 0.7, -4.5, "A"],
 		["ferma", 1.1, 0.0, ""],
 	],
+	"suona": [
+		["ferma", 0.7, 0.0, ""],
+		["spara", 0.8, 0.0, "J"],
+		["corsa", 0.8, -5.0, "A"],
+		["ferma", 0.9, 0.0, ""],
+	],
 }
 
 var mossa := "rotola"
@@ -66,7 +72,7 @@ func _draw() -> void:
 			t -= p[1]
 			x += p[2] * U
 			continue
-		if mossa == "mina" and x < 0.0 or p[0] == "corsa":
+		if mossa == "mina" and (x < 0.0 or p[0] == "corsa"):
 			_disegna_mina(alfa)
 		_disegna_posa(p[0], t, x + p[2] * U * t / p[1], p[2] < 0.0, alfa)
 		if p[3] != "":

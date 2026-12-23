@@ -3,7 +3,9 @@
 Battuto il Gipeto delle Frane, Nives entra nella grotta che la frana teneva chiusa. La attraversa
 fino al muro che la separa dal deserto di vetro (bioma D). Niente acqua: laghi e fiumi sono asciutti,
 restano sale, cristalli e creature che vivono senza luce. Questo documento fissa il progetto e
-guida la grafica; i livelli non sono ancora costruiti.
+guida la grafica.
+
+**Stato:** il livello 1 è costruito (vedi «La Gola Buia, com'è fatta» in fondo).
 
 **Idea guida: luce e suono.** Nella grotta si vede poco. I cristalli colpiti risuonano e si
 illuminano per qualche secondo, e certe creature si orientano solo con l'udito.
@@ -14,7 +16,7 @@ nessun passaggio obbligato e nessun boss la richiede.
 
 ## Tappe
 
-| Tappa | Scena prevista | Ambiente | Meccanica | Boss |
+| Tappa | Scena | Ambiente | Meccanica | Boss |
 |---|---|---|---|---|
 | 1. La Gola Buia | `c_livello1.tscn` | gallerie, stalattiti, colonne di sale | cristalli che si accendono se colpiti; stalattiti che cadono | l'Opilione delle Volte |
 | 2. Il Bosco Pallido | `c_livello2.tscn` | caverna di funghi giganti | cappelli che fanno rimbalzare; nubi di spore da disperdere | l'Agarico Vecchio |
@@ -55,6 +57,22 @@ Talpa colossale e cieca, con una stella di cristallo sul muso: è il suo udito e
 3. **Il muro**: ferita, carica contro il muro di fondo e lo incrina; entrano lame di luce che la
    abbagliano. Sconfitta, sfonda il muro: si vede il deserto di vetro e Nives esce.
 
+### Come funziona lo scontro (`scripts/talpa.gd`, `scripts/stage_boss_c.gd`)
+
+- La stella si colpisce solo quando è scoperta (anello che pulsa). Energia 110 / 110 / 100.
+- **Fase 1**: il cumulo insegue Nives, si ferma e si gonfia 0,85 s, poi la talpa emerge e annusa.
+  Varianti: tre zolle ad arco da lontano, tre artigliate in fila. Una mina o un colpo a terra sul
+  cumulo la stanano: resta scoperta più a lungo.
+- **Fase 2**: ascolta 1,7 s dalla parete, poi balza sull'ultimo rumore (spari e mine, regole di
+  `scripts/grotta/rumori.gd`). Un cristallo che suona copre gli spari: ci si schianta e resta confusa
+  3,6 s. In silenzio sbaglia di cinque unità. Senza cristalli si vince lo stesso, dopo il suo colpo a
+  terra, ma ci vuole di più.
+- **Fase 3**: carica da parete a parete (si salta o si attraversa a sfera). Ogni testata apre una lama di
+  luce, fino a tre; se ci passa dentro resta abbagliata e la lama si spegne. A metà energia fa due
+  cariche di fila. Sfinita, si travolge a sfera e sfonda il muro.
+- Ritaglio: `tools/ritaglia_talpa.py`. Prove: `tests/prova_talpa.gd`. Taratura e video:
+  `tests/video_talpa.gd`.
+
 ## Grafica
 
 - Tavolozza: viola profondo, ardesia fredda, bianco sale, lilla; luce viola pallido dai cristalli e
@@ -79,3 +97,19 @@ Le 43 tavole sono in `salmastra/bioma-c/<tappa>/originali/`, con i nomi usati in
   quelle intere di `tavola-funghi`.
 - `stage-boss/fondale-chiuso` e `fondale-aperto` coincidono ai lati: si può passare
   dall'uno all'altro quando il muro crolla.
+
+## La Gola Buia, com'è fatta
+
+`scripts/c_livello1.gd`: ingresso, colonne di sale, gola buia, volte, arena dell'Opilione.
+
+- **Buio** (`scripts/buio.gd`, `velo` 0,84): le sagome del terreno si intuiscono sempre; i cristalli
+  (`scripts/grotta/cristallo.gd`), le chiocciole e le lanterne fanno luce.
+- **Rumori** (`scripts/grotta/rumori.gd`): spari, mine e schianti; li ascoltano nottole e grilli.
+- **Soffitti** a non più di 6,5-7 unità dal percorso: le stalattiti che cadono si devono vedere prima.
+- **Sei segreti**: il fronte falso del gradino, il camino, il cunicolo sotto il lastrone, il pilastro
+  cavo, la cornice sotto l'orlo, la camera sotto il pavimento crepato. I primi tre trovati danno l'Eco.
+- **Opilione delle Volte** (`scripts/grotta/opilione.gd`, vita 110): zampe a pezzi con le punte ferme
+  dove poggiano. Lance, stalattiti, lance, passeggiata; ogni discesa toglie al più 30. Durante le
+  lance il posto sicuro è fra le due interne, proprio sotto il corpo.
+
+Prove: `tests/prova_grotta.gd` (parti comuni), `tests/prova_c_livello1.gd` (`PARTE=percorso|segreti|boss|nemici`).
