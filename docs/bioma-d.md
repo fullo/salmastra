@@ -93,7 +93,8 @@ colpisce solo quando ha l'anello che pulsa. Nessuna fase richiede un'arma da ass
 - Dopo una vita persa si riprende dalla fase raggiunta.
 
 Taratura con il giocatore automatico (`tests/video_vipera.gd`): otto vittorie su otto usando i ripari, in
-2 minuti e mezzo - 4 minuti, con 0 o 1 vita persa. Chi in fase 2 non si ripara mai, invece, non vince.
+3-5 minuti, con 1-3 vite perse, di cui una o due nella fase 2 (resa più dura dopo la prova di
+Francesco: «seconda fase troppo semplice»).
 Prove: `tests/prova_vipera.gd`. Ritaglio: `tools/ritaglia_vipera.py`; suoni: `tools/genera_suoni_vipera.py`.
 
 ## Grafica
