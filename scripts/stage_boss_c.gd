@@ -313,8 +313,9 @@ class Cristallo extends Area2D:
 		if not intero() or not is_instance_valid(livello.boss) or not livello.boss.in_ascolto():
 			return
 		if suona <= 0.0:
-			Suoni.suona("tintinnio", 0.0, 0.8)
+			Suoni.suona("cristallo", -2.0)
 			_onda()
+			Rumori.fai(global_position)
 		suona = DURATA
 
 	func _onda() -> void:

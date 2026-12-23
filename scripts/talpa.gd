@@ -6,7 +6,7 @@ extends Node2D
 ##     poi la talpa emerge. Mentre annusa la stella è scoperta. Varianti: zolle lanciate da lontano,
 ##     tre artigliate in fila prima di emergere. Una mina o un colpo a terra sul cumulo la stanano.
 ##   Fase 2, in ascolto: al buio, aggrappata alla parete, balza dove ha sentito l'ultimo rumore
-##     (spari, corsa, rotolamento). Un cristallo che suona copre tutto il resto: ci si schianta sopra
+##     (spari e mine: vedi grotta/rumori.gd). Un cristallo che suona copre tutto il resto: ci si schianta sopra
 ##     e resta confusa. In silenzio tira a indovinare e sbaglia.
 ##   Fase 3, il muro: ferita, carica da una parete all'altra. Ogni testata la stordisce, fa cadere
 ##     sassi e apre una lama di luce; se ci passa dentro resta abbagliata.
@@ -61,7 +61,6 @@ var _velocita := 0.0
 var _doppia := false  # fase 3: la seconda carica di fila
 var _sentito := Vector2.INF  # l'ultimo rumore, in pixel (INF: silenzio)
 var _bersaglio: Node2D = null  # il cristallo contro cui sta balzando
-var _nives_a_terra := true
 var _t_onda := 0.0
 var _ultimo_colpo := {}
 var _spiegato := {}
@@ -526,7 +525,6 @@ func _aggrappa() -> void:
 	cristallo_aperto = true  # ascoltando apre la stella: si può colpire, ma sparare fa rumore
 	_sentito = Vector2.INF
 	_bersaglio = null
-	_nives_a_terra = _nives.is_on_floor()
 	_avviso_una_volta("ascolto", "Balza dove sente rumore: fai suonare un cristallo e allontanati!", 3.5)
 
 
@@ -541,11 +539,12 @@ func _ascolta(delta: float) -> void:
 		if _bersaglio:
 			_sentito = _bersaglio.global_position
 		else:
-			var a_terra := n.is_on_floor()
-			var tonfo := a_terra and not _nives_a_terra
-			_nives_a_terra = a_terra
-			if Input.is_action_pressed("sparo") or tonfo or (a_terra and absf(n.velocity.x) > 3.0 * U):
-				_sentito = n.global_position
+			# le stesse regole di tutta la grotta: spari e mine si sentono, i passi no
+			var rumore = Rumori.recente(global_position, 60.0 * U, 0.05)
+			if rumore != null:
+				_sentito = rumore
+			elif n._fascio.visible:
+				_sentito = n.global_position  # anche il raggio continuo del Fascio ronza
 		# un'onda che torna al muso dal punto in cui ha sentito qualcosa
 		_t_onda -= delta
 		if _sentito != Vector2.INF:
@@ -610,9 +609,9 @@ func _colpo_a_terra() -> void:
 			var p := ProiettileNemico.new()
 			p.aspetto = "onda"
 			p.raso_terra = true
-			p.velocita = Vector2(verso * 10.0 * U, 0)
+			p.velocita = Vector2(verso * 8.5 * U, 0)
 			p.danno = 16.0
-			p.durata = 1.7
+			p.durata = 2.0
 			Grafica.veste(p, "onda_terra")
 			livello.add_child(p)
 			p.global_position = punto + Vector2(verso * 12.0, -2)

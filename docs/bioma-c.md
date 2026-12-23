@@ -55,6 +55,22 @@ Talpa colossale e cieca, con una stella di cristallo sul muso: è il suo udito e
 3. **Il muro**: ferita, carica contro il muro di fondo e lo incrina; entrano lame di luce che la
    abbagliano. Sconfitta, sfonda il muro: si vede il deserto di vetro e Nives esce.
 
+### Come funziona lo scontro (`scripts/talpa.gd`, `scripts/stage_boss_c.gd`)
+
+- La stella si colpisce solo quando è scoperta (anello che pulsa). Energia 110 / 110 / 100.
+- **Fase 1**: il cumulo insegue Nives, si ferma e si gonfia 0,85 s, poi la talpa emerge e annusa.
+  Varianti: tre zolle ad arco da lontano, tre artigliate in fila. Una mina o un colpo a terra sul
+  cumulo la stanano: resta scoperta più a lungo.
+- **Fase 2**: ascolta 1,7 s dalla parete, poi balza sull'ultimo rumore (spari e mine, regole di
+  `scripts/grotta/rumori.gd`). Un cristallo che suona copre gli spari: ci si schianta e resta confusa
+  3,6 s. In silenzio sbaglia di cinque unità. Senza cristalli si vince lo stesso, dopo il suo colpo a
+  terra, ma ci vuole di più.
+- **Fase 3**: carica da parete a parete (si salta o si attraversa a sfera). Ogni testata apre una lama di
+  luce, fino a tre; se ci passa dentro resta abbagliata e la lama si spegne. A metà energia fa due
+  cariche di fila. Sfinita, si travolge a sfera e sfonda il muro.
+- Ritaglio: `tools/ritaglia_talpa.py`. Prove: `tests/prova_talpa.gd`. Taratura e video:
+  `tests/video_talpa.gd`.
+
 ## Grafica
 
 - Tavolozza: viola profondo, ardesia fredda, bianco sale, lilla; luce viola pallido dai cristalli e

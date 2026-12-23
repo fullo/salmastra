@@ -151,6 +151,16 @@ def main():
     prendi("macerie_1", [(385, 880, 655, 990)], 0.3)
     prendi("macerie_2", [(680, 865, 1000, 1000)], 0.3)
     prendi("galleria", [(95, 198, 312, 414)], 0.35)
+    # la galleria è disegnata in un riquadro scuro: resta solo il cerchio di pietre
+    g = os.path.join(OUT, "arena/galleria.png")
+    a = np.array(Image.open(g))
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    ang = np.arctan2(yy - h / 2, xx - w / 2)
+    raggio = 0.475 + 0.012 * np.sin(ang * 9) + 0.008 * np.sin(ang * 17 + 1)
+    fuori = np.hypot((xx - w / 2) / w, (yy - h / 2) / h) > raggio
+    a[fuori & (yy < h * 0.8)] = 0
+    Image.fromarray(a, "RGBA").save(g)
     # terreno: cima e pieno che si ripetono, per lo shader del terreno
     tav = Image.open(os.path.join(ORIG, "elementi.jpg")).convert("RGB")
     lato = 64

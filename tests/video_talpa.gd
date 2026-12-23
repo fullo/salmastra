@@ -13,11 +13,13 @@ var nives: CharacterBody2D
 var salvagente := false
 var furbo := true
 var reazione := 0.35
+var errore := 0.2  # quante volte su cento si accorge tardi di un pericolo (ERRORE, da 0 a 1)
 var vite_perse := 0
 var _colpi := 0
 var _voglio := {}
 var _rng := RandomNumberGenerator.new()
 var _visti := {}  # pericolo -> secondi da quando il giocatore l'ha notato
+var _scelte := {}
 var _rincorsa := INF
 var _via := false
 var Partita: Node:
@@ -32,6 +34,8 @@ func _initialize() -> void:
 	seed(_rng.seed)
 	if OS.get_environment("REAZIONE") != "":
 		reazione = float(OS.get_environment("REAZIONE"))
+	if OS.get_environment("ERRORE") != "":
+		errore = float(OS.get_environment("ERRORE"))
 	await process_frame
 	Partita.nuova_partita()
 	liv = load("res://scenes/stage_boss_c.tscn").instantiate()
@@ -136,8 +140,11 @@ func _gioca(b: Node2D, dt: float) -> void:
 		da = bx + b._dir * 1.7
 		largo = 3.2
 	if pericolo != "":
+		if not _visti.has(pericolo) and _rng.randf() < errore:
+			_visti[pericolo] = -0.5  # questa volta se ne accorge tardi
 		_visti[pericolo] = _visti.get(pericolo, 0.0) + dt
-		if _visti[pericolo] >= reazione:
+		# le onde le aspetta già: il segno a terra le annuncia mentre la talpa si alza
+		if _visti[pericolo] >= (reazione * 0.35 if pericolo.begins_with("onda") else reazione):
 			if pericolo.begins_with("carica"):
 				if absf(bx - x) < 9.0:
 					_premi("rotola")
@@ -149,9 +156,13 @@ func _gioca(b: Node2D, dt: float) -> void:
 				elif not nives.is_on_floor():
 					_premi("salto")
 				return
+			if _scelte.has(pericolo):  # presa una direzione, non cambia idea a metà
+				_premi("destra" if _scelte[pericolo] > 0.0 else "sinistra")
+				return
 			var verso := 1.0 if x >= da else -1.0
 			if x + verso * largo > liv.ARENA_X1 - 0.8 or x + verso * largo < liv.ARENA_X0 + 0.8:
 				verso = -verso
+			_scelte[pericolo] = verso
 			_premi("destra" if verso > 0.0 else "sinistra")
 			return
 	if b.stato == "sfinito":
@@ -180,6 +191,8 @@ func _gioca(b: Node2D, dt: float) -> void:
 			if b._t > reazione and absf(cx - x) > 1.0:
 				_mira_a(Vector2(1.0 if cx > x else -1.0, 0))
 				return
+	if b.stato == "balzo" or (b.stato == "ascolto" and b._t > b.BLOCCA_UDITO - 0.5):
+		return  # sta per balzare: resta lontano dal segno
 	if b.cristallo_aperto:
 		var c: Vector2 = b.cristallo_globale()
 		var cx := c.x / U
