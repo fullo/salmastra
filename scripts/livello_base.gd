@@ -26,6 +26,7 @@ var ricompaiono := false  # nella zona di prova le creature tornano dopo 3 secon
 var partenza := Vector2.ZERO  # in unità
 var limiti := Rect2(-100000, -100000, 200000, 200000)  # limiti della telecamera, in pixel
 var armi_da_trovare: Array = []  # armi i cui pezzi si trovano nei segreti da questo livello in poi
+var massi := true  # massi di sale sugli spigoli del terreno (nel deserto di vetro no)
 var massi_viola := false  # nella grotta i massi sugli spigoli sono grigio-viola come la roccia
 var _materiali := {}
 var _anticipo := 0.0
@@ -200,7 +201,7 @@ func _rifinisci_blocchi() -> void:
 		_margini(poli, ra.size * 0.5, Vector3(sx, dx, MARGINE_SU))
 		(poli.material as ShaderMaterial).set_shader_parameter("libero_fino", Vector2(fino_sx, fino_dx))
 		# massi di sale sugli spigoli liberi e sulle giunture: rompono il profilo dritto
-		if ra.size.y < 0.9 * U:
+		if not massi or ra.size.y < 0.9 * U:
 			continue
 		var rng := RandomNumberGenerator.new()
 		rng.seed = int(ra.position.x * 13.0 + ra.position.y * 7.0)

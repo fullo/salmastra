@@ -10,6 +10,8 @@ const ECOSISTEMI := [
 	["res://scenes/b_livello1.tscn", "res://scenes/b_livello2.tscn", "res://scenes/b_livello3.tscn", "res://scenes/stage_boss_b.tscn"],
 	# bioma C, la grotta: sconfitto il suo mega boss si esce nel deserto di vetro
 	["res://scenes/c_livello1.tscn", "res://scenes/c_livello2.tscn", "res://scenes/c_livello3.tscn", "res://scenes/stage_boss_c.tscn"],
+	# bioma D, il deserto di vetro: ci si entra dal muro sfondato della grotta; oltre l'ultima duna c'è la città
+	["res://scenes/d_livello1.tscn", "res://scenes/d_livello2.tscn", "res://scenes/d_livello3.tscn", "res://scenes/stage_boss_d.tscn"],
 ]
 @export var scena_livello := "res://scenes/livello1.tscn"
 var _stage := 0
