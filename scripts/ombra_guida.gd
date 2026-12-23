@@ -1,0 +1,102 @@
+extends Node2D
+## Un'ombra color ambra di Nives che ripete la mossa da imparare, con i tasti da premere sopra la testa.
+## Sta nel punto in cui la mossa serve davvero e sparisce quando la giocatrice l'ha usata.
+## Ogni passo: [posa, secondi, spostamento in unità, tasti].
+
+const U := 29.0
+const COLORE := Color(1.0, 0.78, 0.42)
+const PASSI := {
+	"rotola": [
+		["ferma", 0.7, 0.0, ""],
+		["raccolta", 0.25, 0.0, "K"],
+		["rotola", 1.9, 10.5, "K + D"],
+		["ferma", 0.5, 0.0, ""],
+	],
+	"mina": [
+		["ferma", 0.7, 0.0, ""],
+		["accovacciata", 0.5, 0.0, "S"],
+		["lascia_mina", 0.35, 0.0, "S + J"],
+		["corsa", 0.7, -4.5, "A"],
+		["ferma", 1.1, 0.0, ""],
+	],
+}
+
+var mossa := "rotola"
+var imparata := Callable()  # quando restituisce true l'ombra se ne va
+
+var _misure := {}
+var _t := 0.0
+var _forza := 0.0
+var _finita := false
+
+
+func _ready() -> void:
+	z_index = 3
+	_misure = JSON.parse_string(FileAccess.get_file_as_string("res://assets/nives/animazioni.json"))
+
+
+func _process(delta: float) -> void:
+	if not _finita and imparata.is_valid() and imparata.call():
+		_finita = true
+	var nives := get_tree().get_first_node_in_group("giocatrice") as Node2D
+	var vicina := nives != null and absf(nives.global_position.x - global_position.x) < 14.0 * U
+	_forza = move_toward(_forza, 1.0 if vicina and not _finita else 0.0, delta * 2.5)
+	if _forza <= 0.0:
+		_t = 0.0  # la dimostrazione ricomincia da capo quando ci si avvicina
+		if _finita:
+			queue_free()
+	else:
+		_t += delta
+	queue_redraw()
+
+
+func _draw() -> void:
+	if _forza <= 0.0:
+		return
+	var passi: Array = PASSI[mossa]
+	var durata := 0.0
+	for p in passi:
+		durata += p[1]
+	var t := fmod(_t, durata)
+	# l'ombra entra ed esce in dissolvenza a ogni giro
+	var alfa := _forza * minf(1.0, minf(t, durata - t) / 0.25)
+	var x := 0.0
+	for p in passi:
+		if t >= p[1]:
+			t -= p[1]
+			x += p[2] * U
+			continue
+		if mossa == "mina" and x < 0.0 or p[0] == "corsa":
+			_disegna_mina(alfa)
+		_disegna_posa(p[0], t, x + p[2] * U * t / p[1], p[2] < 0.0, alfa)
+		if p[3] != "":
+			_disegna_tasti(p[3], x + p[2] * U * t / p[1], alfa)
+		return
+
+
+func _disegna_posa(posa: String, t: float, x: float, a_sinistra: bool, alfa: float) -> void:
+	var d: Dictionary = _misure[posa]
+	var n := int(d["fotogrammi"])
+	var i := int(t * d["fps"])
+	i = i % n if d["ciclo"] else mini(i, n - 1)
+	var m := Vector2(d["larghezza"], d["altezza"])
+	var alto: float = -18.0 - m.y * 0.5 if d["sfera"] else -m.y
+	draw_set_transform(Vector2(roundf(x), 0), 0.0, Vector2(-1 if a_sinistra else 1, 1))
+	draw_texture_rect_region(load("res://assets/nives/%s.png" % posa), Rect2(Vector2(-m.x * 0.5, alto), m),
+		Rect2(Vector2(i * m.x, 0), m), Color(COLORE, 0.6 * alfa))
+	draw_set_transform(Vector2.ZERO)
+
+
+func _disegna_mina(alfa: float) -> void:
+	var tex: Texture2D = load("res://assets/nives/mina.png")
+	draw_texture_rect(tex, Rect2(Vector2(roundf(0.6 * U - tex.get_width() * 0.5), -tex.get_height() + 2), tex.get_size()), false, Color(1, 1, 1, 0.85 * alfa))
+
+
+func _disegna_tasti(testo: String, x: float, alfa: float) -> void:
+	var font := ThemeDB.fallback_font
+	var w := font.get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	# in alto, sopra la testa: la sfera passa sotto i muri bassi, ma i tasti restano leggibili
+	var r := Rect2(roundf(x - w * 0.5) - 6, -88, w + 12, 18)
+	draw_rect(r, Color(0.12, 0.06, 0.1, 0.85 * alfa))
+	draw_rect(r, Color(COLORE, alfa), false, 1.0)
+	draw_string(font, r.position + Vector2(6, 13), testo, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.93, 0.8, alfa))

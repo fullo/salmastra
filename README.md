@@ -44,7 +44,7 @@ In pausa: R riparte dall'ultima lanterna, Q torna al titolo.
 
 ## Il livello: la Salina dei Relitti
 
-1. **L'approdo nelle dune**: corsa, prima arma, la duna da scendere rotolando, la coffa di un albero spezzato.
+1. **L'approdo nelle dune**: corsa, prima arma, la duna da scendere rotolando, le due lezioni (il varco basso da passare a sfera, il sale incrinato da aprire con una mina), la coffa di un albero spezzato.
 2. **Il cimitero di navi**: ponti marci da sfondare col colpo a terra, la "Clementina" con il pozzo che scende sotto la sabbia, una parete falsa e la galleria verso la cabina nascosta del guardiano.
 3. **Le miniere di sale**: buio, il Fascio che fa luce e attira le falene, un cunicolo da fare rotolando, un muro di sale da aprire con una mina.
 4. **Le dune del vento**: tempesta di sabbia a cicli (il vento spinge chi sta in piedi, la sfera resiste meglio), crepacci da saltare con lo slancio, il Verme, la Corazza vuota.

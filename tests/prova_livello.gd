@@ -35,6 +35,27 @@ func _prove() -> void:
 	await _salto_doppio("", 20, 0.0)
 	await _attendi(40)
 	_verifica("dalla cima della duna si arriva alla coffa", P().y > 6.0, P())
+	# lezione di rotolamento: in piedi il relitto ferma, a sfera si passa
+	await _metti(Vector2(67, -4.9))
+	await _tieni(["destra"], 120)
+	_verifica("in piedi il relitto della prima lezione ferma Nives", P().x < 71.0, P())
+	await _tieni(["rotola", "destra"], 120)
+	_verifica("rotolando si passa sotto il relitto", P().x > 77.0, P())
+	await _attendi(60)
+	_verifica("imparato il rotolamento, l'ombra guida sparisce", _ombre() == 1, _ombre())
+	# lezione della mina: il sale incrinato ferma, la mina lo apre e non ferisce
+	await _metti(Vector2(116, -2.9))
+	await _tieni(["destra"], 120)
+	_verifica("il sale incrinato chiude la galleria", P().x < 121.0, P())
+	var energia: int = Partita.energia
+	Input.action_press("giu"); await _attendi(2)
+	await _tieni(["sparo"], 3)
+	Input.action_release("giu")
+	await _attendi(150)
+	_verifica("la mina non ferisce chi resta vicino", Partita.energia == energia, Partita.energia)
+	await _tieni(["destra"], 120)
+	_verifica("la mina apre la galleria della seconda lezione", P().x > 125.0, P())
+	_verifica("imparata la mina, l'ombra guida sparisce", _ombre() == 0, _ombre())
 	# gradino a x 84 e crepaccio a x 100
 	await _metti(Vector2(80, -4.9))
 	Input.action_press("destra")
@@ -333,3 +354,7 @@ func _verifica(nome: String, ok: bool, valore) -> void:
 	if not ok:
 		falliti += 1
 
+
+
+func _ombre() -> int:
+	return liv.get_children().filter(func(n): return n.get_script() == liv.OmbraGuida).size()

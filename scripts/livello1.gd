@@ -11,6 +11,7 @@ extends LivelloBase
 ## Coordinate in unità (U = 29 px), Y verso l'alto.
 
 const Buio := preload("res://scripts/buio.gd")
+const OmbraGuida := preload("res://scripts/ombra_guida.gd")
 const Tempesta := preload("res://scripts/tempesta.gd")
 
 const ARENA_X0 := 686.0  # pianerottolo del faro: arena della Sentinella
@@ -110,20 +111,49 @@ func _zona1() -> void:
 	_segreto(Vector2(41.9, 6.5), "coffa", "lampo")
 	_rampa(Vector2(44, 3), Vector2(64, -5))
 	_suolo(64, 84, -5)
-	_mostro("scarabeo", Vector2(70, -5))
-	_mostro("scarabeo", Vector2(78, -5))
-	_mostro("falena", Vector2(74, -1))
+	_lezione_rotolamento()
+	_mostro("scarabeo", Vector2(82, -5))
 	_suolo(84, 100, -3)
 	_cassa(Vector2(92, 0.4), "energia")
+	_mostro("scarabeo", Vector2(94, -3))
+	_mostro("falena", Vector2(90, 2))
 	_baratro(100, 103, -14)
 	_suolo(103, 150, -3)
 	_salvataggio(Vector2(110, -3))
-	_stormo(118, -3, 10)
-	_mostro("falena", Vector2(128, 1))
-	_mostro("falena", Vector2(134, 2))
+	_lezione_mina()
+	_stormo(132, -3, 10)
+	_mostro("falena", Vector2(134, 1))
+	_mostro("falena", Vector2(139, 2))
 	_mostro("scarabeo", Vector2(140, -3))
 	_cassa(Vector2(145, 0.6), "dischi")
-	_cristalli_luce(Vector2(124, -3), 1.2)
+	_cristalli_luce(Vector2(128, -3), 1.2)
+
+
+## Prima lezione: in fondo alla duna un relitto lascia aperto solo un varco basso. Nessun nemico
+## vicino: si può sbagliare senza conseguenze.
+func _lezione_rotolamento() -> void:
+	_rett(71, -3.7, 77, 3.5, "relitto")
+	_fondo(71, -5, 77, -3.7, "relitto", 0.38)
+	_cartello(64, "Il varco è troppo basso per passare in piedi: tieni premuto K e rotola sotto il relitto. Lascia K per rialzarti.")
+	_ombra("rotola", Vector2(68.5, -5), func() -> bool: return nives.global_position.x > 77.5 * U)
+
+
+## Seconda lezione: subito dopo la lanterna, il sale incrinato chiude la galleria. Le mine non
+## finiscono e non feriscono Nives, quindi si può riprovare quanto si vuole.
+func _lezione_mina() -> void:
+	_rett(117, 1, 125, 6.5, "sale")
+	_fondo(117, -3, 125, 1, "sale", 0.35)
+	var muro: WeakRef = weakref(_rett(121, -3, 122.6, 1, "fragile_sale"))
+	_cartello(114, "Il sale incrinato si apre con una mina: tieni Giù e dai un tocco a J. Esplode dopo due secondi.")
+	_ombra("mina", Vector2(119.6, -3), func() -> bool: return muro.get_ref() == null)
+
+
+func _ombra(mossa: String, pos: Vector2, imparata: Callable) -> void:
+	var o := OmbraGuida.new()
+	o.mossa = mossa
+	o.imparata = imparata
+	o.position = u(pos.x, pos.y)
+	add_child(o)
 
 
 # --- Zona 2: il cimitero di navi ---------------------------------------------------
@@ -139,6 +169,7 @@ func _zona2() -> void:
 	_rett(195, -1.7, 196.5, 2, "relitto")
 	_fondo(167, -3, 195, 1.4, "relitto", 0.38)
 	_cartello(168, "Ponte marcio: salta, raccogliti a sfera e premi Giù per il colpo a terra.")
+	_cartello(187, "Dallo scafo si esce a poppa, dal varco basso: tieni premuto K e rotola.")
 	_mostro("cannoniere", Vector2(190, 2))
 	_mostro("scarabeo", Vector2(186, -3))
 	_cassa(Vector2(173.5, -1.2), "lampo")
@@ -236,6 +267,7 @@ func _zona3() -> void:
 	_mostro("falena", Vector2(368, -8))
 	_cartello(352, "Al buio la lanterna illumina poco. Se hai ricomposto il Fascio (Q cambia arma), fa luce lontano, ma attira le falene.")
 	# cunicolo basso: si passa solo rotolando
+	_cartello(378, "Cunicolo basso: tieni premuto K e rotola.")
 	_rett(380, -10.7, 392, -1, "miniera")
 	_rett(380, -12.7, 392, -12, "miniera")
 	_rett(370, -28, 392, -14, "miniera")
@@ -256,7 +288,7 @@ func _zona3() -> void:
 	_cristalli_luce(Vector2(405, -14), 0.7)
 	# il muro di sale incrinato: si apre con una mina
 	_rett(420, -14, 422, -1, "fragile_sale")
-	_cartello(414, "Il sale incrinato si apre con una mina: in piedi Giù + Sparo.")
+	_cartello(414, "Il sale incrinato si apre con una mina: tieni Giù e dai un tocco a J, oppure J mentre sei a sfera.")
 	_mostro("scarabeo", Vector2(430, -14))
 	_mostro("scarabeo", Vector2(440, -14))
 	_mostro("falena", Vector2(436, -8))
@@ -474,7 +506,7 @@ func _palo(x: float, y0: float, y1: float) -> void:
 func _decori() -> void:
 	_decoro("costole", 3, 0)
 	_decoro("ancora", 23, 0, 0.6)
-	_decoro("barca", 70, -5, 0.75)
+	_decoro("barca", 66, -5, 0.75)
 	_decoro("teschio", 91, -3, 0.7)
 	_decoro("vertebre", 155, -3, 0.65)
 	_decoro("barili", 263, -3, 0.6)
