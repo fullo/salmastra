@@ -6,7 +6,7 @@ extends Area2D
 const U := 29.0
 static var _fotogrammi := {}
 
-var aspetto := "cristallo"  # cristallo, dardo, onda, mortaio, sasso (Gracchio dei sassi, bioma B)
+var aspetto := "cristallo"  # cristallo, dardo, onda, mortaio, sasso (Gracchio dei sassi, bioma B), scintilla (Chiocciola lucerna, bioma C)
 var velocita := Vector2(-10 * U, 0)
 var gravita := 0.0
 var durata := 3.0
@@ -25,6 +25,12 @@ func _ready() -> void:
 	f.shape = c
 	add_child(f)
 	body_entered.connect(_su_corpo)
+	if aspetto == "scintilla":
+		draw.connect(_disegna_scintilla)
+		add_to_group("luce")
+		set_meta("raggio", 26.0)
+		set_meta("intensita", 0.7)
+		return
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _frames() if aspetto != "sasso" else load("res://scripts/montagna/creatura_montagna.gd").fotogrammi("sasso")
 	add_child(_sprite)
@@ -86,6 +92,13 @@ func _physics_process(delta: float) -> void:
 		_fine()
 	if durata <= 0.0:
 		queue_free()
+
+
+## Scintilla: rubino come gli altri colpi nemici, col cuore chiaro.
+func _disegna_scintilla() -> void:
+	draw_circle(Vector2.ZERO, 5.0, Color(0.6, 0.1, 0.25))
+	draw_circle(Vector2.ZERO, 3.5, Color(1.0, 0.4, 0.4))
+	draw_circle(Vector2(-0.5, -0.5), 1.8, Color(1.0, 0.95, 0.8))
 
 
 func _su_corpo(corpo: Node) -> void:

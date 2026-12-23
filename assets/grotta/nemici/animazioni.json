@@ -1,0 +1,128 @@
+{
+ "nottola": {
+  "frame_w": 72,
+  "frame_h": 56,
+  "animations": {
+   "dorme": {
+    "file": "nottola/dorme.png",
+    "frames": 4,
+    "fps": 3,
+    "loop": true
+   },
+   "sveglia": {
+    "file": "nottola/sveglia.png",
+    "frames": 2,
+    "fps": 7,
+    "loop": false
+   },
+   "vola": {
+    "file": "nottola/vola.png",
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "picchiata": {
+    "file": "nottola/picchiata.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": true
+   },
+   "colpito": {
+    "file": "nottola/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "nottola/distruzione.png",
+    "frames": 6,
+    "fps": 13,
+    "loop": false
+   }
+  }
+ },
+ "grillo": {
+  "frame_w": 64,
+  "frame_h": 52,
+  "animations": {
+   "ascolta": {
+    "file": "grillo/ascolta.png",
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   },
+   "cammina": {
+    "file": "grillo/cammina.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": true
+   },
+   "salto": {
+    "file": "grillo/salto.png",
+    "frames": 6,
+    "fps": 8,
+    "loop": false
+   },
+   "colpito": {
+    "file": "grillo/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "grillo/distruzione.png",
+    "frames": 4,
+    "fps": 9,
+    "loop": false
+   }
+  }
+ },
+ "chiocciola": {
+  "frame_w": 64,
+  "frame_h": 42,
+  "animations": {
+   "cammina": {
+    "file": "chiocciola/cammina.png",
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   },
+   "chiusura": {
+    "file": "chiocciola/chiusura.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": false
+   },
+   "chiusa": {
+    "file": "chiocciola/chiusa.png",
+    "frames": 2,
+    "fps": 5,
+    "loop": true
+   },
+   "apertura": {
+    "file": "chiocciola/apertura.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false
+   },
+   "sputa": {
+    "file": "chiocciola/sputa.png",
+    "frames": 2,
+    "fps": 5,
+    "loop": false
+   },
+   "colpito": {
+    "file": "chiocciola/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "chiocciola/distruzione.png",
+    "frames": 4,
+    "fps": 9,
+    "loop": false
+   }
+  }
+ }
+}

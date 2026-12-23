@@ -8,6 +8,8 @@ const ECOSISTEMI := [
 	["res://scenes/livello1.tscn", "res://scenes/livello2.tscn", "res://scenes/livello3.tscn", "res://scenes/stage_boss_a.tscn"],
 	# bioma B, la montagna: sconfitto il suo mega boss si entra nella grotta
 	["res://scenes/b_livello1.tscn", "res://scenes/b_livello2.tscn", "res://scenes/b_livello3.tscn", "res://scenes/stage_boss_b.tscn"],
+	# bioma C, la grotta: sconfitto il suo mega boss si esce nel deserto di vetro
+	["res://scenes/c_livello1.tscn", "res://scenes/c_livello2.tscn", "res://scenes/c_livello3.tscn", "res://scenes/stage_boss_c.tscn"],
 ]
 @export var scena_livello := "res://scenes/livello1.tscn"
 var _stage := 0

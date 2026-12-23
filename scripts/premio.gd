@@ -13,6 +13,7 @@ var _quota := 0.0
 
 const COLORI := {
 	"rosa": Color(1.0, 0.55, 0.35), "fascio": Color(1.0, 0.92, 0.55), "dischi": Color(0.95, 0.65, 0.3),
+	"valanga": Color(0.85, 0.72, 0.6), "eco": Color(0.86, 0.7, 1.0),
 	"energia": Color(0.55, 0.8, 1.0), "lampo": Color(1.0, 0.98, 0.85), "vita": Color(1.0, 0.78, 0.3),
 	"punti": Color(0.8, 0.65, 1.0), "lente": Color(0.7, 0.95, 1.0), "lanterna": Color(1.0, 0.7, 0.3), "mine": Color(1.0, 0.6, 0.4),
 }
@@ -55,7 +56,7 @@ func _su_corpo(corpo: Node) -> void:
 	if not corpo.is_in_group("giocatrice") or is_queued_for_deletion():
 		return
 	match tipo:
-		"rosa", "fascio", "dischi":
+		"rosa", "fascio", "dischi", "valanga", "eco":
 			Partita.potenzia(tipo)
 		"energia":
 			Partita.cura(25.0)
@@ -83,7 +84,7 @@ func _su_corpo(corpo: Node) -> void:
 
 func _nome() -> String:
 	match tipo:
-		"rosa", "fascio", "dischi":
+		"rosa", "fascio", "dischi", "valanga", "eco":
 			return Partita.NOMI_ARMI[tipo] + " " + "I".repeat(Partita.livelli_armi[tipo])
 		"energia": return "Energia"
 		"lampo": return "Lampo +1"
@@ -109,7 +110,7 @@ func _draw() -> void:
 	var a := 0.18 + 0.08 * sin(_t * 6.0)
 	draw_circle(Vector2.ZERO, 13.0, Color(c.r, c.g, c.b, a))
 	match tipo:
-		"rosa", "fascio", "dischi":
+		"rosa", "fascio", "dischi", "valanga", "eco":
 			# gemma tagliata con il segno dell'arma
 			var gemma := PackedVector2Array([Vector2(0, -10), Vector2(8, -3), Vector2(8, 3), Vector2(0, 10), Vector2(-8, 3), Vector2(-8, -3)])
 			draw_colored_polygon(gemma, bordo)
@@ -121,6 +122,9 @@ func _draw() -> void:
 					_px(int(d.x) - 1, int(d.y) - 1, 2, 2, bordo)
 			elif tipo == "fascio":
 				_px(-1, -3, 2, 8, bordo)
+			elif tipo == "eco":
+				for k in 2:
+					draw_arc(Vector2(-3, 1), 3.0 + k * 3.0, -PI * 0.35, PI * 0.35, 6, bordo, 1.5)
 			else:
 				draw_arc(Vector2(0, 2), 3.0, 0, TAU, 8, bordo, 1.5)
 		"energia":

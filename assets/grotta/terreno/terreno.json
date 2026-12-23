@@ -1,0 +1,26 @@
+{
+ "roccia": {
+  "cima_h": 43,
+  "cima_bordo": 4
+ },
+ "vena": {
+  "cima_h": 43,
+  "cima_bordo": 4
+ },
+ "fragile": {
+  "cima_h": 43,
+  "cima_bordo": 4
+ },
+ "soffitto": {
+  "h": 57,
+  "pieno": 28
+ },
+ "cornice": {
+  "piattaforma_bordo": 1,
+  "estremi": 18
+ },
+ "cornice_rotta": {
+  "piattaforma_bordo": 1,
+  "estremi": 18
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "lanterna": {
+  "w": 28,
+  "h": 56,
+  "fotogrammi": 4
+ },
+ "cristallo": {
+  "w": 38,
+  "h": 40,
+  "fotogrammi": 4
+ },
+ "stalattite": {
+  "w": 48,
+  "h": 54,
+  "fotogrammi": 4
+ },
+ "eco": {
+  "w": 32,
+  "h": 55,
+  "fotogrammi": 4
+ },
+ "eco_impatto": {
+  "w": 42,
+  "h": 40,
+  "fotogrammi": 3
+ },
+ "cassa_campo": {
+  "w": 32,
+  "h": 26,
+  "fotogrammi": 1
+ },
+ "coperta": {
+  "w": 27,
+  "h": 18,
+  "fotogrammi": 1
+ },
+ "piccone": {
+  "w": 28,
+  "h": 24,
+  "fotogrammi": 1
+ },
+ "colonna": {
+  "w": 73,
+  "h": 130,
+  "fotogrammi": 1
+ },
+ "colonna_rotta": {
+  "w": 72,
+  "h": 130,
+  "fotogrammi": 1
+ },
+ "pezzo_diapason": {
+  "w": 52,
+  "h": 14,
+  "fotogrammi": 1
+ },
+ "pezzo_corno": {
+  "w": 38,
+  "h": 20,
+  "fotogrammi": 1
+ },
+ "pezzo_risonatore": {
+  "w": 36,
+  "h": 16,
+  "fotogrammi": 1
+ },
+ "eco_arma": {
+  "w": 61,
+  "h": 26,
+  "fotogrammi": 1
+ }
+}
