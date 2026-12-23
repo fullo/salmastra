@@ -323,7 +323,7 @@ func _inizia_boss() -> void:
 	boss.sconfitta.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("Il Cervo Volante di Quarzo", 2.5)
-	Suoni.musica("boss_porto")
+	Suoni.musica("grotta_boss")
 
 
 ## Lo schianto del Cervo contro una parete (verso -1 a sinistra, 1 a destra): la parete si incrina e

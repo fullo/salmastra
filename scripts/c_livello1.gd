@@ -337,7 +337,7 @@ func _inizia_boss() -> void:
 	boss.sveglia()
 	hud.boss = boss
 	hud.avviso("L'Opilione delle Volte", 2.5)
-	Suoni.musica("opilione")
+	Suoni.musica("grotta_boss")
 
 
 func _crea_boss() -> void:

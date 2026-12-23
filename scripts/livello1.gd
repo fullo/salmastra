@@ -452,7 +452,7 @@ func _inizia_sentinella() -> void:
 	sentinella = _mostro("corazza", Vector2(ARENA_X1 - 5.0, ARENA_Y), {"sentinella": true})
 	hud.boss = sentinella
 	hud.avviso("La Sentinella di Sale", 2.5)
-	Suoni.musica("boss")
+	Suoni.musica("salina_boss")
 
 
 ## Vita persa durante lo scontro: la Sentinella torna intera e il passaggio si riapre.

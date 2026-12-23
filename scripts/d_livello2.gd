@@ -34,6 +34,7 @@ func _costruisci() -> void:
 	tratto_cartelli = 18.0
 	zone_nomi = [[-100.0, "I rami a punta"], [118.0, "Le colonne di sabbia"], [226.0, "Il cuore del temporale"]]
 	musica_livello = "temporale"
+	musica_boss = "temporale_boss"
 	arena_x0 = ARENA_X0
 	arena_x1 = ARENA_X1
 	arena_y = ARENA_Y - 1.4  # sotto il pavimento resta posto per la barra del boss

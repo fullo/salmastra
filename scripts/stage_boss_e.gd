@@ -240,7 +240,7 @@ func _inizia_boss() -> void:
 	boss.sconfitto.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("La Piovra di Ruggine", 2.5)
-	Suoni.musica("piovra")
+	Suoni.musica("citta_boss")
 
 
 ## Dopo una vita persa (o un continue) l'arena torna com'era: la Piovra riprenderà dalla fase raggiunta.

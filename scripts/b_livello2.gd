@@ -659,7 +659,7 @@ func _inizia_boss() -> void:
 	boss.sconfitto.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso(boss.nome_boss, 2.5)
-	Suoni.musica("boss_porto")
+	Suoni.musica("montagna_boss")
 
 
 func _azzera_arena() -> void:
@@ -705,7 +705,7 @@ func _physics_process(delta: float) -> void:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
 		if Partita.in_gioco() and not combattimento:
-			Suoni.musica("dune")
+			Suoni.musica("montagna")
 	# entrando nella stazione di vetta compare il suo interno
 	sfondo.interno(clampf((x - 388.0) / 6.0, 0.0, 1.0))
 	_riarmo -= delta

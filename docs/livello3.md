@@ -76,5 +76,4 @@ Sconfitta: la bufera si placa, la manta si sgretola in sabbia sul ponte, livello
 ## Grafica e suoni
 
 Tutto originale e generato da script: tools/genera_grafica_livello3.py (sprite e fondali
-della flotta) e tools/genera_suoni_livello3.py (musica della tempesta, musica del boss,
-effetti). Palette e contorni come le tavole del livello 1.
+della flotta) e tools/genera_suoni_livello3.py (effetti); la musica è in docs/musica.md. Palette e contorni come le tavole del livello 1.

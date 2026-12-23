@@ -187,7 +187,7 @@ func _inizia_boss() -> void:
 	boss.sconfitto.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("La Talpa della Stella", 2.5)
-	Suoni.musica("boss")
+	Suoni.musica("grotta_boss")
 
 
 ## Dopo una vita persa (o un continue) l'arena torna com'era: la talpa riprenderà dalla fase raggiunta.

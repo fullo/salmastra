@@ -7,8 +7,20 @@ La musica non è un file: `scripts/musica/` la compone e la suona nota per nota 
 Basta una riga, la stessa di prima:
 
 ```gdscript
-Suoni.musica("grotta")   # "" = silenzio
+Suoni.musica("grotta")        # il tema del livello; "" = silenzio
+Suoni.musica("grotta_boss")   # lo stesso tema in heavy metal, per il boss
 ```
+
+Ogni bioma ha i suoi temi, e il boss suona sempre la versione heavy metal del tema del suo livello; negli stage
+finali di bioma, quella del tema principale (il primo della riga).
+
+| Bioma | Temi |
+|---|---|
+| A, mare prosciugato | `salina`, `miniera`, `dune`, `torre` (livello 1), `porto`, `tempesta` |
+| B, montagna | `montagna` |
+| C, grotta | `grotta` |
+| D, deserto di vetro | `deserto`, `temporale` |
+| E, città riemersa | `citta`, `cantiere` |
 
 Il resto `Suoni` lo legge da solo, senza chiamate dal livello:
 
@@ -17,7 +29,7 @@ Il resto `Suoni` lo legge da solo, senza chiamate dal livello:
 | Calma | nessuna creatura vicina da 4 secondi | tappeto, campane e melodia; batteria leggera, senza rullante |
 | Nemici vicini | gruppo `creatura` entro 440 pixel da Nives (e `attivo` non falso) | entra tutta la batteria, poi il rinforzo e un controcanto |
 | Valanga | gruppo `valanga` con `attiva` vero | massima tensione |
-| Boss | gruppo `boss`, con `vita` e `vita_max`; `fase` se è un numero intero, altrimenti l'energia rimasta (60%, 25%) | fase 2: più colpi e un po' più veloce; fase 3: un tono sopra, più veloce, con il controcanto |
+| Boss | gruppo `boss`, con `vita` e `vita_max`; `fase` se è un numero intero, altrimenti l'energia rimasta (60%, 25%) | fase 2: doppia cassa e seconda chitarra solista, un po' più veloce; fase 3: un tono sopra, con arpeggi veloci |
 | Boss battuto | `Suoni.musica("")` mentre il boss non ha più energia | accordo finale invece del taglio |
 | Energia bassa | `Partita.energia` sotto il 40% | battito del cuore, melodia e piatti più lontani |
 | Vento | `Suoni.vento(k)` | un fischio intonato con l'accordo |
@@ -36,15 +48,18 @@ Suoni.segnale("segreto")  # solo le campane, senza l'effetto
 ## Aggiungere un brano
 
 Si aggiunge una voce a `BRANI` in `scripts/musica/spartiti.gd`: tempo, tonica, modo, giro di accordi, figure di
-basso, campane e arpeggio, stile della batteria, melodia. Il formato è spiegato in testa al file. Un brano da boss
-ha `"scontro": true`. `guadagno` va scelto perché il picco resti intorno a 0,8 (di solito fra 0,45 e 0,7).
+basso, campane e arpeggio, stile della batteria, melodia. Il formato è spiegato in testa al file. `guadagno` va
+scelto perché il picco resti intorno a 0,8 (di solito fra 0,45 e 0,7). La versione da boss non si scrive: basta la
+riga `"metallo": [tempo, riff, guadagno]`, e il motore ricava "<nome>_boss" dagli stessi accordi e dalla stessa
+melodia, con due chitarre distorte ai lati, basso, batteria pesante e chitarra solista.
 
 Se il nome non è fra gli spartiti, `Suoni.musica("nome")` cerca ancora `assets/suoni/musica_nome.ogg`: un brano
 fatto con la classe `Brano` di `tools/genera_suoni.py` funziona come prima, ma non cambia col gioco.
 
 ## Come è fatto
 
-- `strumenti.gd`: i timbri, uguali a quelli dei vecchi file (basso, voce guida, campana, tappeto, arpeggio, batteria).
+- `strumenti.gd`: i timbri, uguali a quelli dei vecchi file (basso, voce guida,
+  campana, tappeto, arpeggio, batteria), più la chitarra elettrica e la batteria da metal per i boss.
 - `motore.gd`: due fili separati dal gioco. Il compositore scrive due battute in anticipo e calcola le note nuove,
   che poi restano in memoria (3-5 MB per brano, al massimo tre brani). Il mescolatore somma le note già pronte.
   L'uscita ha circa un terzo di secondo di scorta.

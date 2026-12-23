@@ -44,7 +44,7 @@ func _costruisci() -> void:
 	armi_da_trovare = ["calamita"]
 	zone_nomi = NOMI_ZONE
 	musica_livello = "cantiere"
-	musica_boss = "gru"
+	musica_boss = "cantiere_boss"
 	for nome in ["banchina", "rottami", "lamiera", "fragile"]:
 		materiali[nome + "_e3"] = [TER_E3, nome, nome, float(_terreno()[nome]["cima_bordo"])]
 	materiali["fondo"] = [TER_E3, "lamiera", "tubi", 3.0]

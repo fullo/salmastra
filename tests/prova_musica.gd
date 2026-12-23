@@ -59,6 +59,11 @@ func _spartiti() -> void:
 		for n in s.melodia:
 			dentro = dentro and n[0] >= 0.0 and n[0] < s.battute * 4 and n[1] > 0.0
 		_verifica("spartito %s: melodia dentro le battute" % nome, dentro and s.battute % s.giro.size() == 0)
+	var brani: Array = Spartiti.BRANI.keys()
+	for nome: String in Spartiti.BRANI:
+		if Spartiti.BRANI[nome].has("metallo"):
+			brani.append(nome + "_boss")
+	for nome: String in brani:
 		var m := Motore.new()
 		m.suona(nome)
 		m.imposta(1.0, 3, 1.0, 1.0)
@@ -70,7 +75,7 @@ func _spartiti() -> void:
 	for f in _script("res://scripts"):
 		for r in cerca.search_all(FileAccess.get_file_as_string(f)):
 			var n := r.get_string(1)
-			if not Spartiti.BRANI.has(n) and not ResourceLoader.exists("res://assets/suoni/musica_%s.ogg" % n):
+			if not Motore.new().conosce(n) and not ResourceLoader.exists("res://assets/suoni/musica_%s.ogg" % n):
 				mancano.append(n)
 	_verifica("tutti i brani chiesti dai livelli esistono", mancano.is_empty(), mancano)
 
@@ -106,7 +111,7 @@ func _strati() -> void:
 
 func _fasi() -> void:
 	var m := Motore.new()
-	m.suona("boss")
+	m.suona("grotta_boss")
 	m.imposta(0.0, 1, 0.0, 0.0)
 	_suona(m, 2.0)
 	var prima := m._in_corso.numero
@@ -116,7 +121,24 @@ func _fasi() -> void:
 		_suona(m, 0.03)
 		blocchi += 1
 	_verifica("la fase nuova entra alla battuta dopo", m._in_corso.fase == 3 and m._in_corso.numero == prima + 1, m._in_corso.numero - prima)
-	_verifica("fase 3 più acuta e più veloce", m.scrivi("boss", 0, 3).accordo[0] == m.scrivi("boss", 0, 1).accordo[0] + 2 and m.scrivi("boss", 0, 3).campioni < m.scrivi("boss", 0, 1).campioni)
+	_verifica("fase 3 più acuta e più veloce", m.scrivi("grotta_boss", 0, 3).accordo[0] == m.scrivi("grotta_boss", 0, 1).accordo[0] + 2 and m.scrivi("grotta_boss", 0, 3).campioni < m.scrivi("grotta_boss", 0, 1).campioni)
+	# il boss suona il tema del suo bioma: stessi accordi, stessa melodia, altri strumenti
+	var stessa := true
+	for i in 16:
+		var a := m.scrivi("grotta", i)
+		var b := m.scrivi("grotta_boss", i)
+		stessa = stessa and a.accordo == b.accordo and _attacchi(a) == _attacchi(b)
+	_verifica("il brano da boss ha gli accordi e la melodia del bioma", stessa)
+	_verifica("e lo suonano le chitarre", m.scrivi("grotta_boss", 0).note.any(func(n): return n[1] == Motore.CHITARRA_S))
+
+
+## Quante note di melodia ha una battuta, e in quali sedicesimi.
+func _attacchi(b: Motore.Battuta) -> Array:
+	var esito: Array = []
+	for i in b.note.size():
+		if b.note[i][1] == Motore.MELODIA:
+			esito.append(roundi(b.inizi[i] / (b.ottavo * 0.5)))
+	return esito
 
 
 func _variazioni() -> void:
@@ -162,7 +184,7 @@ func _dal_vivo() -> void:
 	await process_frame
 	var motore: Motore = suoni._motore
 	var uscita: AudioStreamGeneratorPlayback = suoni._dal_vivo.get_stream_playback()
-	suoni.musica("boss")
+	suoni.musica("grotta_boss")
 	var t := Time.get_ticks_msec()
 	while motore._suonata == null and Time.get_ticks_msec() - t < 3000:
 		OS.delay_msec(2)
@@ -175,7 +197,7 @@ func _dal_vivo() -> void:
 	_verifica("gioco bloccato: nessuna interruzione", uscita.get_skips() == salti and motore.attesa_massima == 0, "%d salti, %d campioni persi" % [uscita.get_skips() - salti, motore.attesa_massima])
 	_verifica("il mescolatore costa poco", motore.carico < 0.15, "%.1f%% di un nucleo" % (motore.carico * 100.0))
 	suoni.musica("grotta")
-	suoni.musica("boss")
+	suoni.musica("grotta_boss")
 	suoni.musica("")
 	OS.delay_msec(800)
 	_verifica("cambi di brano a raffica: finisce in silenzio", motore._suonata == null and motore._voci.is_empty())

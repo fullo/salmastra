@@ -591,7 +591,7 @@ func _inizia_boss() -> void:
 	boss.sconfitto.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso(boss.nome_boss, 2.5)
-	Suoni.musica("boss_porto")
+	Suoni.musica("porto_boss")
 
 
 func _azzera_arena() -> void:

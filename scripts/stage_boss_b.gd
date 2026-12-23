@@ -115,7 +115,7 @@ func _inizia_boss() -> void:
 	boss.sconfitto.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("Il Gipeto delle Frane", 2.5)
-	Suoni.musica("boss")
+	Suoni.musica("montagna_boss")
 
 
 ## Dopo una vita persa (o un continue) durante lo scontro l'arena torna com'era:
