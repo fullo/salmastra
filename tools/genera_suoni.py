@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Effetti sonori e musica originali di Salmastra, sintetizzati da zero.
+"""Effetti sonori originali di Salmastra, sintetizzati da zero.
 
     python3 tools/genera_suoni.py            # tutto
     python3 tools/genera_suoni.py effetti    # solo gli effetti
-    python3 tools/genera_suoni.py musica     # solo i brani
 
-Scrive assets/suoni/<nome>.wav (effetti, 22050 Hz mono 16 bit) e
-assets/suoni/musica_<nome>.ogg (brani in loop, via ffmpeg/libvorbis).
+Scrive assets/suoni/<nome>.wav (22050 Hz mono 16 bit). La musica non passa più da qui: nasce durante il
+gioco da scripts/musica/ (vedi docs/musica.md). La classe Brano resta per provare un'idea fuori dal gioco.
 Nessun campione esterno: solo oscillatori, rumore e inviluppi, con semi fissi
 (lo stesso comando produce sempre gli stessi file).
 """
@@ -413,95 +412,6 @@ def ritmo_batteria(b, battute, stile):
                 b.charleston(p + k * 0.5, 0.06)
 
 
-def musica():
-    # Titolo: lento e ampio, re dorico
-    b = Brano(84, 16, "D", "dorico", 11)
-    giro = [0, 0, 5, 5, 3, 3, 4, 4]
-    for i, g in enumerate(giro * 2):
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.5)
-        b.basso(i * 4, 3.5, b.grado(g, -1), 0.4)
-        for k in range(8):
-            b.campana(i * 4 + k * 0.5, 0.5, b.accordo(g, 1)[k % 3] + (12 if k == 6 else 0), 0.06)
-    b.melodia(1, giro * 2, 1, 0.5, b.campana, 0.22)
-    b.esporta("titolo")
-
-    # Salina dei relitti: avventura, la minore, corsa
-    b = Brano(128, 16, "A", "minore", 21)
-    giro = [0, 0, 5, 5, 2, 2, 6, 4]
-    for i, g in enumerate(giro * 2):
-        for k in range(8):
-            b.basso(i * 4 + k * 0.5, 0.45, b.grado(g, -1) + (12 if k in (3, 6) else 0), 0.45)
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.25)
-    b.melodia(2, giro, 1, 0.8, b.guida, 0.2)
-    ritmo_batteria(b, 16, "corsa")
-    b.esporta("salina")
-
-    # Miniere: buio, mi frigio, lento, gocce
-    b = Brano(76, 12, "E", "frigio", 31)
-    giro = [0, 0, 1, 0, 5, 4]
-    for i, g in enumerate(giro * 2):
-        b.tappeto(i * 4, 4, b.accordo(g, -1), 0.45)
-        b.basso(i * 4, 1, b.grado(g, -1), 0.5)
-        b.basso(i * 4 + 2.5, 1, b.grado(g, -1), 0.35)
-        if i % 2 == 1:
-            b.campana(i * 4 + 1.75, 0.5, b.grado(g + 4, 2), 0.08)
-            b.campana(i * 4 + 3.25, 0.5, b.grado(g + 2, 2), 0.06)
-    b.melodia(1, giro * 2, 0, 0.4, b.campana, 0.16, motivi=1)
-    ritmo_batteria(b, 12, "lento")
-    b.esporta("miniera")
-
-    # Dune del vento: veloce, fa# minore, arpeggi
-    b = Brano(144, 16, "F#", "dorico", 41)
-    giro = [0, 0, 6, 6, 5, 5, 4, 4]
-    for i, g in enumerate(giro * 2):
-        acc = b.accordo(g, 1)
-        for k in range(16):
-            b.arpeggio(i * 4 + k * 0.25, 0.25, acc[[0, 1, 2, 1][k % 4]] + (12 if k % 8 >= 4 else 0), 0.09)
-        for k in (0, 0.75, 1.5, 2, 3, 3.5):
-            b.basso(i * 4 + k, 0.4, b.grado(g, -1), 0.45)
-    b.melodia(2, giro, 1, 0.7, b.guida, 0.17)
-    ritmo_batteria(b, 16, "corsa")
-    b.esporta("dune")
-
-    # Torre del faro: tensione che sale, do minore armonico
-    b = Brano(116, 16, "C", "armonico", 51)
-    giro = [0, 0, 3, 3, 5, 5, 4, 4]
-    for i, g in enumerate(giro * 2):
-        acc = b.accordo(g, 1)
-        for k in range(8):
-            b.arpeggio(i * 4 + k * 0.5, 0.5, acc[k % 3] + 12 * (k // 3 % 2), 0.1)
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.3)
-        for k in (0, 1, 2, 3):
-            b.basso(i * 4 + k, 0.8, b.grado(g, -1), 0.4)
-    b.melodia(2, giro, 1, 0.55, b.guida, 0.17)
-    ritmo_batteria(b, 16, "marcia")
-    b.esporta("torre")
-
-    # Boss: re minore armonico, veloce e pesante
-    b = Brano(156, 16, "D", "armonico", 61)
-    giro = [0, 0, 1, 1, 0, 0, 4, 4]
-    for i, g in enumerate(giro * 2):
-        for k in range(16):
-            b.basso(i * 4 + k * 0.25, 0.22, b.grado(g, -1) + (12 if k % 4 == 2 else 0), 0.42)
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.3)
-    b.melodia(2, giro, 1, 0.85, lambda p, d, m, v: b.guida(p, d, m, v, 0.5), 0.15)
-    ritmo_batteria(b, 16, "boss")
-    b.esporta("boss")
-
-    # Vittoria: do maggiore, breve e luminosa
-    b = Brano(100, 8, "C", "maggiore", 71)
-    giro = [0, 3, 4, 0, 5, 3, 4, 0]
-    for i, g in enumerate(giro):
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.35)
-        b.basso(i * 4, 2, b.grado(g, -1), 0.4)
-        b.basso(i * 4 + 2, 2, b.grado(g + 4, -1), 0.3)
-        for k in range(8):
-            b.campana(i * 4 + k * 0.5, 0.5, b.accordo(g, 1)[k % 3], 0.05)
-    b.melodia(1, giro, 1, 0.75, b.guida, 0.18)
-    ritmo_batteria(b, 8, "lento")
-    b.esporta("vittoria")
-
-
 # --- Livello 2: il porto arenato e le saline a terrazze ------------------------------------------------
 
 def effetti_porto():
@@ -555,44 +465,10 @@ def effetti_porto():
     print("effetti del porto:", len(E))
 
 
-def musica_porto():
-    # Porto arenato: si bemolle frigio, passo cadenzato, campane come gocce sui cristalli
-    b = Brano(96, 16, "Bb", "dorico", 81)
-    giro = [0, 0, 1, 1, 0, 0, 6, 5]
-    for i, g in enumerate(giro * 2):
-        b.tappeto(i * 4, 4, b.accordo(g, -1), 0.35)
-        for k in (0, 1.5, 2, 3.5):
-            b.basso(i * 4 + k, 0.45, b.grado(g, -1), 0.45)
-        acc = b.accordo(g, 1)
-        for k in range(8):
-            if (k + i) % 3 != 2:
-                b.campana(i * 4 + k * 0.5, 0.5, acc[(k * 2) % 3] + (12 if k == 5 else 0), 0.05)
-    b.melodia(2, giro, 1, 0.55, b.guida, 0.16)
-    ritmo_batteria(b, 16, "marcia")
-    b.esporta("porto")
-
-    # Boss del porto (Scolopendra di Quarzo): sol minore armonico, terzine di basso incalzanti
-    b = Brano(148, 16, "G", "armonico", 91)
-    giro = [0, 0, 5, 5, 3, 3, 4, 4]
-    for i, g in enumerate(giro * 2):
-        for k in range(12):
-            b.basso(i * 4 + k / 3.0, 0.3, b.grado(g, -1) + (7 if k % 3 == 2 else 0), 0.4)
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.28)
-        acc = b.accordo(g, 2)
-        for k in range(4):
-            b.campana(i * 4 + k + 0.5, 0.5, acc[k % 3], 0.05)
-    b.melodia(2, giro, 1, 0.8, lambda p, d, m, v: b.guida(p, d, m, v, 0.125), 0.15)
-    ritmo_batteria(b, 16, "boss")
-    b.esporta("boss_porto")
-
-
 if __name__ == "__main__":
     os.makedirs(CARTELLA, exist_ok=True)
     cosa = sys.argv[1] if len(sys.argv) > 1 else "tutto"
     if cosa in ("tutto", "effetti"):
         effetti()
-    if cosa in ("tutto", "musica"):
-        musica()
     if cosa in ("tutto", "porto"):
         effetti_porto()
-        musica_porto()

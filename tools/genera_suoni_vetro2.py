@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Suoni e musica originali del livello 2 del deserto di vetro («Il Bosco dei Fulmini»), con gli stessi
+"""Suoni originali del livello 2 del deserto di vetro («Il Bosco dei Fulmini»), con gli stessi
 mattoni di tools/genera_suoni.py.
 
-  musica_temporale.ogg   brano del livello: re frigio, tamburi lontani e una melodia tesa
   tuono, crepitio, vetro_fuso, aculei, scorpione (.wav)
     python3 tools/genera_suoni_vetro2.py
 """
@@ -12,8 +11,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from genera_suoni import (SR, Brano, decadimento, dente, inviluppo, mescola, normalizza, passa_basso,  # noqa: E402
-                          passa_basso_fisso, quadra, ritardo, ritmo_batteria, rumore, salva_wav, scivola,
+from genera_suoni import (SR, decadimento, dente, inviluppo, mescola, normalizza, passa_basso,  # noqa: E402
+                          passa_basso_fisso, quadra, ritardo, rumore, salva_wav, scivola,
                           seno)
 
 
@@ -47,22 +46,5 @@ def effetti():
     print("effetti del bosco dei fulmini:", len(E))
 
 
-def musica():
-    b = Brano(112, 16, "D", "frigio", 511)
-    giro = [0, 0, 1, 0, 5, 5, 1, 0]
-    for i, g in enumerate(giro * 2):
-        b.tappeto(i * 4, 4, b.accordo(g, -1), 0.34)
-        for k in (0, 0.75, 1.5, 2.5, 3):
-            b.basso(i * 4 + k, 0.6, b.grado(g, -1), 0.4)
-        acc = b.accordo(g, 1)
-        if i % 2:
-            for k in range(4):
-                b.campana(i * 4 + k + 0.5, 0.4, acc[(i + k) % 3], 0.06)
-    b.melodia(2, giro, 1, 0.6, b.campana, 0.17)
-    ritmo_batteria(b, 16, "lento")
-    b.esporta("temporale")
-
-
 if __name__ == "__main__":
     effetti()
-    musica()

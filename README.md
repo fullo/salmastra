@@ -75,7 +75,8 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 - **Colori dei colpi**: ambra e ottone quelli di Nives, rubino quelli dei nemici (`tools/ricolora_colpi.py`, da lanciare dopo i ritagli dei mostri).
 - **Fondali**: le tavole originali in `assets/fondali/originali/`, ripulite e rese continue da `tools/prepara_fondali.py` (cielo animato, mese con il faro, scheletri di navi, relitti, primo piano; l'interno del faro è il fondale dell'arena).
 - **Terreno**: blocchi di sabbia, sale, relitti e pietra disegnati da shader (`shaders/roccia.gdshader`); la torre ruota con `shaders/torre.gdshader`.
-- **Suoni e musica**: 38 effetti e 7 brani sintetizzati da zero da `tools/genera_suoni.py` (nessun campione esterno). Per rifarli: `python3 tools/genera_suoni.py`.
+- **Suoni**: effetti sintetizzati da zero da `tools/genera_suoni*.py` (nessun campione esterno). Per rifarli: `python3 tools/genera_suoni.py`.
+- **Musica**: nasce durante la partita, nota per nota, e cambia con nemici, boss, energia, vento e segreti (`scripts/musica/`, istruzioni in `docs/musica.md`).
 
 ## Come è fatto
 
@@ -98,6 +99,7 @@ godot --headless --path . --fixed-fps 60 -s tests/prova_nemici.gd      # 16 prov
 godot --headless --path . --fixed-fps 60 -s tests/prova_livello.gd     # 24 passaggi obbligati del livello
 godot --headless --path . --fixed-fps 60 -s tests/prova_sentinella.gd  # 13 prove della Sentinella
 godot --headless --path . --fixed-fps 60 -s tests/prova_boss.gd        # prove del Paguro (stage del boss)
+godot --headless --path . --audio-driver Dummy -s tests/prova_musica.gd  # la musica (senza --fixed-fps: misura il tempo vero)
 ```
 
 `tests/video.gd` gioca da solo una partita dimostrativa (un passaggio per zona e lo scontro intero col boss) e serve a registrare il video:
