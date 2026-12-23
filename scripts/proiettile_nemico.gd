@@ -6,7 +6,7 @@ extends Area2D
 const U := 29.0
 static var _fotogrammi := {}
 
-var aspetto := "cristallo"  # cristallo, dardo, onda, mortaio, sasso (Gracchio dei sassi, bioma B), scintilla (Chiocciola lucerna, bioma C)
+var aspetto := "cristallo"  # cristallo, dardo, onda, mortaio, sasso (Gracchio dei sassi, bioma B), scintilla (Chiocciola lucerna, bioma C), bullone (Piccione d'ottone, bioma E)
 var velocita := Vector2(-10 * U, 0)
 var gravita := 0.0
 var durata := 3.0
@@ -30,6 +30,12 @@ func _ready() -> void:
 		add_to_group("luce")
 		set_meta("raggio", 26.0)
 		set_meta("intensita", 0.7)
+		return
+	if aspetto == "bullone":
+		var b := Sprite2D.new()
+		b.texture = load("res://assets/citta/nemici/bullone.png")
+		add_child(b)
+		create_tween().set_loops().tween_property(b, "rotation", TAU, 0.6).from(0.0)
 		return
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _frames() if aspetto != "sasso" else load("res://scripts/montagna/creatura_montagna.gd").fotogrammi("sasso")
@@ -120,6 +126,8 @@ func _fine() -> void:
 	Effetti.scintille(get_parent(), global_position, Color(1.0, 0.6, 0.85))
 	if aspetto == "sasso":
 		Suoni.suona("sgretola", -10.0, 1.4)
+	if aspetto == "bullone":
+		Suoni.suona("bullone", -8.0)
 	if aspetto == "mortaio":
 		Effetti.esplosione(get_parent(), global_position, Color(1.0, 0.5, 0.8), 0.8)
 	queue_free()

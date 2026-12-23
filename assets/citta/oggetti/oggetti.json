@@ -1,0 +1,117 @@
+{
+ "comignolo": {
+  "w": 59,
+  "h": 52,
+  "fotogrammi": 1
+ },
+ "corallo": {
+  "w": 34,
+  "h": 40,
+  "fotogrammi": 1
+ },
+ "tegole_rotte": {
+  "w": 41,
+  "h": 26,
+  "fotogrammi": 1
+ },
+ "banderuola": {
+  "w": 44,
+  "h": 62,
+  "fotogrammi": 1
+ },
+ "finestra_chiusa": {
+  "w": 62,
+  "h": 62,
+  "fotogrammi": 1
+ },
+ "finestra": {
+  "w": 62,
+  "h": 62,
+  "fotogrammi": 1
+ },
+ "mensola": {
+  "w": 62,
+  "h": 62,
+  "fotogrammi": 1
+ },
+ "catena": {
+  "w": 55,
+  "h": 62,
+  "fotogrammi": 1
+ },
+ "colonna": {
+  "w": 45,
+  "h": 70,
+  "fotogrammi": 1
+ },
+ "timpano": {
+  "w": 66,
+  "h": 62,
+  "fotogrammi": 1
+ },
+ "cassa_campo": {
+  "w": 35,
+  "h": 32,
+  "fotogrammi": 1
+ },
+ "coperta": {
+  "w": 35,
+  "h": 22,
+  "fotogrammi": 1
+ },
+ "mappa": {
+  "w": 39,
+  "h": 24,
+  "fotogrammi": 1
+ },
+ "contrappeso": {
+  "w": 37,
+  "h": 62,
+  "fotogrammi": 1
+ },
+ "carrucola": {
+  "w": 41,
+  "h": 40,
+  "fotogrammi": 1
+ },
+ "pezzo_ferro": {
+  "w": 24,
+  "h": 22,
+  "fotogrammi": 1
+ },
+ "pezzo_nucleo": {
+  "w": 27,
+  "h": 20,
+  "fotogrammi": 1
+ },
+ "pezzo_manovella": {
+  "w": 31,
+  "h": 16,
+  "fotogrammi": 1
+ },
+ "calamita_arma": {
+  "w": 58,
+  "h": 30,
+  "fotogrammi": 1
+ },
+ "ponte": {
+  "w": 184,
+  "h": 58,
+  "fotogrammi": 1
+ },
+ "lampione": {
+  "w": 52,
+  "h": 96,
+  "fotogrammi": 4
+ },
+ "saracinesca": {
+  "w": 84,
+  "h": 92,
+  "fotogrammi": 2
+ },
+ "calamita": {
+  "w": 46,
+  "h": 47,
+  "fotogrammi": 6
+ }
+}

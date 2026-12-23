@@ -139,6 +139,7 @@ func _masso() -> void:
 ## Il corpo della valanga, dietro il fronte fino al bordo sinistro dello schermo.
 class Corpo extends Node2D:
 	var valanga: Node
+	var tex: Texture2D = load("res://assets/b3/valanga/corpo.png")  # tenuta: caricata in _draw si disegna bianca
 
 	func _process(_d: float) -> void:
 		queue_redraw()
@@ -146,7 +147,6 @@ class Corpo extends Node2D:
 	func _draw() -> void:
 		if not valanga.visible:
 			return
-		var tex: Texture2D = load("res://assets/b3/valanga/corpo.png")
 		var f := int(valanga._t * 10.0) % 4
 		var x: float = valanga.x - 60.0
 		for i in 10:

@@ -17,7 +17,7 @@ func _initialize() -> void:
 	root.add_child(liv)
 	await _attendi(5)
 	nives = liv.nives
-	_verifica("sei segreti con nomi diversi", _nomi_segreti() == 6 and Partita.segreti_totali == 6, [_nomi_segreti(), Partita.segreti_totali])
+	_verifica("sei segreti con nomi diversi", _nomi_segreti() == 6 and Partita.segreti_totali == 9, [_nomi_segreti(), Partita.segreti_totali])
 	await _prove_risonanza()
 	await _prove_specchi()
 	await _prove_creature()

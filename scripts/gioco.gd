@@ -12,10 +12,16 @@ const ECOSISTEMI := [
 	["res://scenes/c_livello1.tscn", "res://scenes/c_livello2.tscn", "res://scenes/c_livello3.tscn", "res://scenes/stage_boss_c.tscn"],
 	# bioma D, il deserto di vetro: ci si entra dal muro sfondato della grotta; oltre l'ultima duna c'è la città
 	["res://scenes/d_livello1.tscn", "res://scenes/d_livello2.tscn", "res://scenes/d_livello3.tscn", "res://scenes/stage_boss_d.tscn"],
+	# bioma E, la città riemersa: l'ultimo; sconfitta la Piovra parte la scena finale
+	["res://scenes/e_livello1.tscn", "res://scenes/e_livello2.tscn", "res://scenes/e_livello3.tscn", "res://scenes/stage_boss_e.tscn"],
 ]
+## La scena finale: segue lo stage che dichiara `porta_al_finale`, senza schermata intermedia. Il suo nodo
+## radice emette `finito` quando i titoli sono scorsi o saltati, e si torna al titolo.
+const FINALE := "res://scenes/finale.tscn"
 @export var scena_livello := "res://scenes/livello1.tscn"
 var _stage := 0
 var livello: Node
+var finale: Node
 var nives: Node:
 	get:
 		return livello.nives if livello else null
@@ -55,6 +61,9 @@ static func sequenza() -> Array:
 
 func _torna_al_primo() -> void:
 	_stage = 0
+	if finale:
+		finale.queue_free()
+		finale = null
 	if not sequenza().is_empty():
 		scena_livello = sequenza()[0]
 	_carica_livello()
@@ -65,6 +74,7 @@ func _carica_livello(continua_partita := false) -> void:
 	if livello:
 		remove_child(livello)
 		livello.queue_free()
+		livello = null
 	# passando allo stage successivo la partita continua (il livello non la azzera)
 	Partita.stato = Partita.Stato.GIOCO if continua_partita else Partita.Stato.TITOLO
 	livello = load(scena_livello).instantiate()
@@ -218,8 +228,24 @@ func _su_fine_partita() -> void:
 		"Spazio: continua dall'ultima lanterna   ·   K: torna al titolo", 0.7)
 
 
+## Dallo stage della Piovra alla scena finale: il gioco non è in pausa e lo stato resta VINTO, quindi tempo e
+## danni sono fermi.
+func _vai_al_finale() -> void:
+	remove_child(livello)
+	livello.queue_free()
+	livello = null
+	Suoni.musica("")
+	finale = load(FINALE).instantiate()
+	finale.process_mode = Node.PROCESS_MODE_PAUSABLE
+	finale.connect("finito", _torna_al_primo, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+	add_child(finale)
+
+
 func _su_livello_superato() -> void:
 	_vittoria_pronta = false
+	if livello.get("porta_al_finale") and ResourceLoader.exists(FINALE):
+		_vai_al_finale.call_deferred()
+		return
 	var vinto := livello
 	await get_tree().create_timer(2.5).timeout
 	if livello != vinto or Partita.stato != Partita.Stato.VINTO:

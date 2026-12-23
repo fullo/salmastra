@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica completa (67 tavole su 67, più due in aggiunta); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica completa (67 tavole su 67, più due in aggiunta); scena finale costruita (`scenes/finale.tscn`); per i livelli vedi i rispettivi file.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -114,6 +114,18 @@ il verde del germoglio subito dopo.
 | 8 | 6 s | Dalla crepa bagnata spunta un germoglio | `germoglio` | quattro riquadri in dissolvenza |
 | 9 | 8 s | Nives, di spalle, posa l'arma e si siede a guardare il mare | `nives-spalle` su `salina-mare` | mantello mosso dal vento, l'inquadratura sale piano |
 | 10 | titoli | Titolo «Salmastra», poi i titoli di coda | `fondale-titoli` | striscia che scorre, testo scritto dal motore |
+
+**Costruita** in `scripts/finale.gd`: circa 115 secondi più i titoli di coda. Ogni quadro è una funzione del tempo
+(`_crea_…`, `_muovi_…`), quindi si può saltare a un istante con `vai_a()`. L'acqua non è una dissolvenza: una mappa per
+ogni coppia dice quando arriva in ciascun punto e `shaders/acqua_finale.gdshader` la fa avanzare lungo il suo letto.
+
+- Ingresso: lo stage del boss chiama `Partita.vinci()` con la ruota ancora in moto; uscita: segnale `finito`.
+- Un tasto (salto, sparo o pausa) tenuto premuto un secondo porta ai titoli; tenuto di nuovo, li chiude.
+- Titoli di coda dettati da Francesco: elenco `TITOLI` in `scripts/finale.gd`.
+- Immagini: `tools/prepara_finale.py`; suoni e musica: `tools/genera_suoni_finale.py`. Gli stessi accordi del
+  titolo, da re dorico a re maggiore. Gli originali nel repository sono ricompressi; gli interi stanno nella
+  cartella del progetto.
+- Prove: `tests/prova_finale.gd`; foto degli istanti chiave: `tests/foto_finale.gd`.
 
 Scelte fatte qui:
 
@@ -302,3 +314,24 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
 - `animali-tavola` (65): volpe, granchio, uccello, falena; tutti a sinistra.
 - `germoglio` (66): quattro riquadri divisi da una riga nera, da ritagliare; stessa inquadratura. Solo qui c'è il verde.
 - `fondale-titoli` (67): i due bordi combaciano, si ripete in orizzontale; piccolo salto di tono nella sabbia in basso.
+
+## Parti comuni nel codice
+
+Stanno in `scripts/citta/` e `scripts/calamita.gd`; la grafica in `assets/citta/` (ritaglio:
+`tools/prepara_citta.py`), i suoni da `tools/genera_suoni_citta.py`. Prova: `tests/prova_citta.gd`; esempio
+minimo di livello: `tests/campo_citta.gd`.
+
+- **Livello**: la tappa estende `LivelloCitta`. Materiali pronti: `"terrazza"`, `"tegole"`, `"sabbia"`, `"fragile"`,
+  `"muro"`, `"fondo"`. Per aggiungerne: `materiali["nome"] = [cartella, cima, pieno, bordo]`, prima di costruire.
+  Fondali propri: ridefinire `_crea_sfondo()` e riempire `piani` e `arena` di uno `SfondoCitta`.
+- **Ruota a sfera**: `_ruota(pos, opzioni)`. Segnali `mossa(carica)`, `piena`, `oltre_giro`; opzioni `tempo`, `discesa`,
+  `fissa`, `resta`, `oltre` (vedi `ruota_sfera.gd`). Si esce saltando o alzandosi.
+- **Oggetti**: `_ponte(giu, su, ruota)`, `_saracinesca(x, y0, y1)`, `_lampione(x, y)`, `_oggetto(nome, pos)`,
+  `_piattaforma(x0, x1, y)`, `_cede(piattaforma)`.
+- **Nemici**: `_della_citta("piccione" | "topo" | "ragno" | "gargolla", pos, opzioni)`; per il ragno la posizione è il
+  punto del soffitto a cui è appeso. La gargolla con `{"ferma": true}` non lascia il cornicione.
+- **Calamita**: arma `"calamita"` in Partita (3 pezzi). Attira i nodi del gruppo `"proiettile_nemico"` e i bersagli con
+  `leggero = true`; chiama `piega()` sui nodi del gruppo `"metallo"`.
+- **Boss**: `arena_x0`, `arena_x1`, `arena_y`, `musica_boss`, `testo_vittoria` e la funzione `_nuovo_boss()`.
+- **Finale**: lo stage che dichiara `porta_al_finale := true`, con `Partita.vinci()` passa subito a
+  `scenes/finale.tscn`; quando quella emette `finito` si torna al titolo.

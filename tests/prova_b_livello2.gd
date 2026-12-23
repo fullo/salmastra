@@ -33,7 +33,7 @@ func _creature(attive: bool) -> void:
 
 
 func _prove() -> void:
-	_verifica("il livello ha 6 segreti", Partita.segreti_totali == 6, Partita.segreti_totali)
+	_verifica("il livello ha 9 segreti, tre nelle lanterne", Partita.segreti_totali == 9, Partita.segreti_totali)
 	_verifica("ci sono 9 vagoni (2 cabine, 5 benne, 2 pianali)", liv.vagoni.size() == 9, liv.vagoni.size())
 
 	# --- Zona 1 --------------------------------------------------------------------------
