@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica in arrivo (arrivate 65 tavole su 67; mancano 21 e 55); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica completa (67 tavole su 67, più due in aggiunta); livelli e finale da costruire.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -211,6 +211,9 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
   dentro la bocca di tubo serve per l'affaccio dalle quattro bocche dell'arena.
 - `patella-tavola` (19): prompt riscritto con parole più semplici. Il colpo parte in diagonale, non in verticale: il
   proiettile va disegnato a parte e la direzione la dà il codice. Lineette del tremolio sottili: toglierle.
+- `siluro-pezzi` (21): cinque pezzi soli (testa, tre tronconi, coda), con le facce del taglio in vista: coprirle col pezzo
+  davanti. Il pesce è diverso da quello delle tavole 20 e 22 (muso stretto, piastre grigie), e mancano bocca aperta,
+  vescica e baffi staccati: animare il Siluro con le pose della 22 e tenere questa solo di riserva.
 - `siluro-momenti` (22): riga 2, il fotogramma 4 (piastre aperte) va dopo il 6. Riga 4: nel primo la bocca è bianca,
   nel terzo la sacca torna accesa; usare l'ordine 1, 2, 4, 5, 6. La nuvola del fotogramma 2 è semitrasparente.
 - `tavola-condotte` (23): le otto colonne ci sono tutte. Nelle fessure della passerella resta del verde: riempirle di
@@ -286,7 +289,8 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
   posa): lo ha posato, coerente con la 64. Il bordo più lontano del mantello è ombra, non alone.
 - `pozza` (51): il riflesso del cielo è già dentro; bordi dell'acqua verdi grigi: spostarli verso il blu ardesia.
 - `mano-tavola` (52): il braccio esce dal bordo sinistro della cella: tenerlo attaccato al bordo dello schermo.
-- `deserto-acqua` (56): da confrontare con la versione asciutta (55).
+- `deserto-asciutto` e `deserto-acqua` (55, 56): coppia allineata al pixel, dissolvenza diretta. La prima versione della
+  56, con altre dune, è in `finale/prime-versioni/`.
 - `grotta-asciutta` e `grotta-acqua` (57, 58), `montagna-asciutta` e `montagna-acqua` (59, 60): coppie allineate al
   pixel, dissolvenza diretta. L'acqua della grotta tende al grigio verde: spostarla verso il blu ardesia.
 - `salina-asciutta`, `salina-pozze` e `salina-mare` (61, 62, 63): terna allineata al pixel, due dissolvenze dirette. Il
