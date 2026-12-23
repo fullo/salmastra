@@ -296,7 +296,7 @@ func _physics_process(delta: float) -> void:
 ## Tutte facoltative: si accendono solo col Fascio (docs/lanterne-segrete.md).
 func _lanterne() -> void:
 	_lanterna(Vector2(51.5, 5.2), "e3_lanterna_banchina", "dischi")
-	_lanterna_nel_blocco(Vector2(171, 8.75), "e3_lanterna_murata", "rosa", "fragile_e3", 1.5, "terra")
+	_lanterna_nel_blocco(Vector2(171, 9), "e3_lanterna_murata", "rosa", "fragile_e3", 2.0)
 	_lanterna(Vector2(305, 20.2), "e3_lanterna_alta", "energia")  # fuori portata, ma dentro l'inquadratura
 	_lanterna_mostri(Vector2(420, 11.5), [[_creatura, "cane", Vector2(415.5, 6), {}], [_creatura, "rana", Vector2(426, 6), {}]], "energia")
 
