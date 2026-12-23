@@ -529,7 +529,7 @@ func _zona3() -> void:
 	lanterna_molo.accesa.connect(ponte.abbassa)
 	# senza Fascio: si spezza a colpi il fermo della catena che tiene alzato il ponte
 	fermo = PortoOggetti.Fermo.new()
-	fermo.position = u(360.4, 6.6)
+	fermo.position = u(359.6, 6.4)  # davanti al ponte alzato, così una diagonale da terra lo prende
 	fermo.aggancio = u(366.5, 0.3)
 	add_child(fermo)
 	fermo.spezzato.connect(ponte.abbassa)

@@ -239,7 +239,7 @@ func _prove() -> void:
 	# senza Fascio: il fermo della catena si spezza con la Rosa sparando in diagonale
 	liv.ponte.rotation = -PI * 0.5
 	liv.ponte.abbassato = false
-	await _metti(Vector2(355.5, 0.1))
+	await _metti(Vector2(354.6, 0.1))
 	Partita.arma = "rosa"
 	nives.verso = 1
 	await _tieni(["mira_ferma", "destra", "su", "sparo"], 240)

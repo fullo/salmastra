@@ -35,6 +35,15 @@ static func scintille(padre: Node, pos: Vector2, c: Color) -> void:
 	_scoppio(padre, pos, [c, Color(1, 1, 0.8)], 6, 160.0, 0.2, 2.0)
 
 
+## Vampata alla bocca del fucile: segue Nives e dura un attimo.
+static func vampa(nives: Node2D, pos: Vector2, angolo: float) -> void:
+	var v := Vampa.new()
+	v.position = pos
+	v.rotation = angolo
+	v.z_index = 1
+	nives.add_child(v)
+
+
 static func esplosione(padre: Node, pos: Vector2, c: Color, scala := 1.0) -> void:
 	_scoppio(padre, pos, [Color(1, 0.95, 0.7), c, Color(0.6, 0.25, 0.1)], 28, 320.0 * scala, 0.6, 4.0 * scala)
 	_scoppio(padre, pos, [Color(0.8, 0.65, 0.45), Color(0.55, 0.4, 0.28)], 16, 120.0 * scala, 0.9, 6.0 * scala, -40.0)
@@ -113,3 +122,16 @@ class Lampo extends Node2D:
 		var k := t / 0.25
 		draw_circle(Vector2.ZERO, raggio * (0.5 + k), Color(colore, 0.8 * (1.0 - k)))
 		draw_circle(Vector2.ZERO, raggio * 0.5 * (1.0 - k), Color(1, 1, 0.9, 1.0 - k))
+
+
+class Vampa extends Node2D:
+	var t := 0.05
+
+	func _process(delta: float) -> void:
+		t -= delta
+		if t <= 0.0:
+			queue_free()
+
+	func _draw() -> void:
+		draw_colored_polygon(PackedVector2Array([Vector2(-2, 0), Vector2(2, -5), Vector2(12, 0), Vector2(2, 5)]), Color(1.0, 0.6, 0.2))
+		draw_colored_polygon(PackedVector2Array([Vector2(-1, 0), Vector2(2, -2.5), Vector2(8, 0), Vector2(2, 2.5)]), Color(1.0, 0.95, 0.7))

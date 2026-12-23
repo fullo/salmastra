@@ -239,6 +239,7 @@ func _prove() -> void:
 func _prossima(b: Node, mossa: String) -> void:
 	await _fino_a_stato(b, "attesa", 600, ["aggrappato"])
 	_pulisci()
+	Partita.energia = 100.0  # più del massimo: qui si provano le mosse, non la resistenza
 	var mosse: Array
 	match b.fase:
 		1: mosse = ["carica", "mortai", "chela", "mortai"]

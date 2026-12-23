@@ -104,9 +104,9 @@ func _muro_davanti() -> bool:
 func _fine() -> void:
 	if is_queued_for_deletion():
 		return
-	Effetti.scintille(get_parent(), global_position, Color(0.8, 0.6, 1.0))
+	Effetti.scintille(get_parent(), global_position, Color(1.0, 0.6, 0.85))
 	if aspetto == "sasso":
 		Suoni.suona("sgretola", -10.0, 1.4)
 	if aspetto == "mortaio":
-		Effetti.esplosione(get_parent(), global_position, Color(0.75, 0.5, 1.0), 0.8)
+		Effetti.esplosione(get_parent(), global_position, Color(1.0, 0.5, 0.8), 0.8)
 	queue_free()

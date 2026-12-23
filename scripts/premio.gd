@@ -12,7 +12,7 @@ var _in_volo := false
 var _quota := 0.0
 
 const COLORI := {
-	"rosa": Color(1.0, 0.55, 0.35), "fascio": Color(1.0, 0.92, 0.55), "dischi": Color(0.45, 0.9, 0.75),
+	"rosa": Color(1.0, 0.55, 0.35), "fascio": Color(1.0, 0.92, 0.55), "dischi": Color(0.95, 0.65, 0.3),
 	"energia": Color(0.55, 0.8, 1.0), "lampo": Color(1.0, 0.98, 0.85), "vita": Color(1.0, 0.78, 0.3),
 	"punti": Color(0.8, 0.65, 1.0), "lente": Color(0.7, 0.95, 1.0), "lanterna": Color(1.0, 0.7, 0.3), "mine": Color(1.0, 0.6, 0.4),
 }
@@ -58,7 +58,7 @@ func _su_corpo(corpo: Node) -> void:
 		"rosa", "fascio", "dischi":
 			Partita.potenzia(tipo)
 		"energia":
-			Partita.cura(40.0)
+			Partita.cura(25.0)
 		"lampo":
 			Partita.lampi = mini(Partita.lampi + 1, 5)
 		"vita":

@@ -132,6 +132,11 @@ def fondali():
         img = f["riduci"](img, h)
         img = f["ripetibile"](img, k)
         img = f["tavolozza"](img, colori, scuro)
+        if verde:  # il verde rimasto dopo la riduzione dei colori diventa trasparente
+            a = np.array(img.convert("RGBA"))
+            c = a.astype(int)
+            a[c[..., 1] > np.maximum(c[..., 0], c[..., 2]) * 1.25 + 15, 3] = 0
+            img = Image.fromarray(a)
         img.save(dest / f"{nome}.png")
         print(nome, img.size)
 

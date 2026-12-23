@@ -852,14 +852,14 @@ class Raggio extends Node2D:
 		var a := to_local(_fine)
 		if _carica:
 			var k := 0.5 + 0.5 * sin(_t * 30.0)
-			draw_line(da, a, Color(0.8, 0.7, 1.0, 0.25 + 0.2 * k), 1.0)
-			draw_circle(da, 10.0 + 8.0 * boss._t, Color(0.9, 0.85, 1.0, 0.5))
+			draw_line(da, a, Color(1.0, 0.7, 0.9, 0.25 + 0.2 * k), 1.0)
+			draw_circle(da, 10.0 + 8.0 * boss._t, Color(1.0, 0.85, 0.95, 0.5))
 		else:
 			var tremo := 1.0 + 0.2 * sin(_t * 50.0)
-			draw_line(da, a, Color(0.6, 0.4, 1.0, 0.5), 26.0 * tremo)
-			draw_line(da, a, Color(0.85, 0.8, 1.0, 0.9), 14.0 * tremo)
+			draw_line(da, a, Color(1.0, 0.35, 0.7, 0.5), 26.0 * tremo)
+			draw_line(da, a, Color(1.0, 0.8, 0.92, 0.9), 14.0 * tremo)
 			draw_line(da, a, Color(1, 1, 1), 5.0)
-			draw_circle(a, 18.0 * tremo, Color(0.9, 0.85, 1.0, 0.8))
+			draw_circle(a, 18.0 * tremo, Color(1.0, 0.85, 0.95, 0.8))
 			draw_circle(da, 20.0, Color(1, 1, 1, 0.9))
 
 

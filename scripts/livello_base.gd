@@ -165,6 +165,12 @@ func _rifinisci_blocchi() -> void:
 				for c in [Vector2(-h.x, -h.y), Vector2(h.x, -h.y), Vector2(h.x, h.y), Vector2(-h.x, h.y)]:
 					box = box.expand(n.position + c.rotated(n.rotation))
 				vicini.append([n, box])
+	for v in vicini:
+		var poli_v: Polygon2D = v[0].get_meta("blocco")
+		var liberi := _angoli_liberi(v[0], vicini)
+		(poli_v.material as ShaderMaterial).set_shader_parameter("smusso", liberi)
+		if v[0].rotation != 0.0:  # anche la testata di una rampa che resta scoperta è irregolare
+			_margini(poli_v, v[0].get_child(0).shape.size * 0.5, Vector3(MARGINE_LATI if liberi.x > 0.0 else 0.0, MARGINE_LATI if liberi.y > 0.0 else 0.0, MARGINE_SU))
 	for a in blocchi:
 		var ra: Rect2 = a[1]
 		var sx := MARGINE_LATI
@@ -219,6 +225,34 @@ func _rifinisci_blocchi() -> void:
 				d.larghezza = rng.randf_range(9.0, 15.0)
 				add_child(d)
 			x += rng.randf_range(6.0, 12.0) * U
+
+
+const SMUSSO := 13.0  # raggio (pixel) degli angoli consumati, solo nel disegno: la collisione non cambia
+
+## Raggio dello smusso per ogni angolo del blocco (alto-sx, alto-dx, basso-dx, basso-sx): zero dove
+## l'angolo tocca un altro blocco, così il terreno continuo resta senza tacche.
+func _angoli_liberi(blocco: Node2D, vicini: Array) -> Vector4:
+	var m: Vector2 = blocco.get_child(0).shape.size * 0.5
+	var r := minf(SMUSSO, minf(m.x, m.y) * 0.8)
+	var esito := [0.0, 0.0, 0.0, 0.0]
+	var segni := [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
+	for i in 4:
+		var s: Vector2 = segni[i]
+		var libero := true
+		for d in [Vector2(5, -5), Vector2(-5, 5), Vector2(5, 5)]:
+			var p: Vector2 = blocco.position + ((m + d) * s).rotated(blocco.rotation)
+			for v in vicini:
+				if v[0] != blocco and (v[1] as Rect2).grow(1.0).has_point(p):
+					var h: Vector2 = v[0].get_child(0).shape.size * 0.5
+					var q: Vector2 = (p - v[0].position).rotated(-v[0].rotation)
+					if absf(q.x) <= h.x + 1.0 and absf(q.y) <= h.y + 1.0:
+						libero = false
+						break
+			if not libero:
+				break
+		if libero:
+			esito[i] = r
+	return Vector4(esito[0], esito[1], esito[2], esito[3])
 
 
 ## Piattaforma sottile che si attraversa da sotto (si sale saltando).

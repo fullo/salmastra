@@ -15,6 +15,7 @@ uniform vec3 col_verde : source_color = vec3(0.40, 0.58, 0.50);
 uniform vec2 mezza = vec2(10000.0, 29.0);  // mezza larghezza e mezza altezza della collisione, in pixel
 uniform vec2 libero_fino = vec2(1e6);  // fin dove (pixel sotto la cima) il fianco sinistro/destro è libero
 uniform vec3 margine = vec3(0.0);  // quanto il disegno può uscire: a sinistra, a destra, in alto (pixel)
+uniform vec4 smusso = vec4(0.0);  // raggio degli angoli liberi: alto-sx, alto-dx, basso-dx, basso-sx (pixel)
 uniform float mezza_altezza = 29.0;        // compatibilità: pareti di fondo
 uniform float crosta = 1.0;
 uniform float cella = 0.75;
@@ -58,7 +59,14 @@ float gobba(float x) {
 }
 // sporgenza del fianco (pixel) alla riga y
 float sporgenza(float y, float m) {
-	return floor(m * (0.35 + 0.65 * noise(vec2(y / 7.0, seme + 11.0))));
+	// piccole sporgenze e, più larghe, delle rientranze: il fianco non è mai una riga dritta
+	return m <= 0.0 ? 0.0 : floor(m * (0.35 + 0.65 * noise(vec2(y / 7.0, seme + 11.0))) - 5.0 * noise(vec2(y / 26.0, seme + 17.0)));
+}
+// angolo consumato: quanto scende il profilo (pixel) a distanza x dal fianco, con raggio r
+float calo(float x, float r) {
+	if (r <= 0.0 || x >= r) return 0.0;
+	float d = r - max(x, 0.0);
+	return floor(r - sqrt(max(r * r - d * d, 0.0)));
 }
 // lunghezza della colatura di sale (pixel) alla colonna x
 float colatura(float x) {
@@ -141,6 +149,16 @@ void fragment() {
 	float fuori = abs(lp.x) - mezza.x;        // pixel fuori dal fianco vero
 	float g = crosta > 0.5 ? gobba(floor(wpos.x)) : 0.0;
 	float sp = sporgenza(floor(wpos.y), mx);
+	// gli angoli liberi sono smussati: il profilo scende verso il fianco (la crosta lo segue)
+	float dentro = sp - fuori;
+	float irr = 0.75 + 0.5 * noise(vec2(floor(wpos.x) / 5.0, seme + 23.0));
+	float profilo = piattaforma || riempimento ? 0.0 : calo(dentro, (lp.x < 0.0 ? smusso.x : smusso.y) * irr);
+	float dal_fondo = 2.0 * mezza.y - dal_top;
+	float sotto_r = (lp.x < 0.0 ? smusso.w : smusso.z) * irr;
+	if (!piattaforma && !riempimento && sotto_r > 0.0 && dal_fondo <= calo(dentro, sotto_r)) discard;
+	bool bordo_fondo = !piattaforma && !riempimento && sotto_r > 0.0 && dal_fondo - 1.5 <= calo(dentro, sotto_r) && dentro < sotto_r;
+	dal_top -= profilo;
+	if (profilo > 0.0 && dal_top < -cima_bordo) discard;
 	if (usa_tavole) {
 		vec2 tc = vec2(textureSize(tex_cima, 0));
 		if (piattaforma) {
@@ -172,6 +190,7 @@ void fragment() {
 			float xx = locale ? lp.x + 4096.0 : floor(wpos.x);
 			float ry = dal_top + cima_bordo;
 			if (crosta > 0.5 && ry < 0.0) discard;
+			if (profilo > 0.0 && crosta < 0.5 && dal_top < 0.0) discard;
 			vec2 tp = vec2(textureSize(tex_pieno, 0));
 			vec2 yy = floor(wpos);  // il riempimento segue il mondo, come i blocchi piani e il riempimento delle rampe
 			vec3 c = texelFetch(tex_pieno, ivec2(int(mod(yy.x, tp.x)), int(mod(yy.y, tp.y))), 0).rgb;
@@ -184,7 +203,7 @@ void fragment() {
 				else if (ry < cima_bordo) discard;
 			}
 			c *= mix(1.0, 0.62, smoothstep(2.5, 9.0, dal_top / 29.0));
-			if (mx > 0.0 && fuori + 1.0 > sp) c *= 0.45;   // contorno sul fianco libero
+			if ((mx > 0.0 && fuori + 1.0 > sp) || bordo_fondo) c *= 0.45;   // contorno sul fianco libero
 			COLOR = vec4(c * tinta.rgb, 1.0);
 		}
 	} else {
@@ -202,7 +221,7 @@ void fragment() {
 	c *= mix(1.0, 0.6, smoothstep(1.5, 8.0, dal_top / 29.0));
 
 	// contorno scuro sul profilo (alto e fianchi), come nei disegni di Francesco
-	bool bordo = (margine.z > 0.0 && dal_top - 1.0 < -g) || (mx > 0.0 && fuori + 1.0 > sp);
+	bool bordo = bordo_fondo || (margine.z > 0.0 && dal_top - 1.0 < -g) || (mx > 0.0 && fuori + 1.0 > sp);
 
 	if (crosta > 0.5) {
 		float x = floor(wpos.x);

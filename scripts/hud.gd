@@ -62,7 +62,7 @@ func _ready() -> void:
 	_avviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_avviso)
 	_aiuto = _etichetta(9)
-	_aiuto.text = "A/D corri  W/S mira  Spazio salta  J spara  S+J mina  K rotola  L mira ferma  Q arma  E Lampo  Esc pausa"
+	_aiuto.text = "A/D corri  W/S mira  Spazio salta  J spara  S accovacciati  S+J mina (tocco) o tiro basso  K rotola  L mira ferma  Q arma  E Lampo  Esc pausa"
 	_aiuto.anchor_top = 1.0
 	_aiuto.anchor_bottom = 1.0
 	_aiuto.offset_top = -16
@@ -118,7 +118,7 @@ func _disegna() -> void:
 	# energia
 	var e := Partita.energia / Partita.ENERGIA_MAX
 	var col_e := Color(0.95, 0.75, 0.35) if e > 0.3 else Color(1.0, 0.35, 0.25)
-	_barra(Rect2(8, 5, 96, 7), e, col_e, Color(0.3, 0.12, 0.14), 10)
+	_barra(Rect2(8, 5, 48, 7), e, col_e, Color(0.3, 0.12, 0.14), 5)
 	# vite: scaglie
 	for i in mini(Partita.vite, 9):
 		var x := 8 + i * 11

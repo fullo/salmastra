@@ -50,7 +50,7 @@ func _prove() -> void:
 	for i in 240:
 		await physics_frame
 		proiettili = maxi(proiettili, get_nodes_in_group("proiettile_nemico").size())
-		if Partita.energia < 100.0:
+		if Partita.energia < Partita.ENERGIA_MAX:
 			colpita = true
 			break
 	_verifica("il Cannoniere spara raffiche che feriscono", proiettili > 0 and colpita, [proiettili, Partita.energia])
@@ -65,7 +65,7 @@ func _prove() -> void:
 	arena.add_child(p)
 	await _attendi(40)
 	Input.action_release("rotola")
-	_verifica("i proiettili colpiscono anche la sfera", Partita.energia < 100.0, Partita.energia)
+	_verifica("i proiettili colpiscono anche la sfera", Partita.energia < Partita.ENERGIA_MAX, Partita.energia)
 
 	# Verme: sotto la sabbia non si colpisce; quando Nives passa esce e morde
 	await _pulisci()
@@ -78,15 +78,15 @@ func _prove() -> void:
 	for i in 150:
 		await physics_frame
 		stati[v._stato] = true
-	_verifica("il Verme si annuncia ed esce; chi si ferma prima non viene morso", stati.has("preavviso") and stati.has("morso") and Partita.energia == 100.0, [stati.keys(), Partita.energia])
+	_verifica("il Verme si annuncia ed esce; chi si ferma prima non viene morso", stati.has("preavviso") and stati.has("morso") and Partita.energia == Partita.ENERGIA_MAX, [stati.keys(), Partita.energia])
 	await _attendi(110)  # finito il ciclo il verme resta sotto per un po'
 	Input.action_press("destra")
 	for i in 120:
 		await physics_frame
-		if Partita.energia < 100.0:
+		if Partita.energia < Partita.ENERGIA_MAX:
 			break
 	Input.action_release("destra")
-	_verifica("camminando sopra il Verme si viene morsi", Partita.energia < 100.0, Partita.energia)
+	_verifica("camminando sopra il Verme si viene morsi", Partita.energia < Partita.ENERGIA_MAX, Partita.energia)
 
 	# Rotolando a piena velocità si passa sopra il verme senza danni
 	await _pulisci()
@@ -98,7 +98,7 @@ func _prove() -> void:
 		if nives.global_position.x > 30 * U:
 			break
 	Input.action_release("rotola"); Input.action_release("destra")
-	_verifica("a piena velocità si supera il Verme", Partita.energia == 100.0 and nives.global_position.x > 26 * U, [Partita.energia, nives.global_position.x / U])
+	_verifica("a piena velocità si supera il Verme", Partita.energia == Partita.ENERGIA_MAX and nives.global_position.x > 26 * U, [Partita.energia, nives.global_position.x / U])
 
 	# Scarabeo: colpito si chiude e para
 	await _pulisci()

@@ -559,8 +559,8 @@ class Segno extends Node2D:
 		var lampo := 0.5 + 0.5 * sin(_t * (8.0 + 16.0 * k))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.3))
 		draw_circle(Vector2.ZERO, 14.0 + 6.0 * k, Color(0.12, 0.02, 0.14, 0.2 + 0.3 * k))
-		draw_arc(Vector2.ZERO, 16.0 + 6.0 * k, 0.0, TAU, 24, Color(0.85, 0.6, 1.0, 0.4 + 0.5 * lampo), 3.0)
+		draw_arc(Vector2.ZERO, 16.0 + 6.0 * k, 0.0, TAU, 24, Color(1.0, 0.6, 0.85, 0.4 + 0.5 * lampo), 3.0)
 		# una freccia che punta il segno, sopra il pavimento: si vede anche se il primo piano lo copre
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		var punta := -1.6 * 29.0 - 4.0 * sin(_t * 6.0)
-		draw_colored_polygon(PackedVector2Array([Vector2(-7, punta - 9), Vector2(7, punta - 9), Vector2(0, punta)]), Color(0.85, 0.6, 1.0, 0.5 + 0.4 * lampo))
+		draw_colored_polygon(PackedVector2Array([Vector2(-7, punta - 9), Vector2(7, punta - 9), Vector2(0, punta)]), Color(1.0, 0.6, 0.85, 0.5 + 0.4 * lampo))

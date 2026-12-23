@@ -19,7 +19,7 @@ Il gioco è diviso in ecosistemi; ognuno ha tre livelli e uno stage del boss. Qu
 | Correre | A / D oppure frecce | levetta sinistra o croce |
 | Mirare (8 direzioni) | W / S più la direzione | levetta |
 | Saltare (più a lungo tieni, più sali) | Spazio | A |
-| Balzo in aria (secondo salto, nella direzione premuta) | Spazio in aria | A in aria |
+| Balzo in aria (secondo salto, nella direzione premuta; con il solo avanti sale comunque) | Spazio in aria | A in aria |
 | Sparare | J oppure Z | X |
 | Mira ferma (resta ferma e mira) | L oppure C | dorsale destro |
 | Cambiare arma (Rosa, Fascio, Dischi) | Q | dorsale sinistro |
@@ -27,7 +27,9 @@ Il gioco è diviso in ecosistemi; ognuno ha tre livelli e uno stage del boss. Qu
 | Rotolare (tieni premuto, rilascia per rialzarti) | K, Maiusc oppure X | B |
 | Colpo a terra (in aria, in forma raccolta) | Giù | giù |
 | Mina in forma raccolta | J oppure Z | X |
-| Mina posata in piedi, nel punto preciso | Giù + J | giù + X |
+| Accovacciarsi (i colpi alti passano sopra) | Giù da ferma | giù |
+| Sparare da accovacciata | Giù + J tenuto premuto | giù + X tenuto |
+| Mina posata in piedi, nel punto preciso | Giù + un tocco di J | giù + un tocco di X |
 | Pausa | Esc | Start |
 
 In pausa: R riparte dall'ultima lanterna, Q torna al titolo.
@@ -60,7 +62,8 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 
 ## Grafica e suoni
 
-- **Nives** e le **creature** usano le tavole generate a partire dai loro design (originali in `assets/nives/originali/` e `assets/mostri/`), ritagliate con `tools/ritaglia_sprite.py`, `tools/ritaglia_mostri.py` e `tools/ritaglia_paguro.py`.
+- **Nives** e le **creature** usano le tavole generate a partire dai loro design (originali in `assets/nives/originali/` e `assets/mostri/`), ritagliate con `tools/ritaglia_sprite.py` (poi, nell'ordine, `tools/ritaglia_pose.py` e `tools/componi_pose.py`, che compone le pose di tiro mancanti e misura la bocca del fucile), `tools/ritaglia_mostri.py` e `tools/ritaglia_paguro.py`.
+- **Colori dei colpi**: ambra e ottone quelli di Nives, rubino quelli dei nemici (`tools/ricolora_colpi.py`, da lanciare dopo i ritagli dei mostri).
 - **Fondali**: le tavole originali in `assets/fondali/originali/`, ripulite e rese continue da `tools/prepara_fondali.py` (cielo animato, mese con il faro, scheletri di navi, relitti, primo piano; l'interno del faro è il fondale dell'arena).
 - **Terreno**: blocchi di sabbia, sale, relitti e pietra disegnati da shader (`shaders/roccia.gdshader`); la torre ruota con `shaders/torre.gdshader`.
 - **Suoni e musica**: 38 effetti e 7 brani sintetizzati da zero da `tools/genera_suoni.py` (nessun campione esterno). Per rifarli: `python3 tools/genera_suoni.py`.
@@ -78,6 +81,7 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 
 ```
 godot --headless --path . --fixed-fps 60 -s tests/prova_movimento.gd   # 37 prove del movimento
+godot --headless --path . --fixed-fps 60 -s tests/prova_comandi.gd     # accovacciarsi, secondo salto, origine dei colpi
 godot --headless --path . --fixed-fps 60 -s tests/prova_nemici.gd      # 16 prove delle creature
 godot --headless --path . --fixed-fps 60 -s tests/prova_livello.gd     # 24 passaggi obbligati del livello
 godot --headless --path . --fixed-fps 60 -s tests/prova_sentinella.gd  # 13 prove della Sentinella

@@ -8,11 +8,12 @@ import json
 import os
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 ORIG = "assets/nives/originali"
 OUT = "assets/nives"
-ALTEZZA_IN_PIEDI = 52   # pixel di Nives in piedi nel gioco (schermo 640x360)
-DIAMETRO_SFERA = 34     # pixel della sfera nel gioco
+ALTEZZA_IN_PIEDI = 60   # pixel di Nives in piedi nel gioco (schermo 640x360)
+DIAMETRO_SFERA = 38     # pixel della sfera nel gioco
 
 # tavola -> righe -> [(nome animazione, primo, ultimo, fps, ciclo)]
 TAVOLE = {
@@ -89,18 +90,47 @@ def dividi_fino_a(runs, proiezione, n, margine=30):
     return runs
 
 
+def chiudi_fori(m, rgb, fondo, massimo=60):
+    """I grigi del fucile somigliano al verde spento del fondo: i fori chiusi dentro la figura si
+    riempiono se sono piccoli, o se il loro colore non è davvero quello del fondo."""
+    et, n = ndimage.label(~m)
+    if n == 0:
+        return m
+    ids = range(1, n + 1)
+    aree = ndimage.sum(~m, et, ids)
+    dist = np.sqrt(((rgb.astype(float) - np.array(fondo, float)) ** 2).sum(-1))
+    lontani = ndimage.mean(dist, et, ids) > 14
+    esterni = set(np.unique(np.concatenate([et[0], et[-1], et[:, 0], et[:, -1]])))
+    pieni = [i for i in ids if i not in esterni and (aree[i - 1] <= massimo or lontani[i - 1])]
+    return m | np.isin(et, pieni)
+
+
+def senza_alone(rgb, m, fondo):
+    """Toglie il verde del fondo mescolato ai pixel del contorno (due pixel di spessore)."""
+    c = rgb.astype(float)
+    f = np.array(fondo, float)
+    bordo = m & ~ndimage.binary_erosion(m, iterations=2)
+    # quanto fondo c'è nel pixel: l'eccesso di verde rispetto a quello del fondo pieno
+    ecc = np.clip(c[..., 1] - np.maximum(c[..., 0], c[..., 2]), 0, None) / max(1.0, f[1] - max(f[0], f[2]))
+    k = np.clip(ecc, 0, 0.85)[..., None]
+    pulito = np.clip((c - k * f) / (1 - k), 0, 255)
+    c = np.where(bordo[..., None], pulito, c)
+    # quel che resta: nei colori di Nives (bronzo, sabbia, prugna) il verde non supera mai il rosso
+    r, g, b = c[..., 0], c[..., 1], c[..., 2]
+    sporco = bordo & (g > 0.86 * r) & (g > b)
+    c[..., 1] = np.where(sporco, np.maximum(0.74 * r, b), np.where(m & (g > r) & (g > b), np.maximum(r, b), g))
+    return c.astype(np.uint8)
+
+
 def ritaglia(img, m, x0, x1, y0, y1):
-    sub = m[y0:y1, x0:x1]
+    rgb = np.array(img.convert("RGB"))[y0:y1, x0:x1]
+    fondo = img.convert("RGB").getpixel((3, 3))
+    sub = chiudi_fori(m[y0:y1, x0:x1], rgb, fondo)
+    rgb = senza_alone(rgb, sub, fondo)
     ys, xs = np.nonzero(sub)
     bx0, bx1, by0, by1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-    rgba = np.array(img.convert("RGBA"))[y0 + by0:y0 + by1, x0 + bx0:x0 + bx1].copy()
-    mm = sub[by0:by1, bx0:bx1]
-    # togli il riflesso verde dai bordi
-    g = rgba[..., 1].astype(int)
-    lim = np.maximum(rgba[..., 0], rgba[..., 2]).astype(int)
-    rgba[..., 1] = np.minimum(g, lim + 10).astype(np.uint8)
-    rgba[..., 3] = np.where(mm, 255, 0).astype(np.uint8)
-    return Image.fromarray(rgba)
+    rgba = np.dstack([rgb, np.where(sub, 255, 0).astype(np.uint8)])
+    return Image.fromarray(rgba[by0:by1, bx0:bx1])
 
 
 def scala(im, f):
@@ -124,11 +154,9 @@ def centro_x(im, sfera):
     return float(np.median(xs)) if len(xs) else im.width / 2
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
+def leggi_tavole():
+    """Tutti i fotogrammi delle tavole, alla misura originale: nome -> (fotogrammi, fps, ciclo)."""
     fotogrammi = {}
-    altezza_rif = None
-    diam_rif = None
     for nome, righe in TAVOLE.items():
         img = Image.open(f"{ORIG}/{nome}.jpg").convert("RGB")
         a = np.array(img)
@@ -145,6 +173,12 @@ def main():
             ritagli = [ritaglia(img, m, max(0, c0 - 2), c1 + 2, y0, y1) for c0, c1 in col]
             for anim, i0, i1, fps, ciclo in anims:
                 fotogrammi[anim] = (ritagli[i0:i1 + 1], fps, ciclo)
+    return fotogrammi
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    fotogrammi = leggi_tavole()
     # scala: Nives in piedi (fotogramma "ferma") e la sfera che rotola
     altezza_rif = fotogrammi["ferma"][0][0].height
     diam_rif = float(np.median([f.height for f in fotogrammi["rotola"][0]]))

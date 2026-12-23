@@ -16,11 +16,29 @@ func _ready() -> void:
 	f.shape = s
 	add_child(f)
 	rotation = direzione.angle()
+	area_entered.connect(_su_area)
+	add_child(presa_bassa(self, direzione, _su_area))
 	body_entered.connect(func(b):
 		if b.has_method("incrina"):
 			b.incrina(1)
 		_fine())
-	area_entered.connect(_su_area)
+
+
+## Il fucile sta più in alto del petto: i colpi orizzontali prendono anche i nemici bassi, fino a
+## 12 pixel sotto la loro traiettoria. Vale solo per i bersagli, non per il terreno.
+static func presa_bassa(colpo: Node2D, dir: Vector2, su_area: Callable) -> Area2D:
+	var a := Area2D.new()
+	a.collision_layer = 0
+	a.collision_mask = 4 if absf(dir.y) < 0.45 else 0
+	var f := CollisionShape2D.new()
+	var r := RectangleShape2D.new()
+	r.size = Vector2(8, 12)
+	f.shape = r
+	f.position = Vector2(0, 6)
+	a.add_child(f)
+	a.rotation = -colpo.rotation
+	a.area_entered.connect(su_area)
+	return a
 
 
 func _draw() -> void:
@@ -29,6 +47,8 @@ func _draw() -> void:
 
 
 func _su_area(a: Area2D) -> void:
+	if is_queued_for_deletion():
+		return
 	if a.has_method("colpisci"):
 		a.colpisci(1)
 		_fine()

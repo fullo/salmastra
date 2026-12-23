@@ -10,7 +10,7 @@ signal livello_superato
 enum Stato { TITOLO, GIOCO, PAUSA, FINE, VINTO }
 
 const VITE_INIZIALI := 3
-const ENERGIA_MAX := 100.0
+const ENERGIA_MAX := 50.0  # dimezzata su richiesta di Francesco (prima 100): tre o quattro colpi
 const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare
 const SOGLIA_VITA_EXTRA := 50000
 const CARICHE_LAMPO := 2

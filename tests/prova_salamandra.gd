@@ -121,7 +121,7 @@ func _davanti(d: float) -> void:
 	nives.global_position = Vector2(x, b.suolo - 2)
 	nives.velocity = Vector2.ZERO
 	nives.set("_invulnerabile", 0.0)
-	Partita.energia = Partita.ENERGIA_MAX
+	Partita.energia = 100.0  # più del massimo: qui si provano le mosse, non la resistenza
 	await _attendi(2)
 
 

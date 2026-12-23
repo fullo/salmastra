@@ -528,6 +528,14 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	return mat
 
 
+## Sotto le rampe continua la stessa sabbia del blocco, non quella scura delle pareti di fondo.
+func _rampa(da: Vector2, a: Vector2, spessore := 12.0, tipo := "sabbia") -> void:
+	super._rampa(da, a, spessore, tipo)
+	var sotto: Polygon2D = get_child(get_child_count() - 1)
+	if MATERIALI3.has(tipo):
+		(sotto.material as ShaderMaterial).set_shader_parameter("tex_pieno", load(TER + MATERIALI3[tipo][1] + "_pieno.png"))
+
+
 ## Le pareti delle stive di Francesco sono già scure: si scuriscono meno di quelle disegnate.
 func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro := 0.42) -> Polygon2D:
 	return super._fondo(x0, y0, x1, y1, tipo, clampf(scuro * 2.2, 0.6, 0.85))

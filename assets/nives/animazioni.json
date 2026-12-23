@@ -1,154 +1,330 @@
 {
  "ferma": {
   "fotogrammi": 8,
-  "larghezza": 52,
-  "altezza": 52,
+  "larghezza": 58,
+  "altezza": 60,
   "fps": 5,
   "ciclo": true,
   "sfera": false
  },
  "ferma_mira": {
   "fotogrammi": 1,
-  "larghezza": 52,
-  "altezza": 52,
+  "larghezza": 60,
+  "altezza": 60,
   "fps": 1,
   "ciclo": true,
   "sfera": false
  },
  "corsa": {
   "fotogrammi": 12,
-  "larghezza": 56,
-  "altezza": 50,
+  "larghezza": 66,
+  "altezza": 57,
   "fps": 18,
   "ciclo": true,
   "sfera": false
  },
  "salto": {
   "fotogrammi": 4,
-  "larghezza": 56,
-  "altezza": 49,
+  "larghezza": 64,
+  "altezza": 57,
   "fps": 8,
   "ciclo": false,
   "sfera": false
  },
  "balzo": {
   "fotogrammi": 3,
-  "larghezza": 72,
-  "altezza": 50,
+  "larghezza": 82,
+  "altezza": 57,
   "fps": 14,
   "ciclo": false,
   "sfera": false
  },
  "muro": {
   "fotogrammi": 2,
-  "larghezza": 60,
-  "altezza": 55,
+  "larghezza": 68,
+  "altezza": 63,
   "fps": 6,
   "ciclo": true,
   "sfera": false
  },
  "salto_muro": {
   "fotogrammi": 3,
-  "larghezza": 60,
-  "altezza": 49,
+  "larghezza": 68,
+  "altezza": 56,
   "fps": 12,
   "ciclo": false,
   "sfera": false
  },
  "mira": {
   "fotogrammi": 5,
-  "larghezza": 54,
-  "altezza": 63,
+  "larghezza": 60,
+  "altezza": 73,
   "fps": 1,
   "ciclo": false,
-  "sfera": false
+  "sfera": false,
+  "bocche": [
+   [
+    28.0,
+    38.5
+   ],
+   [
+    26.0,
+    50.0
+   ],
+   [
+    9.5,
+    73
+   ],
+   [
+    27.0,
+    18.5
+   ],
+   [
+    27.0,
+    7.0
+   ]
+  ]
  },
  "spara": {
   "fotogrammi": 3,
-  "larghezza": 92,
-  "altezza": 50,
+  "larghezza": 104,
+  "altezza": 58,
   "fps": 18,
   "ciclo": true,
-  "sfera": false
+  "sfera": false,
+  "bocche": [
+   [
+    28.0,
+    37.0
+   ],
+   [
+    22.0,
+    38.0
+   ],
+   [
+    27.0,
+    36.5
+   ]
+  ]
  },
  "corsa_spara": {
   "fotogrammi": 8,
-  "larghezza": 70,
-  "altezza": 48,
+  "larghezza": 80,
+  "altezza": 55,
   "fps": 14,
   "ciclo": true,
-  "sfera": false
+  "sfera": false,
+  "bocche": [
+   [
+    27.0,
+    31.0
+   ],
+   [
+    25.0,
+    33.0
+   ],
+   [
+    26.0,
+    34.5
+   ],
+   [
+    26.0,
+    33.0
+   ],
+   [
+    26.0,
+    34.0
+   ],
+   [
+    26.0,
+    35.0
+   ],
+   [
+    29.0,
+    36.0
+   ],
+   [
+    26.0,
+    32.0
+   ]
+  ]
  },
  "colpita": {
   "fotogrammi": 2,
-  "larghezza": 60,
-  "altezza": 51,
+  "larghezza": 68,
+  "altezza": 59,
   "fps": 8,
   "ciclo": false,
   "sfera": false
  },
  "raccolta": {
   "fotogrammi": 5,
-  "larghezza": 58,
-  "altezza": 46,
+  "larghezza": 66,
+  "altezza": 53,
   "fps": 24,
   "ciclo": false,
   "sfera": false
  },
  "rotola": {
   "fotogrammi": 8,
-  "larghezza": 38,
-  "altezza": 34,
+  "larghezza": 42,
+  "altezza": 38,
   "fps": 16,
   "ciclo": true,
   "sfera": true
  },
  "colpo": {
   "fotogrammi": 3,
-  "larghezza": 56,
-  "altezza": 42,
+  "larghezza": 62,
+  "altezza": 47,
   "fps": 12,
   "ciclo": false,
   "sfera": true
  },
  "lascia_mina": {
   "fotogrammi": 3,
-  "larghezza": 82,
-  "altezza": 48,
+  "larghezza": 94,
+  "altezza": 55,
   "fps": 10,
   "ciclo": false,
   "sfera": false
  },
  "corsa_salita": {
   "fotogrammi": 12,
-  "larghezza": 58,
-  "altezza": 49,
+  "larghezza": 66,
+  "altezza": 57,
   "fps": 16,
   "ciclo": true,
   "sfera": false
  },
  "partenza": {
   "fotogrammi": 3,
-  "larghezza": 56,
-  "altezza": 49,
+  "larghezza": 64,
+  "altezza": 56,
   "fps": 16,
   "ciclo": false,
   "sfera": false
  },
  "frenata": {
   "fotogrammi": 3,
-  "larghezza": 62,
-  "altezza": 48,
+  "larghezza": 72,
+  "altezza": 56,
   "fps": 12,
   "ciclo": false,
   "sfera": false
  },
  "atterraggio": {
   "fotogrammi": 3,
-  "larghezza": 50,
-  "altezza": 44,
+  "larghezza": 58,
+  "altezza": 51,
   "fps": 16,
   "ciclo": false,
   "sfera": false
+ },
+ "corsa_su": {
+  "fotogrammi": 8,
+  "larghezza": 57,
+  "altezza": 59,
+  "fps": 14,
+  "ciclo": true,
+  "sfera": false,
+  "bocche": [
+   [
+    24.5,
+    48.2
+   ],
+   [
+    24.5,
+    47.7
+   ],
+   [
+    24.5,
+    47.7
+   ],
+   [
+    24.5,
+    47.3
+   ],
+   [
+    24.5,
+    48.2
+   ],
+   [
+    24.5,
+    48.2
+   ],
+   [
+    24.5,
+    48.6
+   ],
+   [
+    24.5,
+    47.3
+   ]
+  ]
+ },
+ "aria": {
+  "fotogrammi": 10,
+  "larghezza": 62,
+  "altezza": 71,
+  "fps": 1,
+  "ciclo": false,
+  "sfera": false,
+  "bocche": [
+   [
+    29.1,
+    36.4
+   ],
+   [
+    24.5,
+    48.2
+   ],
+   [
+    9.1,
+    70.0
+   ],
+   [
+    25.5,
+    15.5
+   ],
+   [
+    4.5,
+    5.0
+   ],
+   [
+    29.1,
+    33.6
+   ],
+   [
+    24.5,
+    45.5
+   ],
+   [
+    9.1,
+    67.3
+   ],
+   [
+    25.5,
+    12.7
+   ],
+   [
+    4.5,
+    2.3
+   ]
+  ]
+ },
+ "accovacciata": {
+  "fotogrammi": 1,
+  "larghezza": 62,
+  "altezza": 49,
+  "fps": 1,
+  "ciclo": false,
+  "sfera": false,
+  "bocche": [
+   [
+    29.1,
+    26.4
+   ]
+  ]
  }
 }

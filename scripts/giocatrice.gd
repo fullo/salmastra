@@ -39,9 +39,15 @@ const Valanga := preload("res://scripts/valanga.gd")
 
 var limite_caduta := 25.0 * U
 const RAGGIO_SFERA := 16.0
-const ALTEZZA := 52.0
+const CENTRO_SFERA := 18.0  # la sfera disegnata è un po' più grande di quella che urta
+const ALTEZZA := 56.0
+const ALTEZZA_BASSA := 34.0  # da accovacciata
+const TOCCO_MINA := 0.16  # Giù + Sparo: un tocco posa la mina, tenendo premuto si spara da accovacciata
+const SPINTA_ALTA := 0.8  # quota di velocita_balzo verso l'alto quando si preme solo avanti
+const SALITA_LIBERA := 4.5 * U  # salendo più in fretta di così il secondo salto vince sul salto dal muro
 
 var raccolta := false
+var accovacciata := false
 var velocita_rotola := 0.0
 var verso := 1
 var balzo_disponibile := true
@@ -78,6 +84,10 @@ var _t_colpita := 0.0
 var _mira_ferma := false
 var _era_a_terra := true
 var _t_posa := 0.0
+var _salto_da_terra := false  # l'ultimo stacco è partito dal suolo (non da un muro)
+var _accorciabile := false  # si sale per un salto da terra o dal muro: rilasciando il tasto si accorcia
+var _sparo_prima := false
+var _tocco := -1.0  # da quanto è premuto Sparo da accovacciata (-1: nessun tocco in attesa)
 
 var _forma_piedi: CollisionShape2D
 var _forma_sfera: CollisionShape2D
@@ -165,7 +175,7 @@ func _physics_process(delta: float) -> void:
 		# caduta nel vuoto: si perde una vita e si torna all'ultima lanterna
 		if not Partita.precipita():
 			riparti()  # partita già finita o fuori gioco: almeno non continua a cadere
-	_fascio.attivo = not raccolta and Partita.arma == "fascio" and Input.is_action_pressed("sparo") and Partita.lanterna > 0.0 and _t_posa <= 0.0
+	_fascio.attivo = not raccolta and _tocco < 0.0 and Partita.arma == "fascio" and Input.is_action_pressed("sparo") and Partita.lanterna > 0.0 and _t_posa <= 0.0
 	_scegli_animazione()
 
 
@@ -188,7 +198,10 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 		_coyote -= delta
 
 	_mira_ferma = Input.is_action_pressed("mira_ferma") and a_terra
-	var obiettivo := 0.0 if _mira_ferma else ix * velocita_corsa
+	# Giù da ferma: si accovaccia. Premendo Giù in corsa si continua a correre.
+	var giu := a_terra and iy < -0.5 and not _mira_ferma and _salto_in_memoria <= 0.0
+	_accovaccia(giu and (accovacciata or absf(ix) < 0.4))
+	var obiettivo := 0.0 if _mira_ferma or accovacciata else ix * velocita_corsa
 	# il vento della tempesta: in piedi frena (o spinge) la corsa
 	obiettivo += vento * 0.4
 	velocity.x = move_toward(velocity.x, obiettivo, (accel_terra if a_terra else accel_aria) * delta)
@@ -212,15 +225,24 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 		velocity.y = scivolata_max
 		scivola = true
 
-	if _salto_in_memoria > 0.0:
+	if velocity.y >= 0.0:
+		_accorciabile = false
+	if _salto_in_memoria > 0.0 and not accovacciata:
+		# Accanto a una parete il tasto può voler dire due cose. Mentre si sale di slancio da terra è
+		# il secondo salto (per superare il bordo); quando lo slancio finisce, è il salto dal muro.
+		var verso_il_bordo := _salto_da_terra and balzo_disponibile and velocity.y < -SALITA_LIBERA
 		if _coyote > 0.0:
 			velocity.y = -velocita_salto
+			_salto_da_terra = true
+			_accorciabile = true
 			_schiaccia = Vector2(0.86, 1.14)
 			Suoni.suona("salto", -8.0)
 			_coyote = 0.0
 			_salto_in_memoria = 0.0
-		elif _muro_dir != 0:
+		elif _muro_dir != 0 and not verso_il_bordo:
 			velocity.y = -velocita_salto
+			_salto_da_terra = false
+			_accorciabile = true
 			_schiaccia = Vector2(0.86, 1.14)
 			velocity.x = -_muro_dir * spinta_muro
 			Suoni.suona("salto", -8.0, 1.15)
@@ -235,12 +257,18 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 			if d == Vector2.ZERO:
 				d = Vector2(0, 1)
 			velocity = Vector2(d.x, -d.y) * velocita_balzo
+			# in orizzontale il balzo spinge comunque in alto: il secondo salto si deve sempre sentire
+			if d.y == 0.0:
+				velocity.y = -velocita_balzo * SPINTA_ALTA
+			_accorciabile = false
 			balzo_disponibile = false
 			_salto_in_memoria = 0.0
 			_t_balzo = 0.25
 			Suoni.suona("balzo", -6.0)
 
-	if Input.is_action_just_released("salto") and velocity.y < 0.0:
+	# il balzo non si accorcia: anche un tocco breve vale per intero
+	if Input.is_action_just_released("salto") and velocity.y < 0.0 and _accorciabile:
+		_accorciabile = false
 		velocity.y *= taglio_salto
 	velocity.y = minf(velocity.y, caduta_max)
 
@@ -253,13 +281,24 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 		mira = Vector2(verso, 0)
 	if mira.x != 0.0:
 		verso = 1 if mira.x > 0 else -1
-	# Giù + Sparo a terra (senza Mira ferma): posa una mina davanti ai piedi, nel punto preciso.
-	var posa := a_terra and not _mira_ferma and iy < -0.5
-	if posa and Input.is_action_just_pressed("sparo"):
-		if _lascia_mina(Vector2(verso * 0.6 * U, -8)):
-			_t_posa = 0.3
-	elif not posa and Input.is_action_pressed("sparo") and _ricarica <= 0.0 and _t_posa <= 0.0 and Partita.arma != "fascio":
+	# Giù + Sparo a terra (senza Mira ferma): un tocco posa una mina davanti ai piedi, nel punto
+	# preciso; tenendo premuto Nives spara da accovacciata.
+	var posa := giu and not accovacciata
+	var premuto := Input.is_action_pressed("sparo")
+	if accovacciata and premuto and not _sparo_prima:
+		_tocco = 0.0
+	elif _tocco >= 0.0:
+		_tocco += delta
+		if not premuto:
+			_tocco = -1.0
+			_posa_mina()
+		elif _tocco >= TOCCO_MINA:
+			_tocco = -1.0
+	if posa and premuto and not _sparo_prima:
+		_posa_mina()
+	elif not posa and _tocco < 0.0 and premuto and _ricarica <= 0.0 and _t_posa <= 0.0 and Partita.arma != "fascio":
 		_spara()
+	_sparo_prima = premuto
 	if _t_posa > 0.0:
 		velocity.x = 0.0
 
@@ -290,14 +329,71 @@ func _direzione_8(x: float, y: float) -> Vector2:
 	return Vector2(sx, sy).normalized()
 
 
-## Punto da cui escono i colpi, nella direzione di mira.
+## Accovacciarsi abbassa davvero il corpo: i colpi alti passano sopra.
+func _accovaccia(si: bool) -> void:
+	if si == accovacciata or (not si and not puo_alzarsi()):
+		return
+	accovacciata = si
+	var h := ALTEZZA_BASSA if si else ALTEZZA
+	(_forma_piedi.shape as CapsuleShape2D).height = h
+	_forma_piedi.position.y = -h * 0.5
+	_schiaccia = Vector2(1.08, 0.9) if si else Vector2(0.94, 1.06)
+
+
+func _posa_mina() -> void:
+	if _lascia_mina(Vector2(verso * 0.6 * U, -8)):
+		_t_posa = 0.3
+
+
+const PASSI_TIRO := ["corsa_spara", "corsa_su"]
+
+## Posa di tiro per la mira attuale: [animazione, fotogramma]. Il disegno e l'origine dei colpi
+## usano la stessa, così i colpi escono sempre dalla bocca del fucile.
+func _posa_di_tiro() -> Array:
+	if accovacciata:
+		return ["accovacciata", 0]
+	var k := 0  # 0 avanti, 1 su-avanti, 2 su, 3 giù-avanti, 4 giù (come nella tavola delle mire)
+	if mira.y > 0.1:
+		k = 2 if mira.x == 0.0 else 1
+	elif mira.y < -0.1:
+		k = 4 if mira.x == 0.0 else 3
+	if not is_on_floor():
+		return ["aria", (0 if velocity.y < 0.0 else 5) + k]
+	if absf(velocity.x) > 0.8 * U and not _mira_ferma and k < 2:
+		return [PASSI_TIRO[k], _sprite.frame if _sprite.animation in PASSI_TIRO else 0]
+	if k == 0:
+		return ["spara", _sprite.frame if _sprite.animation == "spara" else 0]
+	return ["mira", k]
+
+
+## Bocca del fucile nella posa di tiro attuale (misurata da tools/componi_pose.py).
 func bocca() -> Vector2:
-	return global_position + Vector2(0, -1.0 * U) + Vector2(mira.x, -mira.y) * 0.9 * U
+	var posa := _posa_di_tiro()
+	var b: Array = _misure[posa[0]]["bocche"][posa[1]]
+	return global_position + Vector2(b[0] * verso, -b[1])
+
+
+## Da dove nasce un colpo: la bocca del fucile, o un punto più vicino al petto se fra i due c'è
+## già una parete o un nemico (altrimenti il colpo nascerebbe oltre).
+func origine_colpo() -> Vector2:
+	var petto := global_position + Vector2(0, -0.6 * U if accovacciata else -1.0 * U)
+	var fine := bocca()
+	var q := PhysicsRayQueryParameters2D.create(petto, fine, 1 | 4)
+	q.collide_with_areas = true
+	q.hit_from_inside = true
+	q.exclude = [get_rid()]
+	var urto := get_world_2d().direct_space_state.intersect_ray(q)
+	if urto.is_empty():
+		return fine
+	return petto + (urto["position"] - petto).limit_length(maxf(0.0, petto.distance_to(urto["position"]) - 5.0))
 
 
 func _spara() -> void:
 	var dir := Vector2(mira.x, -mira.y)
 	var livello: int = Partita.livelli_armi[Partita.arma]
+	var da := origine_colpo()
+	if not _posa_di_tiro()[0] in ["spara", "corsa_spara"]:  # queste due hanno già la vampata disegnata
+		Effetti.vampa(self, da - global_position, dir.angle())
 	if Partita.arma != "fascio":
 		Suoni.suona({"rosa": "sparo", "dischi": "disco"}.get(Partita.arma, "colpo_a_terra"), -12.0)
 	match Partita.arma:
@@ -310,7 +406,7 @@ func _spara() -> void:
 				var p := Proiettile.new()
 				p.direzione = dir.rotated(deg_to_rad(gradi))
 				get_parent().add_child(p)
-				p.global_position = bocca()
+				p.global_position = da
 		"dischi":
 			# Dischi rimbalzanti: 1, 2 o 3 dischi che rimbalzano su pareti e soffitti
 			_ricarica = 0.28
@@ -319,7 +415,7 @@ func _spara() -> void:
 				d.direzione = dir.rotated(deg_to_rad((i - (livello - 1) * 0.5) * 10.0))
 				d.livello = livello
 				get_parent().add_child(d)
-				d.global_position = bocca()
+				d.global_position = da
 		"valanga":
 			# Valanga: 1 palla pesante (2 al livello III) che cade e rotola lungo i pendii
 			_ricarica = 0.55 - livello * 0.05
@@ -329,7 +425,7 @@ func _spara() -> void:
 				v.direzione = dir.rotated(deg_to_rad((i - (quante - 1) * 0.5) * 14.0))
 				v.livello = livello
 				get_parent().add_child(v)
-				v.global_position = bocca()
+				v.global_position = da
 		"fascio":
 			pass  # il Fascio è continuo, lo gestisce il suo nodo
 
@@ -356,6 +452,10 @@ func lampo_del_faro() -> void:
 func _raccogli() -> void:
 	Suoni.suona("raccolta", -8.0)
 	raccolta = true
+	accovacciata = false
+	_tocco = -1.0
+	(_forma_piedi.shape as CapsuleShape2D).height = ALTEZZA
+	_forma_piedi.position.y = -ALTEZZA * 0.5
 	colpo_a_terra = false
 	_forma_piedi.disabled = true
 	_forma_sfera.disabled = false
@@ -558,12 +658,12 @@ func riparti() -> void:
 
 # --- Animazioni ----------------------------------------------------------------
 
-const CORSE := ["corsa", "corsa_salita"]
+const CORSE := ["corsa", "corsa_salita"]  # 12 pose ciascuna
 
 func _mostra(nome: String, fotogramma := -1) -> void:
 	if _sprite.animation != nome:
-		# tra corsa in piano e in salita (12 pose ciascuna) il passo continua da dove era
-		var passo := _sprite.animation in CORSE and nome in CORSE
+		# tra due corse con lo stesso numero di pose il passo continua da dove era
+		var passo := (_sprite.animation in CORSE and nome in CORSE) or (_sprite.animation in PASSI_TIRO and nome in PASSI_TIRO)
 		var f := _sprite.frame
 		var p := _sprite.frame_progress
 		_sprite.play(nome)
@@ -575,7 +675,7 @@ func _mostra(nome: String, fotogramma := -1) -> void:
 	elif not _sprite.is_playing():
 		_sprite.play(nome)
 	var d: Dictionary = _misure[nome]
-	_sprite.position = Vector2(0, -RAGGIO_SFERA) if d["sfera"] else Vector2(0, -d["altezza"] * 0.5 * _sprite.scale.y + roundf(_gradino))
+	_sprite.position = Vector2(0, -CENTRO_SFERA) if d["sfera"] else Vector2(0, -d["altezza"] * 0.5 * _sprite.scale.y + roundf(_gradino))
 
 
 func _scegli_animazione() -> void:
@@ -609,6 +709,11 @@ func _scegli_animazione() -> void:
 		_mostra("colpita", 0)
 	elif _t_posa > 0.0:
 		_mostra("lascia_mina")
+	elif accovacciata:
+		_mostra("accovacciata")
+	elif sparando and (not a_terra or mira.y != 0.0):
+		var posa := _posa_di_tiro()
+		_mostra(posa[0], -1 if posa[0] in PASSI_TIRO else posa[1])
 	elif a_terra:
 		var ix := Input.get_axis("sinistra", "destra")
 		var corre := absf(velocity.x) > 0.8 * U

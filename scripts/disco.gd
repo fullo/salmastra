@@ -28,6 +28,7 @@ func _ready() -> void:
 	_area.add_child(f2)
 	add_child(_area)
 	_area.area_entered.connect(_su_area)
+	add_child(preload("res://scripts/proiettile.gd").presa_bassa(self, direzione, _su_area))
 	velocity = direzione * 17.0 * U
 
 
@@ -40,13 +41,15 @@ func _physics_process(delta: float) -> void:
 			urto.get_collider().incrina(livello + 1)
 		velocity = velocity.bounce(urto.get_normal())
 		rimbalzi -= 1
-		Effetti.scintille(get_parent(), global_position, Color(0.6, 0.85, 1.0))
+		Effetti.scintille(get_parent(), global_position, Color(1.0, 0.8, 0.45))
 	if durata <= 0.0 or rimbalzi < 0:
 		queue_free()
 	queue_redraw()
 
 
 func _su_area(a: Area2D) -> void:
+	if is_queued_for_deletion():
+		return
 	if a.has_method("colpisci"):
 		a.colpisci(livello + 1)
 		queue_free()
@@ -54,7 +57,7 @@ func _su_area(a: Area2D) -> void:
 
 func _draw() -> void:
 	var r := 5.0 + livello
-	draw_circle(Vector2.ZERO, r + 1.5, Color(0.15, 0.2, 0.3))
-	draw_circle(Vector2.ZERO, r, Color(0.55, 0.85, 1.0))
+	draw_circle(Vector2.ZERO, r + 1.5, Color(0.28, 0.12, 0.1))
+	draw_circle(Vector2.ZERO, r, Color(0.93, 0.6, 0.24))
 	var a := _t * 30.0
-	draw_line(Vector2(cos(a), sin(a)) * r, -Vector2(cos(a), sin(a)) * r, Color(1, 1, 1), 2.0)
+	draw_line(Vector2(cos(a), sin(a)) * r, -Vector2(cos(a), sin(a)) * r, Color(1.0, 0.95, 0.75), 2.0)

@@ -36,9 +36,9 @@ func _physics_process(delta: float) -> void:
 		angolo = meta
 	angolo = rotate_toward(angolo, meta, deg_to_rad(260.0) * delta)
 	var livello: int = Partita.livelli_armi["fascio"]
-	var origine: Vector2 = nives.global_position + Vector2(0, -1.0 * U)
+	var origine: Vector2 = nives.origine_colpo()  # la bocca del fucile
 	var dir := Vector2.RIGHT.rotated(angolo)
-	var q := PhysicsRayQueryParameters2D.create(origine + dir * 0.6 * U, origine + dir * 15.0 * U, 1 | 4)
+	var q := PhysicsRayQueryParameters2D.create(origine, origine + dir * 15.0 * U, 1 | 4)
 	q.collide_with_areas = true
 	q.exclude = [nives.get_rid()]
 	var colpo := get_world_2d().direct_space_state.intersect_ray(q)
@@ -70,7 +70,7 @@ func _draw() -> void:
 	var livello: int = Partita.livelli_armi["fascio"]
 	var largo := 3.0 + livello * 2.0
 	var tremo := 1.0 + 0.15 * sin(_t * 40.0)
-	draw_line(Vector2(14, 0), Vector2(lunghezza, 0), Color(1.0, 0.55, 0.15, 0.45), largo * 2.2 * tremo)
-	draw_line(Vector2(14, 0), Vector2(lunghezza, 0), Color(1.0, 0.8, 0.4, 0.8), largo * tremo)
-	draw_line(Vector2(14, 0), Vector2(lunghezza, 0), Color(1.0, 1.0, 0.85), maxf(1.0, largo * 0.35))
+	draw_line(Vector2.ZERO, Vector2(lunghezza, 0), Color(1.0, 0.55, 0.15, 0.45), largo * 2.2 * tremo)
+	draw_line(Vector2.ZERO, Vector2(lunghezza, 0), Color(1.0, 0.8, 0.4, 0.8), largo * tremo)
+	draw_line(Vector2.ZERO, Vector2(lunghezza, 0), Color(1.0, 1.0, 0.85), maxf(1.0, largo * 0.35))
 	draw_circle(Vector2(lunghezza, 0), largo * 1.4 * tremo, Color(1.0, 0.75, 0.35, 0.6))
