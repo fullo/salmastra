@@ -1,0 +1,36 @@
+{
+ "banchina": {
+  "cima_h": 33,
+  "cima_bordo": 3
+ },
+ "rottami": {
+  "cima_h": 27,
+  "cima_bordo": 4
+ },
+ "lamiera": {
+  "cima_h": 9,
+  "cima_bordo": 3
+ },
+ "fragile": {
+  "cima_h": 6,
+  "cima_bordo": 3
+ },
+ "nastro": {
+  "h": 52,
+  "w": [
+   63,
+   61,
+   61,
+   63
+  ]
+ },
+ "trave": {
+  "h": 54,
+  "w": [
+   63,
+   61,
+   61,
+   63
+  ]
+ }
+}

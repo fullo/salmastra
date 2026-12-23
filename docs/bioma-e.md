@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica completa (67 tavole su 67, più due in aggiunta); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica completa (67 tavole su 67, più due in aggiunta); livelli e finale in costruzione (livello 3 pronto: `docs/e_livello3.md`).
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli

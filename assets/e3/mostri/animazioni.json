@@ -1,0 +1,106 @@
+{
+ "cane": {
+  "pivot": "bottom-center",
+  "animations": {
+   "siede": {
+    "file": "cane/siede.png",
+    "frames": 3,
+    "fps": 4,
+    "loop": true
+   },
+   "sveglia": {
+    "file": "cane/sveglia.png",
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "corsa": {
+    "file": "cane/corsa.png",
+    "frames": 6,
+    "fps": 15,
+    "loop": true
+   },
+   "balzo": {
+    "file": "cane/balzo.png",
+    "frames": 4,
+    "fps": 9,
+    "loop": false
+   },
+   "atterra": {
+    "file": "cane/atterra.png",
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   },
+   "piantato": {
+    "file": "cane/piantato.png",
+    "frames": 4,
+    "fps": 6,
+    "loop": false
+   },
+   "colpito": {
+    "file": "cane/colpito.png",
+    "frames": 2,
+    "fps": 16,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "cane/distruzione.png",
+    "frames": 6,
+    "fps": 11,
+    "loop": false
+   }
+  },
+  "frame_h": 54,
+  "frame_w": 87
+ },
+ "rana": {
+  "pivot": "bottom-center",
+  "animations": {
+   "ferma": {
+    "file": "rana/ferma.png",
+    "frames": 5,
+    "fps": 5,
+    "loop": true
+   },
+   "carica": {
+    "file": "rana/carica.png",
+    "frames": 1,
+    "fps": 6,
+    "loop": false
+   },
+   "salto": {
+    "file": "rana/salto.png",
+    "frames": 4,
+    "fps": 7,
+    "loop": false
+   },
+   "schianto": {
+    "file": "rana/schianto.png",
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "sfiata": {
+    "file": "rana/sfiata.png",
+    "frames": 4,
+    "fps": 5,
+    "loop": false
+   },
+   "colpito": {
+    "file": "rana/colpito.png",
+    "frames": 2,
+    "fps": 16,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "rana/distruzione.png",
+    "frames": 6,
+    "fps": 11,
+    "loop": false
+   }
+  },
+  "frame_h": 78,
+  "frame_w": 103
+ }
+}
