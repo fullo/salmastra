@@ -62,6 +62,7 @@ func _initialize() -> void:
 			"segreti": Partita.segreti_trovati, "livelli_armi": Partita.livelli_armi.duplicate()}
 		Partita.vinci()
 		var punti_vinti: int = Partita.punteggio
+		prima["vite"] = Partita.vite  # il bonus del tempo può superare i 50000 punti e dare la vita extra
 		# chi salta subito dopo la porta (prima della schermata) non deve far partire il livello dopo
 		for k in 6:
 			await _attendi(15)
@@ -100,9 +101,17 @@ func _initialize() -> void:
 			_verifica("tre segreti del deserto ricompongono la Folgore", "folgore" in Partita.armi_possedute, Partita.pezzi)
 
 	# alla fine del bioma si torna al titolo
+	var col_finale: bool = gioco.livello.get("porta_al_finale") == true and ResourceLoader.exists(gioco.FINALE)
 	Partita.vinci()
-	await _attendi(200)
-	await _premi("salto")
+	if col_finale:
+		# dallo stage della Piovra si passa subito alla scena finale; finita quella, al titolo
+		await _attendi(10)
+		_verifica("sconfitta la Piovra si apre la scena finale", gioco.finale != null and gioco.livello == null, gioco.finale)
+		if gioco.finale:
+			gioco.finale.emit_signal("finito")
+	else:
+		await _attendi(200)
+		await _premi("salto")
 	await _attendi(10)
 	_verifica("dopo l'ultimo stage si torna al titolo", gioco.livello.scene_file_path == seq[0] and Partita.stato == Partita.Stato.TITOLO, [gioco.livello.scene_file_path, Partita.stato])
 
