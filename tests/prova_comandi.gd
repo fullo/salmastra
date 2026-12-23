@@ -23,6 +23,7 @@ func _initialize() -> void:
 	await _accovacciarsi()
 	await _secondo_salto()
 	await _bocca_del_fucile()
+	await _margine_coi_boss()
 	print("\nRISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "ERRORI", falliti])
 	quit(1 if falliti else 0)
 
@@ -95,6 +96,24 @@ func _secondo_salto() -> void:
 	Input.action_press("salto"); await _attendi(2)
 	_verifica("scivolando sulla parete resta il salto dal muro", nives.velocity.x < -3.0 * U, nives.velocity / U)
 	muro.queue_free()
+
+
+func _margine_coi_boss() -> void:
+	await _metti(Vector2(-10, 0.05))
+	Partita.energia = Partita.ENERGIA_MAX
+	nives._invulnerabile = 0.0
+	nives.ferisci(20.0, nives.global_position + Vector2(20, 0))
+	_verifica("fuori dagli scontri un colpo toglie per intero", is_equal_approx(Partita.energia, Partita.ENERGIA_MAX - 20.0), Partita.energia)
+	var finto := Node2D.new()
+	livello.add_child(finto)
+	livello.hud.boss = finto
+	Partita.energia = Partita.ENERGIA_MAX
+	nives._invulnerabile = 0.0
+	nives.ferisci(20.0, nives.global_position + Vector2(20, 0))
+	_verifica("contro un boss toglie metà", is_equal_approx(Partita.energia, Partita.ENERGIA_MAX - 10.0), Partita.energia)
+	finto.free()
+	_verifica("caduto il boss si torna al danno intero", not nives.contro_un_boss(), nives.contro_un_boss())
+	livello.hud.boss = null
 
 
 func _bocca_del_fucile() -> void:

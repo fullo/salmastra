@@ -42,6 +42,9 @@ const RAGGIO_SFERA := 16.0
 const CENTRO_SFERA := 18.0  # la sfera disegnata è un po' più grande di quella che urta
 const ALTEZZA := 56.0
 const ALTEZZA_BASSA := 34.0  # da accovacciata
+## Contro i boss i colpi tolgono metà: con l'energia dimezzata (Partita.ENERGIA_MAX) resta così lo stesso
+## margine su cui gli scontri sono stati tarati, per avere il tempo di impararne le mosse (Francesco).
+const DANNO_COI_BOSS := 0.5
 const TOCCO_MINA := 0.16  # Giù + Sparo: un tocco posa la mina, tenendo premuto si spara da accovacciata
 const SPINTA_ALTA := 0.8  # quota di velocita_balzo verso l'alto quando si preme solo avanti
 const SALITA_LIBERA := 4.5 * U  # salendo più in fretta di così il secondo salto vince sul salto dal muro
@@ -633,7 +636,13 @@ func ferisci(quanto: float, da: Vector2) -> void:
 	velocity = Vector2(lato * 8.0 * U, -8.0 * U)
 	_blocco_input = 0.25
 	Suoni.suona("ferita", -4.0)
-	Partita.danno(quanto)
+	Partita.danno(quanto * (DANNO_COI_BOSS if contro_un_boss() else 1.0))
+
+
+## C'è uno scontro col boss in corso? (è quando in basso compare la sua barra)
+func contro_un_boss() -> bool:
+	var hud: Variant = get_parent().get("hud")
+	return hud != null and hud.get("boss") != null and is_instance_valid(hud.boss)
 
 
 func _alzati_se_puoi() -> void:
