@@ -57,6 +57,19 @@ func _costruisci() -> void:
 	_zona5()
 	_decori()
 	_arena()
+	_lanterne()
+
+
+## Lanterne segrete (docs/lanterne-segrete.md): le accende solo il Fascio e sono tutte facoltative.
+func _lanterne() -> void:
+	# in alto sopra la "Clementina": non ci si arriva, ma dal ponte il Fascio la prende
+	_lanterna(Vector2(217, 12.2), "lanterna_clementina", "rosa")
+	# la prima che si incontra col Fascio ricomposto, in vista all'ingresso delle miniere
+	_lanterna(Vector2(343.5, -7.6), "lanterna_miniera", "fascio", "catena", 6.1)
+	# murata nella volta sopra la passerella più alta
+	_lanterna_nel_blocco(Vector2(409.2, -1.75), "lanterna_murata", "lanterna", "fragile_sale")
+	_lanterna_mostri(Vector2(526, -3.4), [[_mostro, "falena", Vector2(530, -4), {}], [_mostro, "falena", Vector2(522.5, -4), {}],
+		[_mostro, "scarabeo", Vector2(536, -8), {}]], "lampo")
 
 
 func _dopo_nives() -> void:
@@ -265,6 +278,7 @@ func _zona3() -> void:
 	_cristalli_luce(Vector2(366, -12), 0.8)
 	_mostro("scarabeo", Vector2(360, -12))
 	_mostro("falena", Vector2(368, -8))
+	_cartello(338, "Una lanterna spenta, appesa alla volta. Solo la luce del Fascio può accenderla.")
 	_cartello(352, "Al buio la lanterna illumina poco. Se hai ricomposto il Fascio (Q cambia arma), fa luce lontano, ma attira le falene.")
 	# cunicolo basso: si passa solo rotolando
 	_cartello(378, "Cunicolo basso: tieni premuto K e rotola.")

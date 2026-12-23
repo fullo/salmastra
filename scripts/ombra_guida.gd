@@ -12,6 +12,12 @@ const PASSI := {
 		["rotola", 1.9, 10.5, "K + D"],
 		["ferma", 0.5, 0.0, ""],
 	],
+	"ruota": [  # dentro la ruota a sfera: si corre restando sul posto
+		["ferma", 0.6, 0.0, ""],
+		["raccolta", 0.25, 0.0, "K"],
+		["rotola", 2.4, 0.0, "K + D"],
+		["ferma", 0.5, 0.0, ""],
+	],
 	"mina": [
 		["ferma", 0.7, 0.0, ""],
 		["accovacciata", 0.5, 0.0, "S"],
