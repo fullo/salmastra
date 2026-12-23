@@ -39,7 +39,7 @@ func _prove_segreti() -> void:
 			ids.append(s.id)
 	_verifica("almeno cinque segreti", ids.size() >= 5, ids)
 	_verifica("i segreti hanno nomi diversi", ids.size() == _unici(ids).size(), ids)
-	_verifica("Partita conta i segreti del livello", Partita.segreti_totali == ids.size(), Partita.segreti_totali)
+	_verifica("Partita conta i segreti del livello", Partita.segreti_totali == ids.size() + 3, Partita.segreti_totali)
 	# un segreto dà il potenziamento di un'arma posseduta (nessun pezzo mancante)
 	await _metti(Vector2(59, 10.6))
 	var liv_rosa: int = Partita.livelli_armi["rosa"]

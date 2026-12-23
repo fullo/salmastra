@@ -47,6 +47,15 @@ func _costruisci() -> void:
 	_zona2()
 	_zona3()
 	_arena()
+	_lanterne()
+
+
+## Lanterne segrete (docs/lanterne-segrete.md): le accende solo il Fascio e sono tutte facoltative.
+func _lanterne() -> void:
+	_lanterna(Vector2(24.5, 7), "lanterna_rami", "rosa")
+	_lanterna_nel_blocco(Vector2(274.25, 13), "lanterna_murata", "dischi", "fragile_sabbia")
+	_lanterna(Vector2(114, 7.2), "lanterna_colonne", "energia")  # in alto, fuori portata
+	_lanterna_mostri(Vector2(222.5, 16), [[_del_deserto, "locusta", Vector2(225, 11.5), {}], [_del_deserto, "locusta", Vector2(218, 11.5), {}]], "lampo")
 
 
 func _crea_sfondo() -> Node:

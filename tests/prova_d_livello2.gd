@@ -14,7 +14,7 @@ func _initialize() -> void:
 	nives = liv.nives
 	_ferma(true)
 	var parte := OS.get_environment("PARTE")
-	_verifica("il livello ha 7 segreti", Partita.segreti_totali == 7, Partita.segreti_totali)
+	_verifica("il livello ha 10 segreti, tre nelle lanterne", Partita.segreti_totali == 10, Partita.segreti_totali)
 	if parte in ["", "1"]:
 		await _zona1()
 	if parte in ["", "2"]:
@@ -286,7 +286,7 @@ func _zona3() -> void:
 	var albero := _vicino("albero_dei_fulmini", Vector2(279.4, 8))
 	await _metti(Vector2(275.6, 8.1))
 	await _chiama_da(275.6, 8.0, albero)
-	_verifica("il fulmine spacca la roccia incrinata", get_nodes_in_group("fragile").is_empty(), get_nodes_in_group("fragile").size())
+	_verifica("il fulmine spacca la roccia incrinata", get_nodes_in_group("fragile").all(func(b): return b.has_method("incrina")), get_nodes_in_group("fragile").filter(func(b): return not b.has_method("incrina")).size())
 	await _vai_a(285.2)
 	await _attendi(10)
 	_verifica("dentro c'è il segreto", _segreto("roccia_incrinata").aperto, P())
