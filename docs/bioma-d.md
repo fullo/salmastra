@@ -4,7 +4,7 @@ Sfondato il muro della grotta, Nives esce all'aperto: un deserto dove fulmini an
 la sabbia in vetro. Lo attraversa fino all'ultima duna, che nasconde la città riemersa (bioma E).
 Niente acqua e niente piante. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto pronto; grafica completa e approvata (44 tavole); parti comuni pronte; livello 2 costruito, altre tappe in costruzione.
+**Stato:** le quattro tappe sono costruite; in fondo ci sono le parti comuni e le note di costruzione.
 
 **Idea guida: vetro e vento.** Sul vetro lucido si scivola, e il vento a raffiche spinge chi scivola.
 La sabbia opaca, invece, tiene: il giocatore impara a leggere il terreno dal suo riflesso.
