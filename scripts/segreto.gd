@@ -44,8 +44,19 @@ func _su_corpo(corpo: Node) -> void:
 	var esito: Dictionary = Partita.scopri_segreto(id, premio)
 	Suoni.suona("segreto")
 	Effetti.scintille(get_parent(), global_position + Vector2(0, -14), Color(1.0, 0.9, 0.55))
-	var n := Partita.segreti_livello.size()
-	var testo := "Segreto %d/%d" % [n, Partita.segreti_totali]
+	var testo := annuncio(esito)
+	if esito.get("tipo") == "premio":
+		var p := Premio.new()
+		p.tipo = esito["premio"]
+		p.position = position + Vector2(0, -16)
+		get_parent().add_child.call_deferred(p)
+		p.lancia.call_deferred()
+	Effetti.testo(get_parent(), global_position + Vector2(0, -34), testo, Color(1.0, 0.92, 0.6))
+
+
+## Scritta per un segreto appena scoperto (la usano anche le lanterne segrete).
+static func annuncio(esito: Dictionary) -> String:
+	var testo := "Segreto %d/%d" % [Partita.segreti_livello.size(), Partita.segreti_totali]
 	if esito.get("tipo") == "pezzo":
 		var nome: String = Partita.NOMI_ARMI[esito["arma"]]
 		if esito["completa"]:
@@ -53,13 +64,7 @@ func _su_corpo(corpo: Node) -> void:
 			Suoni.suona("premio")
 		else:
 			testo += "\nPezzo %s %d/%d" % [Partita.DI_ARMI[esito["arma"]], esito["n"], esito["di"]]
-	elif esito.get("tipo") == "premio":
-		var p := Premio.new()
-		p.tipo = esito["premio"]
-		p.position = position + Vector2(0, -16)
-		get_parent().add_child.call_deferred(p)
-		p.lancia.call_deferred()
-	Effetti.testo(get_parent(), global_position + Vector2(0, -34), testo, Color(1.0, 0.92, 0.6))
+	return testo
 
 
 func _draw() -> void:

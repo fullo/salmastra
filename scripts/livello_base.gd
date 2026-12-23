@@ -16,6 +16,8 @@ const Falsa := preload("res://scripts/falsa.gd")
 const Passaggio := preload("res://scripts/passaggio.gd")
 const Stormo := preload("res://scripts/stormo.gd")
 const Segreto := preload("res://scripts/segreto.gd")
+const Lanterna := preload("res://scripts/lanterna_segreta.gd")
+const BloccoLanterna := preload("res://scripts/blocco_lanterna.gd")
 
 var nives: CharacterBody2D
 var camera: Camera2D
@@ -70,7 +72,7 @@ func _ready() -> void:
 ## Dice a Partita quanti segreti ha il livello e quali armi vi si ricompongono.
 ## Va richiamata anche dopo Partita.nuova_partita() (dalla schermata del titolo).
 func registra_in_partita() -> void:
-	var segreti := get_children().filter(func(n): return n.is_in_group("segreto")).size()
+	var segreti := get_children().filter(func(n): return n.is_in_group("segreto") or n.is_in_group("lanterna_con_premio")).size()
 	Partita.inizia_livello(scene_file_path if scene_file_path != "" else String(name), segreti, armi_da_trovare)
 
 
@@ -430,6 +432,50 @@ func _segreto(pos: Vector2, id: String, premio := "rosa") -> Node2D:
 	s.position = u(pos.x, pos.y)
 	add_child(s)
 	return s
+
+
+## Lanterna segreta: la accende solo il Fascio (vedi lanterna_segreta.gd). `pos` è il centro del vetro.
+## Conta fra i segreti del livello e segue la loro regola: pezzo d'arma mancante, altrimenti `premio`.
+## `appesa`: "boa" (sospesa in aria), "catena" (al soffitto, lunga `catena` unità) o "terra" (centro a 0,5
+## unità dal suolo). Deve stare a meno di 15 unità da un punto da cui Nives può mirarla.
+func _lanterna(pos: Vector2, id: String, premio := "rosa", appesa := "boa", catena := 1.0) -> Node2D:
+	var l := Lanterna.new()
+	l.id = id
+	l.premio = premio
+	l.appesa = appesa
+	l.catena = catena
+	l.position = u(pos.x, pos.y)
+	add_child(l)
+	return l
+
+
+## Lanterna segreta murata in un blocco incrinato di `lato` unità: prima lo si rompe (colpi, mina o
+## colpo a terra), poi la si accende. `tipo` è il materiale fragile del livello.
+func _lanterna_nel_blocco(pos: Vector2, id: String, premio := "rosa", tipo := "fragile_sale", lato := 1.5, appesa := "boa") -> Node2D:
+	var b := _blocco(pos, Vector2(lato, lato), tipo)
+	b.add_to_group("fragile")
+	b.set_script(BloccoLanterna)
+	var l := Lanterna.new()
+	l.id = id
+	l.premio = premio
+	l.appesa = appesa
+	l.blocco = b
+	l.position = u(pos.x, pos.y)
+	add_child(l)
+	return l
+
+
+## Lanterna che sveglia dei mostri. `mostri` è una lista di [costruttore, specie, posizione, opzioni], per
+## esempio [[_mostro, "falena", Vector2(10, 4), {}]]. Battuti tutti, arriva `premio`. Non conta fra i segreti.
+func _lanterna_mostri(pos: Vector2, mostri: Array, premio := "energia", appesa := "boa", catena := 1.0) -> Node2D:
+	var l := Lanterna.new()
+	l.mostri = mostri
+	l.premio = premio
+	l.appesa = appesa
+	l.catena = catena
+	l.position = u(pos.x, pos.y)
+	add_child(l)
+	return l
 
 
 func _salvataggio(pos: Vector2) -> Node2D:

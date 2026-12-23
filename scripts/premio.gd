@@ -10,6 +10,7 @@ var _t := 0.0
 var _vel := Vector2.ZERO
 var _in_volo := false
 var _quota := 0.0
+var segue: Node2D  # premio delle lanterne segrete: vola da Nives, ovunque sia
 
 const COLORI := {
 	"rosa": Color(1.0, 0.55, 0.35), "fascio": Color(1.0, 0.92, 0.55), "dischi": Color(0.95, 0.65, 0.3),
@@ -42,6 +43,13 @@ func lancia() -> void:
 
 func _physics_process(delta: float) -> void:
 	_t += delta
+	if is_instance_valid(segue):
+		# parte piano e accelera, attraversando il terreno
+		var meta := segue.global_position + Vector2(0, -28)
+		global_position = global_position.move_toward(meta, minf(3.0 + 14.0 * _t, 24.0) * U * delta)
+		if _t < 0.4:
+			queue_redraw()
+			return
 	if _in_volo:
 		_vel.y += 30.0 * U * delta
 		position += _vel * delta
