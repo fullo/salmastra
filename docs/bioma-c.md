@@ -3,7 +3,9 @@
 Battuto il Gipeto delle Frane, Nives entra nella grotta che la frana teneva chiusa. La attraversa
 fino al muro che la separa dal deserto di vetro (bioma D). Niente acqua: laghi e fiumi sono asciutti,
 restano sale, cristalli e creature che vivono senza luce. Questo documento fissa il progetto e
-guida la grafica; i livelli non sono ancora costruiti.
+guida la grafica.
+
+**Stato:** il livello 1 è costruito (vedi «La Gola Buia, com'è fatta» in fondo).
 
 **Idea guida: luce e suono.** Nella grotta si vede poco. I cristalli colpiti risuonano e si
 illuminano per qualche secondo, e certe creature si orientano solo con l'udito.
@@ -14,7 +16,7 @@ nessun passaggio obbligato e nessun boss la richiede.
 
 ## Tappe
 
-| Tappa | Scena prevista | Ambiente | Meccanica | Boss |
+| Tappa | Scena | Ambiente | Meccanica | Boss |
 |---|---|---|---|---|
 | 1. La Gola Buia | `c_livello1.tscn` | gallerie, stalattiti, colonne di sale | cristalli che si accendono se colpiti; stalattiti che cadono | l'Opilione delle Volte |
 | 2. Il Bosco Pallido | `c_livello2.tscn` | caverna di funghi giganti | cappelli che fanno rimbalzare; nubi di spore da disperdere | l'Agarico Vecchio |
@@ -79,3 +81,19 @@ Le 43 tavole sono in `salmastra/bioma-c/<tappa>/originali/`, con i nomi usati in
   quelle intere di `tavola-funghi`.
 - `stage-boss/fondale-chiuso` e `fondale-aperto` coincidono ai lati: si può passare
   dall'uno all'altro quando il muro crolla.
+
+## La Gola Buia, com'è fatta
+
+`scripts/c_livello1.gd`: ingresso, colonne di sale, gola buia, volte, arena dell'Opilione.
+
+- **Buio** (`scripts/buio.gd`, `velo` 0,84): le sagome del terreno si intuiscono sempre; i cristalli
+  (`scripts/grotta/cristallo.gd`), le chiocciole e le lanterne fanno luce.
+- **Rumori** (`scripts/grotta/rumori.gd`): spari, mine e schianti; li ascoltano nottole e grilli.
+- **Soffitti** a non più di 6,5-7 unità dal percorso: le stalattiti che cadono si devono vedere prima.
+- **Sei segreti**: il fronte falso del gradino, il camino, il cunicolo sotto il lastrone, il pilastro
+  cavo, la cornice sotto l'orlo, la camera sotto il pavimento crepato. I primi tre trovati danno l'Eco.
+- **Opilione delle Volte** (`scripts/grotta/opilione.gd`, vita 110): zampe a pezzi con le punte ferme
+  dove poggiano. Lance, stalattiti, lance, passeggiata; ogni discesa toglie al più 30. Durante le
+  lance il posto sicuro è fra le due interne, proprio sotto il corpo.
+
+Prove: `tests/prova_grotta.gd` (parti comuni), `tests/prova_c_livello1.gd` (`PARTE=percorso|segreti|boss|nemici`).

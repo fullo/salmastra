@@ -1,6 +1,6 @@
 extends SceneTree
 ## Prova della sequenza dei biomi: dal titolo ai livelli 1, 2, 3 e allo stage del Paguro (bioma A),
-## poi i tre livelli della montagna e lo stage del Gipeto (bioma B).
+## poi i tre livelli della montagna e lo stage del Gipeto (bioma B), infine la grotta (bioma C).
 ## Fra uno stage e l'altro restano vite, punteggio, armi, pezzi e segreti già trovati;
 ## i segreti del livello e il tempo ripartono.
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_bioma.gd
@@ -18,7 +18,10 @@ func _initialize() -> void:
 	var seq: Array = gioco.sequenza()
 	_verifica("il bioma A ha quattro stage, il quarto è lo stage del Paguro", seq.size() >= 4 and seq[3].ends_with("stage_boss_a.tscn"), seq)
 	var attesi_b := ["b_livello1.tscn", "b_livello2.tscn", "b_livello3.tscn", "stage_boss_b.tscn"]
-	_verifica("dopo il Paguro vengono i quattro stage della montagna", seq.size() == 8 and seq.slice(4).map(func(x): return x.get_file()) == attesi_b, seq)
+	_verifica("dopo il Paguro vengono i quattro stage della montagna", seq.size() >= 8 and seq.slice(4, 8).map(func(x): return x.get_file()) == attesi_b, seq)
+
+	var attesi_c := ["c_livello1.tscn", "c_livello2.tscn", "c_livello3.tscn", "stage_boss_c.tscn"].filter(func(x): return ResourceLoader.exists("res://scenes/" + x))
+	_verifica("dal Gipeto si passa nella grotta", attesi_c.size() >= 1 and seq.slice(8).map(func(x): return x.get_file()) == attesi_c, seq.slice(8))
 
 	# dal titolo si parte
 	await _premi("salto")
@@ -80,12 +83,18 @@ func _initialize() -> void:
 		if i >= 6:
 			_verifica("stage %d: la Valanga resta in mano" % (i + 1), "valanga" in Partita.armi_possedute, Partita.armi_possedute)
 
+		if seq[i].ends_with("c_livello1.tscn"):
+			_verifica("la Gola Buia annuncia l'Eco", "eco" in Partita.armi_da_assemblare, Partita.armi_da_assemblare)
+			for k in 3:
+				Partita.scopri_segreto("prova_c%d" % k, "rosa")
+			_verifica("tre segreti della grotta ricompongono l'Eco", "eco" in Partita.armi_possedute, Partita.pezzi)
+
 	# alla fine del bioma si torna al titolo
 	Partita.vinci()
 	await _attendi(200)
 	await _premi("salto")
 	await _attendi(10)
-	_verifica("dopo il Gipeto si torna al titolo", gioco.livello.scene_file_path == seq[0] and Partita.stato == Partita.Stato.TITOLO, [gioco.livello.scene_file_path, Partita.stato])
+	_verifica("dopo l'ultimo stage si torna al titolo", gioco.livello.scene_file_path == seq[0] and Partita.stato == Partita.Stato.TITOLO, [gioco.livello.scene_file_path, Partita.stato])
 
 	print("RISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "FALLITO", falliti])
 	quit(1 if falliti else 0)
