@@ -96,7 +96,7 @@ func _scontro() -> float:
 			for p in get_nodes_in_group("proiettile_nemico"):
 				if p.global_position.distance_to(nives.global_position) < 2.0 * U:
 					cosa.append(str(p.get("aspetto")))
-			print("      colpita: %s %.2f  x %.1f  boss %.1f  %s  energia %.0f" % [b.stato, b._t, P().x, b.global_position.x / U, cosa, Partita.energia])
+			print("      colpita: fase %d %s %.2f  x %.1f  boss %.1f  %s  energia %.0f" % [b.fase, b.stato, b._t, P().x, b.global_position.x / U, cosa, Partita.energia])
 		_voglio.clear()
 		if not b._vinto:
 			_gioca(b, 1.0 / 60.0)
@@ -120,7 +120,7 @@ func _gioca(b: Node2D, dt: float) -> void:
 		if m.get("tipo") in ["lama", "sasso"] and not m.get("_fatto") and not m.is_queued_for_deletion():
 			var sx: float = m.global_position.x / U
 			var r: float = 3.0 if m.largo else 1.8
-			if absf(sx - x) < r and b.stato != "ascolto":
+			if absf(sx - x) < r and (b.stato != "ascolto" or m.tipo == "sasso"):
 				pericolo = "segno%d" % m.get_instance_id()
 				da = sx
 				largo = r
@@ -129,7 +129,7 @@ func _gioca(b: Node2D, dt: float) -> void:
 		if p.get("aspetto") == "onda" and absf(dx) < 7.0 and signf(p.velocita.x) == signf(dx):
 			pericolo = "onda%d" % p.get_instance_id()
 			da = absf(dx)
-	if b.stato == "ascolto" and b._t > b.BLOCCA_UDITO - 0.5 and b._sentito != Vector2.INF and absf(b._dentro(b._sentito.x) / U - x) < 3.6:
+	if b.stato == "ascolto" and b._t > b.blocca_udito() - 0.5 and b._sentito != Vector2.INF and absf(b._dentro(b._sentito.x) / U - x) < 3.6:
 		pericolo = "balzo%d" % int(b._orologio - b._t)
 		da = b._dentro(b._sentito.x) / U
 		largo = 3.6
@@ -176,7 +176,7 @@ func _gioca(b: Node2D, dt: float) -> void:
 			_premi("destra" if bx > x else "sinistra")
 		return
 	# in ascolto: fa suonare il cristallo intero più vicino da qualche passo, poi si allontana
-	if furbo and b.stato == "ascolto":
+	if furbo and b.in_ascolto():
 		var c: Node2D = null
 		for k in liv.cristalli:
 			if k.intero() and (c == null or absf(k.global_position.x / U - x) < absf(c.global_position.x / U - x)):
@@ -191,7 +191,7 @@ func _gioca(b: Node2D, dt: float) -> void:
 			if b._t > reazione and absf(cx - x) > 1.0:
 				_mira_a(Vector2(1.0 if cx > x else -1.0, 0))
 				return
-	if b.stato == "balzo" or (b.stato == "ascolto" and b._t > b.BLOCCA_UDITO - 0.5):
+	if b.stato == "balzo" or (b.stato == "ascolto" and b._t > b.blocca_udito() - 0.5):
 		return  # sta per balzare: resta lontano dal segno
 	if b.cristallo_aperto:
 		var c: Vector2 = b.cristallo_globale()

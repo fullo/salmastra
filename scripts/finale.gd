@@ -115,6 +115,7 @@ func _ready() -> void:
 	_barra.size = Vector2(0, 2)
 	sopra.add_child(_barra)
 	_rivolo = AudioStreamPlayer.new()
+	_rivolo.bus = "Effetti"
 	_rivolo.stream = load("res://assets/suoni/rivolo_continuo.wav")
 	_rivolo.volume_db = -80.0
 	_rivolo.finished.connect(func(): _rivolo.play())

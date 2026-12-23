@@ -18,6 +18,8 @@ const ECOSISTEMI := [
 ## La scena finale: segue lo stage che dichiara `porta_al_finale`, senza schermata intermedia. Il suo nodo
 ## radice emette `finito` quando i titoli sono scorsi o saltati, e si torna al titolo.
 const FINALE := "res://scenes/finale.tscn"
+const Menu := preload("res://scripts/menu.gd")
+const Progressi := preload("res://scripts/progressi.gd")
 @export var scena_livello := "res://scenes/livello1.tscn"
 var _stage := 0
 var livello: Node
@@ -25,6 +27,8 @@ var finale: Node
 var nives: Node:
 	get:
 		return livello.nives if livello else null
+var salva_su_disco := true  # falso nelle prove automatiche, che non devono toccare la partita di chi gioca
+var menu: Menu
 var _strato: CanvasLayer
 var _velo: ColorRect
 var _fascia: ColorRect
@@ -42,7 +46,14 @@ func _ready() -> void:
 		scena_livello = "res://scenes/palestra.tscn"
 	else:
 		scena_livello = sequenza()[0]
+	salva_su_disco = get_tree().get_script() == null
 	_crea_schermate()
+	menu = Menu.new()
+	menu.scrivi = _schermata
+	menu.scelto.connect(_su_scelta)
+	add_child(menu)
+	Partita.da_salvare.connect(_salva)
+	Partita.vita_persa.connect(_salva)
 	Partita.fine_partita.connect(_su_fine_partita)
 	Partita.livello_superato.connect(_su_livello_superato)
 	_carica_livello()
@@ -92,19 +103,19 @@ func _crea_schermate() -> void:
 	_strato.add_child(_velo)
 	# fascia scura dietro i testi, sfumata in alto e in basso
 	_fascia = ColorRect.new()
-	_fascia.position = Vector2(0, 128)
-	_fascia.size = Vector2(640, 150)
+	_fascia.position = Vector2(0, 112)
+	_fascia.size = Vector2(640, 248)
 	var m := ShaderMaterial.new()
 	m.shader = Shader.new()
 	m.shader.code = "shader_type canvas_item;\nvoid fragment(){ float d = abs(UV.y - 0.5) * 2.0; COLOR = vec4(0.07, 0.02, 0.06, 0.72 * (1.0 - smoothstep(0.7, 1.0, d))); }"
 	_fascia.material = m
 	_strato.add_child(_fascia)
 	_titolo = _etichetta(40, Color(1.0, 0.82, 0.55))
-	_titolo.offset_top = 70
+	_titolo.offset_top = 62
 	_testo = _etichetta(12, Color(1.0, 0.93, 0.82))
-	_testo.offset_top = 140
+	_testo.offset_top = 136
 	_sotto = _etichetta(10, Color(1.0, 0.75, 0.45))
-	_sotto.offset_top = 300
+	_sotto.offset_top = 290
 
 
 func _etichetta(dim: int, colore: Color) -> Label:
@@ -129,6 +140,7 @@ func _schermata(titolo: String, testo: String, sotto: String, velo := 0.6) -> vo
 
 
 func _nascondi() -> void:
+	menu.chiudi()
 	_strato.visible = false
 
 
@@ -140,64 +152,144 @@ func _mostra_titolo() -> void:
 	livello.camera.global_position = nives.global_position + Vector2(0, -260)
 	livello.camera.reset_smoothing()
 	Suoni.musica("titolo")
-	_schermata("SALMASTRA",
-		"Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.\n\n" +
-		"A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   E Lampo del faro   Esc pausa\n(gamepad: A salta, X spara, B rotola, Y Lampo, LB arma, RB mira ferma)",
-		"Premi Invio o Spazio per iniziare", 0.45)
+	menu.apri("titolo", {"salvata": _nome_salvata()})
 
 
 func _process(delta: float) -> void:
 	_t += delta
 	_attesa -= delta
-	_sotto.modulate.a = 0.6 + 0.4 * sin(_t * 4.0)
+	_sotto.modulate.a = 1.0 if menu.aperto() else 0.6 + 0.4 * sin(_t * 4.0)
 	if _attesa > 0.0:
 		return
 	match Partita.stato:
-		Partita.Stato.TITOLO:
-			if Input.is_action_just_pressed("pausa") or Input.is_action_just_pressed("salto"):
-				Partita.nuova_partita()
-				if livello.has_method("registra_in_partita"):
-					livello.registra_in_partita()
-				livello.hud.visible = true
-				_nascondi()
-				get_tree().paused = false
-				Suoni.musica("salina")
-				if livello.has_method("inizio"):
-					livello.inizio()
 		Partita.Stato.GIOCO:
 			if Input.is_action_just_pressed("pausa"):
 				Partita.stato = Partita.Stato.PAUSA
 				get_tree().paused = true
 				Suoni.suona("pausa")
-				_schermata("PAUSA", "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali],
-					"Esc riprendi   ·   R torna all'ultima lanterna   ·   Q torna al titolo")
-		Partita.Stato.PAUSA:
-			if Input.is_action_just_pressed("pausa"):
-				_riprendi()
-			elif Input.is_action_just_pressed("ricomincia"):
-				_riprendi()
-				nives.riparti()
-			elif Input.is_action_just_pressed("cambia_arma"):
-				_torna_al_primo()
-		Partita.Stato.FINE:
-			if Input.is_action_just_pressed("salto") or Input.is_action_just_pressed("pausa"):
-				Partita.continua()
-				_nascondi()
-				get_tree().paused = false
-				nives.riparti()
-				nives.set("_invulnerabile", 2.0)
-			elif Input.is_action_just_pressed("rotola"):
-				_torna_al_primo()
+				menu.apri("pausa", {"testo": "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali]}, 0.15)
 		Partita.Stato.VINTO:
 			# nei 2,5 s prima della schermata il tasto non conta: altrimenti il livello dopo partirebbe
 			# e la schermata, arrivando in ritardo, lo lascerebbe in pausa
-			if _vittoria_pronta and (Input.is_action_just_pressed("salto") or Input.is_action_just_pressed("pausa")):
+			if _vittoria_pronta and Input.is_action_just_pressed("indietro"):
+				_vittoria_pronta = false
+				if _stage + 1 >= sequenza().size():
+					_partita_completata()
+				else:
+					_torna_al_primo()  # lo stage seguente è già salvato
+			elif _vittoria_pronta and (Input.is_action_just_pressed("salto") or Input.is_action_just_pressed("pausa")):
 				_vittoria_pronta = false
 				var seq := sequenza()
 				if _stage + 1 < seq.size():
 					_vai_allo_stage(_stage + 1)
 				else:
-					_torna_al_primo()
+					_partita_completata()
+
+
+## Le voci dei menu che riguardano la partita (le altre le gestisce menu.gd).
+func _su_scelta(voce: String) -> void:
+	match voce:
+		"nuova": _nuova_partita()
+		"continua": _continua_salvata()
+		"riprendi": _riprendi()
+		"lanterna":
+			_riprendi()
+			nives.riparti()
+		"riprova":
+			Partita.continua()
+			_togli_pausa()
+			nives.riparti()
+			nives.set("_invulnerabile", 2.0)
+		"titolo":
+			_salva()
+			_torna_al_primo()
+		"esci":
+			_salva()
+			get_tree().quit()
+
+
+func _nuova_partita() -> void:
+	Partita.nuova_partita()
+	if livello.has_method("registra_in_partita"):
+		livello.registra_in_partita()
+	livello.hud.visible = true
+	_togli_pausa()
+	Suoni.musica("salina")
+	if livello.has_method("inizio"):
+		livello.inizio()
+	_salva()
+
+
+## Riprende la partita salvata: lo stage si ricarica e Nives riparte dall'ultima lanterna.
+func _continua_salvata() -> void:
+	var dati := _leggi_salvata()
+	if dati.is_empty():
+		_nuova_partita()
+		return
+	Partita.ripristina(dati["partita"])
+	_stage = sequenza().find(dati["scena"])
+	scena_livello = dati["scena"]
+	_carica_livello(true)
+	for n in livello.get_children():  # premi e casse già presi non tornano
+		if n.is_in_group("premio") or n.is_in_group("cassa"):
+			var tipo: String = n.tipo if n.is_in_group("premio") else "cassa"
+			if Partita.presi_livello.has(Partita.chiave_preso(tipo, n.position)):
+				n.queue_free()
+		elif n.is_in_group("segreto") and Partita.segreti_livello.has(n.id):
+			n.aperto = true
+			n.set("_t_aperto", 10.0)
+	if dati["punto"] != null:
+		nives.punto_ripartenza = dati["punto"]
+		nives.riparti()
+		nives.set("_invulnerabile", 2.0)
+		livello.camera.global_position = nives.global_position
+		livello.camera.reset_smoothing()
+	_avvia_stage()
+
+
+## Salva su disco lo stage in corso e l'ultima lanterna. A partita finita salva ciò che si avrebbe
+## scegliendo di continuare: vite piene e punteggio azzerato.
+func _salva() -> void:
+	if not salva_su_disco or livello == null or not Partita.stato in [Partita.Stato.GIOCO, Partita.Stato.PAUSA, Partita.Stato.FINE]:
+		return
+	var p := Partita.istantanea()
+	if Partita.stato == Partita.Stato.FINE:
+		p.merge(Partita.valori_continua(), true)
+	Progressi.scrivi({"scena": scena_livello, "nome": _nome_livello(), "punto": nives.punto_ripartenza, "partita": p})
+
+
+## Stage superato: da qui in poi si riprende dall'inizio del successivo, anche chiudendo subito il gioco.
+func _salva_stage_seguente() -> void:
+	if not salva_su_disco or _stage + 1 >= sequenza().size():
+		return
+	var p := Partita.istantanea()
+	p["tempo"] = Partita.TEMPO_LIMITE
+	Progressi.scrivi({"scena": sequenza()[_stage + 1], "nome": "dopo %s" % _nome_livello(), "partita": p})
+
+
+func _leggi_salvata() -> Dictionary:
+	var dati := Progressi.leggi() if salva_su_disco else {}
+	return dati if not dati.is_empty() and dati["scena"] in sequenza() else {}
+
+
+func _nome_salvata() -> String:
+	return _leggi_salvata().get("nome", "")
+
+
+func _nome_livello() -> String:
+	return livello.nome_livello if livello.get("nome_livello") else "Livello %d" % (_stage + 1)
+
+
+## Dopo l'ultimo stage (o la scena finale) non c'è più niente da continuare: si torna al titolo.
+func _partita_completata() -> void:
+	if salva_su_disco:
+		Progressi.cancella()
+	_torna_al_primo()
+
+
+func _notification(cosa: int) -> void:
+	if cosa == NOTIFICATION_WM_CLOSE_REQUEST:
+		_salva()
 
 
 func _vai_allo_stage(i: int) -> void:
@@ -205,9 +297,13 @@ func _vai_allo_stage(i: int) -> void:
 	scena_livello = sequenza()[i]
 	_carica_livello(true)
 	Partita.prossimo_stage()
+	_avvia_stage()
+	_salva()
+
+
+func _avvia_stage() -> void:
 	livello.hud.visible = true
-	_nascondi()
-	get_tree().paused = false
+	_togli_pausa()
 	if livello.has_method("inizio"):
 		livello.inizio()
 	if livello.get("nome_livello"):
@@ -216,16 +312,26 @@ func _vai_allo_stage(i: int) -> void:
 
 func _riprendi() -> void:
 	Partita.stato = Partita.Stato.GIOCO
-	get_tree().paused = false
+	_togli_pausa()
+
+
+## Il gioco riparte due passi dopo: così il tasto che ha scelto la voce non fa anche saltare Nives.
+func _togli_pausa() -> void:
 	_nascondi()
+	_attesa = 0.15
+	var di_questo := livello
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if livello == di_questo and Partita.stato == Partita.Stato.GIOCO:
+		get_tree().paused = false
 
 
 func _su_fine_partita() -> void:
 	get_tree().paused = true
 	Suoni.musica("")
 	Suoni.suona("fine_partita")
-	_schermata("PARTITA FINITA", "Punteggio %07d" % Partita.punteggio,
-		"Spazio: continua dall'ultima lanterna   ·   K: torna al titolo", 0.7)
+	_salva()
+	menu.apri("fine", {"testo": "Punteggio %07d" % Partita.punteggio})
 
 
 ## Dallo stage della Piovra alla scena finale: il gioco non è in pausa e lo stato resta VINTO, quindi tempo e
@@ -237,7 +343,7 @@ func _vai_al_finale() -> void:
 	Suoni.musica("")
 	finale = load(FINALE).instantiate()
 	finale.process_mode = Node.PROCESS_MODE_PAUSABLE
-	finale.connect("finito", _torna_al_primo, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+	finale.connect("finito", _partita_completata, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 	add_child(finale)
 
 
@@ -246,6 +352,7 @@ func _su_livello_superato() -> void:
 	if livello.get("porta_al_finale") and ResourceLoader.exists(FINALE):
 		_vai_al_finale.call_deferred()
 		return
+	_salva_stage_seguente()
 	var vinto := livello
 	await get_tree().create_timer(2.5).timeout
 	if livello != vinto or Partita.stato != Partita.Stato.VINTO:
@@ -260,4 +367,4 @@ func _su_livello_superato() -> void:
 		"%s superata\n\nPunteggio %07d\n(bonus tempo %d)\nFrammenti della lente %d/5%s" % [
 			nome, Partita.punteggio, bonus_tempo, Partita.frammenti_lente,
 			("\nSegreti trovati %d/%d" % [Partita.segreti_livello.size(), Partita.segreti_totali]) if Partita.segreti_totali > 0 else ""],
-		"Premi Spazio per tornare al titolo" if ultimo else "Premi Spazio per proseguire", 0.65)
+		"Premi Spazio per tornare al titolo" if ultimo else "Spazio: prosegui   ·   Esc: menu iniziale", 0.65)

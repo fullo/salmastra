@@ -6,6 +6,7 @@ signal cambiato
 signal vita_persa
 signal fine_partita
 signal livello_superato
+signal da_salvare  # una lanterna toccata o un segreto scoperto: gioco.gd salva su disco
 
 enum Stato { TITOLO, GIOCO, PAUSA, FINE, VINTO }
 
@@ -49,7 +50,13 @@ var armi_da_assemblare: Array = []  # armi annunciate dai livelli raggiunti e no
 var livello_corrente := ""
 var segreti_livello := {}  # id del segreto -> true, nel livello in corso
 var segreti_totali := 0  # segreti presenti nel livello in corso
+var presi_livello := {}  # premi raccolti e casse aperte nel livello in corso: ricaricandolo non ci sono più
 var _prossima_vita_extra := SOGLIA_VITA_EXTRA
+
+## Ciò che si conserva su disco. Energia, cariche e lanterna di Nives ripartono piene.
+const DA_CONSERVARE := ["vite", "punteggio", "tempo", "arma", "livelli_armi", "lampi", "lanterna_max", "frammenti_lente",
+	"segreti_trovati", "armi_possedute", "pezzi", "armi_da_assemblare", "livello_corrente", "segreti_livello",
+	"presi_livello", "_prossima_vita_extra"]
 
 
 func _ready() -> void:
@@ -74,9 +81,37 @@ func nuova_partita() -> void:
 	livello_corrente = ""
 	segreti_livello = {}
 	segreti_totali = 0
+	presi_livello = {}
 	_prossima_vita_extra = SOGLIA_VITA_EXTRA
 	stato = Stato.GIOCO
 	cambiato.emit()
+
+
+func istantanea() -> Dictionary:
+	var d := {}
+	for k in DA_CONSERVARE:
+		var v = get(k)
+		d[k] = v.duplicate(true) if v is Dictionary or v is Array else v
+	return d
+
+
+## Riprende una partita salvata. Ciò che manca (per esempio un'arma aggiunta in una versione nuova) resta ai
+## valori iniziali.
+func ripristina(d: Dictionary) -> void:
+	nuova_partita()
+	for k in DA_CONSERVARE:
+		if d.has(k) and typeof(d[k]) == typeof(get(k)):
+			if k == "livelli_armi":
+				livelli_armi.merge(d[k], true)
+			else:
+				set(k, d[k])
+	vite = maxi(vite, 1)
+	lanterna = lanterna_max
+	cambiato.emit()
+
+
+static func chiave_preso(tipo: String, posizione: Vector2) -> String:
+	return "%s %d %d" % [tipo, roundi(posizione.x), roundi(posizione.y)]
 
 
 ## Si passa allo stage successivo: vite, punteggio, armi e frammenti restano; tempo ed energia ripartono pieni.
@@ -90,14 +125,16 @@ func prossimo_stage() -> void:
 
 ## Dopo la fine della partita si riparte dall'ultima lanterna con le vite piene (come in un metroidvania).
 func continua() -> void:
-	vite = VITE_INIZIALI
+	var nuovi := valori_continua()
+	for k in nuovi:
+		set(k, nuovi[k])
 	energia = ENERGIA_MAX
-	lampi = CARICHE_LAMPO
-	punteggio = 0
-	_prossima_vita_extra = SOGLIA_VITA_EXTRA
-	tempo = maxf(tempo, 300.0)
 	stato = Stato.GIOCO
 	cambiato.emit()
+
+
+func valori_continua() -> Dictionary:
+	return {"vite": VITE_INIZIALI, "lampi": CARICHE_LAMPO, "punteggio": 0, "_prossima_vita_extra": SOGLIA_VITA_EXTRA, "tempo": maxf(tempo, 300.0)}
 
 
 func in_gioco() -> bool:
@@ -169,6 +206,7 @@ func inizia_livello(id: String, totali: int, armi_nuove: Array) -> void:
 	if id != livello_corrente:
 		livello_corrente = id
 		segreti_livello = {}
+		presi_livello = {}
 	segreti_totali = totali
 	for a in armi_nuove:
 		if not possiede(a) and not a in armi_da_assemblare:
@@ -195,8 +233,10 @@ func scopri_segreto(id: String, premio: String) -> Dictionary:
 			armi_possedute.append(a)
 			arma = a
 		cambiato.emit()
+		da_salvare.emit()
 		return {"tipo": "pezzo", "arma": a, "n": mini(pezzi[a], tot), "di": tot, "completa": completa}
 	cambiato.emit()
+	da_salvare.emit()
 	return {"tipo": "premio", "premio": premio}
 
 

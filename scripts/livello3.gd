@@ -23,6 +23,7 @@ const ZONE := [
 	[470.0, "L'ammiraglia"],
 ]
 
+var nome_livello := "La flotta nella tempesta"
 var bufera: Node
 var boss: Node2D
 var combattimento := false

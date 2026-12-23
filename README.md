@@ -19,7 +19,7 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
 1. Scarica Godot 4.7 o successivo (versione standard, non .NET) da <https://godotengine.org/download>.
 2. Apri Godot, scegli **Importa** e seleziona il file `project.godot` di questa cartella.
-3. Premi **F5** (o il triangolo in alto a destra) per avviare. Sul titolo premi Invio o Spazio.
+3. Premi **F5** (o il triangolo in alto a destra) per avviare. Nel menu scegli **Nuova partita**.
 
 ## Comandi
 
@@ -41,7 +41,14 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 | Mina posata in piedi, nel punto preciso | Giù + un tocco di J | giù + un tocco di X |
 | Pausa | Esc | Start |
 
-In pausa: R riparte dall'ultima lanterna, Q torna al titolo.
+## Menu e salvataggio
+
+- I menu si usano con frecce o W/S, Invio o Spazio, Esc per tornare indietro; oppure col joypad (croce o levetta, A, B) o col mouse.
+- **Menu iniziale**: se c'è una partita salvata, «Continua» la riprende e «Ricomincia da capo» la cancella (chiede conferma); poi «Opzioni» ed «Esci».
+- **Opzioni**: comandi (tastiera, joypad o entrambi), musica, effetti sonori, finestra o tutto schermo. Restano salvate.
+- **Esc durante il gioco** apre la pausa: riprendi, torna all'ultima lanterna, opzioni, menu iniziale, esci dal gioco.
+- Il gioco salva da solo a ogni lanterna, segreto, vita persa e stage superato, e quando si esce. Riprendendo si riparte dall'ultima lanterna con vite, punteggio, tempo, armi, pezzi e segreti; premi e casse già presi non tornano, i nemici sì.
+- I file sono `partita.cfg` e `opzioni.cfg` nella cartella dei dati utente di Godot (`user://`).
 
 ## Regole
 
@@ -80,7 +87,7 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 
 ## Come è fatto
 
-- `scenes/main.tscn` / `scripts/gioco.gd`: schermate di titolo, pausa, fine partita e vittoria; carica il livello.
+- `scenes/main.tscn` / `scripts/gioco.gd`: carica gli stage in sequenza, salva e riprende la partita. `scripts/menu.gd`: i menu. `scripts/opzioni.gd`: opzioni (autoload). `scripts/progressi.gd`: il file di salvataggio.
 - `scripts/livello_base.gd`: costruttori comuni (terreno, piattaforme, rampe, nemici, casse, lanterne, segreti, baratri).
 - `scripts/c_livello1.gd`, `scripts/grotta/`: il bioma C, la grotta (progetto in `docs/bioma-c.md`).
 - `scripts/d_livello1.gd`, `scripts/deserto/formicaleone.gd`: «Le Dune Lucide», primo livello del deserto di vetro; prova `tests/prova_d_livello1.gd`.
@@ -93,6 +100,7 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 ## Prove automatiche
 
 ```
+godot --headless --path . --fixed-fps 60 -s tests/prova_menu.gd        # menu, opzioni e salvataggio
 godot --headless --path . --fixed-fps 60 -s tests/prova_movimento.gd   # 37 prove del movimento
 godot --headless --path . --fixed-fps 60 -s tests/prova_comandi.gd     # accovacciarsi, secondo salto, origine dei colpi
 godot --headless --path . --fixed-fps 60 -s tests/prova_nemici.gd      # 16 prove delle creature

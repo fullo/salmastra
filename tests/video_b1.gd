@@ -48,7 +48,7 @@ func _dimostrazione() -> void:
 	nives = liv.nives
 	await _dissolvi(0.0, 40)
 	await _attendi(120)  # titolo
-	await _premi("pausa")
+	await _premi("salto")
 	await _attendi(30)
 	if OS.get_environment("SOLO_BOSS") != "":
 		await _taglio(Vector2(403, 23.2))

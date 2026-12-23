@@ -101,8 +101,8 @@ func _prove() -> void:
 	_verifica("a vita finita passa alla fase 2", b.fase == 2 and liv.fase_boss == 2, b.fase)
 	await _fino("colonna", 300)
 	_verifica("si avvolge alla colonna, al centro", absf(b.global_position.x / U - 714.0) < 0.1 and liv._colonna == null, b.global_position.x / U)
-	_verifica("alle pareti spuntano le punte", liv.punte.all(func(p): return p.fuori), "")
 	await _fino("soffio", 100)
+	_verifica("alle pareti spuntano le punte", liv.punte.all(func(p): return p.fuori), "")
 	_verifica("sporgendosi scopre la gola prima di soffiare", b.cristallo_aperto and liv.raffiche.intensita == 0.0, b.stato)
 	await _attendi(80)
 	_verifica("il soffio spinge Nives verso la parete", liv.raffiche.verso == -1.0 and nives.vento < 0.0, nives.vento)
@@ -113,7 +113,7 @@ func _prove() -> void:
 	v0 = b.vita
 	await _spara_verso_boss(50)
 	_verifica("dietro l'onda di vetro il vento non arriva", nives.vento == 0.0 and absf(P().x - 704.8) < 0.6, P().x)
-	_verifica("né arrivano le schegge", nives.colpi_subiti == c0 and liv.ripari[0].tenuta < 9, liv.ripari[0].tenuta)
+	_verifica("né arrivano le schegge", nives.colpi_subiti == c0 and liv.ripari[0].tenuta < 6, liv.ripari[0].tenuta)
 	_verifica("da lì si colpisce la gola", b.vita < v0, "%d -> %d" % [v0, b.vita])
 	nives._invulnerabile = 9999.0
 	for i in 12:
@@ -121,6 +121,8 @@ func _prove() -> void:
 	_verifica("consumata, l'onda di vetro si rompe", not liv.ripari[0].intero(), liv.ripari[0].rotto)
 	await _attendi(560)
 	_verifica("e poi si riforma", liv.ripari[0].intero(), liv.ripari[0].rotto)
+	await _fino("soffio", 600)
+	await _attendi(66)
 	await _metti(701.0)
 	v_colpi()
 	await _attendi(4)
@@ -137,10 +139,10 @@ func _prove() -> void:
 		await physics_frame
 	_verifica("le scaglie cadono dove c'è un segno", viste >= 4, viste)
 	await _fino("soffio", 600)
-	b.vita = 81
+	b._ferite = 29
 	b._ultimo_colpo = {}
 	b.ferisci(2, "cristallo")
-	_verifica("ferita di un terzo, cade dalla colonna", b.stato == "cade" and b.cadute == 1 and liv.raffiche.comando == 0.0, b.stato)
+	_verifica("ferita abbastanza, cade dalla colonna", b.stato == "cade" and b.cadute == 1 and liv.raffiche.comando == 0.0, b.stato)
 	await _fino("stordita", 100)
 	await _metti(b.cristallo_globale().x / U + b._dir * 4.0)
 	v0 = b.vita
@@ -148,6 +150,15 @@ func _prove() -> void:
 	_verifica("stordita, la gola è a portata", b.vita < v0, "%d -> %d" % [v0, b.vita])
 	await _fino("colonna", 400)
 	_verifica("poi risale", b.stato == "colonna", b.stato)
+	_verifica("e le onde di vetro sono di nuovo intere", liv.ripari.all(func(r): return r.intero() and r.tenuta == 6), "")
+	await _metti(705.0)
+	await _fino("soffio", 600)
+	await _attendi(110)
+	_verifica("dopo la prima caduta piovono scaglie anche mentre soffia", b._piovute >= 1 and b.stato == "soffio", b._piovute)
+	b.cadute = 2
+	await _fino("smette", 300)
+	await _fino("soffio", 60)
+	_verifica("dopo la seconda soffia due volte di fila", b.stato == "soffio" and b._bis, b.stato)
 
 	# --- Fase 3 ---
 	_abbatti()
