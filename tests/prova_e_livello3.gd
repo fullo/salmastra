@@ -527,6 +527,7 @@ func _cammina_a(x: float) -> void:
 
 ## Corre a destra fino a x saltando i vuoti e i muri; ritorna false se non ci arriva.
 func _corri_fino(x: float) -> bool:
+	Input.action_release("sinistra")  # può essere rimasto premuto da un'attesa sul nastro
 	Input.action_press("destra")
 	var bloccata := 0
 	var ultima := P().x
