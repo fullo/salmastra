@@ -4,6 +4,7 @@ extends CanvasLayer
 
 var nives: Node2D
 var zone: Array[Rect2] = []
+var massimo := 1.0  # quanto si fa scuro: meno di 1 lascia intravedere la sala
 var _forza := 0.0
 var _rett: ColorRect
 var _mat: ShaderMaterial
@@ -30,7 +31,7 @@ func al_buio() -> bool:
 func _process(delta: float) -> void:
 	if nives == null:
 		return
-	_forza = move_toward(_forza, 1.0 if al_buio() else 0.0, delta * 2.0)
+	_forza = move_toward(_forza, massimo if al_buio() else 0.0, delta * 2.0)
 	visible = _forza > 0.0
 	if not visible:
 		return
