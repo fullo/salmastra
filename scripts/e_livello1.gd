@@ -149,7 +149,7 @@ func _zona3() -> void:
 	_della_citta("piccione", Vector2(257, 5.7))
 	_oggetto("comignolo", Vector2(257, 4))
 	# murata in un blocco, poco prima del gradino verso la terrazza alta
-	_lanterna_nel_blocco(Vector2(259.4, 4.8), "e1_lanterna_murata", "dischi", "fragile", 1.6, "terra")
+	_lanterna_nel_blocco(Vector2(259.4, 5.0), "e1_lanterna_murata", "dischi", "fragile", 2.0, "terra")
 	_suolo(262, 300, 6.6)
 	# segreto 4: la torre dell'orologio è cava; il fianco sinistro, all'altezza del quadrante, è falso
 	_piattaforma(268, 271.4, 9.6)
