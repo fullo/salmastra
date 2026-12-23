@@ -1,0 +1,152 @@
+{
+ "stercorario": {
+  "frame_w": 76,
+  "frame_h": 48,
+  "animations": {
+   "spinge": {
+    "file": "stercorario/spinge.png",
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "calcio": {
+    "file": "stercorario/calcio.png",
+    "frames": 4,
+    "fps": 8,
+    "loop": false
+   },
+   "cammina": {
+    "file": "stercorario/cammina.png",
+    "frames": 4,
+    "fps": 9,
+    "loop": true
+   },
+   "colpito": {
+    "file": "stercorario/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "stercorario/distruzione.png",
+    "frames": 6,
+    "fps": 13,
+    "loop": false
+   }
+  }
+ },
+ "sfera": {
+  "frame_w": 58,
+  "frame_h": 40,
+  "animations": {
+   "rotola": {
+    "file": "sfera/rotola.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": true
+   },
+   "crepata": {
+    "file": "sfera/crepata.png",
+    "frames": 1,
+    "fps": 10,
+    "loop": false
+   },
+   "rotta": {
+    "file": "sfera/rotta.png",
+    "frames": 1,
+    "fps": 6,
+    "loop": false
+   }
+  }
+ },
+ "locusta": {
+  "frame_w": 68,
+  "frame_h": 52,
+  "animations": {
+   "ferma": {
+    "file": "locusta/ferma.png",
+    "frames": 4,
+    "fps": 6,
+    "loop": true
+   },
+   "carica": {
+    "file": "locusta/carica.png",
+    "frames": 2,
+    "fps": 8,
+    "loop": false
+   },
+   "vola": {
+    "file": "locusta/vola.png",
+    "frames": 5,
+    "fps": 16,
+    "loop": true
+   },
+   "plana": {
+    "file": "locusta/plana.png",
+    "frames": 1,
+    "fps": 6,
+    "loop": true
+   },
+   "salta": {
+    "file": "locusta/salta.png",
+    "frames": 4,
+    "fps": 8,
+    "loop": false
+   },
+   "colpito": {
+    "file": "locusta/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "locusta/distruzione.png",
+    "frames": 6,
+    "fps": 13,
+    "loop": false
+   }
+  }
+ },
+ "geco": {
+  "frame_w": 70,
+  "frame_h": 40,
+  "animations": {
+   "nascosto": {
+    "file": "geco/nascosto.png",
+    "frames": 3,
+    "fps": 2,
+    "loop": true
+   },
+   "rivelato": {
+    "file": "geco/rivelato.png",
+    "frames": 3,
+    "fps": 9,
+    "loop": false
+   },
+   "cammina": {
+    "file": "geco/cammina.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": true
+   },
+   "lingua": {
+    "file": "geco/lingua.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": false
+   },
+   "colpito": {
+    "file": "geco/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "geco/distruzione.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false
+   }
+  }
+ }
+}

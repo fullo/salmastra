@@ -10,6 +10,7 @@ const Disco := preload("res://scripts/disco.gd")
 const Fascio := preload("res://scripts/fascio.gd")
 const Valanga := preload("res://scripts/valanga.gd")
 const Eco := preload("res://scripts/eco.gd")
+const Folgore := preload("res://scripts/folgore.gd")
 
 # --- In piedi ---
 @export var velocita_corsa := 7.5 * U
@@ -25,6 +26,12 @@ const Eco := preload("res://scripts/eco.gd")
 @export var tempo_coyote := 0.1
 @export var memoria_salto := 0.12
 @export var cadenza := 0.11
+
+# --- Sul vetro lucido (gruppo "vetro", bioma D): si parte e ci si ferma piano, e i pendii trascinano ---
+@export var vetro_spinta := 17.0 * U
+@export var vetro_freno := 9.0 * U
+@export var vetro_pendio := 9.0 * U  # velocità di scivolata su un pendio verticale: conta il seno dell'angolo
+@export var vetro_rotola_max := 23.0 * U
 
 # --- Forma raccolta ---
 @export var rotola_max := 18.0 * U
@@ -61,6 +68,7 @@ var punto_ripartenza := Vector2.ZERO
 var colpi_subiti := 0
 var bersagli_abbattuti := 0
 var scivola := false
+var sul_vetro := false  # l'ultimo appoggio era vetro lucido (il vento vi spinge molto di più)
 var vento := 0.0  # spinta della tempesta, pixel/s² (negativa = verso sinistra)
 
 var _coyote := 0.0
@@ -170,6 +178,8 @@ func _physics_process(delta: float) -> void:
 	elif not vuole_rotolare and raccolta and puo_alzarsi():
 		_alzati()
 
+	if is_on_floor():
+		sul_vetro = _poggia_sul_vetro()
 	if raccolta:
 		_fisica_raccolta(delta, ix)
 	else:
@@ -208,7 +218,11 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	var obiettivo := 0.0 if _mira_ferma or accovacciata else ix * velocita_corsa
 	# il vento della tempesta: in piedi frena (o spinge) la corsa
 	obiettivo += vento * 0.4
-	velocity.x = move_toward(velocity.x, obiettivo, (accel_terra if a_terra else accel_aria) * delta)
+	var accel := accel_terra if a_terra else accel_aria
+	if a_terra and sul_vetro:
+		obiettivo += get_floor_normal().x * vetro_pendio
+		accel = vetro_spinta if absf(ix) > 0.3 and not _mira_ferma and not accovacciata else vetro_freno
+	velocity.x = move_toward(velocity.x, obiettivo, accel * delta)
 	if absf(ix) > 0.3:
 		verso = 1 if ix > 0 else -1
 	if verso != verso_prima and a_terra:
@@ -311,6 +325,21 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	_scalino(vx_prima)
 
 
+## Il terreno sotto i piedi è vetro lucido? (gruppo "vetro": si può aggiungere e togliere durante il gioco)
+## Conta anche una chiazza posata sopra la sabbia: gruppo "chiazza_vetro", meta "mezza" = mezza larghezza in pixel.
+func _poggia_sul_vetro() -> bool:
+	for c in get_tree().get_nodes_in_group("chiazza_vetro"):
+		var d: Vector2 = global_position - c.global_position
+		if absf(d.x) < c.get_meta("mezza", 0.0) and absf(d.y) < 12.0:
+			return true
+	var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -8), global_position + Vector2(0, 14), collision_mask)
+	q.exclude = [get_rid()]
+	var urto := get_world_2d().direct_space_state.intersect_ray(q)
+	if urto.is_empty():
+		return sul_vetro  # sull'orlo il raggio cade nel vuoto: vale l'ultimo appoggio
+	return urto["collider"].is_in_group("vetro")
+
+
 ## Piccoli gradini (fino a un terzo di unità) si superano camminando, senza bisogno di saltare.
 func _scalino(vx: float) -> void:
 	if not is_on_floor() or not is_on_wall() or absf(vx) < 1.0:
@@ -400,7 +429,7 @@ func _spara() -> void:
 	if not _posa_di_tiro()[0] in ["spara", "corsa_spara"]:  # queste due hanno già la vampata disegnata
 		Effetti.vampa(self, da - global_position, dir.angle())
 	if Partita.arma != "fascio":
-		Suoni.suona({"rosa": "sparo", "dischi": "disco", "eco": "eco"}.get(Partita.arma, "colpo_a_terra"), -12.0)
+		Suoni.suona({"rosa": "sparo", "dischi": "disco", "eco": "eco", "folgore": "folgore"}.get(Partita.arma, "colpo_a_terra"), -12.0)
 	match Partita.arma:
 		"rosa":
 			# Rosa di schegge: ventaglio di 3, 5 o 7 colpi secondo il livello
@@ -439,6 +468,13 @@ func _spara() -> void:
 			e.livello = livello
 			get_parent().add_child(e)
 			e.global_position = da
+		"folgore":
+			# Folgore: un arco che scatta subito sul bersaglio più vicino nella mira e salta su altri due
+			_ricarica = 0.44 - livello * 0.04
+			var f := Folgore.new()
+			f.livello = livello
+			get_parent().add_child(f)
+			f.scocca(da, dir)
 		"fascio":
 			pass  # il Fascio è continuo, lo gestisce il suo nodo
 
@@ -516,11 +552,11 @@ func _fisica_raccolta(delta: float, ix: float) -> void:
 		var in_discesa := signf(spinta_pendenza) == signf(velocita_rotola) or absf(velocita_rotola) < 0.5 * U
 		velocita_rotola += spinta_pendenza * (pendenza_discesa if in_discesa else pendenza_salita) * delta
 		if absf(ix) > 0.3:
-			if signf(ix) != signf(velocita_rotola) or absf(velocita_rotola) < rotola_max:
+			if signf(ix) != signf(velocita_rotola) or absf(velocita_rotola) < (vetro_rotola_max if sul_vetro else rotola_max):
 				velocita_rotola += ix * rotola_accel * delta
 			verso = 1 if ix > 0 else -1
 		else:
-			velocita_rotola = move_toward(velocita_rotola, 0.0, rotola_attrito * delta)
+			velocita_rotola = move_toward(velocita_rotola, 0.0, rotola_attrito * (0.3 if sul_vetro else 1.0) * delta)
 		# la sfera resiste al vento contrario e accelera col vento alle spalle
 		var spinta_vento := vento * (0.9 if signf(vento) == signf(velocita_rotola) else 0.25)
 		velocita_rotola += spinta_vento * delta
