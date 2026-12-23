@@ -15,10 +15,10 @@ const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare
 const SOGLIA_VITA_EXTRA := 50000
 const CARICHE_LAMPO := 2
 const LANTERNA_MAX := 100.0
-const ARMI := ["rosa", "fascio", "dischi", "valanga", "eco", "folgore"]
-const NOMI_ARMI := {"rosa": "Rosa di schegge", "fascio": "Fascio della lanterna", "dischi": "Dischi rimbalzanti", "valanga": "Valanga", "eco": "Eco", "folgore": "Folgore"}
+const ARMI := ["rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita"]
+const NOMI_ARMI := {"rosa": "Rosa di schegge", "fascio": "Fascio della lanterna", "dischi": "Dischi rimbalzanti", "valanga": "Valanga", "eco": "Eco", "folgore": "Folgore", "calamita": "Calamita"}
 ## Per scrivere «Pezzo del Fascio», «Pezzo della Valanga», «Pezzo dell'Eco».
-const DI_ARMI := {"fascio": "del Fascio della lanterna", "valanga": "della Valanga", "eco": "dell'Eco", "folgore": "della Folgore"}
+const DI_ARMI := {"fascio": "del Fascio della lanterna", "valanga": "della Valanga", "eco": "dell'Eco", "folgore": "della Folgore", "calamita": "della Calamita"}
 ## Armi di partenza. Le altre si assemblano con i pezzi trovati nei segreti: ogni livello
 ## dichiara quali armi "si possono trovare" da lì in poi (LivelloBase.armi_da_trovare).
 const ARMI_INIZIALI := ["rosa", "dischi"]
@@ -26,7 +26,9 @@ const ARMI_INIZIALI := ["rosa", "dischi"]
 ## cadono a terra e rotolano lungo i pendii. Eco: arma del bioma C (grotta), un'onda corta e larga che
 ## attraversa le pareti sottili, fa risuonare i cristalli e rivela le pareti false. Folgore: arma del bioma D
 ## (deserto di vetro), un arco elettrico corto che salta da un nemico all'altro e riaccende le folgoriti.
-const PEZZI_ARMI := {"fascio": 3, "valanga": 3, "eco": 3, "folgore": 3}
+## Calamita: arma del bioma E (città riemersa), una palla di ferro che attira a sé colpi e nemici leggeri, poi
+## scoppia in schegge; piega le saracinesche di metallo.
+const PEZZI_ARMI := {"fascio": 3, "valanga": 3, "eco": 3, "folgore": 3, "calamita": 3}
 
 var stato := Stato.TITOLO
 var salta_titolo := false  # le prove automatiche partono direttamente in gioco
@@ -35,7 +37,7 @@ var energia := ENERGIA_MAX
 var punteggio := 0
 var tempo := TEMPO_LIMITE
 var arma := "rosa"
-var livelli_armi := {"rosa": 1, "fascio": 1, "dischi": 1, "valanga": 1, "eco": 1, "folgore": 1}
+var livelli_armi := {"rosa": 1, "fascio": 1, "dischi": 1, "valanga": 1, "eco": 1, "folgore": 1, "calamita": 1}
 var lampi := CARICHE_LAMPO
 var lanterna := LANTERNA_MAX
 var lanterna_max := LANTERNA_MAX
@@ -60,7 +62,7 @@ func nuova_partita() -> void:
 	punteggio = 0
 	tempo = TEMPO_LIMITE
 	arma = "rosa"
-	livelli_armi = {"rosa": 1, "fascio": 1, "dischi": 1, "valanga": 1, "eco": 1, "folgore": 1}
+	livelli_armi = {"rosa": 1, "fascio": 1, "dischi": 1, "valanga": 1, "eco": 1, "folgore": 1, "calamita": 1}
 	lampi = CARICHE_LAMPO
 	lanterna_max = LANTERNA_MAX
 	lanterna = lanterna_max

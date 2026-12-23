@@ -44,6 +44,7 @@ var mossa := "rotola"
 var imparata := Callable()  # quando restituisce true l'ombra se ne va
 
 var _misure := {}
+var _tex := {}  # le texture vanno tenute: caricate dentro _draw e subito lasciate si disegnano bianche
 var _t := 0.0
 var _forza := 0.0
 var _finita := false
@@ -96,6 +97,12 @@ func _draw() -> void:
 		return
 
 
+func _texture(nome: String) -> Texture2D:
+	if not _tex.has(nome):
+		_tex[nome] = load("res://assets/nives/%s.png" % nome)
+	return _tex[nome]
+
+
 func _disegna_posa(posa: String, t: float, x: float, a_sinistra: bool, alfa: float, su := 0.0) -> void:
 	var d: Dictionary = _misure[posa]
 	var n := int(d["fotogrammi"])
@@ -104,13 +111,13 @@ func _disegna_posa(posa: String, t: float, x: float, a_sinistra: bool, alfa: flo
 	var m := Vector2(d["larghezza"], d["altezza"])
 	var alto: float = -18.0 - m.y * 0.5 if d["sfera"] else -m.y
 	draw_set_transform(Vector2(roundf(x), -roundf(su)), 0.0, Vector2(-1 if a_sinistra else 1, 1))
-	draw_texture_rect_region(load("res://assets/nives/%s.png" % posa), Rect2(Vector2(-m.x * 0.5, alto), m),
+	draw_texture_rect_region(_texture(posa), Rect2(Vector2(-m.x * 0.5, alto), m),
 		Rect2(Vector2(i * m.x, 0), m), Color(COLORE, 0.6 * alfa))
 	draw_set_transform(Vector2.ZERO)
 
 
 func _disegna_mina(alfa: float) -> void:
-	var tex: Texture2D = load("res://assets/nives/mina.png")
+	var tex: Texture2D = _texture("mina")
 	draw_texture_rect(tex, Rect2(Vector2(roundf(0.6 * U - tex.get_width() * 0.5), -tex.get_height() + 2), tex.get_size()), false, Color(1, 1, 1, 0.85 * alfa))
 
 
