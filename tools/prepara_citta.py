@@ -328,6 +328,13 @@ def fondali():
     a = Image.open(ORIG / "fondale-arena.jpg").convert("RGB").resize((720, 360), Image.BOX)
     a = a.quantize(72, method=Image.Quantize.MAXCOVERAGE, kmeans=2, dither=Image.Dither.NONE).convert("RGB")
     salva((np.asarray(a) * 0.68).astype(np.uint8), dest / "arena.png")
+    # il quadrante dell'orologio dell'arena, da solo: decora la torre del terzo segreto
+    q = Image.open(ORIG / "fondale-arena.jpg").convert("RGB").crop((1068, 306, 1812, 1056)).resize((124, 125), Image.BOX)
+    m = Image.new("L", q.size)
+    ImageDraw.Draw(m).ellipse([1, 1, 122, 123], fill=255)
+    q = np.dstack([np.asarray(q), np.asarray(m)])
+    q[..., 3] = np.where(q[..., 3] > 127, 255, 0)
+    salva(tavolozza([q], 32)[0], OUT / "oggetti/quadrante.png")
 
 
 if __name__ == "__main__":
