@@ -1,0 +1,22 @@
+{
+ "frame_w": 224,
+ "frame_h": 164,
+ "animations": {
+  "scorre": {
+   "file": "scorre.png",
+   "frames": 6
+  },
+  "campana": {
+   "file": "campana.png",
+   "frames": 6
+  },
+  "martello": {
+   "file": "martello.png",
+   "frames": 6
+  },
+  "sconfitta": {
+   "file": "sconfitta.png",
+   "frames": 4
+  }
+ }
+}
