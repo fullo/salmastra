@@ -16,8 +16,8 @@ const PAVIMENTO := 30.0
 const CENTRO := 714.0  # la colonna, davanti alla duna
 const VOLTA := 36.5  # soffitto del varco d'ingresso
 const SABBIA := [[703.5, 707.5], [712.0, 716.0], [720.5, 724.5]]  # qui i piedi tengono; il resto è vetro
-const RIPARI := [706.5, 721.5]  # le due onde di vetro, una per lato
-const SCIA := 3.0  # quanto è lungo il tratto riparato dietro un'onda
+const RIPARI := [708.3, 719.7]  # le due onde di vetro, una per lato: dietro c'è sabbia che tiene
+const SCIA := 4.6  # quanto è lungo il tratto riparato dietro un'onda
 
 var nome_livello := "L'ultima duna"
 var fase_boss := 1  # fase raggiunta: dopo una vita persa la vipera riprende da qui
@@ -145,26 +145,26 @@ func mostra_colonna(nome: String) -> void:
 # --- Fase 2: vento, ripari, punte ----------------------------------------------------
 
 func prepara_bufera() -> void:
-	for p in punte:
-		p.fuori = true
 	for r in ripari:
 		r.ricresci()
 
 
 func finisce_bufera() -> void:
 	ferma_vento()
-	for p in punte:
-		p.fuori = false
 
 
 ## La vipera sta per soffiare: dopo la preparazione il vento spinge dal suo lato della sala.
 func soffia(verso: float, preparazione: float) -> void:
 	raffiche.comanda(verso, 1.0, preparazione)
 	_aggiorna_ripari()
+	for p in punte:
+		p.fuori = true
 
 
 func ferma_vento() -> void:
 	raffiche.smetti()
+	for p in punte:
+		p.fuori = false
 
 
 ## Dove il vento non arriva: alle spalle della vipera e nella scia delle onde di vetro intere.
@@ -184,6 +184,8 @@ func riparo_ferma(p: Vector2, verso: float) -> bool:
 	for r in ripari:
 		if r.intero() and r.verso == verso and absf(p.x - r.global_position.x) < 14.0:
 			r.colpita()
+			if not r.intero() and is_instance_valid(boss):
+				boss._avviso_una_volta("riparo", "L'onda si è rotta: passa dall'altra parte!", 2.0)
 			return true
 	return false
 
@@ -335,8 +337,8 @@ func _esce() -> void:
 
 ## Onda di vetro: dietro non arriva il soffio. Le schegge la consumano; rotta, dopo un po' si riforma.
 class Riparo extends Node2D:
-	const TENUTA := 9  # schegge che ferma prima di rompersi (un soffio ne porta sei)
-	const RICRESCE := 9.0
+	const TENUTA := 6  # schegge che ferma prima di rompersi: quante ne porta un soffio
+	const RICRESCE := 7.0
 
 	var verso := 1.0  # da che parte sta la scia
 	var tenuta := TENUTA
@@ -377,7 +379,7 @@ class Riparo extends Node2D:
 		_vista.position.x = randf_range(-1.0, 1.0) if intero() and tenuta <= 3 else 0.0
 
 
-## Punte di vetro alle pareti: spuntano con la bufera. Il soffio ci spinge contro chi non è al riparo.
+## Punte di vetro alle pareti: spuntano quando la Vipera prende fiato e rientrano col vento. Il soffio ci spinge contro chi non è al riparo.
 class Punte extends Node2D:
 	var livello: Node
 	var fuori := false

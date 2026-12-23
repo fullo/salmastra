@@ -7,7 +7,9 @@ extends Node2D
 ##     scatti di fila; una capocciata a terra che solleva due onde di sabbia, da saltare.
 ##   Fase 2, nella bufera: avvolta alla colonna, scuote le scaglie (cadono sui segni) oppure si sporge
 ##     e soffia. Il vento spinge verso le punte di vetro alle pareti; dietro le onde di vetro non
-##     arriva, e da lì si colpisce la gola. A ogni terzo di vita perso cade stordita.
+##     arriva, e da lì si colpisce la gola; ma un soffio intero le rompe, e bisogna cambiare lato.
+##     Ferita abbastanza cade stordita, e quando risale è più cattiva: dopo la prima caduta fa piovere
+##     scaglie anche mentre soffia, dopo la seconda soffia due volte di fila.
 ##   Fase 3, la muta: incandescente, sputa gocce che diventano pozze (prima scottano, poi sono vetro
 ##     scivoloso) e attraversa la sala strisciando. Dopo ogni traversata ansima a bocca aperta.
 ##     Sfinita, si irrigidisce in una statua: travolta a sfera va in pezzi contro la duna.
@@ -19,7 +21,7 @@ const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const Gipeto := preload("res://scripts/gipeto.gd")  # preavvisi a terra e anello del punto debole
 const Talpa := preload("res://scripts/talpa.gd")  # le parti colpibili
 const Grafica := preload("res://scripts/vipera_grafica.gd")
-const VITA_FASI := {1: 110, 2: 120, 3: 85}
+const VITA_FASI := {1: 110, 2: 150, 3: 85}
 const MOSSE := {
 	1: ["scatto", "scatto", "onde", "doppio", "scatto", "onde"],
 	2: ["soffio", "scaglie"],
@@ -35,6 +37,9 @@ const BLOCCA_MIRA := 0.55  # da qui il segno a terra non segue più Nives
 const VOLO_SCATTO := 0.26
 const PREAVVISO_SOFFIO := 1.1
 const DURATA_SOFFIO := 3.2
+const PREAVVISO_BIS := 0.9  # il secondo soffio di fila, dopo due cadute
+const FERITE_PER_CADERE := 30  # vita persa sulla colonna prima di mollare la presa
+const STORDITA := 2.6
 const RINCORSA := 0.85
 
 var nome_boss := "La Vipera Cornuta"
@@ -45,6 +50,9 @@ var fase := 1
 var vita := 110
 var vita_max := 110
 var cadute := 0  # fase 2: quante volte è caduta dalla colonna
+var _ferite := 0  # fase 2: vita persa da quando è sulla colonna
+var _piovute := 0  # fase 2: scaglie lasciate cadere durante il soffio
+var _bis := false  # fase 2: questo è il secondo soffio di fila
 
 var stato := ""
 var cristallo_aperto := false  # la gola è scoperta (il nome serve al Segnale in comune col Gipeto)
@@ -191,7 +199,7 @@ func _posa() -> void:
 			trema = _t < 2.0
 		"soffio":
 			nome = "f2_soffio"
-			fermo = (0 if _t < 0.15 else 1) if _t < PREAVVISO_SOFFIO else 2 + int(_t * 8.0) % 2
+			fermo = (0 if _t < 0.15 else 1) if _t < _preavviso_soffio() else 2 + int(_t * 8.0) % 2
 		"smette":
 			nome = "f2_soffio"
 			fermo = 4 if _t < 0.25 else 5
@@ -461,16 +469,15 @@ func _fase2(_delta: float) -> void:
 				_fatti = 0
 				_cambia(_corrente)
 				if _corrente == "soffio":
-					cristallo_aperto = true
-					livello.soffia(_dir, PREAVVISO_SOFFIO)
-					Suoni.suona("sibilo", -2.0, 1.2)
+					_bis = false
+					_prende_fiato()
 					_avviso_una_volta("soffio", "Soffia! Dalla scia dell'onda di vetro colpisci la gola", 3.0)
 				else:
 					Suoni.suona("sonaglio", -1.0, 0.9)
 					_avviso_una_volta("scaglie", "Le scaglie cadono sui segni a terra", 2.0)
 		"scaglie":
-			if _fatti < 6 and _t > 0.7 + _fatti * 0.24:
-				_lascia_scaglia()
+			if _fatti < (6 if cadute < 2 else 8) and _t > 0.7 + _fatti * 0.24:
+				_lascia_scaglia(_fatti % 3 == 0)
 				_fatti += 1
 			if _t > 3.3:
 				_cambia("colonna")
@@ -478,7 +485,16 @@ func _fase2(_delta: float) -> void:
 			_soffia()
 		"smette":
 			if _t > 0.5:
-				_cambia("colonna")
+				if cadute >= 2 and not _bis:
+					# riprende subito fiato, dalla parte dove è andata Nives
+					_bis = true
+					_fatti = 0
+					_guarda_nives()
+					_cambia("soffio")
+					_prende_fiato()
+					_avviso_una_volta("bis", "Soffia di nuovo: passa alle sue spalle!", 1.5)
+				else:
+					_cambia("colonna")
 		"cade":
 			if _t > 0.45 and _fatti == 0:
 				_fatti = 1
@@ -491,7 +507,7 @@ func _fase2(_delta: float) -> void:
 				cristallo_aperto = true
 				_avviso_una_volta("stordita", "È caduta: addosso!", 1.8)
 		"stordita":
-			if _t > 3.2:
+			if _t > STORDITA:
 				cristallo_aperto = false
 				_cambia("risale")
 				Suoni.suona("sonaglio", -4.0)
@@ -504,6 +520,8 @@ func _avvolge() -> void:
 	position.x = (x_sinistra + x_destra) * 0.5
 	livello.mostra_colonna("")  # la colonna è disegnata insieme alla Vipera
 	livello.mostra_guida()
+	livello.prepara_bufera()  # ogni volta che si riavvolge le onde sono di nuovo intere
+	_ferite = 0
 	_guarda_nives()
 	_cambia("colonna")
 	for i in 4:
@@ -511,10 +529,21 @@ func _avvolge() -> void:
 	Suoni.suona("sgretola", -4.0)
 
 
-## La prima e la quarta scaglia puntano Nives, le altre cadono sparse.
-func _lascia_scaglia() -> void:
+func _preavviso_soffio() -> float:
+	return PREAVVISO_BIS if _bis else PREAVVISO_SOFFIO
+
+
+func _prende_fiato() -> void:
+	_piovute = 0
+	cristallo_aperto = true
+	livello.soffia(_dir, _preavviso_soffio())
+	Suoni.suona("sibilo", -2.0, 1.2)
+
+
+## Una scaglia che punta Nives, oppure una sparsa.
+func _lascia_scaglia(su_nives: bool) -> void:
 	var x := _nives.global_position.x
-	if _fatti % 3 != 0:
+	if not su_nives:
 		x = randf_range(x_sinistra + 1.5 * U, x_destra - 1.5 * U)
 		if absf(x - _nives.global_position.x) < 3.0 * U:  # non chiude la via di fuga
 			x = _nives.global_position.x + signf(x - _nives.global_position.x + 0.01) * 4.0 * U
@@ -527,15 +556,21 @@ func _lascia_scaglia() -> void:
 
 
 func _soffia() -> void:
-	if _t < PREAVVISO_SOFFIO:
+	var t := _t - _preavviso_soffio()
+	if t < 0.0:
 		return
-	if _t > PREAVVISO_SOFFIO + DURATA_SOFFIO:
+	if t > DURATA_SOFFIO:
 		cristallo_aperto = false
 		livello.ferma_vento()
 		_cambia("smette")
 		return
+	# dopo la prima caduta anche il riparo è insidiato: una scaglia (due, dopo la seconda) cade dove sta
+	# Nives. La scia dell'onda è larga abbastanza da scansarsi senza uscire al vento
+	if _piovute < cadute and t > 0.3 + _piovute * 1.4:
+		_piovute += 1
+		_lascia_scaglia(true)
 	# schegge portate dal soffio: ad altezza d'uomo, le ondate di vetro le fermano
-	if _t > PREAVVISO_SOFFIO + 0.25 + _fatti * 0.55:
+	if t > 0.25 + _fatti * 0.55:
 		_fatti += 1
 		var p := Scheggia.new()
 		p.livello = livello
@@ -698,8 +733,10 @@ func ferisci(danno: int, parte: String) -> void:
 	if vita <= 0:
 		vita = 0
 		_fine_fase()
-	elif stato == "soffio" and vita * 3 <= vita_max * (2 - cadute):
-		_cade()
+	elif stato == "soffio":
+		_ferite += danno
+		if _ferite >= FERITE_PER_CADERE:
+			_cade()
 
 
 func urto(danno: int, parte: String) -> void:

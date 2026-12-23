@@ -168,6 +168,15 @@ func _gioca(b: Node2D, dt: float) -> void:
 					_premi("rotola")
 					_premi("destra" if verso < 0.0 else "sinistra")
 					return
+			if b.fase == 2 and b.stato == "soffio":
+				# si scansa restando nella scia dell'onda che lo ripara
+				for r in liv.ripari:
+					var d: float = (x - r.global_position.x / U) * r.verso
+					if r.intero() and d > -0.5 and d < 4.6:
+						verso = r.verso if d < 2.3 else -r.verso
+						_scelte[pericolo] = verso
+						_premi("destra" if verso > 0.0 else "sinistra")
+						return
 			var bordo := 2.2 if b.fase == 2 else 0.8
 			if x + verso * largo > liv.ARENA_X1 - bordo or x + verso * largo < liv.ARENA_X0 + bordo:
 				verso = -verso
@@ -193,8 +202,10 @@ func _gioca(b: Node2D, dt: float) -> void:
 				var rx: float = r.global_position.x / U + r.verso * 1.6
 				if r.intero() and absf(rx - x) < absf(posto - x):
 					posto = rx
-			if posto == INF or (b.stato == "soffio" and signf(posto - 714.0) != signf(x - 714.0)):
-				posto = 707.0 if x < 714.0 else 721.0
+			if posto == INF or (b.stato == "soffio" and b._t > 0.4 and signf(posto - 714.0) != signf(x - 714.0)):
+				posto = 706.0 if x < 714.0 else 722.0
+				if b.stato == "soffio":
+					posto = 714.0 - b._dir * 4.0  # onda rotta: passa alle spalle della Vipera
 		if absf(x - posto) > 0.6:
 			_premi("destra" if posto > x else "sinistra")
 		elif b.cristallo_aperto and _rng.randf() > 0.08:
