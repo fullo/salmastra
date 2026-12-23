@@ -208,3 +208,119 @@ static func fischio(caso: RandomNumberGenerator, midi: float, durata: float) -> 
 	for i in n:
 		y[i] /= picco
 	return y
+
+
+# --- Heavy metal: le versioni da boss ------------------------------------------------------------
+
+## Chitarra elettrica distorta: ogni corda è una linea di ritardo pizzicata (Karplus-Strong), poi
+## l'amplificatore la satura e la cassa toglie gli acuti. Si calcola al doppio della frequenza, perché la
+## distorsione non lasci fischi estranei.
+##   stoppata  il palmo sulle corde: colpo corto e scuro
+##   vibrato   ampiezza in semitoni, per gli assoli
+static func chitarra(caso: RandomNumberGenerator, note: Array, durata: float, stoppata := false, vibrato := 0.0, spinta := 14.0) -> PackedFloat32Array:
+	var sr := SR * 2.0
+	var n := int(sr * durata)
+	var x := PackedFloat32Array()
+	x.resize(n)
+	var assolo := vibrato > 0.0
+	var smorza := 0.5 if stoppata else (0.1 if assolo else 0.3)  # quanto la corda perde gli acuti a ogni giro
+	var tenuta := 0.07 if stoppata else (8.0 if assolo else 3.0)
+	for m in note:
+		var f := hz(m)
+		var periodo := sr / f - smorza
+		var lungo := int(periodo * 1.05) + 4
+		var corda := PackedFloat32Array()
+		corda.resize(lungo)
+		var liscio := 0.0
+		var energia := 0.0
+		for i in lungo:  # il plettro
+			liscio += 0.35 * (caso.randf_range(-1.0, 1.0) - liscio)
+			corda[i] = liscio + (0.8 * sin(TAU * i / periodo) if assolo else 0.0)
+			energia += corda[i] * corda[i]
+		energia = 0.35 / sqrt(energia / lungo)  # ogni pizzicata ha la stessa forza
+		for i in lungo:
+			corda[i] *= energia
+		var resta := exp(-1.0 / (tenuta * f))
+		var testa := 0
+		var prima := 0.0
+		var intero := int(periodo)
+		var parte := periodo - intero
+		for i in n:
+			if vibrato > 0.0 and i & 31 == 0:
+				var tempo := i / sr
+				var p := periodo * (1.0 - 0.0578 * vibrato * sin(TAU * 5.6 * tempo) * clampf(tempo / 0.2 - 0.6, 0.0, 1.0))
+				intero = int(p)
+				parte = p - intero
+			var a := testa - intero
+			if a < 0:
+				a += lungo
+			var b := a - 1 if a > 0 else lungo - 1
+			var v := corda[a] * (1.0 - parte) + corda[b] * parte
+			corda[testa] = ((1.0 - smorza) * v + smorza * prima) * resta
+			prima = v
+			testa += 1
+			if testa == lungo:
+				testa = 0
+			x[i] += v
+	# amplificatore e cassa
+	var y := PackedFloat32Array()
+	y.resize(n / 2)
+	var forza := spinta / sqrt(note.size())
+	var basso_ := 0.0
+	var kb := 1.0 - exp(-TAU * (120.0 if stoppata else 170.0) / sr)
+	var ka := 1.0 - exp(-TAU * 4600.0 / sr)
+	var kc := 1.0 - exp(-TAU * 75.0 / sr)
+	var l1 := 0.0
+	var l2 := 0.0
+	var l3 := 0.0
+	var l4 := 0.0
+	var fondo := 0.0
+	var coda := 0.012 * SR
+	for i in n:
+		basso_ += kb * (x[i] - basso_)
+		var d := tanh((x[i] - basso_ * 0.6) * forza)
+		l1 += ka * (d - l1)
+		l2 += ka * (l1 - l2)
+		l3 += ka * (l2 - l3)
+		l4 += ka * (l3 - l4)
+		fondo += kc * (l4 - fondo)
+		if i & 1:
+			var j := i >> 1
+			y[j] = (l4 - fondo) * minf(1.0, (n / 2 - j) / coda)
+	return y
+
+
+## Cassa da metal: il colpo di petto e lo schiocco del battente.
+static func cassa_dura(caso: RandomNumberGenerator) -> PackedFloat32Array:
+	var y := cassa(165.0, 46.0, 0.16, 0.05)
+	for i in 160:
+		y[i] += caso.randf_range(-0.55, 0.55) * exp(-i / 45.0)
+	return y
+
+
+static func rullante_duro(caso: RandomNumberGenerator) -> PackedFloat32Array:
+	var n := int(SR * 0.24)
+	var y := PackedFloat32Array()
+	y.resize(n)
+	var corpo := cassa(260.0, 175.0, 0.16, 0.05)
+	var acc := 0.0
+	for i in n:
+		acc += 0.8 * (caso.randf_range(-1.0, 1.0) - acc)
+		y[i] = acc * (exp(-i / (0.03 * SR)) + 0.35 * exp(-i / (0.09 * SR))) * minf(1.0, (n - i) / 200.0)
+	for i in corpo.size():
+		y[i] = tanh((y[i] + corpo[i] * 0.8) * 1.5)
+	return y
+
+
+## Piatto che si apre e resta nell'aria.
+static func piatto(caso: RandomNumberGenerator, durata := 1.4) -> PackedFloat32Array:
+	var n := int(SR * durata)
+	var y := PackedFloat32Array()
+	y.resize(n)
+	var a := 1.0 - exp(-TAU * 3500.0 / SR)
+	var acc := 0.0
+	for i in n:
+		var r := caso.randf_range(-1.0, 1.0)
+		acc += a * (r - acc)
+		y[i] = (r - acc) * exp(-i / (0.32 * durata * SR)) * minf(1.0, (n - i) / 400.0)
+	return y
