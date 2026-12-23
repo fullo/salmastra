@@ -58,6 +58,16 @@ func _costruisci() -> void:
 	_zona5()
 	_arena()
 	_decori()
+	_lanterne()
+
+
+## Lanterne segrete (docs/lanterne-segrete.md): le accende solo il Fascio e sono tutte facoltative.
+func _lanterne() -> void:
+	_lanterna(Vector2(50.5, 4.3), "lanterna_crepa", "rosa", "catena", 4.2)
+	_lanterna_nel_blocco(Vector2(121.5, 8.25), "lanterna_murata", "dischi", "fragile_c3")
+	_lanterna(Vector2(97.5, 9.6), "lanterna_alta", "energia", "catena", 3.4)  # in alto, fuori portata
+	_lanterna_mostri(Vector2(354, 8.7), [[_cavernicolo, "nottola", Vector2(357.5, 11.5), {}], [_cavernicolo, "grillo", Vector2(362, 4), {}]],
+		"lampo", "catena", 2.3)
 
 
 func _dopo_nives() -> void:
@@ -88,7 +98,7 @@ func _zona1() -> void:
 	_risonante(36.6, 0.5, "a", "piccola")
 	_premio(Vector2(32, -1.8), "energia")
 	_suolo(40, 54, 0, "geode")
-	_cartello(41, "In questo livello ci sono sei segreti. Dove i puntini vanno in alto, qualcosa c'è.")
+	_cartello(41, "In questo livello ci sono nove segreti, tre nelle lanterne. Dove i puntini vanno in alto, qualcosa c'è.")
 	_creatura("lepisma", Vector2(48, 0))
 	_rampa(Vector2(54, 0), Vector2(62, 3), 12.0, "geode")
 	_volta(60, 104, 13.5)

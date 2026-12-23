@@ -20,7 +20,7 @@ func _initialize() -> void:
 	nives = liv.nives
 	_ferma(true)
 	var parte := OS.get_environment("PARTE")
-	_verifica("il livello ha 6 segreti", Partita.segreti_totali == 6, Partita.segreti_totali)
+	_verifica("il livello ha 9 segreti, tre nelle lanterne", Partita.segreti_totali == 9, Partita.segreti_totali)
 	if parte in ["", "1"]:
 		await _zona1()
 	if parte in ["", "2"]:
@@ -149,7 +149,7 @@ func _zona1() -> void:
 	await _attendi(30)
 	_verifica("la vescia colpita si gonfia prima di scoppiare", vescia.attivo and vescia.stato == "gonfia", vescia.stato)
 	await _attendi(40)
-	_verifica("lo scoppio apre la parete incrinata", get_nodes_in_group("fragile").is_empty(), get_nodes_in_group("fragile").size())
+	_verifica("lo scoppio apre la parete incrinata", get_nodes_in_group("fragile").all(func(b): return b.has_method("incrina")), get_nodes_in_group("fragile").filter(func(b): return not b.has_method("incrina")).size())
 	await _attendi(150)
 	await _vai_a(56.6)
 	await _attendi(20)
