@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-13 su 67, livello 1 completo); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-14 su 67, livello 1 completo); livelli e finale da costruire.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -192,3 +192,8 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
 - `tavola-oggetti`: la ruota è vista di tre quarti e cambia lato fra un fotogramma e l'altro, quindi non può
   girare. Chiesta una versione di profilo. I vetri delle lanterne lasciano vedere il verde: riempirli di viola
   ardesia (spenta) e ambra (accesa). Grate, ponte e piattaforme racchiudono verde.
+
+#### Tavole arrivate: livello 2
+
+- `fondale-condotte` (14): i lati sfumano nel buio, quindi si ripete senza stacchi, come un grosso pilastro in
+  ombra. Ha un punto di fuga centrale: farlo scorrere molto piano.
