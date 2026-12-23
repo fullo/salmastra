@@ -7,7 +7,7 @@ extends Node2D
 ##   carica   abbassa la testa e raspa (preavviso, scia di luce a terra), poi attraversa l'arena; si salta
 ##            col doppio salto o si sta su una piattaforma. Contro la parete le mandibole restano
 ##            incastrate: elitre aperte per tre secondi, è il momento di colpire da dietro. Lo schianto
-##            fa risuonare le piattaforme e stacca cristalli dalla volta sui punti segnati.
+##            (come il tonfo del volo) fa risuonare le piattaforme e stacca cristalli dalla volta sui punti segnati.
 ##   schegge  apre le elitre e lancia un ventaglio di cristalli ad arco
 ##   volo     si alza in volo, segue Nives (ombra a terra), si lascia cadere: onda d'urto nei due versi
 ## Sotto metà vita è più veloce e lancia più schegge.
@@ -16,7 +16,7 @@ signal sconfitta
 
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
-const VITA := 200
+const VITA := 150
 const MOSSE := ["carica", "schegge", "carica", "volo"]
 const PERCORSO := "res://assets/c3/cervo/"
 const QUOTA_VOLO := 5.6 * U
@@ -52,12 +52,14 @@ var _area_dorso: Area2D
 var _area_geode: Area2D
 var _segni: Array = []  # [x, tempo] dei cristalli in arrivo
 var _onde: Array = []  # [x, verso]
+var _bersagli: Array = []  # [x, tempo] dei punti in cui cadono le schegge ad arco
 
 
 func _ready() -> void:
 	add_to_group("boss")
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_pezzi = Node2D.new()
+	_pezzi.show_behind_parent = true  # l'anello del geode e i segni a terra stanno davanti
 	add_child(_pezzi)
 	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PERCORSO + "cervo.json"))
 	var fw: float = info["frame_w"]
@@ -93,8 +95,8 @@ func _ready() -> void:
 	_sprite.offset = -piedi
 	_pezzi.add_child(_sprite)
 	_sprite.play("cammina")
-	_area_corpo = _area(Rect2(-72, -70, 84, 62), "corpo")
-	_area_dorso = _area(Rect2(12, -74, 78, 60), "corpo")
+	_area_corpo = _area(Rect2(-70, -60, 82, 52), "corpo")
+	_area_dorso = _area(Rect2(12, -62, 74, 50), "corpo")
 	# il geode, un po' più generoso del disegno: anche un tiro orizzontale da dietro lo prende
 	_area_geode = _area(Rect2(16, -104, 78, 72), "geode")
 	_area_geode.collision_mask = 0
@@ -177,7 +179,7 @@ func _entrata() -> void:
 	_anima("aperto")
 	if k >= 1.0:
 		Suoni.suona("ruggito", -2.0, 1.2)
-		_tonfo()
+		_tonfo(false)
 		_riprendi(1.2)
 
 
@@ -193,10 +195,11 @@ func _lato_nives() -> float:
 
 
 func _cammina(delta: float) -> void:
-	_anima("cammina")
+	_anima("cammina", 0.0 if absf(_nives.global_position.x - global_position.x) <= 5.5 * U else 1.0)
 	if absf(_nives.global_position.x - global_position.x) > 2.5 * U:
 		_dir = _lato_nives()
-	var v := (3.0 if furia else 2.2) * U
+	# non stringe Nives contro la parete: arrivato vicino si ferma e la fronteggia
+	var v := (3.0 if furia else 2.2) * U if absf(_nives.global_position.x - global_position.x) > 5.5 * U else 0.0
 	global_position.x = clampf(global_position.x + _dir * v * delta, x_sinistra + 4.0 * U, x_destra - 4.0 * U)
 	if _tempo < _pausa:
 		return
@@ -285,15 +288,16 @@ func _schegge() -> void:
 func _lancia(i: int, quante: int) -> void:
 	var p := Scheggia.new()
 	var da := geode_globale() + Vector2(0, -20)
-	var meta := _nives.global_position.x + (float(i) - (quante - 1) * 0.5) * 3.2 * U
+	var meta := _nives.global_position.x + (float(i) - (quante - 1) * 0.5) * 4.0 * U
 	var volo := 1.15
 	p.velocita = Vector2((meta - da.x) / volo, (suolo - da.y) / volo - 0.5 * 26.0 * U * volo)
 	p.gravita = 26.0 * U
 	p.aspetto = "mortaio"
-	p.danno = 14.0
+	p.danno = 12.0
 	p.add_to_group("boss_pezzo")
 	get_parent().add_child(p)
 	p.global_position = da
+	_bersagli.append([meta, volo])
 
 
 func _volo(delta: float) -> void:
@@ -332,11 +336,14 @@ func _posato() -> void:
 		_riprendi()
 
 
-func _tonfo() -> void:
+func _tonfo(con_onde := true) -> void:
 	Suoni.suona("colpo_a_terra", 0.0, 0.7)
 	Effetti.scuoti(0.7)
+	if livello:
+		livello.arena_risuona()
 	for l in [-1.0, 1.0]:
-		_onde.append([global_position.x + l * 40.0, l])
+		if con_onde:
+			_onde.append([global_position.x + l * 40.0, l])
 		Effetti.polvere(get_parent(), Vector2(global_position.x + l * 50.0, suolo))
 
 
@@ -362,6 +369,9 @@ func _segna(quanti: int) -> void:
 
 
 func _aggiorna_segni(delta: float) -> void:
+	for b in _bersagli:
+		b[1] -= delta
+	_bersagli = _bersagli.filter(func(b): return b[1] > 0.0)
 	for s in _segni:
 		s[1] -= delta
 		if s[1] <= 0.0:
@@ -410,7 +420,7 @@ func _su_contatto(b: Node) -> void:
 		return
 	if b.raccolta and stato != "carica":
 		return  # a sfera si passa tra le zampe, ma la carica travolge
-	b.ferisci(24.0 if stato in ["carica", "tuffo"] else 14.0, global_position)
+	b.ferisci(24.0 if stato in ["carica", "tuffo"] else 12.0, global_position)
 
 
 func _cede() -> void:
@@ -419,6 +429,7 @@ func _cede() -> void:
 	_pezzi.position = Vector2.ZERO
 	_segni.clear()
 	_onde.clear()
+	_bersagli.clear()
 	for n in get_tree().get_nodes_in_group("boss_pezzo"):
 		n.queue_free()
 	Partita.punti(20000)
@@ -472,6 +483,10 @@ func _draw() -> void:
 		var k := 1.0 - clampf(float(sg[1]) / 1.2, 0.0, 1.0)
 		draw_rect(Rect2(x - 9.0, y - 90.0, 18.0, 90.0), Color(1.0, 0.85, 0.7, 0.1 + 0.18 * k))
 		draw_line(Vector2(x - 12, y - 1), Vector2(x + 12, y - 1), Color(1.0, 0.8, 0.5, 0.9), 2.0)
+	for b in _bersagli:
+		var x: float = b[0] - global_position.x
+		if b[0] > x_sinistra and b[0] < x_destra:
+			draw_line(Vector2(x - 8, y - 1), Vector2(x + 8, y - 1), Color(1.0, 0.75, 0.45, 0.4 + 0.5 * (1.0 - b[1] / 1.15)), 3.0)
 	for o in _onde:
 		var x: float = o[0] - global_position.x
 		draw_colored_polygon(PackedVector2Array([Vector2(x - 10, y), Vector2(x - 3, y - 14), Vector2(x, y - 20), Vector2(x + 4, y - 11), Vector2(x + 10, y)]), Color(0.86, 0.7, 1.0, 0.9))

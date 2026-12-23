@@ -10,7 +10,6 @@ extends Area2D
 
 const U := 29.0
 const Onda := preload("res://scripts/c3_onda.gd")
-const Diapason := preload("res://scripts/c3_diapason.gd")
 static var _manifesto := {}
 static var _cache := {}
 
@@ -274,7 +273,7 @@ func _campana(d: Vector2) -> void:
 func _suona() -> void:
 	Suoni.suona("fanale", -2.0, 0.8)
 	var qui := global_position + Vector2(0, U)
-	Diapason.rumore(qui)
+	Rumori.fai(qui)
 	for r in get_tree().get_nodes_in_group("risonante"):
 		if r.global_position.distance_to(qui) < RAGGIO_SUONO:
 			r.risuona(5.0)

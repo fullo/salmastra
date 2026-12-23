@@ -69,17 +69,11 @@ func risuona(_quanto := 0.0) -> void:
 	if _silenzio <= 0.0:
 		_silenzio = 0.5
 		Suoni.suona("tintinnio", 0.0, 0.7)
-		rumore(global_position)
+		Rumori.fai(global_position)
 		Effetti.scintille(get_parent(), global_position + Vector2(0, -56), Color(0.9, 0.75, 1.0))
 	for p in get_tree().get_nodes_in_group("piattaforma_risonante"):
 		if p.gruppo == gruppo and gruppo != "":
 			p.risuona(durata)
-
-
-## I grilli ciechi della grotta saltano verso l'ultimo rumore (scripts/grotta/rumori.gd, livello 1).
-static func rumore(p: Vector2) -> void:
-	if ResourceLoader.exists("res://scripts/grotta/rumori.gd"):
-		load("res://scripts/grotta/rumori.gd").fai(p)
 
 
 func _draw() -> void:

@@ -15,7 +15,6 @@ const PiattaformaRisonante := preload("res://scripts/c3_piattaforma.gd")
 const Specchio := preload("res://scripts/c3_specchio.gd")
 const Punte := preload("res://scripts/c3_punte.gd")
 const Cervo := preload("res://scripts/c3_cervo.gd")
-const COMUNI := "res://scripts/grotta/creatura_grotta.gd"  # nemici comuni della grotta (livello 1)
 
 const ARENA_X0 := 500.0
 const ARENA_X1 := 528.0
@@ -49,6 +48,8 @@ func _crea_sfondo() -> Node:
 func _costruisci() -> void:
 	partenza = Vector2(-7, 0)
 	tratto_cartelli = 20.0
+	armi_da_trovare = ["eco"]  # chi non ha finito di assemblarla nei livelli prima la completa qui
+	massi_viola = true
 	limiti = Rect2(-14 * U, -100000, (FINE_X + 22.0) * U, 200000)
 	_zona1()
 	_zona2()
@@ -81,11 +82,11 @@ func _zona1() -> void:
 	_cartello(15, "Colpisci il diapason: finché suona, le piattaforme tracciate a puntini diventano solide.")
 	# la buca di prova: chi cade risale senza perdere niente
 	_diapason(21, 0, "a", 7.0)
-	_suolo(24, 40, -3.4, "geode")
+	_suolo(24, 40, -2.4, "geode")
 	_risonante(26.6, 0.3, "a", "piccola")
 	_risonante(31.5, 0.9, "a")
 	_risonante(36.6, 0.5, "a", "piccola")
-	_premio(Vector2(32, -2.8), "energia")
+	_premio(Vector2(32, -1.8), "energia")
 	_suolo(40, 54, 0, "geode")
 	_cartello(41, "In questo livello ci sono sei segreti. Dove i puntini vanno in alto, qualcosa c'è.")
 	_creatura("lepisma", Vector2(48, 0))
@@ -103,8 +104,8 @@ func _zona1() -> void:
 	# segreto 1: i puntini che salgono, col tempo che resta
 	_risonante(87.2, 6.0, "b", "piccola")
 	_rett(89.6, 7.6, 94.5, 8.6, "geode")
-	_segreto(Vector2(93, 8.6), "c3_mensola", "rosa")
-	_comune("grillo", Vector2(98, 3))
+	_segreto(Vector2(93, 8.6), "c3_mensola", "eco")
+	_cavernicolo("grillo", Vector2(98, 3))
 	_cassa(Vector2(101, 4.8), "rosa")
 
 
@@ -151,7 +152,7 @@ func _zona2() -> void:
 	_rett(183.5, 2.0, 188.5, 3.0, "geode")
 	_segreto(Vector2(185, 3.0), "c3_ritorno", "rosa")
 	_creatura("lepisma", Vector2(203, -4))
-	_comune("nottola", Vector2(200, 10))
+	_cavernicolo("nottola", Vector2(200, 10))
 
 
 # --- Zona 3: gli specchi ----------------------------------------------------------------------
@@ -170,7 +171,7 @@ func _zona3() -> void:
 	_rett(228, -16, 232, 3.0, "geode")
 	_suolo(232, 246, 0, "geode")
 	_salvataggio(Vector2(234.5, 0))
-	_comune("chiocciola", Vector2(240, 0))
+	_cavernicolo("chiocciola", Vector2(240, 0))
 	_volta(246, 270, 12.5)
 	# il baratro con lo specchio in mezzo: il diapason sta in alto, dall'altra parte
 	_baratro(246, 264, -16)
@@ -184,7 +185,7 @@ func _zona3() -> void:
 	_suolo(264, 280, 0, "geode")
 	# segreto 4: accanto al diapason, da dietro
 	_risonante(269.2, 2.6, "e", "piccola")
-	_segreto(Vector2(265.6, 5.2), "c3_specchio", "dischi")
+	_segreto(Vector2(265.6, 5.2), "c3_specchio", "eco")
 	_volta(270, 304, 10)
 	_creatura("lepisma", Vector2(275, 10), {"superficie": "volta"})
 	_creatura("lepisma", Vector2(274, 0))
@@ -192,7 +193,7 @@ func _zona3() -> void:
 	_rampa(Vector2(280, 0), Vector2(290, 4), 12.0, "geode")
 	_suolo(290, 312, 4, "geode")
 	_punte(293, 296, 4)
-	_comune("grillo", Vector2(300, 4))
+	_cavernicolo("grillo", Vector2(300, 4))
 
 
 # --- Zona 4: le campane -------------------------------------------------------------------------
@@ -212,7 +213,7 @@ func _zona4() -> void:
 	_risonante(329.8, 7.2, "", "piccola")
 	_risonante(327.4, 9.8, "", "piccola")
 	_rett(322, 11, 325.4, 12.0, "geode")
-	_segreto(Vector2(323.6, 12.0), "c3_campanile", "fascio")
+	_segreto(Vector2(323.6, 12.0), "c3_campanile", "valanga")
 	_volta(331, 366, 11.5)
 	_campana(Vector2(334.5, 11.5))
 	_risonante(333.6, 5.0, "")
@@ -247,22 +248,22 @@ func _zona5() -> void:
 	_diapason(431.4, 0.4, "i", 6.0)
 	_risonante(436.6, 0.6, "i")
 	_risonante(441.8, 1.4, "i", "piccola")
-	_comune("nottola", Vector2(438, 9))
+	_cavernicolo("nottola", Vector2(438, 9))
 	_volta(446, 500, 13)
 	_suolo(445.4, 466, 1, "geode")
 	_salvataggio(Vector2(447.5, 1))
 	_creatura("lepisma", Vector2(456, 1))
-	_comune("chiocciola", Vector2(460, 1))
+	_cavernicolo("chiocciola", Vector2(460, 1))
 	# segreto 6: la parete falsa nel gradino
-	var falsa := _falsa(466, 1, 467.2, 3.6, "geode")
+	var falsa := _falsa(466, 1, 467.2, 3.4, "geode")
 	((falsa.get_meta("blocco") as Polygon2D).material as ShaderMaterial).set_shader_parameter("crosta", 0.0)
-	_rett(466, 3.6, 473, 5, "geode")
-	_fondo(467.2, 1, 473, 3.6, "geode")
+	_rett(466, 3.4, 473, 4.4, "geode")
+	_fondo(467.2, 1, 473, 3.4, "geode")
 	_rett(466, -14, 473, 1, "geode")
 	_segreto(Vector2(471, 1), "c3_parete_falsa", "dischi")
-	_copertura(467.2, 1, 473, 3.6)
-	_rett(473, -14, 478, 5, "geode")
-	_rampa(Vector2(478, 5), Vector2(490, ARENA_Y), 12.0, "agata")
+	_copertura(467.2, 1, 473, 3.4)
+	_rett(473, -14, 478, 4.4, "geode")
+	_rampa(Vector2(478, 4.4), Vector2(490, ARENA_Y), 12.0, "agata")
 	_suolo(490, FINE_X + 24, ARENA_Y, "geode")
 	_salvataggio(Vector2(493, ARENA_Y))
 	_cassa(Vector2(496, ARENA_Y + 1.8), "energia")
@@ -272,7 +273,7 @@ func _zona5() -> void:
 # --- Arena del Cervo Volante ----------------------------------------------------------------------------
 
 func _arena() -> void:
-	_diapason((ARENA_X0 + ARENA_X1) * 0.5, ARENA_Y, "arena", 7.0)
+	# niente diapason qui: fermerebbe i tiri. Le piattaforme rispondono agli schianti e ai tonfi del Cervo
 	_risonante(ARENA_X0 + 7.5, ARENA_Y + 3.3, "arena")
 	_risonante(ARENA_X1 - 7.5, ARENA_Y + 3.3, "arena")
 	_parete_destra = _rett(ARENA_X1, ARENA_Y, ARENA_X1 + 4, ARENA_Y + 16, "parete_c3")
@@ -284,7 +285,7 @@ func _decori() -> void:
 			["geode_rotto", 110, 3], ["gruppo_2", 174, -4], ["telescopio", 207.5, -4], ["gruppo_1", 215, -4],
 			["gruppo_2", 243.5, 0], ["geode_rotto", 271, 0], ["gruppo_1", 298, 4], ["gruppo_2", 309.5, 4],
 			["gruppo_1", 355, 4], ["geode_rotto", 383, -2], ["gruppo_2", 402, -2], ["gruppo_1", 451, 1],
-			["geode_rotto", 475.5, 5], ["gruppo_2", 536, ARENA_Y], ["gruppo_1", 543, ARENA_Y]]:
+			["geode_rotto", 475.5, 4.4], ["gruppo_2", 536, ARENA_Y], ["gruppo_1", 543, ARENA_Y]]:
 		_cristalli(Vector2(d[1], d[2]), d[0])
 	_trave(Vector2(238, 3.6))
 	_trave(Vector2(372, 3.0), true)
@@ -325,6 +326,10 @@ func parete_colpita(verso: float) -> void:
 		(p.get_meta("blocco") as Polygon2D).modulate = Color.WHITE.lerp(Color(1.5, 1.25, 1.6), _crepe_pareti[verso] * 0.25)
 	for i in 4:
 		Effetti.scintille(self, u(x, ARENA_Y + 1.0 + i * 0.8), Color(0.9, 0.7, 1.0))
+	arena_risuona()
+
+
+func arena_risuona() -> void:
 	for r in get_tree().get_nodes_in_group("piattaforma_risonante"):
 		if r.gruppo == "arena":
 			r.risuona(6.0)
@@ -396,19 +401,6 @@ func _campana(pos: Vector2, torna := true) -> Node2D:
 	return _creatura("campana", pos, {"ricompare": torna, "torna_dopo": 6.0})
 
 
-## Nemico comune della grotta: nottola (pos = aggancio alla volta), grillo o chiocciola.
-func _comune(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
-	if not ResourceLoader.exists(COMUNI):
-		return null
-	var c: Node2D = load(COMUNI).new()
-	c.specie = specie
-	for k in opzioni:
-		c.set(k, opzioni[k])
-	c.position = u(pos.x, pos.y)
-	add_child(c)
-	return c
-
-
 func _diapason(x: float, y: float, gruppo: String, durata: float) -> Node2D:
 	var d := Diapason.new()
 	d.gruppo = gruppo
@@ -451,7 +443,8 @@ func _copertura(x0: float, y0: float, x1: float, y1: float) -> void:
 	var c := Copertura.new()
 	c.rett = Rect2(u(x0, y1), Vector2(x1 - x0, y1 - y0) * U)
 	var poli := Polygon2D.new()
-	poli.polygon = PackedVector2Array([c.rett.position, c.rett.position + Vector2(c.rett.size.x, 0), c.rett.end, c.rett.position + Vector2(0, c.rett.size.y)])
+	var giu := Vector2(0, 1.4 * U)  # copre anche la crosta di sale del pavimento della camera
+	poli.polygon = PackedVector2Array([c.rett.position, c.rett.position + Vector2(c.rett.size.x, 0), c.rett.end + giu, c.rett.position + Vector2(0, c.rett.size.y) + giu])
 	var mat: ShaderMaterial = _materiale("geode", 29.0, false).duplicate()
 	mat.set_shader_parameter("riempimento", true)
 	mat.set_shader_parameter("linea_cima", Vector4(c.rett.position.x, c.rett.position.y, c.rett.end.x, c.rett.position.y))
@@ -523,12 +516,6 @@ static func _terreno() -> Dictionary:
 	return _info
 
 
-func _blocco(centro: Vector2, misura: Vector2, tipo := "geode", angolo := 0.0) -> StaticBody2D:
-	var b := super._blocco(centro, misura, tipo, angolo)
-	b.set_meta("tipo", "miniera")  # i massi sugli spigoli prendono il viola delle miniere, non l'ocra
-	return b
-
-
 func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	if not MATERIALI.has(tipo):
 		return super._materiale(tipo, mezza, crosta)
@@ -592,7 +579,7 @@ func _physics_process(delta: float) -> void:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
 	if Partita.in_gioco() and not combattimento and not vinto:
-		Suoni.musica("miniera")
+		Suoni.musica("grotta")
 	sfondo.arena(clampf((x - 488.0) / 8.0, 0.0, 1.0) * clampf((ARENA_X1 + 8.0 - x) / 6.0, 0.0, 1.0), (ARENA_X0 + ARENA_X1) * 0.5 * U)
 	_riarmo -= delta
 	if _riarmo <= 0.0 and not combattimento and not vinto and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():

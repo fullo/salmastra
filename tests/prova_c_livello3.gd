@@ -17,13 +17,22 @@ func _initialize() -> void:
 	root.add_child(liv)
 	await _attendi(5)
 	nives = liv.nives
+	_verifica("sei segreti con nomi diversi", _nomi_segreti() == 6 and Partita.segreti_totali == 6, [_nomi_segreti(), Partita.segreti_totali])
 	await _prove_risonanza()
 	await _prove_specchi()
 	await _prove_creature()
-	await _prove_segreti()
 	await _prove_percorso()
+	await _prove_segreti()
 	print("\nRISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "ERRORI", falliti])
 	quit(1 if falliti else 0)
+
+
+func _nomi_segreti() -> int:
+	var nomi := {}
+	for s in liv.get_children():
+		if s.is_in_group("segreto"):
+			nomi[s.id] = true
+	return nomi.size()
 
 
 # --- Risonanza ---
@@ -41,7 +50,7 @@ func _prove_risonanza() -> void:
 	await _attendi(330)
 	_verifica("prima di sparire trema", p._stato == 3, p._stato)
 	await _attendi(110)
-	_verifica("finita la nota sparisce e Nives cade nella buca", not p.solida() and P().y < -3.0, P())
+	_verifica("finita la nota sparisce e Nives cade nella buca", not p.solida() and P().y < -2.0, P())
 	var vite: int = Partita.vite
 	await _corri_fino(43.0)
 	_verifica("dalla buca di prova si risale senza perdere vite", P().x >= 43.0 and Partita.vite == vite, P())
@@ -115,7 +124,6 @@ func _prove_segreti() -> void:
 	for s in liv.get_children():
 		if s.is_in_group("segreto"):
 			ids[s.id] = s
-	_verifica("sei segreti con nomi diversi", ids.size() == 6 and Partita.segreti_totali == 6, ids.keys())
 	# ogni segreto si raggiunge davvero: [partenza, diapason o Campana da suonare, percorso di piattaforme]
 	for q in [
 		["c3_mensola", Vector2(86.6, 3.1), Vector2(66, 3), [Vector2(87.2, 6.0), Vector2(91, 8.6)]],
@@ -222,24 +230,39 @@ func _prove_percorso() -> void:
 		if c.is_in_group("creatura") and c.get("specie") != "campana":
 			c.process_mode = Node.PROCESS_MODE_DISABLED
 			c.position.y += 4000.0
-	for tratto in [[-7.0, 0.1, 64.0, ""], [66.0, 3.1, 90.0, "b"], [90.0, 3.1, 143.0, ""], [193.0, -3.9, 216.0, ""],
-			[220.0, -3.9, 236.0, "d"], [245.0, 0.1, 266.0, "e"], [266.0, 0.1, 310.0, ""], [310.0, 4.1, 327.0, "campane"],
-			[327.0, 4.7, 352.0, "campane"], [352.0, 4.1, 408.0, ""], [410.0, -1.9, 431.0, "h"], [431.0, 0.5, 448.0, "i"],
-			[448.0, 1.1, 497.0, ""]]:
+	# [da x, da y, fino a x, gruppo di cristalli, piattaforme da percorrere]
+	for tratto in [[-7.0, 0.1, 64.0, "", []],
+			[66.0, 3.1, 90.0, "b", [Vector2(71.5, 3.0), Vector2(77, 3.8), Vector2(82.5, 3.4)]],
+			[90.0, 3.1, 140.0, "", []], [193.0, -3.9, 216.0, "", []],
+			[218.5, -3.9, 236.0, "d", [Vector2(223, -1.6), Vector2(226.2, 0.8), Vector2(229.5, 3.0)]],
+			[245.0, 0.1, 266.0, "e", [Vector2(249.6, 0.4), Vector2(254.6, 0), Vector2(260.4, 0.5)]],
+			[266.0, 0.1, 310.0, "", []],
+			[311.0, 4.1, 327.0, "campane", [Vector2(315.4, 4.2), Vector2(321, 4.8), Vector2(325.5, 4.6)]],
+			[329.5, 4.7, 352.0, "campane", [Vector2(333.6, 5.0), Vector2(339.2, 5.6), Vector2(344.8, 5.0)]],
+			[352.0, 4.1, 408.0, "", []],
+			[410.0, -1.9, 431.0, "h", [Vector2(415.4, -2.0), Vector2(420.6, -1.0), Vector2(425.6, -0.2), Vector2(430.5, 0.4)]],
+			[431.4, 0.5, 448.0, "i", [Vector2(436.6, 0.6), Vector2(441.8, 1.4)]],
+			[448.0, 1.1, 497.0, "", []]]:
 		await _metti(Vector2(tratto[0], tratto[1]))
 		var vite: int = Partita.vite
-		for p in root.get_tree().get_nodes_in_group("piattaforma_risonante"):
-			if tratto[3] == "campane" and p.gruppo == "":
-				p.risuona(5.0)
 		for d in root.get_tree().get_nodes_in_group("diapason"):
 			if d.gruppo == tratto[3]:
 				d.risuona()
+		if tratto[3] == "campane":
+			for i in 600:  # si aspetta il rintocco, come farebbe chi gioca
+				await physics_frame
+				if _piu_vicino("piattaforma_risonante", tratto[4][0]).solida():
+					break
 		await _attendi(4)
-		if tratto[3] == "d":
-			for t in [Vector2(223, -1.6), Vector2(226.2, 0.8), Vector2(229.5, 3.0)]:
-				await _sali_su(t)
+		var resta := 0.0
+		for t in tratto[4]:
+			await _sali_su(t)
+		if tratto[3] != "" and tratto[3] != "campane":
+			for d in root.get_tree().get_nodes_in_group("diapason"):
+				if d.gruppo == tratto[3]:
+					resta = d._resta
 		var ok: bool = await _corri_fino(tratto[2])
-		_verifica("percorso %.0f -> %.0f" % [tratto[0], tratto[2]], ok and Partita.vite == vite, [P(), Partita.vite])
+		_verifica("percorso %.0f -> %.0f" % [tratto[0], tratto[2]], ok and Partita.vite == vite and P().y > -5.0, [P(), Partita.vite, "restano %.1f s" % resta])
 	# il passaggio basso e lo scivolo d'agata, a sfera, fino oltre il baratro
 	await _metti(Vector2(141, 3.1))
 	var vite: int = Partita.vite
@@ -292,7 +315,7 @@ func _salto_lungo() -> void:
 		await physics_frame
 		if nives.is_on_floor():
 			return
-		if nives.velocity.y > -2.0 * U:
+		if nives.velocity.y > (-5.5 if _muro_davanti() else -2.0) * U:
 			break
 	if not nives.is_on_floor() and (_vuoto_sotto() or _muro_davanti()):
 		Input.action_press("su")
@@ -311,10 +334,12 @@ func _bordo_davanti() -> bool:
 
 func _muro_davanti() -> bool:
 	var spazio := nives.get_world_2d().direct_space_state
-	var da := nives.global_position + Vector2(0, -20)
-	var q := PhysicsRayQueryParameters2D.create(da, da + Vector2(1.1 * U, 0), 1)
-	var r := spazio.intersect_ray(q)
-	return not r.is_empty() and absf(r["normal"].x) > 0.8
+	for y in [-20.0, 6.0 if not nives.is_on_floor() else -20.0]:
+		var da := nives.global_position + Vector2(0, y)
+		var r := spazio.intersect_ray(PhysicsRayQueryParameters2D.create(da, da + Vector2(1.1 * U, 0), 1))
+		if not r.is_empty() and absf(r["normal"].x) > 0.8:
+			return true
+	return false
 
 
 func _vuoto_sotto() -> bool:
