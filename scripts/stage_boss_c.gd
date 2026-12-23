@@ -18,7 +18,7 @@ const CENTRO := 714.0  # il muro di luce
 const VOLTA := 36.5  # soffitto della galleria d'ingresso
 const CRISTALLI := [706.0, 714.0, 722.0]
 const LAME := [719.5, 708.5, 714.0]  # dove cadono le lame di luce, nell'ordine in cui si aprono
-const BUIO_ASCOLTO := 0.74  # quanto è scura la sala nella fase 2: i preavvisi devono restare leggibili
+const BUIO_ASCOLTO := 0.7  # quanto è scura la sala nella fase 2: i preavvisi devono restare leggibili
 
 var nome_livello := "Il muro di luce"
 var boss: Node2D
@@ -120,7 +120,7 @@ func _dopo_nives() -> void:
 	Partita.fine_partita.connect(_azzera_arena)
 	buio = Buio.new()
 	buio.nives = nives
-	buio.massimo = BUIO_ASCOLTO
+	buio.velo = BUIO_ASCOLTO
 	add_child(buio)
 
 

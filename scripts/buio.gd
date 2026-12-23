@@ -4,7 +4,7 @@ extends CanvasLayer
 
 var nives: Node2D
 var zone: Array[Rect2] = []
-var massimo := 1.0  # quanto si fa scuro: meno di 1 lascia intravedere la sala
+var velo := 0.94
 var _forza := 0.0
 var _rett: ColorRect
 var _mat: ShaderMaterial
@@ -31,13 +31,14 @@ func al_buio() -> bool:
 func _process(delta: float) -> void:
 	if nives == null:
 		return
-	_forza = move_toward(_forza, massimo if al_buio() else 0.0, delta * 2.0)
+	_forza = move_toward(_forza, 1.0 if al_buio() else 0.0, delta * 2.0)
 	visible = _forza > 0.0
 	if not visible:
 		return
 	var tr := get_viewport().get_canvas_transform()
 	var c: Vector2 = tr * (nives.global_position + Vector2(0, -30))
 	_mat.set_shader_parameter("forza", _forza)
+	_mat.set_shader_parameter("velo", velo)
 	_mat.set_shader_parameter("centro", c)
 	# l'alone si restringe quando la lanterna è scarica
 	_mat.set_shader_parameter("raggio", 55.0 + 45.0 * Partita.lanterna / Partita.lanterna_max)
