@@ -1,0 +1,166 @@
+# Bioma E: la città riemersa, e il finale
+
+Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città che stava sul fondo del
+mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
+gioco finisce. Questo documento fissa il progetto e guida la grafica.
+
+**Stato:** progetto e prompt pronti; grafica da generare; livelli e finale da costruire.
+
+**La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
+e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
+beve ogni goccia che resta sotto la roccia. È per questo che il pianeta è asciutto. Nel gioco non lo
+spiega nessun testo: lo dicono le righe di sale sui muri, le pompe ferme e la draga accesa in fondo.
+
+**Idea guida: rimettere in moto.** La città è una macchina ferma. Nives la fa ripartire a sfera, correndo
+dentro le grandi ruote di bronzo che muovono ponti, paratoie e contrappesi.
+
+- **Ruota a sfera**: si entra rotolando e si prende velocità; la ruota alza un ponte o apre una paratoia.
+  Se ci si ferma, il contrappeso torna giù piano. Si impara nel livello 1, senza nemici accanto, con
+  l'ombra guida già usata per le altre mosse.
+- **Vapore**: getti annunciati da un tremito. Quelli bianchi spingono, le bocche di forno bruciano.
+- **Niente acqua** fino alla fine: la prima goccia si vede solo quando la draga si ferma.
+
+**Arma nuova: la Calamita** (3 pezzi, nei segreti del livello 1: ferro di cavallo d'ottone, nucleo di
+ferro, manovella). Lancia una palla di ferro che per un istante attira a sé i colpi nemici e i nemici
+leggeri, poi scoppia in schegge. Piega anche le saracinesche di metallo che chiudono certi segreti.
+Come sempre, nessun passaggio obbligato e nessun boss la richiede.
+
+## Tappe
+
+| Tappa | Scena | Ambiente | Meccanica | Boss |
+|---|---|---|---|---|
+| 1. I Tetti Sepolti | `e_livello1.tscn` | tetti, cupole e campanili nella sabbia, crepuscolo | ruote a sfera; tetti che cedono | il Battitore d'Ore |
+| 2. Le Condotte | `e_livello2.tscn` | cisterne e tubi asciutti sotto la città | tubi che sparano la sfera; getti di vapore; valvole | il Siluro delle Condotte |
+| 3. Il Cantiere | `e_livello3.tscn` | cantiere navale diventato officina, notte | nastri, presse, magneti che sollevano la sfera | la Gru |
+| 4. Il Cimitero delle Macchine | `stage_boss_e.tscn` | fossa di macchine morte e l'ultima draga accesa | tre fasi | la Piovra di Ruggine |
+
+Il tempo scorre: crepuscolo, sottosuolo, notte, e l'alba solo nel finale.
+
+## Segreti (almeno cinque per livello)
+
+Nel livello 1 i primi tre trovati danno la Calamita. Nei livelli 2 e 3 danno il pezzo d'arma mancante, di
+qualunque bioma, altrimenti un potenziamento.
+
+- **I Tetti Sepolti**: la soffitta sotto un tetto che cede; la cupola aperta da un colpo a terra; il retro
+  del quadrante di un orologio; la stanza raggiunta tenendo la ruota a sfera oltre il necessario; il
+  balcone sotto il ponte, che si vede solo quando il ponte è alzato.
+- **Le Condotte**: il tubo di destra, quando la freccia di sale indica quello di sinistra; la cisterna
+  sopra il getto di vapore; la finestra d'ispezione da rompere; la maschera della fontana asciutta; la
+  valvola girata al contrario, che apre una seconda via.
+- **Il Cantiere**: lo scafo mai finito; il forno spento con un passaggio dietro; la cima della gru, dove
+  porta un magnete preso al momento giusto; il cunicolo sotto il nastro; la saracinesca da piegare con la
+  Calamita, aggirabile anche da un condotto più lungo.
+
+## Nemici
+
+- **Piccione d'ottone** (comune a tutto il bioma): uccello a molla, vola e lascia cadere un bullone.
+- **Topo caldaia** (comune): si ferma, si gonfia e soffia vapore. Mentre si gonfia è vulnerabile.
+- **Ragno rammendatore** (comune): scende da un cavo e ripara i nemici feriti; conviene colpirlo per primo.
+- **Gargolla** (livello 1): sembra una statua sul cornicione; si sveglia e sputa un getto di sabbia.
+- **Anguilla di cavo** (livello 2): esce dai tubi e fa correre una scintilla a terra.
+- **Patella corazzata** (livello 2): su muri e volte. Chiusa para i colpi, aperta spara ed è vulnerabile.
+- **Cane tenaglia** (livello 3): corre e balza; se manca il morso resta con le tenaglie nel terreno.
+- **Rana pressa** (livello 3): salta e schiaccia; dopo l'atterraggio sfiata e resta ferma.
+
+## Boss intermedi (una fase)
+
+- **Battitore d'Ore**: la statua di bronzo che suonava le ore dal campanile. Scorre su una rotaia; batte la
+  campana e ne parte un'onda ad anello, da attraversare a sfera. Quando batte a terra il martello resta
+  piantato e gli sportelli sul petto si aprono: il quadrante acceso è il punto debole.
+- **Siluro delle Condotte**: il pesce siluro, enorme, che striscia nei tubi asciutti. Sbuca da una delle
+  quattro bocche (preavviso di polvere) e risucchia l'aria: si resiste correndo o mettendosi di lato. Poi
+  resta gonfio e incastrato, con la vescica accesa sul fianco: è il punto debole. *Nei prompt inglesi è
+  «wels catfish»: «torpedo» sarebbe l'arma.*
+- **La Gru**: in italiano è insieme l'uccello e la macchina, e il boss è tutt'e due. Cammina sopra Nives, lancia
+  penne di ferro e cala il gancio. Il colpo di becco, annunciato dal collo che si piega, resta piantato e
+  porta in basso il forno alla base del collo: è il punto debole.
+
+## Mega boss: la Piovra di Ruggine (tre fasi)
+
+Una piovra colossale che vive fra le macchine morte e se ne serve: scudi, attrezzi, corazza. Difende la draga
+perché il suo calore la tiene in vita. Punto debole: il cuore, dietro l'oblò sul mantello.
+
+1. **Gli attrezzi**: le braccia afferrano benna, maglio, sega, àncora e gancio. Ogni attrezzo ha un gesto suo e un
+   preavviso proprio; quello che si pianta a terra tira giù il mantello e apre l'oblò.
+2. **La corazza**: si infila nella cabina di un vecchio escavatore e carica. Contro i pistoni ai lati della
+   fossa la cabina si incrina; al terzo urto si apre. Le cabine si aprono anche a colpi, più lentamente.
+3. **La draga**: spogliata delle piastre si appende alla draga e la grande ruota si mette a girare. Le benne
+   fanno da piattaforme, il pavimento a nastro porta verso la bocca. La piovra sputa olio che le scintille
+   accendono, poi si stanca e pende in basso con l'oblò aperto.
+
+**Come muore, e cosa succede.** All'ultimo colpo cerca di risalire e si aggrappa alla ruota: le braccia finiscono
+negli ingranaggi, la ruota rallenta, strappa, si ferma. **È il suo corpo a bloccare la draga.** Le luci si
+spengono una per una, e da qui parte il finale senza schermata intermedia.
+
+Difficoltà: è l'ultimo boss e può essere il più duro, ma resta vincibile dal giocatore medio imparando i
+tempi. Se Nives perde una vita, riprende dalla fase raggiunta.
+
+## L'animazione di fine gioco
+
+Circa 100 secondi, senza parole; con un tasto tenuto premuto si salta ai titoli. L'acqua torna gradualmente e
+resta poca: rivoli, pozze, un mare basso alla caviglia. **Il blu compare qui per la prima volta nel gioco**, e
+il verde del germoglio subito dopo.
+
+| # | Durata | Cosa si vede | Tavole | Come si anima in Godot |
+|---|---|---|---|---|
+| 1 | 12 s | La ruota rallenta e si blocca; le luci si spengono; silenzio | `fondale-cimitero`, `fondale-cimitero-fermo`, `draga-pezzi`, `piovra-fase3` (riga 5) | rotazione a scatti sempre più lenti, tremito dell'inquadratura, dissolvenza fra i due fondali |
+| 2 | 10 s | Dalla bocca spaccata cade una goccia, poi un filo d'acqua | `bocca-asciutta`, `bocca-acqua`, `acqua-tavola` (righe 1 e 2) | tre gocce sul fondale asciutto, poi maschera che scende lungo il canale |
+| 3 | 10 s | Nives, stanca, cammina fino al rivolo e si inginocchia | `nives-tavola`, `acqua-tavola` (righe 3 e 4) | figura sul fondale fermo dello stage, il rivolo le arriva incontro |
+| 4 | 9 s | La mano tocca l'acqua e la raccoglie | `pozza`, `mano-tavola`, `acqua-tavola` (riga 6) | la mano entra da sinistra; anelli sull'acqua al contatto |
+| 5 | 24 s | L'acqua ripercorre il viaggio al contrario: città, deserto, grotta, montagna | quattro coppie `…-asciutta/o` e `…-acqua` | 6 s l'una: lenta carrellata e maschera che avanza dal fondo verso chi guarda |
+| 6 | 16 s | La Salina: arrivano i rivoli, poi le pozze, poi un mare basso; sorge il sole e il faro è acceso | `salina-asciutta`, `salina-pozze`, `salina-mare`, `acqua-tavola` (riga 5) | due dissolvenze lente, luccichii, fascio del faro disegnato dal codice |
+| 7 | 7 s | Una volpe del sale, un granchio e un uccello vengono a bere | `animali-tavola` su `salina-mare` | entrano dai lati, uno alla volta |
+| 8 | 6 s | Dalla crepa bagnata spunta un germoglio | `germoglio` | quattro riquadri in dissolvenza |
+| 9 | 8 s | Nives, di spalle, posa l'arma e si siede a guardare il mare | `nives-spalle` su `salina-mare` | mantello mosso dal vento, l'inquadratura sale piano |
+| 10 | titoli | Titolo «Salmastra», poi i titoli di coda | `fondale-titoli` | striscia che scorre, testo scritto dal motore |
+
+Scelte fatte qui:
+
+- **Nives non si toglie l'elmo.** Il suo volto non è mai stato disegnato, e la mano nell'acqua racconta già
+  il momento. È reversibile: basta un prompt in più.
+- Da lontano (scene 3 e 9) si usano pose nuove, perché quelle di gioco hanno sempre l'arma puntata.
+- La scena 5 mostra i luoghi già attraversati ma con quadri nuovi: i fondali di gioco sono a strati, e
+  l'acqua vi galleggerebbe sopra.
+- Suoni: il battito della draga accompagna tutto lo stage e si sente per l'ultima volta nella scena 1; poi
+  vento, prima goccia, e la musica entra solo con la scena 5.
+
+## Grafica
+
+- Tavolozza: viola ardesia, prugna, rosa cenere, bianco osso, ottone, ruggine; luci arancio brace. Più
+  fredda e più scura del deserto, perché si senta il cambio.
+- **Il bronzo vecchio è bruno e prugna, mai verde**: il verderame vero sparirebbe col ritaglio.
+- Vapore, scintille e acqua sono **opachi** e a bordo netto, per lo stesso motivo.
+- Colpi nemici rosso brace; ottone e ambra restano i colori dei colpi di Nives.
+- Nei prompt Nives è alta 60 pixel, la misura attuale nel gioco (nei biomi C e D era indicata a 48).
+- Sfondo verde, nemici rivolti a sinistra e boss a pezzi come nei biomi precedenti. Nives nel finale guarda a
+  destra, come nelle sue tavole.
+
+### Come si generano le tavole
+
+`docs/prompt-bioma-e.md` contiene 67 prompt: 01-46 il bioma, 47-67 il finale. Copia per Gemini:
+`salmastra/bioma-e/prompt-bioma-e.md` nella cartella del progetto. Gemini ne esegue dieci per risposta, quindi sette
+risposte. All'inizio della chat si allegano il file e lo stile; **prima del prompt 50 si allega anche
+`riferimento-nives.jpg`** (stessa cartella), altrimenti le tavole 50, 52 e 64 inventano un'altra protagonista.
+Gli originali andranno in `salmastra/bioma-e/<tappa>/originali/`, quelli del finale in
+`salmastra/bioma-e/finale/originali/`, con i nomi dei prompt.
+
+### Note per il ritaglio
+
+Da completare quando arrivano le immagini. Cosa controllare, in base ai biomi C e D:
+
+- **Colore dello sfondo**: misurarlo tavola per tavola; a volte Gemini usa un verde spento.
+- **Verso**: specchiare le creature che guardano a destra (di solito `-riferimento` e `-pezzi`).
+- **Aloni**: probabili su cuori, forni e quadrante accesi, scintille e vapore; scartare i pixel mescolati col
+  verde.
+- **Buchi**: ruota della draga, catene, tralicci e zampe sottili possono racchiudere verde; va tolto anche
+  dentro la sagoma, non solo dal bordo.
+- **`draga-pezzi`**: la ruota deve essere un cerchio perfetto, col perno al centro esatto, o girando
+  traballa. Se non lo è, ricostruirla ripetendo una sola benna dodici volte.
+- **`ruota a sfera`** in `livello1/tavola-oggetti`: stesso controllo; bastano una posa e la rotazione dal codice.
+- **`patella-tavola`**: è disegnata a terra; il gioco la ruota per muri e volte.
+- **Coppie del finale** (`…-asciutta/o` e `…-acqua`, le tre `salina-…`, i due `fondale-cimitero`): sovrapporle prima
+  dell'uso. Se l'inquadratura è slittata, riallinearle; se gli oggetti sono cambiati, chiedere a Gemini di
+  rifare solo la seconda.
+- **`acqua-tavola`**: le strisce delle righe 3-5 devono combaciare ai lati. L'acqua non ha contorno scuro:
+  ritagliarla per colore.
+- **`germoglio`** e le altre scene intere non hanno sfondo verde: non passano dal ritaglio.
