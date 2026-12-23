@@ -7,7 +7,9 @@ extends Node2D
 ##     tre artigliate in fila prima di emergere. Una mina o un colpo a terra sul cumulo la stanano.
 ##   Fase 2, in ascolto: al buio, aggrappata alla parete, balza dove ha sentito l'ultimo rumore
 ##     (spari e mine: vedi grotta/rumori.gd). Un cristallo che suona copre tutto il resto: ci si schianta sopra
-##     e resta confusa. In silenzio tira a indovinare e sbaglia.
+##     e resta confusa, ma al turno dopo non si fida più dei cristalli (restano spenti) e ascolta solo Nives.
+##     In silenzio scuote la volta (tre sassi segnati), poi tira a indovinare e sbaglia.
+##     A metà energia ascolta meno e, dopo il colpo a terra, balza subito una seconda volta.
 ##   Fase 3, il muro: ferita, carica da una parete all'altra. Ogni testata la stordisce, fa cadere
 ##     sassi e apre una lama di luce; se ci passa dentro resta abbagliata.
 ##     Sfinita, si travolge a sfera: vola contro il muro di fondo e lo sfonda.
@@ -31,6 +33,10 @@ const MEZZA := 96.0  # mezza lunghezza a quattro zampe
 const PREAVVISO_EMERGE := 0.85
 const COLPO := 0.95  # da quando si alza sulle zampe a quando batte a terra
 const BLOCCA_UDITO := 1.7  # dopo tanto ascolto sceglie il bersaglio e non lo cambia più
+const BLOCCA_UDITO_FURIA := 1.3  # lo stesso, a metà energia
+const CONFUSA := 2.6  # quanto resta confusa dopo lo schianto su un cristallo
+const SCOPERTA := 2.5  # quanto resta a terra dopo il colpo: è il premio di chi schiva senza cristalli
+const PREAVVISO_BALZO2 := 0.9  # il secondo balzo di fila: il segno è già fermo
 
 var nome_boss := "La Talpa della Stella"
 var livello: Node  # StageBossC
@@ -62,6 +68,9 @@ var _doppia := false  # fase 3: la seconda carica di fila
 var _sentito := Vector2.INF  # l'ultimo rumore, in pixel (INF: silenzio)
 var _bersaglio: Node2D = null  # il cristallo contro cui sta balzando
 var _t_onda := 0.0
+var _diffidente := false  # fase 2: appena ingannata, per un turno i cristalli non la attirano
+var _ritardo := 0.0  # fase 2: attesa in più prima del balzo
+var _secondo := false  # fase 2: ha già fatto il secondo balzo di fila
 var _ultimo_colpo := {}
 var _spiegato := {}
 var _sprite: AnimatedSprite2D
@@ -137,8 +146,18 @@ func cristallo_globale() -> Vector2:
 	return _cristallo.global_position
 
 
+## Vero quando un cristallo può ingannarla.
 func in_ascolto() -> bool:
-	return stato == "ascolto"
+	return stato == "ascolto" and not _diffidente
+
+
+## Fase 2, a metà energia: ascolta meno e balza due volte di fila.
+func furiosa() -> bool:
+	return fase == 2 and vita * 2 <= vita_max
+
+
+func blocca_udito() -> float:
+	return BLOCCA_UDITO_FURIA if furiosa() else BLOCCA_UDITO
 
 
 func _physics_process(delta: float) -> void:
@@ -196,6 +215,9 @@ func _posa() -> void:
 		"colpo":
 			nome = "f2_colpo"
 			fermo = (0 if fmod(_t, 0.3) < 0.15 else 1) if _t < COLPO - 0.07 else (2 if _t < COLPO else 3)
+		"balzo2_avviso":
+			nome = "f2_colpo"
+			fermo = 0 if fmod(_t, 0.2) < 0.1 else 5
 		"dopo_colpo":
 			nome = "f2_colpo"
 			fermo = 4 if _t < 0.3 else 5
@@ -444,6 +466,8 @@ func _inizia_fase2() -> void:
 	vita = vita_max
 	cristallo_aperto = false
 	_mossa = 0
+	_diffidente = false
+	_secondo = false
 	_cambia("scava2")
 	livello.fai_buio(true)
 	livello.mostra_guida()
@@ -474,13 +498,22 @@ func _fase2(delta: float) -> void:
 		"colpo":
 			_colpo_a_terra()
 		"dopo_colpo":
+			if furiosa() and not _secondo:
+				_prepara_secondo_balzo()
+				return
 			if _t > 0.3:
 				cristallo_aperto = true
-			if _t > 1.7:
+			if _t > SCOPERTA:
+				_diffidente = false
 				_torna_su()
+		"balzo2_avviso":
+			if _t > PREAVVISO_BALZO2:
+				_salta_su(_a.x)
 		"confusa":
-			if _t > 3.6:
+			if _t > CONFUSA:
+				_diffidente = true
 				_torna_su()
+				_avviso_una_volta("diffidente", "I cristalli tacciono: ora ascolta solo te!", 2.5)
 
 
 ## Avanza lungo un arco da _da ad _a; vero all'arrivo.
@@ -525,13 +558,15 @@ func _aggrappa() -> void:
 	cristallo_aperto = true  # ascoltando apre la stella: si può colpire, ma sparare fa rumore
 	_sentito = Vector2.INF
 	_bersaglio = null
+	_secondo = false
+	_ritardo = 0.0
 	_avviso_una_volta("ascolto", "Balza dove sente rumore: fai suonare un cristallo e allontanati!", 3.5)
 
 
 ## Il rumore di questo istante: un cristallo che suona copre tutto, poi viene Nives.
 func _ascolta(delta: float) -> void:
 	var n := _nives
-	if _t < BLOCCA_UDITO:
+	if _t < blocca_udito():
 		_bersaglio = null
 		for c in livello.cristalli:
 			if c.suona > 0.0 and (_bersaglio == null or c.suona > _bersaglio.suona):
@@ -558,17 +593,38 @@ func _ascolta(delta: float) -> void:
 	if _sentito == Vector2.INF:
 		# silenzio: tira a indovinare, e sbaglia di qualche passo
 		var lato := 1.0 if n.global_position.x < (x_sinistra + x_destra) * 0.5 else -1.0
-		_sentito = Vector2(n.global_position.x + lato * 5.0 * U, suolo(0))
-		_nuovo_segno("lama", _dentro(_sentito.x), 1.0, true)
-		_avviso_una_volta("silenzio", "Nel silenzio non ti trova", 1.5)
-	if _t > BLOCCA_UDITO + 0.75:
-		cristallo_aperto = false
-		_da = position
-		_a = Vector2(_dentro(_sentito.x), suolo(0))
-		_durata = 0.6
-		_guarda(_a.x)
-		_cambia("balzo")
-		Suoni.suona("balzo", -2.0, 0.7)
+		_sentito = Vector2(n.global_position.x + lato * 4.5 * U, suolo(0))
+		_nuovo_segno("lama", _dentro(_sentito.x), 1.8, true)
+		_ritardo = 0.5  # i sassi devono essere caduti quando atterra
+		_avviso_una_volta("silenzio", "Non ti sente e scuote la volta: attenta ai sassi!", 2.0)
+		Suoni.suona("schianto", -6.0)
+		Effetti.scuoti(0.5)
+		_sassi()
+	if _t > blocca_udito() + 0.75 + _ritardo:
+		_salta_su(_dentro(_sentito.x))
+
+
+func _salta_su(x: float) -> void:
+	cristallo_aperto = false
+	_da = position
+	_a = Vector2(x, suolo(0))
+	_durata = 0.6
+	_guarda(x)
+	_cambia("balzo")
+	Suoni.suona("balzo", -2.0, 0.7)
+
+
+## A metà energia non torna subito alla parete: così da vicino sente anche i passi e balza dove si trova
+## Nives adesso. Il segno non si sposta più: basta togliersi di lì.
+func _prepara_secondo_balzo() -> void:
+	_secondo = true
+	_bersaglio = null
+	_a = Vector2(_dentro(_nives.global_position.x), suolo(0))
+	_guarda(_a.x)
+	_cambia("balzo2_avviso")
+	_nuovo_segno("lama", _a.x, PREAVVISO_BALZO2 + 0.6, true)
+	Suoni.suona("carica", -5.0)
+	_avviso_una_volta("secondo", "Da vicino sente i passi: balza di nuovo!", 2.0)
 
 
 func _atterra() -> void:
