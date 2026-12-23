@@ -81,6 +81,7 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 - `scenes/main.tscn` / `scripts/gioco.gd`: schermate di titolo, pausa, fine partita e vittoria; carica il livello.
 - `scripts/livello_base.gd`: costruttori comuni (terreno, piattaforme, rampe, nemici, casse, lanterne, segreti, baratri).
 - `scripts/c_livello1.gd`, `scripts/grotta/`: il bioma C, la grotta (progetto in `docs/bioma-c.md`).
+- `scripts/deserto/`, `scripts/folgore.gd`: parti comuni del bioma D, il deserto di vetro (progetto in `docs/bioma-d.md`).
 - `scripts/livello1.gd`: il livello 1 e l'arena del boss. `scripts/paguro.gd`: il boss.
 - `scripts/giocatrice.gd`: movimento, armi e animazioni di Nives (valori in unità, U = 29 pixel).
 - `scripts/mostro.gd`: comportamenti delle creature. `scripts/partita.gd`: regole (autoload). `scripts/suoni.gd`: effetti e musica (autoload).

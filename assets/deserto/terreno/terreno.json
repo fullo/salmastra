@@ -1,0 +1,22 @@
+{
+ "vetro": {
+  "cima_h": 48,
+  "cima_bordo": 3
+ },
+ "sabbia": {
+  "cima_h": 47,
+  "cima_bordo": 2
+ },
+ "fragile": {
+  "cima_h": 48,
+  "cima_bordo": 3
+ },
+ "lastra": {
+  "piattaforma_bordo": 1,
+  "estremi": 20
+ },
+ "lastra_rotta": {
+  "piattaforma_bordo": 1,
+  "estremi": 20
+ }
+}
