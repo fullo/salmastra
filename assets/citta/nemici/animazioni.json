@@ -1,0 +1,164 @@
+{
+ "piccione": {
+  "frame_w": 52,
+  "frame_h": 46,
+  "animations": {
+   "ferma": {
+    "file": "piccione/ferma.png",
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   },
+   "vola": {
+    "file": "piccione/vola.png",
+    "frames": 4,
+    "fps": 14,
+    "loop": true
+   },
+   "colpito": {
+    "file": "piccione/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "piccione/distruzione.png",
+    "frames": 6,
+    "fps": 13,
+    "loop": false
+   }
+  }
+ },
+ "topo": {
+  "frame_w": 64,
+  "frame_h": 38,
+  "animations": {
+   "corre": {
+    "file": "topo/corre.png",
+    "frames": 6,
+    "fps": 12,
+    "loop": true
+   },
+   "gonfia": {
+    "file": "topo/gonfia.png",
+    "frames": 6,
+    "fps": 7,
+    "loop": false
+   },
+   "soffia": {
+    "file": "topo/soffia.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": true
+   },
+   "colpito": {
+    "file": "topo/colpito.png",
+    "frames": 1,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "topo/distruzione.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false
+   }
+  }
+ },
+ "vapore": {
+  "frame_w": 80,
+  "frame_h": 56,
+  "animations": {
+   "nuvola": {
+    "file": "vapore/nuvola.png",
+    "frames": 6,
+    "fps": 11,
+    "loop": false
+   }
+  }
+ },
+ "ragno": {
+  "frame_w": 68,
+  "frame_h": 46,
+  "animations": {
+   "cammina": {
+    "file": "ragno/cammina.png",
+    "frames": 6,
+    "fps": 11,
+    "loop": true
+   },
+   "scende": {
+    "file": "ragno/scende.png",
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "ripara": {
+    "file": "ragno/ripara.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": true
+   },
+   "colpito": {
+    "file": "ragno/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "ragno/distruzione.png",
+    "frames": 6,
+    "fps": 11,
+    "loop": false
+   }
+  }
+ },
+ "gargolla": {
+  "frame_w": 86,
+  "frame_h": 58,
+  "animations": {
+   "statua": {
+    "file": "gargolla/statua.png",
+    "frames": 3,
+    "fps": 3,
+    "loop": true
+   },
+   "sveglia": {
+    "file": "gargolla/sveglia.png",
+    "frames": 3,
+    "fps": 9,
+    "loop": false
+   },
+   "sputa": {
+    "file": "gargolla/sputa.png",
+    "frames": 2,
+    "fps": 8,
+    "loop": false
+   },
+   "salto": {
+    "file": "gargolla/salto.png",
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "cammina": {
+    "file": "gargolla/cammina.png",
+    "frames": 3,
+    "fps": 8,
+    "loop": true
+   },
+   "colpito": {
+    "file": "gargolla/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "gargolla/distruzione.png",
+    "frames": 4,
+    "fps": 9,
+    "loop": false
+   }
+  }
+ }
+}

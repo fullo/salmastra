@@ -1,0 +1,18 @@
+{
+ "terrazza": {
+  "cima_h": 35,
+  "cima_bordo": 5
+ },
+ "tegole": {
+  "cima_h": 54,
+  "cima_bordo": 1
+ },
+ "solaio": {
+  "piattaforma_bordo": 2,
+  "estremi": 20
+ },
+ "solaio_rotto": {
+  "piattaforma_bordo": 2,
+  "estremi": 20
+ }
+}

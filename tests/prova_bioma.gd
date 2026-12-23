@@ -24,7 +24,9 @@ func _initialize() -> void:
 	var attesi_c := ["c_livello1.tscn", "c_livello2.tscn", "c_livello3.tscn", "stage_boss_c.tscn"].filter(func(x): return ResourceLoader.exists("res://scenes/" + x))
 	_verifica("dal Gipeto si passa nella grotta", attesi_c.size() >= 1 and seq.slice(8, 12).map(func(x): return x.get_file()) == attesi_c, seq.slice(8, 12))
 	var attesi_d := ["d_livello1.tscn", "d_livello2.tscn", "d_livello3.tscn", "stage_boss_d.tscn"].filter(func(x): return ResourceLoader.exists("res://scenes/" + x))
-	_verifica("dalla Talpa si esce nel deserto di vetro", attesi_d.size() >= 1 and seq.slice(12).map(func(x): return x.get_file()) == attesi_d, seq.slice(12))
+	_verifica("dalla Talpa si esce nel deserto di vetro", attesi_d.size() >= 1 and seq.slice(12, 16).map(func(x): return x.get_file()) == attesi_d, seq.slice(12))
+	var attesi_e := ["e_livello1.tscn", "e_livello2.tscn", "e_livello3.tscn", "stage_boss_e.tscn"].filter(func(x): return ResourceLoader.exists("res://scenes/" + x))
+	_verifica("dalla Vipera si passa nella città riemersa", seq.slice(16).map(func(x): return x.get_file()) == attesi_e, seq.slice(16))
 
 	# dal titolo si parte
 	await _premi("salto")

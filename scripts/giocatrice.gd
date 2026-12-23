@@ -11,6 +11,7 @@ const Fascio := preload("res://scripts/fascio.gd")
 const Valanga := preload("res://scripts/valanga.gd")
 const Eco := preload("res://scripts/eco.gd")
 const Folgore := preload("res://scripts/folgore.gd")
+const Calamita := preload("res://scripts/calamita.gd")
 
 # --- In piedi ---
 @export var velocita_corsa := 7.5 * U
@@ -429,7 +430,7 @@ func _spara() -> void:
 	if not _posa_di_tiro()[0] in ["spara", "corsa_spara"]:  # queste due hanno già la vampata disegnata
 		Effetti.vampa(self, da - global_position, dir.angle())
 	if Partita.arma != "fascio":
-		Suoni.suona({"rosa": "sparo", "dischi": "disco", "eco": "eco", "folgore": "folgore"}.get(Partita.arma, "colpo_a_terra"), -12.0)
+		Suoni.suona({"rosa": "sparo", "dischi": "disco", "eco": "eco", "folgore": "folgore", "calamita": "calamita"}.get(Partita.arma, "colpo_a_terra"), -12.0)
 	match Partita.arma:
 		"rosa":
 			# Rosa di schegge: ventaglio di 3, 5 o 7 colpi secondo il livello
@@ -475,6 +476,14 @@ func _spara() -> void:
 			f.livello = livello
 			get_parent().add_child(f)
 			f.scocca(da, dir)
+		"calamita":
+			# Calamita: una palla lenta che attira i colpi e i nemici leggeri, poi scoppia in schegge
+			_ricarica = 0.95 - livello * 0.1
+			var c := Calamita.new()
+			c.direzione = dir
+			c.livello = livello
+			get_parent().add_child(c)
+			c.global_position = da
 		"fascio":
 			pass  # il Fascio è continuo, lo gestisce il suo nodo
 
