@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 	modulate = Color(1.6, 1.2, 0.8) if int(miccia * (14.0 if miccia < 0.6 else 4.0)) % 2 == 0 else Color.WHITE
 	var tocca := false
 	for b in get_tree().get_nodes_in_group("bersaglio"):
-		if b.attivo and b.global_position.distance_to(global_position) < 0.9 * U:
+		if b.get("attivo") != false and b.global_position.distance_to(global_position) < 0.9 * U:
 			tocca = true
 	if miccia <= 0.0 or tocca:
 		esplodi()
@@ -27,6 +27,7 @@ func _physics_process(delta: float) -> void:
 
 func esplodi() -> void:
 	_esplosa = true
+	Rumori.fai(global_position)
 	var nives := get_tree().get_first_node_in_group("giocatrice")
 	if nives:
 		nives.onda_urto(global_position, raggio)

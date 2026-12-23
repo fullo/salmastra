@@ -26,6 +26,7 @@ var ricompaiono := false  # nella zona di prova le creature tornano dopo 3 secon
 var partenza := Vector2.ZERO  # in unità
 var limiti := Rect2(-100000, -100000, 200000, 200000)  # limiti della telecamera, in pixel
 var armi_da_trovare: Array = []  # armi i cui pezzi si trovano nei segreti da questo livello in poi
+var massi_viola := false  # nella grotta i massi sugli spigoli sono grigio-viola come la roccia
 var _materiali := {}
 var _anticipo := 0.0
 
@@ -204,7 +205,7 @@ func _rifinisci_blocchi() -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = int(ra.position.x * 13.0 + ra.position.y * 7.0)
 		var cima := ra.position.y
-		var minerale: bool = a[0].get_meta("tipo", "") == "miniera"
+		var minerale: bool = massi_viola or a[0].get_meta("tipo", "") == "miniera"
 		for lato in [[ra.position.x, sx, 1.0], [ra.end.x, dx, -1.0]]:
 			var libero: bool = lato[1] > 0.0
 			if rng.randf() < (0.75 if libero else 0.5):
@@ -382,6 +383,18 @@ func _mostro(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 ## Nemico comune del bioma B (montagna): "ariete", "riccio" o "gracchio" (vedi montagna/creatura_montagna.gd).
 func _montanaro(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 	var c: Node2D = load("res://scripts/montagna/creatura_montagna.gd").new()
+	c.specie = specie
+	for k in opzioni:
+		c.set(k, opzioni[k])
+	c.position = u(pos.x, pos.y)
+	add_child(c)
+	return c
+
+
+## Nemico comune del bioma C (grotta): "nottola", "grillo" o "chiocciola" (vedi grotta/creatura_grotta.gd).
+## Per la nottola la posizione è il punto della volta a cui è appesa.
+func _cavernicolo(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
+	var c: Node2D = load("res://scripts/grotta/creatura_grotta.gd").new()
 	c.specie = specie
 	for k in opzioni:
 		c.set(k, opzioni[k])
