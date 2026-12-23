@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-31 e 33 su 67, tranne la 21; livello 1 completo); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-40, tranne la 21, e 48, 54, 56-60, 63-67 su 67); livelli e finale da costruire.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -234,3 +234,41 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
   2: il collo si piega all'indietro ed è un buon preavviso); da `gru-momenti-2` la camminata e la sconfitta, dove la
   fornace resta spenta.
 - Mancano i pezzi separati della Gru (32), rifiutati da Gemini.
+- `tavola-cantiere` (34): stessa griglia di `tavola-condotte`. Il nastro della riga 4 sembra un cingolo e le due fasi
+  cambiano colore più che posizione: usare la prima e far scorrere le piastre dal codice. Il verde passa tra le
+  ruote e nelle travi: va tolto. La seconda lastra della riga 6 tende al verde acqua, portarla verso il viola.
+- `tavola-macchine` (35): togliere le lineette nere del suolo sotto presse, volani e forni, e la freccia bianca nella
+  quarta pressa. Il fumo della quarta pressa e il vetro della lampada spenta sono semitrasparenti. Il volano è di tre
+  quarti e non gira davvero: ruotarlo dal codice, ricavandolo dalla ruota di profilo. Alone tondo attorno alla lampada
+  accesa: tagliarlo e rifarlo con la luce del gioco.
+
+#### Tavole arrivate: stage del boss
+
+- `fondale-cimitero` (36): la sede tonda della ruota è vista un po' di lato, a circa il 42% della larghezza: stringere
+  la ruota della draga in orizzontale (circa 0,9) perché ci stia. L'osso in basso a destra è lo stesso dell'arena del
+  cantiere: toglierlo da una delle due.
+- `fondale-cimitero-fermo` (37): stessa inquadratura della 36, allineata al pixel: dissolvenza diretta.
+- `piovra-riferimento` (38) e `piovra-pezzi` (39): buone. La testa senza piastre ha l'oblò senza grata: il cuore dei cinque
+  stati si incolla lì sopra, ruotato e stretto quanto l'oblò.
+- `piovra-braccia` (39b, tavola aggiunta: il foglio dei pezzi è diviso in due): i primi due segmenti hanno a destra la
+  bocca del taglio visibile: tenerla coperta dal segmento seguente. Le punte hanno il taglio a sinistra, senza contorno.
+- `piovra-attrezzi` (40): la punta del braccio ha il taglio a destra. I vetri della cabina sono semitrasparenti e tinti di
+  verde: cancellarli e lasciare il vuoto, da cui si vedono gli occhi della Piovra.
+- `piovra-sconfitta` (tavola in più, mandata da Francesco): respiro, minaccia a braccia alzate, stordimento col cuore
+  aperto, sconfitta. La seconda posa della sconfitta ha polvere semitrasparente. L'ultima riga non va usata nel finale:
+  lì la Piovra è tirata dagli ingranaggi (tavola 43).
+- `livello3/gru-pezzi` (32): arrivata. Il corpo ha il foro del collo; tre segmenti di collo; le zampe "lontane" non sono
+  molto più scure: scurirle dal codice. Schegge e polvere in basso semitrasparenti.
+
+#### Tavole arrivate: finale
+
+- `bocca-acqua` (48), `citta-acqua` (54), `deserto-acqua` (56): buone; da confrontare con le versioni asciutte.
+- `grotta-asciutta` e `grotta-acqua` (57, 58), `montagna-asciutta` e `montagna-acqua` (59, 60): coppie allineate al
+  pixel, dissolvenza diretta. L'acqua della grotta tende al grigio verde: spostarla verso il blu ardesia.
+- `salina-mare` (63): un faro acceso all'orizzonte, bel richiamo al primo livello.
+- `nives-spalle` (64): le antenne dell'elmo sono una o due secondo la posa: nella prima riga e nell'ultima posa della
+  seconda ne manca una, aggiungerla. Nelle ultime pose della seconda riga manca il mantello, che torna nella terza:
+  usare le prime tre pose e passare alla terza riga, oppure ridisegnarlo.
+- `animali-tavola` (65): volpe, granchio, uccello, falena; tutti a sinistra.
+- `germoglio` (66): quattro riquadri divisi da una riga nera, da ritagliare; stessa inquadratura. Solo qui c'è il verde.
+- `fondale-titoli` (67): i due bordi combaciano, si ripete in orizzontale; piccolo salto di tono nella sabbia in basso.
