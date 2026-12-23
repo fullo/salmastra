@@ -526,8 +526,16 @@ func _vesti(corpo: StaticBody2D, misura: Vector2, tipo: String) -> void:
 	var libero_sx := dritto and not _coperto(corpo.position + Vector2(-m.x - 4, -m.y + 6), corpo)
 	var libero_dx := dritto and not _coperto(corpo.position + Vector2(m.x + 4, -m.y + 6), corpo)
 	var cima_libera := not dritto or not _coperto(corpo.position + Vector2(0, -m.y - 4), corpo)
+	# una rampa continua un po' sotto terra dal lato più basso (sta dietro al blocco vicino): così
+	# all'attacco col piano non resta un cuneo buio
+	var sx := 0.0
+	var dx := 0.0
+	if corpo.rotation > 0.0:
+		dx = 44.0
+	elif corpo.rotation < 0.0:
+		sx = 44.0
 	if cima_libera and h > 40.0:
-		_striscia(poli, "radici", Vector2(-m.x, -m.y + 20), Vector2(w, minf(48.0, h - 20)))
+		_striscia(poli, "radici", Vector2(-m.x - sx, -m.y + 20), Vector2(w + sx + dx, minf(48.0, h - 20)))
 	# fianchi, fin dove sono scoperti
 	for lato in [[libero_sx, -1.0, "lato_sx"], [libero_dx, 1.0, "lato_dx"]]:
 		if not lato[0]:
@@ -547,7 +555,7 @@ func _vesti(corpo: StaticBody2D, misura: Vector2, tipo: String) -> void:
 		else:
 			_striscia(poli, "orlo", Vector2(-m.x, m.y - 14), Vector2(w, 24))
 	if cima_libera:
-		_striscia(poli, "cima", Vector2(-m.x, -m.y - 10), Vector2(w, 34))
+		_striscia(poli, "cima", Vector2(-m.x - sx, -m.y - 10), Vector2(w + sx + dx, 34))
 		if libero_sx and w > 90.0:
 			_striscia(poli, "cima_sx", Vector2(-m.x - 5, -m.y - 10), Vector2(41, 34))
 		if libero_dx and w > 90.0:

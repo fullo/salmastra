@@ -20,7 +20,7 @@ const CreaturaBosco := preload("res://scripts/grotta2/creatura_bosco.gd")
 const PROLE_MAX := 2
 const MARGINE := 5.2 * U  # quanto resta lontano dalle pareti (i cappelli elastici stanno lì)
 const PIEDI := 175.0  # riga dei piedi nello sprite 218x184
-const LAMELLE_Y := 108.0  # centro del punto debole sopra il pavimento
+const LAMELLE_Y := 120.0  # centro del punto debole sopra il pavimento
 const SEQUENZA := ["soffio", "schianto", "pioggia", "soffio", "schianto"]
 
 var nome_boss := "L'Agarico Vecchio"
@@ -55,7 +55,7 @@ func _ready() -> void:
 	_sprite = Bosco.sprite(self, "agarico", "cammina")
 	_sprite.centered = false
 	_corpo = _parte(false, Vector2(54, 74), Vector2(0, -37))
-	_lamelle = _parte(true, Vector2(112, 62), Vector2(0, -LAMELLE_Y))
+	_lamelle = _parte(true, Vector2(112, 58), Vector2(0, -LAMELLE_Y))
 	_segnale = Segnale.new()
 	_segnale.boss = self
 	add_child(_segnale)
