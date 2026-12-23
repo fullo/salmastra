@@ -236,7 +236,7 @@ func _cammina(delta: float) -> void:
 			_cambia("gancio")
 			_gancio = PETTO + Vector2(0, 20)
 			_gancio_fuori = true
-			Suoni.suona("catena", -6.0, 0.7)
+			Suoni.suona("catena_gru", -6.0, 0.7)
 
 
 # --- Il colpo di becco --------------------------------------------------------------------
@@ -372,7 +372,7 @@ func _lancia_gancio() -> void:
 		return
 	if not _colpito:
 		_colpito = true
-		Suoni.suona("catena", -2.0)
+		Suoni.suona("catena_gru", -2.0)
 	var q := (_tempo - cala) / fuori
 	if q < 1.0:
 		_gancio = basso + Vector2(-BRACCIO * q, 0)

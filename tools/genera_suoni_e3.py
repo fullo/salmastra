@@ -32,7 +32,7 @@ def effetti():
         d = min(n(0.07), len(c) - i)
         f = rng.uniform(1500, 2900)
         c[i:i + d] += (seno(f, 0.071)[:d] + seno(f * 1.51, 0.071)[:d] * 0.5) * decadimento(d, 0.014) * rng.uniform(0.5, 1.0)
-    E["catena"] = c
+    E["catena_gru"] = c
     # il grido della gru: uccello e sirena insieme
     E["gru"] = ritardo(mescola(dente(scivola(310, 640, 0.75), 0.75) * inviluppo(n(0.75), 0.05, 0.3) * 0.5,
                                quadra(scivola(622, 1270, 0.75), 0.75, 0.3) * inviluppo(n(0.75), 0.08, 0.35) * 0.25,

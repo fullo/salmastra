@@ -1,0 +1,643 @@
+{
+ "f1_attesa": {
+  "file": "piovra/f1_attesa.png",
+  "frames": 5,
+  "frame_w": 261,
+  "frame_h": 197,
+  "fps": 6,
+  "loop": true
+ },
+ "f1_colpo": {
+  "file": "piovra/f1_colpo.png",
+  "frames": 6,
+  "frame_w": 257,
+  "frame_h": 187,
+  "fps": 9,
+  "loop": false
+ },
+ "f1_spazzata": {
+  "file": "piovra/f1_spazzata.png",
+  "frames": 6,
+  "frame_w": 272,
+  "frame_h": 184,
+  "fps": 9,
+  "loop": false
+ },
+ "f1_incastrata": {
+  "file": "piovra/f1_incastrata.png",
+  "frames": 6,
+  "frame_w": 272,
+  "frame_h": 186,
+  "fps": 7,
+  "loop": false,
+  "cuore": [
+   null,
+   null,
+   [
+    8.0,
+    -113.5
+   ],
+   [
+    6.4,
+    -112.3
+   ],
+   null,
+   null
+  ]
+ },
+ "f1_minaccia": {
+  "file": "piovra/f1_minaccia.png",
+  "frames": 6,
+  "frame_w": 264,
+  "frame_h": 208,
+  "fps": 7,
+  "loop": false
+ },
+ "f1_stordita": {
+  "file": "piovra/f1_stordita.png",
+  "frames": 5,
+  "frame_w": 266,
+  "frame_h": 187,
+  "fps": 6,
+  "loop": false,
+  "cuore": [
+   null,
+   [
+    8.0,
+    -122.5
+   ],
+   [
+    7.6,
+    -122.5
+   ],
+   [
+    8.4,
+    -122.5
+   ],
+   [
+    8.0,
+    -122.5
+   ]
+  ]
+ },
+ "f2_passo": {
+  "file": "piovra/f2_passo.png",
+  "frames": 5,
+  "frame_w": 266,
+  "frame_h": 190,
+  "fps": 9,
+  "loop": true
+ },
+ "f2_carica": {
+  "file": "piovra/f2_carica.png",
+  "frames": 5,
+  "frame_w": 282,
+  "frame_h": 189,
+  "fps": 12,
+  "loop": false
+ },
+ "f2_urto": {
+  "file": "piovra/f2_urto.png",
+  "frames": 6,
+  "frame_w": 286,
+  "frame_h": 188,
+  "fps": 8,
+  "loop": false,
+  "cuore": [
+   null,
+   null,
+   null,
+   [
+    -20.1,
+    -110.7
+   ],
+   [
+    -26.5,
+    -105.8
+   ],
+   [
+    -37.7,
+    -104.6
+   ]
+  ]
+ },
+ "f2_esce": {
+  "file": "piovra/f2_esce.png",
+  "frames": 6,
+  "frame_w": 296,
+  "frame_h": 190,
+  "fps": 6,
+  "loop": false
+ },
+ "f3_dondola": {
+  "file": "piovra/f3_dondola.png",
+  "frames": 6,
+  "frame_w": 202,
+  "frame_h": 419,
+  "fps": 6,
+  "loop": true
+ },
+ "f3_sputo": {
+  "file": "piovra/f3_sputo.png",
+  "frames": 4,
+  "frame_w": 340,
+  "frame_h": 417,
+  "fps": 8,
+  "loop": false
+ },
+ "f3_schiaffo": {
+  "file": "piovra/f3_schiaffo.png",
+  "frames": 6,
+  "frame_w": 212,
+  "frame_h": 421,
+  "fps": 9,
+  "loop": false
+ },
+ "f3_stanca": {
+  "file": "piovra/f3_stanca.png",
+  "frames": 6,
+  "frame_w": 145,
+  "frame_h": 424,
+  "fps": 6,
+  "loop": false,
+  "cuore": [
+   null,
+   [
+    -21.8,
+    -133.6
+   ],
+   [
+    -23.8,
+    -132.1
+   ],
+   [
+    -22.8,
+    -132.1
+   ],
+   [
+    -23.3,
+    -132.1
+   ],
+   [
+    -22.3,
+    -132.1
+   ]
+  ]
+ },
+ "f3_sconfitta": {
+  "file": "piovra/f3_sconfitta.png",
+  "frames": 6,
+  "frame_w": 225,
+  "frame_h": 182,
+  "fps": 4,
+  "loop": false
+ },
+ "segmento_0": {
+  "file": "braccio/segmento_0.png",
+  "frames": 1,
+  "frame_w": 112,
+  "frame_h": 81,
+  "fps": 1,
+  "loop": false
+ },
+ "segmento_1": {
+  "file": "braccio/segmento_1.png",
+  "frames": 1,
+  "frame_w": 95,
+  "frame_h": 66,
+  "fps": 1,
+  "loop": false
+ },
+ "segmento_2": {
+  "file": "braccio/segmento_2.png",
+  "frames": 1,
+  "frame_w": 94,
+  "frame_h": 64,
+  "fps": 1,
+  "loop": false
+ },
+ "segmento_3": {
+  "file": "braccio/segmento_3.png",
+  "frames": 1,
+  "frame_w": 86,
+  "frame_h": 47,
+  "fps": 1,
+  "loop": false
+ },
+ "segmento_4": {
+  "file": "braccio/segmento_4.png",
+  "frames": 1,
+  "frame_w": 84,
+  "frame_h": 37,
+  "fps": 1,
+  "loop": false
+ },
+ "segmento_5": {
+  "file": "braccio/segmento_5.png",
+  "frames": 1,
+  "frame_w": 78,
+  "frame_h": 30,
+  "fps": 1,
+  "loop": false
+ },
+ "benna": {
+  "file": "attrezzi/benna.png",
+  "frames": 1,
+  "frame_w": 144,
+  "frame_h": 113,
+  "fps": 1,
+  "loop": false,
+  "presa": [
+   67.3,
+   -15.5
+  ],
+  "punta": [
+   -38.0,
+   51.0
+  ]
+ },
+ "maglio": {
+  "file": "attrezzi/maglio.png",
+  "frames": 1,
+  "frame_w": 149,
+  "frame_h": 95,
+  "fps": 1,
+  "loop": false,
+  "presa": [
+   68.7,
+   -11.3
+  ],
+  "punta": [
+   -46.2,
+   43.9
+  ]
+ },
+ "ancora": {
+  "file": "attrezzi/ancora.png",
+  "frames": 1,
+  "frame_w": 136,
+  "frame_h": 109,
+  "fps": 1,
+  "loop": false,
+  "presa": [
+   61.4,
+   -19.7
+  ],
+  "punta": [
+   -53.0,
+   50.1
+  ]
+ },
+ "gancio": {
+  "file": "attrezzi/gancio.png",
+  "frames": 1,
+  "frame_w": 133,
+  "frame_h": 72,
+  "fps": 1,
+  "loop": false,
+  "presa": [
+   59.7,
+   -20.0
+  ],
+  "punta": [
+   -62.0,
+   7.0
+  ]
+ },
+ "sega_disco": {
+  "file": "attrezzi/sega_disco.png",
+  "frames": 1,
+  "frame_w": 104,
+  "frame_h": 104,
+  "fps": 1,
+  "loop": false
+ },
+ "sega_manico": {
+  "file": "attrezzi/sega_manico.png",
+  "frames": 1,
+  "frame_w": 105,
+  "frame_h": 53,
+  "fps": 1,
+  "loop": false,
+  "perno": [
+   -38.9,
+   5.1
+  ],
+  "presa": [
+   46.8,
+   7.3
+  ]
+ },
+ "rotto_0": {
+  "file": "attrezzi/rotto_0.png",
+  "frames": 1,
+  "frame_w": 117,
+  "frame_h": 108,
+  "fps": 1,
+  "loop": false
+ },
+ "rotto_1": {
+  "file": "attrezzi/rotto_1.png",
+  "frames": 1,
+  "frame_w": 140,
+  "frame_h": 95,
+  "fps": 1,
+  "loop": false
+ },
+ "rotto_2": {
+  "file": "attrezzi/rotto_2.png",
+  "frames": 1,
+  "frame_w": 95,
+  "frame_h": 107,
+  "fps": 1,
+  "loop": false
+ },
+ "rotto_3": {
+  "file": "attrezzi/rotto_3.png",
+  "frames": 1,
+  "frame_w": 117,
+  "frame_h": 109,
+  "fps": 1,
+  "loop": false
+ },
+ "cabina": {
+  "file": "attrezzi/cabina.png",
+  "frames": 1,
+  "frame_w": 181,
+  "frame_h": 176,
+  "fps": 1,
+  "loop": false
+ },
+ "cabina_aperta": {
+  "file": "attrezzi/cabina_aperta.png",
+  "frames": 1,
+  "frame_w": 179,
+  "frame_h": 175,
+  "fps": 1,
+  "loop": false
+ },
+ "piastra_0": {
+  "file": "attrezzi/piastra_0.png",
+  "frames": 1,
+  "frame_w": 72,
+  "frame_h": 47,
+  "fps": 1,
+  "loop": false
+ },
+ "piastra_1": {
+  "file": "attrezzi/piastra_1.png",
+  "frames": 1,
+  "frame_w": 75,
+  "frame_h": 70,
+  "fps": 1,
+  "loop": false
+ },
+ "piastra_2": {
+  "file": "attrezzi/piastra_2.png",
+  "frames": 1,
+  "frame_w": 53,
+  "frame_h": 73,
+  "fps": 1,
+  "loop": false
+ },
+ "olio": {
+  "file": "effetti/olio.png",
+  "frames": 4,
+  "frame_w": 78,
+  "frame_h": 45,
+  "fps": 10,
+  "loop": true
+ },
+ "schizzo": {
+  "file": "effetti/schizzo.png",
+  "frames": 4,
+  "frame_w": 89,
+  "frame_h": 58,
+  "fps": 12,
+  "loop": false
+ },
+ "fuoco": {
+  "file": "effetti/fuoco.png",
+  "frames": 8,
+  "frame_w": 118,
+  "frame_h": 106,
+  "fps": 8,
+  "loop": false
+ },
+ "ondata": {
+  "file": "effetti/ondata.png",
+  "frames": 4,
+  "frame_w": 103,
+  "frame_h": 78,
+  "fps": 12,
+  "loop": false
+ },
+ "ondata_fine": {
+  "file": "effetti/ondata_fine.png",
+  "frames": 3,
+  "frame_w": 106,
+  "frame_h": 65,
+  "fps": 12,
+  "loop": false
+ },
+ "rottame_0": {
+  "file": "effetti/rottame_0.png",
+  "frames": 1,
+  "frame_w": 33,
+  "frame_h": 32,
+  "fps": 1,
+  "loop": false
+ },
+ "rottame_1": {
+  "file": "effetti/rottame_1.png",
+  "frames": 1,
+  "frame_w": 33,
+  "frame_h": 34,
+  "fps": 1,
+  "loop": false
+ },
+ "rottame_2": {
+  "file": "effetti/rottame_2.png",
+  "frames": 1,
+  "frame_w": 37,
+  "frame_h": 30,
+  "fps": 1,
+  "loop": false
+ },
+ "rottame_3": {
+  "file": "effetti/rottame_3.png",
+  "frames": 1,
+  "frame_w": 39,
+  "frame_h": 31,
+  "fps": 1,
+  "loop": false
+ },
+ "ingranaggio_corre": {
+  "file": "effetti/ingranaggio_corre.png",
+  "frames": 1,
+  "frame_w": 50,
+  "frame_h": 51,
+  "fps": 1,
+  "loop": false
+ },
+ "urto": {
+  "file": "effetti/urto.png",
+  "frames": 4,
+  "frame_w": 109,
+  "frame_h": 92,
+  "fps": 14,
+  "loop": false
+ },
+ "polvere": {
+  "file": "effetti/polvere.png",
+  "frames": 3,
+  "frame_w": 94,
+  "frame_h": 85,
+  "fps": 10,
+  "loop": false
+ },
+ "ruota": {
+  "file": "draga/ruota.png",
+  "frames": 1,
+  "frame_w": 200,
+  "frame_h": 200,
+  "fps": 1,
+  "loop": false
+ },
+ "ingranaggio": {
+  "file": "draga/ingranaggio.png",
+  "frames": 1,
+  "frame_w": 126,
+  "frame_h": 126,
+  "fps": 1,
+  "loop": false
+ },
+ "ingranaggio_piccolo": {
+  "file": "draga/ingranaggio_piccolo.png",
+  "frames": 1,
+  "frame_w": 73,
+  "frame_h": 73,
+  "fps": 1,
+  "loop": false
+ },
+ "tazza": {
+  "file": "draga/tazza.png",
+  "frames": 1,
+  "frame_w": 128,
+  "frame_h": 100,
+  "fps": 1,
+  "loop": false
+ },
+ "pistone_fuori": {
+  "file": "draga/pistone_fuori.png",
+  "frames": 1,
+  "frame_w": 199,
+  "frame_h": 33,
+  "fps": 1,
+  "loop": false
+ },
+ "pistone_dentro": {
+  "file": "draga/pistone_dentro.png",
+  "frames": 1,
+  "frame_w": 141,
+  "frame_h": 32,
+  "fps": 1,
+  "loop": false
+ },
+ "lampada": {
+  "file": "draga/lampada.png",
+  "frames": 3,
+  "frame_w": 63,
+  "frame_h": 54,
+  "fps": 1,
+  "loop": false
+ },
+ "vapore": {
+  "file": "draga/vapore.png",
+  "frames": 1,
+  "frame_w": 160,
+  "frame_h": 90,
+  "fps": 1,
+  "loop": false
+ },
+ "tubo": {
+  "file": "draga/tubo.png",
+  "frames": 1,
+  "frame_w": 178,
+  "frame_h": 79,
+  "fps": 1,
+  "loop": false
+ },
+ "mucchio_0": {
+  "file": "arena/mucchio_0.png",
+  "frames": 1,
+  "frame_w": 88,
+  "frame_h": 57,
+  "fps": 1,
+  "loop": false
+ },
+ "mucchio_1": {
+  "file": "arena/mucchio_1.png",
+  "frames": 1,
+  "frame_w": 130,
+  "frame_h": 76,
+  "fps": 1,
+  "loop": false
+ },
+ "mucchio_2": {
+  "file": "arena/mucchio_2.png",
+  "frames": 1,
+  "frame_w": 183,
+  "frame_h": 105,
+  "fps": 1,
+  "loop": false
+ },
+ "pompa": {
+  "file": "arena/pompa.png",
+  "frames": 1,
+  "frame_w": 125,
+  "frame_h": 114,
+  "fps": 1,
+  "loop": false
+ },
+ "escavatore": {
+  "file": "arena/escavatore.png",
+  "frames": 1,
+  "frame_w": 207,
+  "frame_h": 135,
+  "fps": 1,
+  "loop": false
+ },
+ "serbatoio": {
+  "file": "arena/serbatoio.png",
+  "frames": 1,
+  "frame_w": 86,
+  "frame_h": 154,
+  "fps": 1,
+  "loop": false
+ },
+ "catena": {
+  "file": "arena/catena.png",
+  "frames": 1,
+  "frame_w": 43,
+  "frame_h": 112,
+  "fps": 1,
+  "loop": false
+ },
+ "cartello": {
+  "file": "arena/cartello.png",
+  "frames": 1,
+  "frame_w": 63,
+  "frame_h": 90,
+  "fps": 1,
+  "loop": false
+ },
+ "lanterna": {
+  "file": "arena/lanterna.png",
+  "frames": 1,
+  "frame_w": 52,
+  "frame_h": 97,
+  "fps": 1,
+  "loop": false
+ }
+}
