@@ -25,6 +25,12 @@ const PASSI := {
 		["corsa", 0.8, -5.0, "A"],
 		["ferma", 0.9, 0.0, ""],
 	],
+	"ripara": [
+		["ferma", 0.5, 0.0, ""],
+		["corsa", 0.7, -4.5, "A"],
+		["spara", 1.6, 0.0, "D, poi J"],
+		["ferma", 0.4, 0.0, ""],
+	],
 }
 
 var mossa := "rotola"

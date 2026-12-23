@@ -69,6 +69,30 @@ fuso in gola, che si vede solo a bocca aperta.
 
 Difficoltà come per gli altri boss: dura per il giocatore medio, vincibile imparando i tempi.
 
+### Come funziona lo scontro
+
+Scena `scenes/stage_boss_d.tscn`; regole in `scripts/vipera.gd` e `scripts/stage_boss_d.gd`. La gola si
+colpisce solo quando ha l'anello che pulsa. Nessuna fase richiede un'arma da assemblare.
+
+- **Pavimento**: lastre di vetro (si scivola) con tre chiazze di sabbia (si sta fermi).
+- **Fase 1**: striscia fino a sette passi da Nives e si raccoglie; il segno a terra la segue, poi si
+  ferma e dopo mezzo secondo abbondante arriva lo scatto. Si scappa all'indietro o la si attraversa a
+  sfera. Varianti: due scatti di fila; una capocciata che manda due onde di sabbia, da saltare.
+- **Fase 2**: avvolta alla colonna alterna soffio e scaglie. Il soffio spinge verso le punte di vetro
+  alle pareti e porta schegge: dietro le due onde di vetro non arriva niente, e da lì si spara alla
+  gola (lo mostra l'ombra guida). Un'onda ferma nove schegge, poi si rompe e si riforma dopo nove
+  secondi: conviene cambiare lato. A ogni terzo di vita perso la Vipera cade stordita.
+- **Fase 3**: sputa gocce segnate a terra; le pozze scottano (non a sfera), poi per qualche secondo sono
+  vetro scivoloso. Attraversa la sala strisciando, e dopo ansima a gola scoperta. Sotto metà energia:
+  quattro gocce e traversata di andata e ritorno.
+- **Finale**: diventa una statua; travolta a sfera va in pezzi contro la duna, che crolla e mostra la
+  città riemersa. Al centro della sala Nives vi si incammina.
+- Dopo una vita persa si riprende dalla fase raggiunta.
+
+Taratura con il giocatore automatico (`tests/video_vipera.gd`): otto vittorie su otto usando i ripari, in
+2 minuti e mezzo - 4 minuti, con 0 o 1 vita persa. Chi in fase 2 non si ripara mai, invece, non vince.
+Prove: `tests/prova_vipera.gd`. Ritaglio: `tools/ritaglia_vipera.py`; suoni: `tools/genera_suoni_vipera.py`.
+
 ## Grafica
 
 - Tavolozza: rosa polvere, malva fumo, ambra miele, arancio bruciato, ocra, prugna, bianco sale.
