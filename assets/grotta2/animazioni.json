@@ -1,0 +1,190 @@
+{
+ "vescia": {
+  "animations": {
+   "cammina": {
+    "file": "vescia/cammina.png",
+    "frames": 6,
+    "fps": 9,
+    "loop": true,
+    "frame_w": 64,
+    "frame_h": 51
+   },
+   "gonfia": {
+    "file": "vescia/gonfia.png",
+    "frames": 6,
+    "fps": 7,
+    "loop": false,
+    "frame_w": 64,
+    "frame_h": 51
+   },
+   "scoppia": {
+    "file": "vescia/scoppia.png",
+    "frames": 6,
+    "fps": 14,
+    "loop": false,
+    "frame_w": 64,
+    "frame_h": 51
+   },
+   "guscio": {
+    "file": "vescia/guscio.png",
+    "frames": 2,
+    "fps": 3,
+    "loop": false,
+    "frame_w": 64,
+    "frame_h": 51
+   }
+  }
+ },
+ "larva": {
+  "animations": {
+   "riposo": {
+    "file": "larva/riposo.png",
+    "frames": 6,
+    "fps": 6,
+    "loop": true,
+    "frame_w": 78,
+    "frame_h": 66
+   },
+   "cala": {
+    "file": "larva/cala.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 78,
+    "frame_h": 66
+   },
+   "fili": {
+    "file": "larva/fili.png",
+    "frames": 4,
+    "fps": 5,
+    "loop": true,
+    "frame_w": 78,
+    "frame_h": 66
+   },
+   "ritira": {
+    "file": "larva/ritira.png",
+    "frames": 2,
+    "fps": 8,
+    "loop": false,
+    "frame_w": 78,
+    "frame_h": 66
+   },
+   "colpita": {
+    "file": "larva/colpita.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": false,
+    "frame_w": 78,
+    "frame_h": 66
+   },
+   "distruzione": {
+    "file": "larva/distruzione.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 78,
+    "frame_h": 66
+   }
+  }
+ },
+ "agarico": {
+  "animations": {
+   "cammina": {
+    "file": "agarico/cammina.png",
+    "frames": 6,
+    "fps": 7,
+    "loop": true,
+    "frame_w": 218,
+    "frame_h": 184
+   },
+   "soffia": {
+    "file": "agarico/soffia.png",
+    "frames": 3,
+    "fps": 8,
+    "loop": false,
+    "frame_w": 218,
+    "frame_h": 184
+   },
+   "schianto": {
+    "file": "agarico/schianto.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 218,
+    "frame_h": 184
+   },
+   "sconfitta": {
+    "file": "agarico/sconfitta.png",
+    "frames": 6,
+    "fps": 6,
+    "loop": false,
+    "frame_w": 218,
+    "frame_h": 184
+   }
+  }
+ },
+ "cappelli": {
+  "animations": {
+   "grande": {
+    "file": "cappelli/grande.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 108,
+    "frame_h": 65
+   },
+   "piccolo": {
+    "file": "cappelli/piccolo.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 85,
+    "frame_h": 54
+   },
+   "sfiatatoio": {
+    "file": "cappelli/sfiatatoio.png",
+    "frames": 3,
+    "fps": 6,
+    "loop": false,
+    "frame_w": 53,
+    "frame_h": 43
+   }
+  }
+ },
+ "oggetti": {
+  "animations": {
+   "nube": {
+    "file": "oggetti/nube.png",
+    "frames": 4,
+    "fps": 8,
+    "loop": false,
+    "frame_w": 122,
+    "frame_h": 82
+   },
+   "seme": {
+    "file": "oggetti/seme.png",
+    "frames": 2,
+    "fps": 10,
+    "loop": true,
+    "frame_w": 29,
+    "frame_h": 25
+   },
+   "polvere": {
+    "file": "oggetti/polvere.png",
+    "frames": 3,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 128,
+    "frame_h": 77
+   },
+   "onda": {
+    "file": "oggetti/onda.png",
+    "frames": 2,
+    "fps": 10,
+    "loop": true,
+    "frame_w": 70,
+    "frame_h": 26
+   }
+  }
+ }
+}
