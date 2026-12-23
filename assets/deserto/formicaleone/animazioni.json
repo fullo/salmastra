@@ -1,0 +1,38 @@
+{
+ "formicaleone": {
+  "frame_w": 172,
+  "frame_h": 114,
+  "animations": {
+   "emerge": {
+    "file": "formicaleone/emerge.png",
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "lancia": {
+    "file": "formicaleone/lancia.png",
+    "frames": 5,
+    "fps": 9,
+    "loop": false
+   },
+   "scatta": {
+    "file": "formicaleone/scatta.png",
+    "frames": 1,
+    "fps": 9,
+    "loop": false
+   },
+   "disteso": {
+    "file": "formicaleone/disteso.png",
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "sconfitta": {
+    "file": "formicaleone/sconfitta.png",
+    "frames": 6,
+    "fps": 6,
+    "loop": false
+   }
+  }
+ }
+}

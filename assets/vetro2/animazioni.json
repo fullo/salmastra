@@ -1,0 +1,362 @@
+{
+ "istrice": {
+  "animations": {
+   "cammina": {
+    "file": "istrice/cammina.png",
+    "frames": 6,
+    "fps": 9,
+    "loop": true,
+    "frame_w": 82,
+    "frame_h": 58
+   },
+   "carica": {
+    "file": "istrice/carica.png",
+    "frames": 6,
+    "fps": 8,
+    "loop": false,
+    "frame_w": 82,
+    "frame_h": 58
+   },
+   "lancia": {
+    "file": "istrice/lancia.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 82,
+    "frame_h": 58
+   },
+   "nudo": {
+    "file": "istrice/nudo.png",
+    "frames": 2,
+    "fps": 4,
+    "loop": true,
+    "frame_w": 82,
+    "frame_h": 58
+   },
+   "colpita": {
+    "file": "istrice/colpita.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": false,
+    "frame_w": 82,
+    "frame_h": 58
+   },
+   "distruzione": {
+    "file": "istrice/distruzione.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 82,
+    "frame_h": 58
+   }
+  }
+ },
+ "lucciola": {
+  "animations": {
+   "vola": {
+    "file": "lucciola/vola.png",
+    "frames": 6,
+    "fps": 14,
+    "loop": true,
+    "frame_w": 76,
+    "frame_h": 45
+   },
+   "carica": {
+    "file": "lucciola/carica.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": true,
+    "frame_w": 76,
+    "frame_h": 45
+   },
+   "arco": {
+    "file": "lucciola/arco.png",
+    "frames": 4,
+    "fps": 12,
+    "loop": true,
+    "frame_w": 76,
+    "frame_h": 45
+   },
+   "colpita": {
+    "file": "lucciola/colpita.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": false,
+    "frame_w": 76,
+    "frame_h": 45
+   },
+   "distruzione": {
+    "file": "lucciola/distruzione.png",
+    "frames": 6,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 76,
+    "frame_h": 45
+   }
+  }
+ },
+ "tarantola": {
+  "animations": {
+   "corre": {
+    "file": "tarantola/corre.png",
+    "frames": 6,
+    "fps": 14,
+    "loop": true,
+    "frame_w": 84,
+    "frame_h": 41
+   },
+   "colpita": {
+    "file": "tarantola/colpita.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": false,
+    "frame_w": 84,
+    "frame_h": 41
+   },
+   "distruzione": {
+    "file": "tarantola/distruzione.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 84,
+    "frame_h": 41
+   }
+  }
+ },
+ "scorpione": {
+  "animations": {
+   "cammina": {
+    "file": "scorpione/cammina.png",
+    "frames": 4,
+    "fps": 7,
+    "loop": true,
+    "frame_w": 240,
+    "frame_h": 187
+   },
+   "rovente": {
+    "file": "scorpione/rovente.png",
+    "frames": 2,
+    "fps": 8,
+    "loop": true,
+    "frame_w": 240,
+    "frame_h": 187
+   },
+   "carica": {
+    "file": "scorpione/carica.png",
+    "frames": 6,
+    "fps": 8,
+    "loop": false,
+    "frame_w": 240,
+    "frame_h": 187
+   },
+   "pungiglione": {
+    "file": "scorpione/pungiglione.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 240,
+    "frame_h": 187
+   },
+   "sconfitta": {
+    "file": "scorpione/sconfitta.png",
+    "frames": 6,
+    "fps": 6,
+    "loop": false,
+    "frame_w": 240,
+    "frame_h": 187
+   }
+  }
+ },
+ "albero": {
+  "animations": {
+   "spento": {
+    "file": "albero/spento.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 60,
+    "frame_h": 118
+   },
+   "carico": {
+    "file": "albero/carico.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 60,
+    "frame_h": 118
+   },
+   "colpito": {
+    "file": "albero/colpito.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 63,
+    "frame_h": 118
+   },
+   "caldo": {
+    "file": "albero/caldo.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 60,
+    "frame_h": 118
+   }
+  }
+ },
+ "saetta": {
+  "animations": {
+   "saetta": {
+    "file": "saetta/saetta.png",
+    "frames": 3,
+    "fps": 20,
+    "loop": true,
+    "frame_w": 105,
+    "frame_h": 220
+   },
+   "urto": {
+    "file": "saetta/urto.png",
+    "frames": 3,
+    "fps": 12,
+    "loop": false,
+    "frame_w": 75,
+    "frame_h": 70
+   },
+   "arco": {
+    "file": "saetta/arco.png",
+    "frames": 6,
+    "fps": 16,
+    "loop": true,
+    "frame_w": 66,
+    "frame_h": 29
+   },
+   "scintilla": {
+    "file": "saetta/scintilla.png",
+    "frames": 4,
+    "fps": 14,
+    "loop": true,
+    "frame_w": 72,
+    "frame_h": 31
+   }
+  }
+ },
+ "sabbia": {
+  "animations": {
+   "sabbia": {
+    "file": "sabbia/sabbia.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 109,
+    "frame_h": 47
+   },
+   "fusa": {
+    "file": "sabbia/fusa.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 109,
+    "frame_h": 47
+   },
+   "vetro": {
+    "file": "sabbia/vetro.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 109,
+    "frame_h": 47
+   },
+   "crepata": {
+    "file": "sabbia/crepata.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 109,
+    "frame_h": 47
+   }
+  }
+ },
+ "porta": {
+  "animations": {
+   "chiusa": {
+    "file": "porta/chiusa.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 80,
+    "frame_h": 97
+   },
+   "accesa": {
+    "file": "porta/accesa.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 80,
+    "frame_h": 97
+   },
+   "aperta": {
+    "file": "porta/aperta.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 80,
+    "frame_h": 97
+   }
+  }
+ },
+ "tubo": {
+  "animations": {
+   "spia": {
+    "file": "tubo/spia.png",
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "frame_w": 45,
+    "frame_h": 59
+   },
+   "chiuso": {
+    "file": "tubo/chiuso.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 45,
+    "frame_h": 59
+   },
+   "aperto": {
+    "file": "tubo/aperto.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": false,
+    "frame_w": 45,
+    "frame_h": 59
+   },
+   "rotto": {
+    "file": "tubo/rotto.png",
+    "frames": 3,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 67,
+    "frame_h": 61
+   }
+  }
+ },
+ "aculeo": {
+  "animations": {
+   "aculeo": {
+    "file": "aculeo/aculeo.png",
+    "frames": 1,
+    "fps": 1,
+    "loop": true,
+    "frame_w": 32,
+    "frame_h": 8
+   },
+   "scheggia": {
+    "file": "aculeo/scheggia.png",
+    "frames": 2,
+    "fps": 10,
+    "loop": false,
+    "frame_w": 28,
+    "frame_h": 26
+   }
+  }
+ }
+}

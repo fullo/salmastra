@@ -4,7 +4,7 @@ Sfondato il muro della grotta, Nives esce all'aperto: un deserto dove fulmini an
 la sabbia in vetro. Lo attraversa fino all'ultima duna, che nasconde la città riemersa (bioma E).
 Niente acqua e niente piante. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto pronto; grafica completa e approvata (44 tavole); livelli da costruire.
+**Stato:** le quattro tappe sono costruite; in fondo ci sono le parti comuni e le note di costruzione.
 
 **Idea guida: vetro e vento.** Sul vetro lucido si scivola, e il vento a raffiche spinge chi scivola.
 La sabbia opaca, invece, tiene: il giocatore impara a leggere il terreno dal suo riflesso.
@@ -69,6 +69,30 @@ fuso in gola, che si vede solo a bocca aperta.
 
 Difficoltà come per gli altri boss: dura per il giocatore medio, vincibile imparando i tempi.
 
+### Come funziona lo scontro
+
+Scena `scenes/stage_boss_d.tscn`; regole in `scripts/vipera.gd` e `scripts/stage_boss_d.gd`. La gola si
+colpisce solo quando ha l'anello che pulsa. Nessuna fase richiede un'arma da assemblare.
+
+- **Pavimento**: lastre di vetro (si scivola) con tre chiazze di sabbia (si sta fermi).
+- **Fase 1**: striscia fino a sette passi da Nives e si raccoglie; il segno a terra la segue, poi si
+  ferma e dopo mezzo secondo abbondante arriva lo scatto. Si scappa all'indietro o la si attraversa a
+  sfera. Varianti: due scatti di fila; una capocciata che manda due onde di sabbia, da saltare.
+- **Fase 2**: avvolta alla colonna alterna soffio e scaglie. Il soffio spinge verso le punte di vetro
+  alle pareti e porta schegge: dietro le due onde di vetro non arriva niente, e da lì si spara alla
+  gola (lo mostra l'ombra guida). Un'onda ferma nove schegge, poi si rompe e si riforma dopo nove
+  secondi: conviene cambiare lato. A ogni terzo di vita perso la Vipera cade stordita.
+- **Fase 3**: sputa gocce segnate a terra; le pozze scottano (non a sfera), poi per qualche secondo sono
+  vetro scivoloso. Attraversa la sala strisciando, e dopo ansima a gola scoperta. Sotto metà energia:
+  quattro gocce e traversata di andata e ritorno.
+- **Finale**: diventa una statua; travolta a sfera va in pezzi contro la duna, che crolla e mostra la
+  città riemersa. Al centro della sala Nives vi si incammina.
+- Dopo una vita persa si riprende dalla fase raggiunta.
+
+Taratura con il giocatore automatico (`tests/video_vipera.gd`): otto vittorie su otto usando i ripari, in
+2 minuti e mezzo - 4 minuti, con 0 o 1 vita persa. Chi in fase 2 non si ripara mai, invece, non vince.
+Prove: `tests/prova_vipera.gd`. Ritaglio: `tools/ritaglia_vipera.py`; suoni: `tools/genera_suoni_vipera.py`.
+
 ## Grafica
 
 - Tavolozza: rosa polvere, malva fumo, ambra miele, arancio bruciato, ocra, prugna, bianco sale.
@@ -104,3 +128,55 @@ Le 44 tavole sono in `salmastra/bioma-d/<tappa>/originali/`, con i nomi usati in
   più e va messa quella di `stage-boss/elementi`.
 - In `prime-versioni/` ci sono le due tavole poi corrette: non usarle.
 - In `altre-versioni/` ci sono i doppioni non usati di 10, 11, 12 e 13.
+
+## Parti comuni nel codice
+
+Stanno in `scripts/deserto/` e `scripts/folgore.gd`; la grafica in `assets/deserto/` (ritaglio:
+`tools/prepara_deserto.py`), i suoni da `tools/genera_suoni_deserto.py`. Prova: `tests/prova_deserto.gd`;
+esempio minimo di livello: `tests/campo_deserto.gd`.
+
+- **Livello**: la tappa estende `LivelloDeserto`. Materiali pronti: `"vetro"`, `"sabbia"`, `"fragile"`,
+  `"fondo"`. Per aggiungerne: `materiali["nome"] = [cartella, cima, pieno, bordo]` e, se scivola,
+  `lucidi.append("nome")`, prima di costruire.
+- **Dove si scivola**: su ogni corpo del gruppo `"vetro"` (si può aggiungere e togliere durante il gioco) e
+  sulle chiazze posate con `_chiazza(pos, larghezza)`, che spariscono con `queue_free()`.
+- **Raffiche** (`raffiche`): `raffiche.zone = [[x0, x1, verso]]` in unità (verso 0 = alternato), tempi
+  `calma`, `preavviso`, `soffio`; ripari in `raffiche.ripari` (Rect2 in pixel, modificabili). Un boss usa
+  `raffiche.comanda(verso, forza, preparazione)` e `raffiche.smetti()`, oppure `spinta_extra` per una spinta
+  che si sente ovunque. `nives.vento` lo scrive questo nodo a ogni fotogramma: non scriverlo da fuori.
+  Chi si muove col vento legge `vento_in(punto)` dal gruppo `"raffiche"`.
+- **Oggetti**: `_bandiera(x, y)`, `_onda(x, y, verso)` (riparo), `_oggetto(nome, pos)`, `_piattaforma(x0, x1, y)`
+  (lastra di vetro), `_cede(piattaforma)`, `_porta_di_folgore(folgorite, porta, id, premio)`.
+- **Nemici comuni**: `_del_deserto("stercorario" | "locusta" | "geco", pos, opzioni)`; per la locusta
+  `{"col_vento": true}` la fa arrivare solo con una raffica.
+- **Folgore**: arma `"folgore"` in Partita (3 pezzi). Colpisce il gruppo `"bersaglio"`, salta le sfere di vetro
+  (gruppo `"scudo"`), chiama `accendi()` sui nodi del gruppo `"folgorite"`, che devono avere `accesa_ora`.
+- **Boss**: `arena_x0`, `arena_x1`, `arena_y`, `musica_boss`, `testo_vittoria` e la funzione `_nuovo_boss()`.
+
+## Livello 1 nel codice: «Le Dune Lucide»
+
+- `scripts/d_livello1.gd`: quattro zone (Fuori dalla grotta, Le onde ferme, I crinali, Verso la conca) e l'arena x 398-420,6, un imbuto di sabbia. Il vento soffia contro nella zona 2, cambia verso nella 3, spinge verso i baratri nella 4; le onde riparano.
+- Sei segreti: i primi tre danno i pezzi della Folgore (gradino dal fronte falso, lastra sotto l'orlo, salto lungo col vento alle spalle, insegnato dall'ombra guida `vento`); poi la camera sotto il vetro incrinato, la porta di folgorite (chiede la Folgore, non è mai obbligata) e il cunicolo a sfera.
+- `scripts/deserto/formicaleone.gd`: vita 110, al più 30 a ogni uscita. Lancio di zolle con segno a terra, poi mandibole che tremano (1 s; 0,8 sotto metà vita) e scatto da saltare; disteso, la corazza copre solo la testa e la sacca si colpisce da dietro mirando in diagonale o dall'alto. Il giocatore automatico lo batte in 35 s con la sola Rosa al primo livello, perdendo metà dell'energia.
+- Prova: `tests/prova_d_livello1.gd` con `PARTE=percorso|segreti|boss|nemici`; foto con `tests/foto_d_livello1.gd`.
+
+## Livello 2 nel codice: «Il Bosco dei Fulmini»
+
+Scena `scenes/d_livello2.tscn`, script `scripts/d_livello2.gd`, oggetti in `scripts/vetro2/`, grafica in
+`assets/vetro2/` (ritaglio: `tools/ritaglia_vetro2.py`), suoni da `tools/genera_suoni_vetro2.py`.
+
+- **Idea**: i fulmini sono pericolo e strumento insieme. Dove cadono sulla sabbia la fondono in una lastra
+  che regge Nives per pochi secondi; colpendo un albero cavo si chiama il fulmine quando serve.
+- **Zone**: «I rami a punta» (si impara a passare accanto agli alberi e a chiamare il fulmine), «Le colonne
+  di sabbia» (salita e traversate sulle lastre), «Il cuore del temporale» (i fulmini seguono Nives, si corre
+  da un riparo all'altro; a tratti il suolo è vetro e soffia il vento).
+- **Regola delle attese**: dove si deve aspettare una lastra non cadono fulmini del temporale e non soffia vento.
+- **Sette segreti**: `tana_delle_radici`, `porta_di_folgorite`, `ramo_alto`, `sotto_le_colonne`,
+  `parete_falsa`, `roccia_incrinata`, `ramo_dello_spiazzo`. Danno il pezzo di Folgore mancante, se c'è.
+- **Nemici propri**: istrice, lucciole in coppia (unite da una scarica), tarantola. In più stercorario e locusta.
+- **Scorpione Parafulmine**: vita 90, una fase. Dopo il colpo di pungiglione il bulbo resta piantato a terra
+  ed è il momento di sparare; mentre si carica, un colpo alla cima di un albero gli toglie il fulmine.
+- **Taratura coi giocatori simulati**: il medio vince 12 volte su 12, 9 al primo tentativo, in circa 45 s;
+  l'esperto 4 su 4 al primo; chi non schiva mai non vince. Nessuna persona l'ha ancora provato.
+- **Prove**: `tests/prova_d_livello2.gd` (`PARTE=1|2|3`), `tests/prova_d_boss2.gd` (`SFIDA=n PROFILO=medio`),
+  `tests/video_d2.gd` (percorso coi nemici svegli: 93 s, nessuna vita persa).

@@ -2,13 +2,14 @@
 
 Salmastra è un run-and-gun esplorativo originale in 2D, in pixel art. Il mare si è prosciugato da secoli e il faro della Salina è spento: Nives Arcà, cercatrice di relitti con una corazza a scaglie che si chiude a sfera, sale verso la lanterna per riaccenderlo.
 
-Il gioco è diviso in biomi; ognuno ha tre livelli, ciascuno con un boss intermedio, e uno stage del boss in più fasi. La versione 0.6 contiene tre biomi completi:
+Il gioco è diviso in biomi; ognuno ha tre livelli, ciascuno con un boss intermedio, e uno stage del boss in più fasi. La versione 0.7 contiene quattro biomi completi:
 
 | Bioma | Livello 1 | Livello 2 | Livello 3 | Stage del boss |
 |---|---|---|---|---|
 | A, il mare prosciugato | La Salina dei Relitti (Sentinella di Sale) | Il porto arenato (Scolopendra di Quarzo) | La flotta nella tempesta (Manta della tempesta) | Paguro della Lente |
 | B, la montagna | I Tornanti (Testuggine della Frana) | Le Teleferiche (Cabina Madre) | La Cresta Bianca (Salamandra di Brina) | Gipeto delle Frane |
 | C, la grotta | La Gola Buia (Opilione delle Volte) | Il Bosco Pallido (Agarico Vecchio) | Il Geode (Cervo Volante di Quarzo) | Talpa della Stella |
+| D, il deserto di vetro | Le Dune Lucide (Formicaleone) | Il Bosco dei Fulmini (Scorpione Parafulmine) | La Cattedrale del Vento (Mantide di Vetro) | Vipera Cornuta |
 
 La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
@@ -81,6 +82,8 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 - `scenes/main.tscn` / `scripts/gioco.gd`: schermate di titolo, pausa, fine partita e vittoria; carica il livello.
 - `scripts/livello_base.gd`: costruttori comuni (terreno, piattaforme, rampe, nemici, casse, lanterne, segreti, baratri).
 - `scripts/c_livello1.gd`, `scripts/grotta/`: il bioma C, la grotta (progetto in `docs/bioma-c.md`).
+- `scripts/d_livello1.gd`, `scripts/deserto/formicaleone.gd`: «Le Dune Lucide», primo livello del deserto di vetro; prova `tests/prova_d_livello1.gd`.
+- `scripts/deserto/`, `scripts/folgore.gd`: parti comuni del bioma D, il deserto di vetro (progetto in `docs/bioma-d.md`).
 - `scripts/livello1.gd`: il livello 1 e l'arena del boss. `scripts/paguro.gd`: il boss.
 - `scripts/giocatrice.gd`: movimento, armi e animazioni di Nives (valori in unità, U = 29 pixel).
 - `scripts/mostro.gd`: comportamenti delle creature. `scripts/partita.gd`: regole (autoload). `scripts/suoni.gd`: effetti e musica (autoload).

@@ -19,11 +19,24 @@ const PASSI := {
 		["corsa", 0.7, -4.5, "A"],
 		["ferma", 1.1, 0.0, ""],
 	],
+	"vento": [
+		["ferma", 0.6, 0.0, ""],
+		["corsa", 0.45, 3.4, "D"],
+		["salto", 0.5, 4.6, "Spazio"],
+		["balzo", 0.7, 6.4, "Spazio + D"],
+		["ferma", 0.6, 0.0, ""],
+	],
 	"suona": [
 		["ferma", 0.7, 0.0, ""],
 		["spara", 0.8, 0.0, "J"],
 		["corsa", 0.8, -5.0, "A"],
 		["ferma", 0.9, 0.0, ""],
+	],
+	"ripara": [
+		["ferma", 0.5, 0.0, ""],
+		["corsa", 0.7, -4.5, "A"],
+		["spara", 1.6, 0.0, "D, poi J"],
+		["ferma", 0.4, 0.0, ""],
 	],
 }
 
@@ -74,20 +87,23 @@ func _draw() -> void:
 			continue
 		if mossa == "mina" and (x < 0.0 or p[0] == "corsa"):
 			_disegna_mina(alfa)
-		_disegna_posa(p[0], t, x + p[2] * U * t / p[1], p[2] < 0.0, alfa)
+		var su := 0.0
+		if p[0] in ["salto", "balzo"]:  # l'arco del doppio salto
+			su = sin(t / p[1] * PI * 0.5) * 2.4 * U if p[0] == "salto" else 2.4 * U * (1.0 - pow(t / p[1], 2.0)) + sin(t / p[1] * PI) * 1.2 * U
+		_disegna_posa(p[0], t, x + p[2] * U * t / p[1], p[2] < 0.0, alfa, su)
 		if p[3] != "":
 			_disegna_tasti(p[3], x + p[2] * U * t / p[1], alfa)
 		return
 
 
-func _disegna_posa(posa: String, t: float, x: float, a_sinistra: bool, alfa: float) -> void:
+func _disegna_posa(posa: String, t: float, x: float, a_sinistra: bool, alfa: float, su := 0.0) -> void:
 	var d: Dictionary = _misure[posa]
 	var n := int(d["fotogrammi"])
 	var i := int(t * d["fps"])
 	i = i % n if d["ciclo"] else mini(i, n - 1)
 	var m := Vector2(d["larghezza"], d["altezza"])
 	var alto: float = -18.0 - m.y * 0.5 if d["sfera"] else -m.y
-	draw_set_transform(Vector2(roundf(x), 0), 0.0, Vector2(-1 if a_sinistra else 1, 1))
+	draw_set_transform(Vector2(roundf(x), -roundf(su)), 0.0, Vector2(-1 if a_sinistra else 1, 1))
 	draw_texture_rect_region(load("res://assets/nives/%s.png" % posa), Rect2(Vector2(-m.x * 0.5, alto), m),
 		Rect2(Vector2(i * m.x, 0), m), Color(COLORE, 0.6 * alfa))
 	draw_set_transform(Vector2.ZERO)
