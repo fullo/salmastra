@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica da generare; livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-11 su 67); livelli e finale da costruire.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -164,3 +164,25 @@ Da completare quando arrivano le immagini. Cosa controllare, in base ai biomi C 
 - **`acqua-tavola`**: le strisce delle righe 3-5 devono combaciare ai lati. L'acqua non ha contorno scuro:
   ritagliarla per colore.
 - **`germoglio`** e le altre scene intere non hanno sfondo verde: non passano dal ritaglio.
+
+#### Tavole arrivate: 01-11 (livello 1)
+
+Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistra, nessuna da specchiare.
+
+- `fondale-cielo`: ha rovine e tubi in primo piano, troppo contrastati per lo strato più lontano, e un tubo
+  tagliato sulla giunta. Chiesto un ritocco; in alternativa schiarire e velare la metà bassa.
+- `fondale-tetti`: le due metà della casa sulla giunta combaciano, ma cambia la luce: sfumare i toni ai lati.
+- `fondale-primo-piano`: si ripete senza salti.
+- `fondale-arena`: il quadrante ha numeri romani e il pavimento ha rotaie in prospettiva; vanno bene così.
+- `piccione-tavola`: in volo il bullone c'è solo nei fotogrammi 1 e 6 della riga 2; toglierlo e disegnarlo a
+  parte. Il bullone sciolto è nella riga 3.
+- `topo-tavola`: la nuvola dell'ultimo fotogramma della riga 3 è tagliata a sinistra; usare la nuvola della riga 5.
+  Il lampo bianco (riga 4, fotogramma 2) è a zampe in su: farlo dal codice.
+- `ragno-tavola`: appeso al cavo (riga 2) è visto dall'alto e senza rocchetto. Accettabile.
+- `gargolla-tavola`: il getto della riga 2 è tagliato al bordo; usare quello della riga 5, **specchiato**. La coda
+  compare solo nelle righe 3 e 4.
+- `battitore-pezzi`: mani e avambracci sono uniti, le onde ad anello racchiudono verde.
+- `battitore-momenti`, riga 4: i fotogrammi 4 e 5 mostrano il petto di nuovo intero e il quadrante riacceso;
+  usare 1, 2, 3 e 6.
+- `battitore-*`: la visiera ha anche una fessura verticale, non richiesta. Chiuderla nel ritaglio, lasciando solo
+  quella orizzontale: così la testa resta quella del progetto.
