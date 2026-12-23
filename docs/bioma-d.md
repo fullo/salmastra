@@ -4,7 +4,7 @@ Sfondato il muro della grotta, Nives esce all'aperto: un deserto dove fulmini an
 la sabbia in vetro. Lo attraversa fino all'ultima duna, che nasconde la città riemersa (bioma E).
 Niente acqua e niente piante. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica da generare; livelli da costruire.
+**Stato:** progetto pronto; grafica generata, con due ritocchi in corso; livelli da costruire.
 
 **Idea guida: vetro e vento.** Sul vetro lucido si scivola, e il vento a raffiche spinge chi scivola.
 La sabbia opaca, invece, tiene: il giocatore impara a leggere il terreno dal suo riflesso.
@@ -79,3 +79,23 @@ Difficoltà come per gli altri boss: dura per il giocatore medio, vincibile impa
 - Stile, sfondo verde, nemici rivolti a sinistra e boss a pezzi come nei biomi precedenti.
 - Prompt: `docs/prompt-bioma-d.md` (44 tavole). Immagini originali: cartella del progetto,
   `salmastra/bioma-d/<tappa>/originali/`.
+
+### Note per il ritaglio
+
+Le 44 tavole sono in `salmastra/bioma-d/<tappa>/originali/`, con i nomi usati in
+`docs/prompt-bioma-d.md`; `raccolta-bioma-d.jpg` le mostra tutte insieme.
+
+- **Sfondo diverso nelle tavole 05-08** (`stercorario`, `locusta`, `geco`, `formicaleone-riferimento`):
+  verde spento, circa (69, 124, 69), invece di (0, 255, 0). È uniforme: basta usare quel colore come
+  chiave. Anche la prima versione di `formicaleone-pezzi` ce l'ha.
+- Le tavole 01-09 sono a metà risoluzione (1344x756, fondali 2048x512): bastano per il gioco, ma la
+  scala di ritaglio va calcolata tavola per tavola.
+- Aloni sfumati sul verde: cuore acceso in `mantide-pezzi`, bulbo e scintille in `scorpione-*`, scariche
+  in `lucciola-tavola` e `tavola-fulmini`, gola accesa in `vipera-fase2`. Vanno scartati i pixel
+  mescolati col verde.
+- `scorpione-pezzi`: il segmento grande della coda ha un buco da cui si vede il verde. Usare quello medio
+  ingrandito.
+- `tavola-vento`: il quarto stato della bocca d'aria è tagliato in alto; sopra va la colonna di vento.
+- `stage-boss/fondale-duna` e `fondale-citta` hanno la stessa inquadratura: si passa dall'uno all'altro
+  quando la duna crolla.
+- In `altre-versioni/` ci sono i doppioni non usati di 10, 11, 12 e 13.
