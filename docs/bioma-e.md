@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica completa (67 tavole su 67, più due in aggiunta); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica completa (67 tavole su 67, più due in aggiunta); scena finale costruita (`scenes/finale.tscn`); per i livelli vedi i rispettivi file.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -142,6 +142,18 @@ il verde del germoglio subito dopo.
 | 8 | 6 s | Dalla crepa bagnata spunta un germoglio | `germoglio` | quattro riquadri in dissolvenza |
 | 9 | 8 s | Nives, di spalle, posa l'arma e si siede a guardare il mare | `nives-spalle` su `salina-mare` | mantello mosso dal vento, l'inquadratura sale piano |
 | 10 | titoli | Titolo «Salmastra», poi i titoli di coda | `fondale-titoli` | striscia che scorre, testo scritto dal motore |
+
+**Costruita** in `scripts/finale.gd`: circa 115 secondi più i titoli di coda. Ogni quadro è una funzione del tempo
+(`_crea_…`, `_muovi_…`), quindi si può saltare a un istante con `vai_a()`. L'acqua non è una dissolvenza: una mappa per
+ogni coppia dice quando arriva in ciascun punto e `shaders/acqua_finale.gdshader` la fa avanzare lungo il suo letto.
+
+- Ingresso: lo stage del boss chiama `Partita.vinci()` con la ruota ancora in moto; uscita: segnale `finito`.
+- Un tasto (salto, sparo o pausa) tenuto premuto un secondo porta ai titoli; tenuto di nuovo, li chiude.
+- Titoli di coda dettati da Francesco: elenco `TITOLI` in `scripts/finale.gd`.
+- Immagini: `tools/prepara_finale.py`; suoni e musica: `tools/genera_suoni_finale.py`. Gli stessi accordi del
+  titolo, da re dorico a re maggiore. Gli originali nel repository sono ricompressi; gli interi stanno nella
+  cartella del progetto.
+- Prove: `tests/prova_finale.gd`; foto degli istanti chiave: `tests/foto_finale.gd`.
 
 Scelte fatte qui:
 
