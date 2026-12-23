@@ -1,0 +1,367 @@
+{
+ "f1_striscia": {
+  "file": "vipera/f1_striscia.png",
+  "frames": 6,
+  "frame_w": 221,
+  "frame_h": 103,
+  "fps": 9,
+  "loop": true
+ },
+ "f1_raccolta": {
+  "file": "vipera/f1_raccolta.png",
+  "frames": 6,
+  "frame_w": 190,
+  "frame_h": 154,
+  "fps": 8,
+  "loop": false
+ },
+ "f1_scatto": {
+  "file": "vipera/f1_scatto.png",
+  "frames": 6,
+  "frame_w": 227,
+  "frame_h": 155,
+  "fps": 14,
+  "loop": false,
+  "gola": [
+   [
+    -39.0,
+    -98.3
+   ],
+   [
+    -39.0,
+    -98.3
+   ],
+   [
+    -70.0,
+    -74.8
+   ],
+   [
+    -71.1,
+    -74.8
+   ],
+   [
+    -79.6,
+    -48.1
+   ],
+   [
+    -78.5,
+    -42.7
+   ]
+  ]
+ },
+ "f1_conficcata": {
+  "file": "vipera/f1_conficcata.png",
+  "frames": 6,
+  "frame_w": 222,
+  "frame_h": 152,
+  "fps": 7,
+  "loop": false,
+  "gola": [
+   [
+    -64.6,
+    -17.9
+   ],
+   [
+    -72.1,
+    -17.9
+   ],
+   [
+    -70.0,
+    -35.0
+   ],
+   [
+    -67.9,
+    -60.7
+   ],
+   [
+    -43.3,
+    -88.5
+   ],
+   [
+    -33.7,
+    -106.6
+   ]
+  ]
+ },
+ "f2_colonna": {
+  "file": "vipera/f2_colonna.png",
+  "frames": 6,
+  "frame_w": 207,
+  "frame_h": 180,
+  "fps": 7,
+  "loop": true
+ },
+ "f2_scaglie": {
+  "file": "vipera/f2_scaglie.png",
+  "frames": 6,
+  "frame_w": 205,
+  "frame_h": 179,
+  "fps": 9,
+  "loop": false
+ },
+ "f2_soffio": {
+  "file": "vipera/f2_soffio.png",
+  "frames": 6,
+  "frame_w": 244,
+  "frame_h": 179,
+  "fps": 8,
+  "loop": false,
+  "gola": [
+   null,
+   [
+    -85.2,
+    -77.0
+   ],
+   [
+    -91.4,
+    -53.5
+   ],
+   [
+    -97.6,
+    -48.2
+   ],
+   null,
+   null
+  ]
+ },
+ "f2_caduta": {
+  "file": "vipera/f2_caduta.png",
+  "frames": 6,
+  "frame_w": 244,
+  "frame_h": 180,
+  "fps": 9,
+  "loop": false,
+  "gola": [
+   [
+    -77.9,
+    -101.7
+   ],
+   null,
+   null,
+   [
+    -90.1,
+    -50.4
+   ],
+   null,
+   null
+  ]
+ },
+ "f3_muta": {
+  "file": "vipera/f3_muta.png",
+  "frames": 6,
+  "frame_w": 220,
+  "frame_h": 193,
+  "fps": 6,
+  "loop": false
+ },
+ "f3_striscia": {
+  "file": "vipera/f3_striscia.png",
+  "frames": 6,
+  "frame_w": 244,
+  "frame_h": 123,
+  "fps": 14,
+  "loop": true
+ },
+ "f3_sputo": {
+  "file": "vipera/f3_sputo.png",
+  "frames": 6,
+  "frame_w": 224,
+  "frame_h": 172,
+  "fps": 8,
+  "loop": false,
+  "gola": [
+   [
+    -39.5,
+    -113.6
+   ],
+   [
+    -23.5,
+    -97.6
+   ],
+   [
+    -31.0,
+    -124.3
+   ],
+   [
+    -20.3,
+    -122.2
+   ],
+   [
+    -12.8,
+    -108.3
+   ],
+   null
+  ]
+ },
+ "f3_statua": {
+  "file": "vipera/f3_statua.png",
+  "frames": 6,
+  "frame_w": 232,
+  "frame_h": 170,
+  "fps": 3,
+  "loop": false,
+  "gola": [
+   [
+    -19.2,
+    -110.0
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "colonna_monca": {
+  "file": "arena/colonna_monca.png",
+  "frames": 1,
+  "frame_w": 66,
+  "frame_h": 182,
+  "fps": 1,
+  "loop": false
+ },
+ "scheggia": {
+  "file": "effetti/scheggia.png",
+  "frames": 8,
+  "frame_w": 40,
+  "frame_h": 38,
+  "fps": 14,
+  "loop": true
+ },
+ "goccia": {
+  "file": "effetti/goccia.png",
+  "frames": 3,
+  "frame_w": 58,
+  "frame_h": 49,
+  "fps": 10,
+  "loop": true
+ },
+ "schizzo": {
+  "file": "effetti/schizzo.png",
+  "frames": 4,
+  "frame_w": 85,
+  "frame_h": 44,
+  "fps": 12,
+  "loop": false
+ },
+ "pozza": {
+  "file": "effetti/pozza.png",
+  "frames": 8,
+  "frame_w": 93,
+  "frame_h": 41,
+  "fps": 4,
+  "loop": false
+ },
+ "ondata": {
+  "file": "effetti/ondata.png",
+  "frames": 4,
+  "frame_w": 87,
+  "frame_h": 61,
+  "fps": 12,
+  "loop": false
+ },
+ "ondata_fine": {
+  "file": "effetti/ondata_fine.png",
+  "frames": 4,
+  "frame_w": 86,
+  "frame_h": 55,
+  "fps": 12,
+  "loop": false
+ },
+ "folata": {
+  "file": "effetti/folata.png",
+  "frames": 4,
+  "frame_w": 88,
+  "frame_h": 60,
+  "fps": 9,
+  "loop": false
+ },
+ "scaglia": {
+  "file": "effetti/scaglia.png",
+  "frames": 1,
+  "frame_w": 28,
+  "frame_h": 47,
+  "fps": 1,
+  "loop": false
+ },
+ "scaglia_rotta": {
+  "file": "effetti/scaglia_rotta.png",
+  "frames": 3,
+  "frame_w": 72,
+  "frame_h": 52,
+  "fps": 12,
+  "loop": false
+ },
+ "colonna_intera": {
+  "file": "arena/colonna_intera.png",
+  "frames": 1,
+  "frame_w": 64,
+  "frame_h": 177,
+  "fps": 1,
+  "loop": false
+ },
+ "colonna_spezzata": {
+  "file": "arena/colonna_spezzata.png",
+  "frames": 1,
+  "frame_w": 172,
+  "frame_h": 102,
+  "fps": 1,
+  "loop": false
+ },
+ "lampione": {
+  "file": "arena/lampione.png",
+  "frames": 1,
+  "frame_w": 161,
+  "frame_h": 75,
+  "fps": 1,
+  "loop": false
+ },
+ "muro": {
+  "file": "arena/muro.png",
+  "frames": 4,
+  "frame_w": 215,
+  "frame_h": 177,
+  "fps": 1,
+  "loop": false
+ },
+ "riparo": {
+  "file": "arena/riparo.png",
+  "frames": 2,
+  "frame_w": 117,
+  "frame_h": 70,
+  "fps": 1,
+  "loop": false
+ },
+ "pelle": {
+  "file": "arena/pelle.png",
+  "frames": 1,
+  "frame_w": 123,
+  "frame_h": 57,
+  "fps": 1,
+  "loop": false
+ },
+ "macerie_0": {
+  "file": "arena/macerie_0.png",
+  "frames": 1,
+  "frame_w": 70,
+  "frame_h": 35,
+  "fps": 1,
+  "loop": false
+ },
+ "macerie_1": {
+  "file": "arena/macerie_1.png",
+  "frames": 1,
+  "frame_w": 90,
+  "frame_h": 47,
+  "fps": 1,
+  "loop": false
+ },
+ "macerie_2": {
+  "file": "arena/macerie_2.png",
+  "frames": 1,
+  "frame_w": 106,
+  "frame_h": 43,
+  "fps": 1,
+  "loop": false
+ }
+}
