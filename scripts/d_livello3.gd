@@ -58,6 +58,15 @@ func _costruisci() -> void:
 	_arena()
 	_raffiche()
 	_decori()
+	_lanterne()
+
+
+## Lanterne segrete (docs/lanterne-segrete.md): le accende solo il Fascio e sono tutte facoltative.
+func _lanterne() -> void:
+	_lanterna(Vector2(54.5, 10.4), "lanterna_arcate", "rosa")
+	_lanterna_nel_blocco(Vector2(419.25, 14.2), "lanterna_navata", "dischi", "fragile_d3")
+	_lanterna(Vector2(227, 13.3), "lanterna_vele", "energia")  # in alto, fuori portata
+	_lanterna_mostri(Vector2(278, 18.6), [[_creatura, "libellula", Vector2(281.5, 18.5), {}], [_creatura, "rotolacampo", Vector2(274, 14), {}]], "lampo")
 
 
 # --- Zona 1: le prime arcate --------------------------------------------------------------
@@ -73,7 +82,7 @@ func _zona1() -> void:
 	_corrente(18.5, 0, 8.5)
 	_vetro(22, 34, 6)
 	_creatura("libellula", Vector2(30, 10.5))
-	_cartello(31, "In questo livello ci sono sei segreti. Dalla cima di una corrente guarda anche indietro.")
+	_cartello(31, "In questo livello ci sono nove segreti, tre nelle lanterne. Dalla cima di una corrente guarda anche indietro.")
 	_baratro(34, 48, -14)
 	# i pilastri con le bocche sono di sabbia: ci si atterra senza scivolare nel vuoto
 	_rett(39.5, -30, 44.5, 2, "sabbia_d3")

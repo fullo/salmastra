@@ -44,6 +44,10 @@ func _ready() -> void:
 	add_child(f)
 	z_index = 1
 	_t = randf() * 4.0
+	# al buio un barlume la lascia intravedere anche da spenta (murata, meno)
+	add_to_group("luce")
+	set_meta("raggio", 16.0 if nascosta() else 34.0)
+	set_meta("intensita", 0.45 if nascosta() else 0.6)
 	if nascosta():
 		collision_layer = 0
 
@@ -81,7 +85,10 @@ func _physics_process(delta: float) -> void:
 		return
 	if nascosta():
 		return
-	collision_layer = 4
+	if collision_layer == 0:  # blocco appena rotto
+		collision_layer = 4
+		set_meta("raggio", 34.0)
+		set_meta("intensita", 0.6)
 	if Partita.segreti_livello.has(id):
 		_illumina()  # già scoperta prima di ricominciare dall'ultimo salvataggio
 	elif _nel_fascio():
@@ -95,7 +102,6 @@ func _physics_process(delta: float) -> void:
 func _illumina() -> void:
 	accesa = true
 	collision_layer = 0
-	add_to_group("luce")
 	set_meta("raggio", 80.0)
 	set_meta("intensita", 0.9)
 

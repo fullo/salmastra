@@ -25,4 +25,12 @@ _lanterna_mostri(Vector2(80, 5), [[_mostro, "falena", Vector2(84, 3), {}]], "ene
   `_cavernicolo`, `_del_deserto` o il costruttore del livello. Non compaiono mai addosso a Nives.
 - Il Fascio arriva a 15 unità, ma l'inquadratura mostra circa 7 unità sopra Nives: oltre, la lanterna non si nota.
 
-Prova: `tests/prova_lanterne.gd`.
+## Dove sono
+
+Quattro in ognuno dei dodici livelli dei biomi A-D (funzione `_lanterne()` di ogni livello): una in vista, una murata
+in un blocco, una in alto o sopra il vuoto, una che sveglia mostri. Le prime tre contano fra i segreti. La prima che si
+incontra col Fascio ricomposto è all'ingresso delle miniere del livello 1, con un cartello che spiega come accenderla.
+Negli stage dei boss non ce ne sono: nello scontro distrarrebbero, e chi non ha il Fascio sarebbe svantaggiato.
+
+Prove: `tests/prova_lanterne.gd` (l'oggetto) e `LIVELLO=<scena> tests/prova_lanterne_livelli.gd` (ogni lanterna di un
+livello si accende davvero da un punto in cui Nives sta in piedi).

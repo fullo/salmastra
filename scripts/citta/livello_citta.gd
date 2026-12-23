@@ -72,6 +72,10 @@ func _suolo(x0: float, x1: float, y: float, tipo := "terrazza", profondita := 14
 	return super._suolo(x0, x1, y, tipo, profondita)
 
 
+func _rett(x0: float, y0: float, x1: float, y1: float, tipo := "terrazza") -> StaticBody2D:
+	return super._rett(x0, y0, x1, y1, tipo)
+
+
 func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	var mat := super._materiale(tipo, mezza, crosta)
 	if not materiali.has(tipo):
