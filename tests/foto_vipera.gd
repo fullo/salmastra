@@ -39,11 +39,14 @@ func _initialize():
 	await _fino("scaglie", 110)
 	await _foto("scaglie")
 	await _fino("soffio", 80)
-	b.vita = 41
+	b._ferite = 29
 	b._ultimo_colpo = {}
 	b.ferisci(1, "cristallo")
 	await _fino("stordita", 20)
 	await _foto("stordita")
+	_metti(705.0)
+	await _fino("soffio", 120)
+	await _foto("riparo_insidiato")
 	_abbatti()
 	await _passa(40)
 	await _foto("muta")
