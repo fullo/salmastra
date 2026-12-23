@@ -51,6 +51,7 @@ func _apri() -> void:
 	attivo = false
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
+	Partita.presi_livello[Partita.chiave_preso("cassa", position)] = true
 	Partita.punti(100)
 	Suoni.suona("cassa")
 	Effetti.esplosione(get_parent(), global_position, Color(0.6, 0.45, 0.3), 0.6)

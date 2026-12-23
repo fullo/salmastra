@@ -1,0 +1,181 @@
+extends CanvasLayer
+## I menu del gioco: titolo, pausa, fine partita, opzioni e conferme. Si usano con tastiera, joypad o mouse,
+## qualunque sia l'opzione dei comandi, così nessuno resta chiuso fuori.
+## Le voci che riguardano la partita le esegue gioco.gd, che ascolta il segnale `scelto`.
+
+signal scelto(voce: String)
+
+const PASSO := 18.0
+const COLORE := Color(0.86, 0.74, 0.66)
+const COLORE_SCELTA := Color(1.0, 0.85, 0.5)
+const AIUTO_TASTIERA := "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   E Lampo del faro   Esc pausa"
+const AIUTO_JOYPAD := "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   Y Lampo del faro   Start pausa"
+const OPZIONI := {"comandi": "Comandi", "musica": "Musica", "effetti": "Effetti sonori", "tutto_schermo": "Schermo"}
+
+var scrivi: Callable  # gioco._schermata(titolo, testo, sotto, velo)
+var pagina := ""
+var voci: Array = []  # [nome, testo]
+var indice := 0
+var _righe: Array[Label] = []
+var _pila: Array = []  # [pagina, indice, dati] delle pagine sotto quella aperta
+var _dati := {}
+var _attesa := 0.0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	layer = 11
+	visible = false
+
+
+## Apre una pagina come radice: "titolo", "pausa" o "fine". `dati` sono i testi che la riguardano.
+func apri(nome: String, dati := {}, attesa := 0.4) -> void:
+	_pila.clear()
+	_mostra(nome, 0, dati, attesa)
+
+
+func chiudi() -> void:
+	pagina = ""
+	_pila.clear()
+	visible = false
+
+
+func aperto() -> bool:
+	return pagina != ""
+
+
+func _entra(nome: String, da := 0) -> void:
+	_pila.append([pagina, indice, _dati])
+	_mostra(nome, da, _dati)
+
+
+func _torna() -> void:
+	var p: Array = _pila.pop_back()
+	_mostra(p[0], p[1], p[2])
+
+
+func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
+	pagina = nome
+	_dati = dati
+	_attesa = attesa
+	visible = true
+	var y := 190.0
+	match nome:
+		"titolo":
+			var salvata: String = dati.get("salvata", "")
+			voci = [["continua", "Continua  ·  " + salvata], ["ricomincia", "Ricomincia da capo"]] if salvata != "" else [["nuova", "Nuova partita"]]
+			voci += [["opzioni", "Opzioni"], ["chiedi_uscita", "Esci"]]
+			scrivi.call("SALMASTRA", "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
+		"pausa":
+			voci = [["riprendi", "Riprendi"], ["lanterna", "Torna all'ultima lanterna"], ["opzioni", "Opzioni"],
+				["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
+			scrivi.call("PAUSA", dati["testo"], "Uscendo, la partita si riprende poi dall'ultima lanterna.", 0.6)
+		"fine":
+			voci = [["riprova", "Continua dall'ultima lanterna"], ["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
+			scrivi.call("PARTITA FINITA", dati["testo"], "", 0.7)
+		"opzioni":
+			y = 142.0
+			voci = OPZIONI.keys().map(func(k): return [k, "%s:  ‹ %s ›" % [OPZIONI[k], Opzioni.valore(k)]])
+			voci.append(["indietro", "Indietro"])
+			var avviso := "\nNessun joypad collegato: i menu e la pausa rispondono anche alla tastiera." if Opzioni.comandi == "joypad" and Input.get_connected_joypads().is_empty() else ""
+			scrivi.call("OPZIONI", "", _aiuto() + avviso, 0.7)
+		"ricomincia":
+			voci = [["indietro", "No, torna indietro"], ["nuova", "Sì, ricomincia da capo"]]
+			scrivi.call("RICOMINCIARE?", "La partita salvata (%s) sarà cancellata:\npunteggio, armi e segreti trovati andranno persi." % dati.get("salvata", ""), "", 0.7)
+		"chiedi_uscita":
+			voci = [["indietro", "No, resta"], ["esci", "Sì, esci"]]
+			scrivi.call("USCIRE DAL GIOCO?", "", "", 0.7)
+	indice = clampi(da, 0, voci.size() - 1)
+	_disegna(y)
+
+
+func _aiuto() -> String:
+	match Opzioni.comandi:
+		"tastiera": return AIUTO_TASTIERA
+		"joypad": return AIUTO_JOYPAD
+	return AIUTO_TASTIERA + "\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, RB mira ferma, Start pausa"
+
+
+func _disegna(y: float) -> void:
+	for r in _righe:
+		r.queue_free()
+	_righe.clear()
+	for i in voci.size():
+		var l := Label.new()
+		l.text = voci[i][1]
+		l.add_theme_font_size_override("font_size", 13)
+		l.add_theme_color_override("font_outline_color", Color(0.15, 0.04, 0.1))
+		l.add_theme_constant_override("outline_size", 4)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.position = Vector2(160, y + i * PASSO)
+		l.size = Vector2(320, PASSO)
+		l.mouse_filter = Control.MOUSE_FILTER_STOP
+		l.gui_input.connect(_su_mouse.bind(i))
+		add_child(l)
+		_righe.append(l)
+	_colora()
+
+
+func _colora() -> void:
+	for i in _righe.size():
+		_righe[i].text = ("›  %s  ‹" if i == indice and not voci[i][0] in OPZIONI else "%s") % voci[i][1]
+		_righe[i].add_theme_color_override("font_color", COLORE_SCELTA if i == indice else COLORE)
+
+
+func _su_mouse(ev: InputEvent, i: int) -> void:
+	if ev is InputEventMouseMotion and i != indice:
+		indice = i
+		_colora()
+	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and _attesa <= 0.0:
+		indice = i
+		_conferma()
+
+
+func _process(delta: float) -> void:
+	if not aperto():
+		return
+	_attesa -= delta
+	if _attesa > 0.0:
+		return
+	var passo := int(Input.is_action_just_pressed("menu_giu")) - int(Input.is_action_just_pressed("menu_su"))
+	var lato := int(Input.is_action_just_pressed("menu_destra")) - int(Input.is_action_just_pressed("menu_sinistra"))
+	if passo != 0:
+		indice = posmod(indice + passo, voci.size())
+		Suoni.suona("tintinnio", -14.0, 1.4)
+		_colora()
+	elif lato != 0 and voci[indice][0] in OPZIONI:
+		_cambia_opzione(lato)
+	elif Input.is_action_just_pressed("conferma") or Input.is_action_just_pressed("salto"):
+		_conferma()
+	elif Input.is_action_just_pressed("indietro") or Input.is_action_just_pressed("pausa"):
+		_indietro()
+
+
+func _cambia_opzione(verso: int) -> void:
+	Opzioni.cambia(voci[indice][0], verso)
+	Suoni.suona("tintinnio", -10.0, 1.2)
+	_mostra(pagina, indice, _dati)
+
+
+func _conferma() -> void:
+	var voce: String = voci[indice][0]
+	if voce in OPZIONI:
+		_cambia_opzione(1)
+		return
+	Suoni.suona("tintinnio", -8.0)
+	match voce:
+		"indietro": _torna()
+		"opzioni", "ricomincia", "chiedi_uscita": _entra(voce)
+		_: scelto.emit(voce)
+
+
+## Esc: dalle pagine interne si torna a quella prima, dalla pausa al gioco, dal titolo si chiede se uscire.
+func _indietro() -> void:
+	if not _pila.is_empty():
+		_torna()
+	elif pagina == "titolo":
+		_entra("chiedi_uscita")
+	elif pagina == "pausa":
+		scelto.emit("riprendi")
+	elif pagina == "fine":
+		scelto.emit("titolo")

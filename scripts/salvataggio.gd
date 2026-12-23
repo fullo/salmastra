@@ -51,3 +51,4 @@ func _su_corpo(corpo: Node) -> void:
 			Suoni.suona("lanterna")
 			Effetti.testo(get_parent(), global_position + Vector2(0, -70), "Lanterna accesa", Color(1.0, 0.85, 0.5))
 			queue_redraw()
+		Partita.da_salvare.emit()
