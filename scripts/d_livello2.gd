@@ -1,4 +1,4 @@
-extends LivelloBase
+extends LivelloDeserto
 ## Bioma D (il deserto di vetro), livello 2: «Il Bosco dei Fulmini», alberi di folgorite sotto un
 ## temporale secco.
 ##   1. I rami a punta          (x -14..118)  gli alberi che attirano il fulmine, la sabbia che fonde in
@@ -8,6 +8,8 @@ extends LivelloBase
 ## Poi lo spiazzo (x 330..352) con lo Scorpione Parafulmine, a una sola fase.
 ## Ogni mossa nuova si vede prima in un punto dove sbagliare non costa una vita.
 ## Sette segreti: nessun passaggio obbligato né il boss chiede un'arma da assemblare.
+## Terreno: la sabbia tiene, il vetro (dove i fulmini hanno già fuso il suolo) scivola. Vento, nemici comuni e
+## arena vengono da LivelloDeserto.
 ## Oggetti in scripts/vetro2/folgoriti.gd, creature in creatura_folgoriti.gd, boss in scorpione.gd.
 ## Prove: tests/prova_d_livello2.gd, tests/prova_d_boss2.gd.
 
@@ -19,28 +21,25 @@ const ARENA_X1 := 352.0
 const ARENA_Y := 15.0
 const FONDO := -16.0  # quota di morte dei baratri
 
-const ZONE := [
-	[-100.0, "I rami a punta"],
-	[118.0, "Le colonne di sabbia"],
-	[226.0, "Il cuore del temporale"],
-]
-
 var nome_livello := "Il Bosco dei Fulmini"
 var titolo_vittoria := "IL TEMPORALE SI ALLONTANA"
-var boss: Node2D
-var combattimento := false
-var vinto := false
 var temporale: Node2D
 var _alberi_arena: Array = []
-var _zona := -1
-var _cancello: StaticBody2D
-var _riarmo := 0.0
 var _blocchi: Array = []  # [corpo, misura in unità, tipo]
 
 
 func _costruisci() -> void:
 	partenza = Vector2(-7, 0)
+	armi_da_trovare = ["folgore"]
 	tratto_cartelli = 18.0
+	zone_nomi = [[-100.0, "I rami a punta"], [118.0, "Le colonne di sabbia"], [226.0, "Il cuore del temporale"]]
+	musica_livello = "temporale"
+	arena_x0 = ARENA_X0
+	arena_x1 = ARENA_X1
+	arena_y = ARENA_Y - 1.4  # sotto il pavimento resta posto per la barra del boss
+	arena_alta = 13.4
+	ingresso_boss = 1.2
+	testo_vittoria = "Il temporale si allontana"
 	limiti = Rect2(-14 * U, -100000, 200000, 200000)
 	temporale = Folgoriti.Temporale.new()
 	add_child(temporale)
@@ -55,13 +54,8 @@ func _crea_sfondo() -> Node:
 
 
 func _dopo_nives() -> void:
-	nives.limite_caduta = 40.0 * U
-	Partita.vita_persa.connect(_azzera_arena)
-	Partita.fine_partita.connect(_azzera_arena)
-
-
-func inizio() -> void:
-	_zona = -1
+	super._dopo_nives()
+	_crea_boss()
 
 
 # --- Zona 1: i rami a punta ------------------------------------------------------------------
@@ -135,10 +129,11 @@ func _zona2() -> void:
 	_sabbia(147, 6.6, 6.5, 2.5)
 	# segreto: un ramo sotto la terza lastra, si vede cadendo; si risale con due lastre
 	_ramo(130.8, 134.4, -3.2)
-	_segreto(Vector2(131.6, -3.2), "sotto_le_colonne", "valanga")
+	_segreto(Vector2(131.6, -3.2), "sotto_le_colonne", "folgore")
 	_sabbia(136.4, -0.4, 5.5, 3.0, 2.6)
 	_sabbia(140.4, 2.2, 5.5, 1.7, 2.6)
 	_suolo(150, 168, 7, "sabbia", 38.0)
+	_del_deserto("locusta", Vector2(163, 7))
 	_salvataggio(Vector2(152, 7))
 	_albero(156.5, 7, 5.5, 1.0)
 	_scena("corallo", 160, 7)
@@ -181,15 +176,20 @@ func _zona2() -> void:
 
 func _zona3() -> void:
 	_rampa(Vector2(226, 11.5), Vector2(234, 8), 12.0, "sabbia")
-	_suolo(234, 281, 8, "sabbia", 40.0)
-	_cartello(228, "Da qui i fulmini ti seguono. Corri da un riparo all'altro.")
+	_suolo(234, 244.5, 8, "sabbia", 40.0)
+	_suolo(244.5, 252, 8, "vetro", 40.0)
+	_suolo(252, 258.5, 8, "sabbia", 40.0)
+	_suolo(258.5, 265, 8, "vetro", 40.0)
+	_suolo(265, 281, 8, "sabbia", 40.0)
+	_cartello(228, "Da qui i fulmini ti seguono, e dove sono già caduti il suolo è vetro: si scivola.")
 	temporale.tratti.append(Vector2(231, 268) * U)
 	_riparo(239, 243.5, 8)
-	_istrice(249, 8, 245, 252)
+	_del_deserto("stercorario", Vector2(249.5, 8), {"raggio_pascolo": 2.0})
 	_riparo(253, 257.5, 8)
 	_tarantola(262, 8, 258, 267)
 	_scena("bobina", 236.6, 8)
-	_scena("corallo", 247, 8)
+	_bandiera(243.8, 8)
+	raffiche.zone = [[244.0, 268.0, 0.0], [281.5, 294.5, -1.0]]
 	_cassa(Vector2(255.2, 10.6), "energia")
 	# il passaggio basso: solo a sfera
 	_rett(268.5, 9.4, 273.5, 20, "sabbia")
@@ -198,15 +198,19 @@ func _zona3() -> void:
 	# segreto: il fulmine spacca la roccia incrinata accanto all'albero
 	_chiama(279.4, 8, [])
 	_rett(281, -26, 298, 8, "sabbia")
-	_rett(281, 10.9, 298, 12.2, "sabbia")
+	_rett(281, 10.9, 284, 12.2, "sabbia")
+	_rett(284, 10.9, 295, 12.2, "vetro")
+	_rett(295, 10.9, 298, 12.2, "sabbia")
 	_rett(287, 8, 298, 10.9, "sabbia")
 	_rett(281, 8, 282, 10.9, "fragile_sabbia")
 	_fondo(282, 8, 287, 10.9, "sabbia", 0.42)
-	_segreto(Vector2(285.4, 8), "roccia_incrinata", "eco")
+	_segreto(Vector2(285.4, 8), "roccia_incrinata", "folgore")
 	_ramo(275.6, 278.4, 10.4)
 	# la terrazza, allo scoperto
-	temporale.tratti.append(Vector2(282, 298) * U)
+	temporale.tratti.append(Vector2(282, 294.5) * U)
+	_bandiera(283.2, 12.2)
 	_riparo(287.4, 291, 12.2)
+	_del_deserto("locusta", Vector2(292.5, 12.2))
 	_lucciole(Vector2(294.4, 13.2), Vector2(294.4, 16.8), 0.2)
 	# l'ultimo vuoto
 	_baratro(298, 314, FONDO)
@@ -249,85 +253,30 @@ func _arena() -> void:
 		_alberi_arena.append(a)
 
 
+func _nuovo_boss() -> Node2D:
+	var b := Scorpione.new()
+	b.livello = self
+	b.alberi = _alberi_arena
+	b.x_sinistra = ARENA_X0 * U
+	b.x_destra = ARENA_X1 * U
+	b.suolo = u(0, ARENA_Y).y
+	return b
+
+
 func _inizia_boss() -> void:
-	combattimento = true
-	_cancello = _rett(ARENA_X0 - 1.0, ARENA_Y, ARENA_X0, ARENA_Y + 12, "sabbia")
-	_vesti(_cancello, Vector2(1, 12), "sabbia")
-	var quota := _cancello.position.y
-	_cancello.position.y -= 13 * U
-	create_tween().tween_property(_cancello, "position:y", quota, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	Suoni.suona("schianto", -4.0)
-	camera.limit_left = int((ARENA_X0 - 0.5) * U)
-	camera.limit_right = int((ARENA_X1 + 0.5) * U)
-	camera.limit_bottom = int(-(ARENA_Y - 2.4) * U)
-	camera.limit_top = camera.limit_bottom - 360
-	boss = Scorpione.new()
-	boss.livello = self
-	boss.alberi = _alberi_arena
-	boss.x_sinistra = ARENA_X0 * U
-	boss.x_destra = ARENA_X1 * U
-	boss.suolo = u(0, ARENA_Y).y
-	add_child(boss)
-	boss.sconfitto.connect(_su_boss_sconfitto)
-	hud.boss = boss
-	hud.avviso(boss.nome_boss, 2.5)
-	Suoni.musica("opilione")
+	super._inizia_boss()
+	_vesti(_cancello, Vector2(1, arena_alta), "sabbia")
 
 
 func _azzera_arena() -> void:
-	if not combattimento or vinto:
-		return
-	combattimento = false
-	_riarmo = 1.0
-	if is_instance_valid(boss):
-		boss.queue_free()
-	boss = null
-	hud.boss = null
-	for a in _alberi_arena:
-		a.richiamo = false
-		a.queue_redraw()
-	for gruppo in ["proiettile_nemico", "scorpione_prole"]:
-		for n in get_tree().get_nodes_in_group(gruppo):
-			n.queue_free()
-	if is_instance_valid(_cancello):
-		_cancello.queue_free()
-	camera.limit_left = int(limiti.position.x)
-	camera.limit_right = int(limiti.end.x)
-	camera.limit_top = int(limiti.position.y)
-	camera.limit_bottom = int(limiti.end.y)
-	Suoni.musica("")
-	_zona = -1
-
-
-func _su_boss_sconfitto() -> void:
-	vinto = true
-	hud.boss = null
-	hud.avviso("Il temporale si allontana", 4.0)
-	await get_tree().create_timer(1.5).timeout
-	Partita.vinci()
-
-
-# --- Andamento: zone, musica -------------------------------------------------------------------------
-
-func _physics_process(delta: float) -> void:
-	super._physics_process(delta)
-	var x := nives.global_position.x / U
-	var z := 0
-	for i in ZONE.size():
-		if x >= ZONE[i][0]:
-			z = i
-	if x > 400.0:
-		z = _zona  # nella tana il cartello della zona non cambia
-	if z != _zona and not combattimento and not vinto:
-		_zona = z
-		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
-		if Partita.in_gioco():
-			Suoni.musica("temporale")
-	sfondo.interno(clampf((x - 325.0) / 4.0, 0.0, 1.0) if x < 400.0 else 0.0)
-	_riarmo -= delta
-	var dentro := nives.global_position.y > -(ARENA_Y + 4.0) * U
-	if _riarmo <= 0.0 and not combattimento and not vinto and dentro and x > ARENA_X0 + 1.2 and x < ARENA_X1 and Partita.in_gioco():
-		_inizia_boss()
+	if combattimento and not vinto:
+		for a in _alberi_arena:
+			a.richiamo = false
+			a.queue_redraw()
+		for gruppo in ["proiettile_nemico", "scorpione_prole"]:
+			for n in get_tree().get_nodes_in_group(gruppo):
+				n.queue_free()
+	super._azzera_arena()
 
 
 # --- Costruttori del bosco ------------------------------------------------------------------------------
@@ -477,9 +426,11 @@ func _falsa(x0: float, y0: float, x1: float, y1: float, tipo := "sabbia") -> Sta
 	return b
 
 
+## Il vetro tiene il materiale comune del bioma, il resto prende le tavole di questo livello.
 func _rifinisci_blocchi() -> void:
+	super._rifinisci_blocchi()
 	for b in _blocchi:
-		if is_instance_valid(b[0]):
+		if is_instance_valid(b[0]) and not b[2] in lucidi:
 			_vesti(b[0], b[1], b[2])
 
 
@@ -582,14 +533,6 @@ func _vesti(corpo: StaticBody2D, misura: Vector2, tipo: String) -> void:
 			_striscia(poli, "cima_dx", Vector2(m.x - 19, -m.y - 3), Vector2(24, 30))
 
 
-## Granelli portati dal vento secco, scuri e veloci.
-func _vento() -> void:
-	super._vento()
-	var v: CPUParticles2D = get_child(get_child_count() - 1).get_child(0)
-	v.amount = 40
-	v.color = Color(0.86, 0.66, 0.56, 0.4)
-
-
 ## Cielo di tempesta che lampeggia piano coi fulmini, bosco di folgoriti velato, radici in primo piano;
 ## nell'arena il quadro dello spiazzo.
 class SfondoTemporale extends Sfondo:
@@ -606,6 +549,9 @@ class SfondoTemporale extends Sfondo:
 		_sostituisci(3, "primo_piano", 1.25, 0.0, 292.0)
 		_quadro(_interno.get_child(0), "arena")
 		_tinte()
+
+	func sala(k: float, _centro: float) -> void:
+		interno(k)
 
 	## Un fulmine vicino schiarisce il cielo per un attimo (senza abbagliare).
 	func bagliore() -> void:

@@ -130,7 +130,7 @@ func _avanza(x: float) -> void:
 		for c in get_nodes_in_group("creatura"):
 			var d: float = (c.global_position.x - nives.global_position.x) / U
 			var dy: float = (nives.global_position.y - c.global_position.y) / U
-			if c.attivo and d > -1.0 and absf(dy) < 2.4 and c.stato != "chiusa":
+			if c.attivo and d > -1.0 and absf(dy) < 2.4 and str(c.get("stato")) != "chiusa":
 				davanti = minf(davanti, d)
 			if c.attivo and c.specie == "lucciola" and d > -0.5 and d < 6.0 and dy > -1.0 and dy < 6.0:
 				arco = c._coppia_viva()

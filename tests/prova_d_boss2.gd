@@ -123,7 +123,7 @@ func _prove() -> void:
 	nives._invulnerabile = 0.0
 	Partita.danno(999.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro si azzera", not liv.combattimento and liv.boss == null, liv.combattimento)
+	_verifica("dopo una vita persa lo scontro si azzera", not liv.combattimento and liv.boss.stato == "dorme", liv.combattimento)
 	await _entra()
 	b = liv.boss
 	_verifica("rientrando lo Scorpione torna con tutta la vita", liv.combattimento and b.vita == b.vita_max, liv.combattimento)

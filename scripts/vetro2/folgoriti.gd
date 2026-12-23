@@ -350,7 +350,7 @@ class Sabbia extends Node2D:
 		_sprite = Folgoriti.sprite(self, "sabbia", "sabbia")
 		_sprite.offset.y = -4.0
 		corpo = StaticBody2D.new()
-		corpo.add_to_group("vetro_lucido")
+		corpo.add_to_group("vetro")
 		add_child(corpo)
 		_forma = Folgoriti.forma(corpo, Vector2(LARGA - 6.0, 14.0), Vector2(0, 7))
 		_forma.one_way_collision = true
@@ -415,20 +415,25 @@ class Sabbia extends Node2D:
 
 
 ## Porta di folgorite: chiusa finché un fulmine non la riaccende. L'origine è la soglia.
-class Porta extends StaticBody2D:
+class Porta extends Node2D:
 	var aperta := false
+	var accesa_ora := false  # la legge la Folgore: anche lei può riaccenderla
 	var _sprite: AnimatedSprite2D
 	var _forma: CollisionShape2D
 
 	func _ready() -> void:
-		add_to_group("folgorite_spenta")
-		_forma = Folgoriti.forma(self, Vector2(34, 92), Vector2(0, -46))
+		add_to_group("folgorite")
+		Folgoriti.forma(self, Vector2(4, 4), Vector2(26, -46))  # il punto a cui mira la Folgore, davanti alla porta
+		var corpo := StaticBody2D.new()
+		add_child(corpo)
+		_forma = Folgoriti.forma(corpo, Vector2(34, 92), Vector2(0, -46))
 		_sprite = Folgoriti.sprite(self, "porta", "chiusa", 1.0)
 
 	func accendi() -> void:
 		if aperta:
 			return
 		aperta = true
+		accesa_ora = true
 		_sprite.play("accesa")
 		Suoni.suona("cancello", -6.0, 0.8)
 		await get_tree().create_timer(0.7).timeout

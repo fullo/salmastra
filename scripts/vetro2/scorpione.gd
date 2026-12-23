@@ -13,7 +13,7 @@ extends Node2D
 ## Non si avvicina alle pareti: non può inchiodare Nives.
 ## Sprite: assets/vetro2/scorpione (rivolto a sinistra).
 
-signal sconfitto
+signal sconfitta
 
 const U := 29.0
 const MARGINE := 4.4 * U
@@ -65,6 +65,11 @@ func _ready() -> void:
 	add_child(_segnale)
 	position = Vector2(x_destra - MARGINE, suolo)
 	_fulmini_alberi = _conta_alberi()
+	_cambia("dorme")
+
+
+func sveglia() -> void:
+	_fulmini_alberi = _conta_alberi()
 	_cambia("ingresso", 1.6)
 	Suoni.suona("scorpione", 0.0, 0.7)
 
@@ -109,6 +114,8 @@ func _conta_alberi() -> int:
 
 func _physics_process(delta: float) -> void:
 	_orologio += delta
+	if _nives == null:
+		_nives = get_tree().get_first_node_in_group("giocatrice")
 	if _vinto or _nives == null:
 		return
 	_t += delta
@@ -278,7 +285,7 @@ func _chiama_fulmine() -> void:
 
 
 func _contatto() -> void:
-	if _nives.raccolta or stato == "ingresso":
+	if _nives.raccolta or stato in ["dorme", "ingresso"]:
 		return
 	var p := _nives.global_position
 	var mezza := 62.0 if stato == "pinze" else 38.0
@@ -329,7 +336,7 @@ func _sconfitta() -> void:
 		await get_tree().create_timer(0.24).timeout
 	Suoni.suona("vittoria")
 	await get_tree().create_timer(0.8).timeout
-	sconfitto.emit()
+	sconfitta.emit()
 
 
 # --- Aspetto ------------------------------------------------------------------------------------

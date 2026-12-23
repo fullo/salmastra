@@ -28,7 +28,7 @@ func _initialize() -> void:
 ## Creature e temporale fermi: si provano a parte, il percorso si prova da solo.
 func _ferma(si: bool) -> void:
 	for c in liv.get_children():
-		if c.is_in_group("creatura") or c == liv.temporale:
+		if c.is_in_group("creatura") or c == liv.temporale or c == liv.raffiche:
 			c.process_mode = Node.PROCESS_MODE_DISABLED if si else Node.PROCESS_MODE_INHERIT
 
 
