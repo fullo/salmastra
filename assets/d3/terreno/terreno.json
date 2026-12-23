@@ -1,0 +1,19 @@
+{
+ "vetro": {
+  "cima_h": 21,
+  "cima_bordo": 1,
+  "piattaforma_bordo": 1,
+  "piattaforma_w": 175
+ },
+ "sabbia": {
+  "cima_h": 14,
+  "cima_bordo": 4
+ },
+ "fragile": {
+  "cima_h": 6,
+  "cima_bordo": 1
+ },
+ "volta": {
+  "corpo": 13
+ }
+}

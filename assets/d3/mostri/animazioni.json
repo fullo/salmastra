@@ -1,0 +1,76 @@
+{
+ "libellula": {
+  "pivot": "center",
+  "animations": {
+   "ferma": {
+    "file": "libellula/ferma.png",
+    "frames": 6,
+    "fps": 18,
+    "loop": true
+   },
+   "sale": {
+    "file": "libellula/sale.png",
+    "frames": 6,
+    "fps": 18,
+    "loop": true
+   },
+   "picchiata": {
+    "file": "libellula/picchiata.png",
+    "frames": 4,
+    "fps": 16,
+    "loop": true
+   },
+   "colpito": {
+    "file": "libellula/colpito.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "libellula/distruzione.png",
+    "frames": 6,
+    "fps": 12,
+    "loop": false
+   }
+  },
+  "frame_h": 55,
+  "frame_w": 71
+ },
+ "rotolacampo": {
+  "pivot": "bottom-center",
+  "animations": {
+   "rotola": {
+    "file": "rotolacampo/rotola.png",
+    "frames": 6,
+    "fps": 12,
+    "loop": true
+   },
+   "rimbalza": {
+    "file": "rotolacampo/rimbalza.png",
+    "frames": 6,
+    "fps": 10,
+    "loop": false
+   },
+   "gonfia": {
+    "file": "rotolacampo/gonfia.png",
+    "frames": 4,
+    "fps": 7,
+    "loop": false
+   },
+   "colpito": {
+    "file": "rotolacampo/colpito.png",
+    "frames": 2,
+    "fps": 14,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "rotolacampo/distruzione.png",
+    "frames": 6,
+    "fps": 14,
+    "loop": false
+   }
+  },
+  "frame_h": 45,
+  "frame_w": 58
+ }
+}
