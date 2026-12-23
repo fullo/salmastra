@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Suoni e musica originali del bioma E (la città riemersa), con i mattoni di tools/genera_suoni.py.
+"""Suoni originali del bioma E (la città riemersa), con i mattoni di tools/genera_suoni.py.
 
-  musica_citta.ogg      brano dei livelli: la minore, passo d'orologio, campane lontane
-  musica_battitore.ogg  brano dei boss intermedi: mi minore armonico, martellante
   calamita, calamita_tira, calamita_scoppio, saracinesca, ruota, piccione, carica_molla, bullone, caldaia,
   vapore, ragno, gargolla, ferraglia, campana_ore, onda_campana, martello (.wav)
     python3 tools/genera_suoni_citta.py
@@ -13,8 +11,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from genera_suoni import (SR, Brano, decadimento, dente, inviluppo, mescola, normalizza, passa_basso,  # noqa: E402
-                          passa_basso_fisso, quadra, ritmo_batteria, rumore, salva_wav, scivola, seno, triangolo)
+from genera_suoni import (SR, decadimento, dente, inviluppo, mescola, normalizza, passa_basso,  # noqa: E402
+                          passa_basso_fisso, quadra, rumore, salva_wav, scivola, seno, triangolo)
 
 
 def effetti():
@@ -54,36 +52,5 @@ def effetti():
     print("effetti della città:", len(E))
 
 
-def musica():
-    b = Brano(96, 16, "A", "armonico", 621)
-    giro = [0, 0, 5, 5, 3, 3, 4, 4]
-    for i, g in enumerate(giro * 2):
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.3)
-        for k in (0, 1.5, 2, 3.5):
-            b.basso(i * 4 + k, 0.5, b.grado(g + (4 if k == 3.5 else 0), -1), 0.42)
-        acc = b.accordo(g, 2)
-        for k in range(8):  # tic tac d'orologio: due note che si alternano
-            b.arpeggio(i * 4 + k * 0.5, 0.2, acc[0 if k % 2 == 0 else 1], 0.06)
-        b.campana(i * 4, 2.0, b.accordo(g, 1)[0], 0.12)
-    b.melodia(2, giro, 1, 0.5, b.guida, 0.14)
-    ritmo_batteria(b, 16, "lento")
-    b.esporta("citta")
-
-    b = Brano(138, 16, "E", "armonico", 631)
-    giro = [0, 0, 5, 5, 3, 3, 4, 4]
-    for i, g in enumerate(giro * 2):
-        for k in range(8):
-            b.basso(i * 4 + k * 0.5, 0.35, b.grado(g + (4 if k in (3, 6) else 0), -1), 0.46)
-        acc = b.accordo(g, 1)
-        for k in range(16):
-            b.arpeggio(i * 4 + k * 0.25, 0.25, acc[[0, 2, 1, 2][k % 4]], 0.07)
-        b.campana(i * 4, 1.5, b.accordo(g, 1)[0], 0.13)  # ogni battuta un rintocco
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.24)
-    b.melodia(2, giro, 1, 0.8, b.guida, 0.15)
-    ritmo_batteria(b, 16, "boss")
-    b.esporta("battitore")
-
-
 if __name__ == "__main__":
     effetti()
-    musica()

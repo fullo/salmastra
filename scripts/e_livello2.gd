@@ -29,7 +29,7 @@ func _costruisci() -> void:
 	tratto_cartelli = 18.0
 	zone_nomi = [[-100.0, "La cisterna asciutta"], [108.0, "I grandi tubi"], [211.0, "La sala delle pompe"]]
 	musica_livello = "condotte"
-	musica_boss = "siluro"
+	musica_boss = "condotte_boss"
 	arena_x0 = ARENA_X0
 	arena_x1 = ARENA_X1
 	arena_y = ARENA_Y - 1.4  # sotto il pavimento resta posto per la barra del boss

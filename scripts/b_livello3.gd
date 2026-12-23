@@ -327,7 +327,7 @@ func _inizia_boss() -> void:
 	boss.sconfitta.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("La Salamandra di Brina", 2.5)
-	Suoni.musica("boss_porto")
+	Suoni.musica("montagna_boss")
 
 
 ## Dopo una vita persa: la valanga torna in cima e, durante lo scontro, l'arena torna com'era.
@@ -511,7 +511,7 @@ func _physics_process(delta: float) -> void:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
 		if Partita.in_gioco() and not combattimento:
-			Suoni.musica("torre")
+			Suoni.musica("montagna")
 	_vento_e_lastre()
 	sfondo.sella(clampf((x - 530.0) / 10.0, 0.0, 1.0))
 	_riarmo -= delta

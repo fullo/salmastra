@@ -394,7 +394,7 @@ func _inizia_boss() -> void:
 	boss.sconfitta.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("La Manta della tempesta", 2.5)
-	Suoni.musica("manta")
+	Suoni.musica("tempesta_boss")
 
 
 ## Dopo una vita persa durante lo scontro l'arena torna com'era e la Manta ricomincia.

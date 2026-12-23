@@ -230,7 +230,7 @@ func _inizia_boss() -> void:
 	boss.sconfitto.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("La Vipera Cornuta", 2.5)
-	Suoni.musica("boss")
+	Suoni.musica("deserto_boss")
 
 
 ## Dopo una vita persa (o un continue) l'arena torna com'era: la vipera riprenderà dalla fase raggiunta.

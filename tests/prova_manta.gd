@@ -32,7 +32,7 @@ func _prove() -> void:
 	_verifica("il cancello si chiude alle spalle", is_instance_valid(liv._cancello), liv._cancello)
 	_verifica("la barra del boss è nell'interfaccia", liv.hud.boss == m, liv.hud.boss)
 	_verifica("nell'arena soffia la bufera", liv.bufera.attiva, liv.bufera.attiva)
-	_verifica("parte la musica della Manta", root.get_node("/root/Suoni").get("_brano") == "manta", root.get_node("/root/Suoni").get("_brano"))
+	_verifica("parte la musica della Manta", root.get_node("/root/Suoni").get("_brano") == "tempesta_boss", root.get_node("/root/Suoni").get("_brano"))
 	await _fino_a_stato(m, "attesa", 300)
 	_verifica("dopo l'entrata la Manta aspetta in volo", m.stato == "attesa", m.stato)
 	var v0: int = m.vita

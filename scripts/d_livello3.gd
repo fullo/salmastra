@@ -44,7 +44,6 @@ func _costruisci() -> void:
 	tratto_cartelli = 20.0
 	armi_da_trovare = ["folgore"]
 	zone_nomi = NOMI_ZONE
-	musica_boss = "formicaleone"
 	for nome in ["vetro", "sabbia", "fragile"]:
 		materiali[nome + "_d3"] = [TER_D3, nome, nome, float(_terreno()[nome]["cima_bordo"])]
 	materiali["fondo"] = [TER_D3, "sabbia", "scura", 4.0]

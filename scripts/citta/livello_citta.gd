@@ -27,7 +27,7 @@ var materiali := {
 # --- da riempire nelle tappe ---
 var zone_nomi: Array = []  # [x, nome]
 var musica_livello := "citta"
-var musica_boss := "battitore"
+var musica_boss := "citta_boss"
 var arena_x0 := INF  # arena del boss, in unità
 var arena_x1 := INF
 var arena_y := 0.0  # la quota più bassa inquadrata è una unità sotto

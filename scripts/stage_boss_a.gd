@@ -98,7 +98,7 @@ func _inizia_boss() -> void:
 	boss.sconfitto.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("Il Paguro della Lente", 2.5)
-	Suoni.musica("boss")
+	Suoni.musica("salina_boss")
 
 
 ## Dopo una vita persa (o un continue) durante lo scontro l'arena torna com'era:

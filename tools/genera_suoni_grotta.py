@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Suoni e musica originali del bioma C (la grotta), con gli stessi mattoni di tools/genera_suoni.py.
+"""Suoni originali del bioma C (la grotta), con gli stessi mattoni di tools/genera_suoni.py.
 
-  musica_grotta.ogg     brano dei livelli: la dorico, passo d'ascolto, campane che si rispondono
-  musica_opilione.ogg   brano dei boss intermedi: mi armonico, bassi a grandi passi
   eco, cristallo, nottola, grillo, opilione_passo, opilione_lancia (.wav)
     python3 tools/genera_suoni_grotta.py
 """
@@ -12,8 +10,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from genera_suoni import (SR, Brano, decadimento, dente, inviluppo, mescola, normalizza, passa_basso,  # noqa: E402
-                          passa_basso_fisso, quadra, ritardo, ritmo_batteria, rumore, salva_wav, scivola,
+from genera_suoni import (SR, decadimento, dente, inviluppo, mescola, normalizza, passa_basso,  # noqa: E402
+                          passa_basso_fisso, quadra, ritardo, rumore, salva_wav, scivola,
                           seno, triangolo)
 
 
@@ -41,34 +39,5 @@ def effetti():
     print("effetti della grotta:", len(E))
 
 
-def musica():
-    b = Brano(92, 16, "A", "dorico", 401)
-    giro = [0, 0, 3, 3, 6, 6, 4, 0]
-    for i, g in enumerate(giro * 2):
-        b.tappeto(i * 4, 4, b.accordo(g, -1), 0.4)
-        for k in (0, 1.5, 3):
-            b.basso(i * 4 + k, 0.9, b.grado(g, -1), 0.42)
-        acc = b.accordo(g, 2)
-        for k, v in ((0.5, 0.09), (1.25, 0.06), (2.0, 0.035)):  # una goccia e le sue due eco
-            b.campana(i * 4 + k, 0.5, acc[i % 3], v)
-    b.melodia(2, giro, 1, 0.55, b.campana, 0.17)
-    ritmo_batteria(b, 16, "lento")
-    b.esporta("grotta")
-
-    b = Brano(138, 16, "E", "armonico", 411)
-    giro = [0, 0, 5, 5, 3, 3, 4, 4]
-    for i, g in enumerate(giro * 2):
-        for k in range(8):  # otto passi, come le otto zampe
-            b.basso(i * 4 + k * 0.5, 0.4, b.grado(g + (4 if k % 4 == 3 else 0), -1), 0.45)
-        acc = b.accordo(g, 1)
-        for k in range(16):
-            b.arpeggio(i * 4 + k * 0.25, 0.25, acc[[0, 2, 1, 2][k % 4]], 0.08)
-        b.tappeto(i * 4, 4, b.accordo(g, 0), 0.25)
-    b.melodia(2, giro, 1, 0.75, b.guida, 0.15)
-    ritmo_batteria(b, 16, "boss")
-    b.esporta("opilione")
-
-
 if __name__ == "__main__":
     effetti()
-    musica()
