@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica in arrivo (arrivate 60 tavole su 67; mancano 21, 41, 55, 61, 62; la 63 è da allineare alla 62); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica in arrivo (arrivate 65 tavole su 67; mancano 21 e 55); livelli e finale da costruire.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -259,6 +259,9 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
   lì la Piovra è tirata dagli ingranaggi (tavola 43).
 - `livello3/gru-pezzi` (32): arrivata. Il corpo ha il foro del collo; tre segmenti di collo; le zampe "lontane" non sono
   molto più scure: scurirle dal codice. Schegge e polvere in basso semitrasparenti.
+- `piovra-fase1` (41): quattro righe da sei pose: attesa, colpo dall'alto, spazzata, braccio incastrato col cuore aperto.
+  Braccia lontane e schizzi di sabbia semitrasparenti: ricolorarle in prugna scuro come nella 43. I bracciali vanno e
+  vengono tra una posa e l'altra: nelle pose lente usare i pezzi (39, 39b).
 - `piovra-fase2` (42): i vuoti della cabina sono verdi: riempirli di bruno scuro dopo il ritaglio, tranne i finestrini
   passanti. La seconda posa delle prime due righe ha la cabina già crepata: non usarla nel passo, tenerla per la cabina
   danneggiata. Righe di movimento e polvere semitrasparenti da togliere.
@@ -286,7 +289,9 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
 - `deserto-acqua` (56): da confrontare con la versione asciutta (55).
 - `grotta-asciutta` e `grotta-acqua` (57, 58), `montagna-asciutta` e `montagna-acqua` (59, 60): coppie allineate al
   pixel, dissolvenza diretta. L'acqua della grotta tende al grigio verde: spostarla verso il blu ardesia.
-- `salina-mare` (63): un faro acceso all'orizzonte, bel richiamo al primo livello.
+- `salina-asciutta`, `salina-pozze` e `salina-mare` (61, 62, 63): terna allineata al pixel, due dissolvenze dirette. Il
+  faro acceso all'orizzonte richiama il primo livello. La prima versione della 63, con altre navi, è in
+  `finale/prime-versioni/`.
 - `nives-spalle` (64): le antenne dell'elmo sono una o due secondo la posa: nella prima riga e nell'ultima posa della
   seconda ne manca una, aggiungerla. Nelle ultime pose della seconda riga manca il mantello, che torna nella terza:
   usare le prime tre pose e passare alla terza riga, oppure ridisegnarlo.
