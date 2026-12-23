@@ -65,12 +65,14 @@ class Zolla extends Node2D:
 	var gravita := 26.0 * 29.0
 	var _t := 0.0
 	var _tex: Texture2D
+	var _spruzzo: Texture2D  # tenuta qui: caricata dentro _draw si disegnerebbe bianca
 	var _scoppio := -1.0
 
 	func _ready() -> void:
 		add_to_group("proiettile_nemico")
 		z_index = 2
 		_tex = load(CARTELLA + "zolla.png")
+		_spruzzo = load(CARTELLA + "spruzzo.png")
 		var d := segno - global_position
 		vel = Vector2(d.x / TEMPO_ZOLLA, d.y / TEMPO_ZOLLA - gravita * TEMPO_ZOLLA * 0.5)
 
@@ -101,7 +103,7 @@ class Zolla extends Node2D:
 
 	func _draw() -> void:
 		if _scoppio >= 0.0:
-			var s: Texture2D = load(CARTELLA + "spruzzo.png")
+			var s := _spruzzo
 			var w := s.get_width() / 4.0
 			draw_texture_rect_region(s, Rect2(-w * 0.5, -s.get_height() + 3, w, s.get_height()), Rect2(mini(int(_scoppio * 10.0), 3) * w, 0, w, s.get_height()))
 			return
