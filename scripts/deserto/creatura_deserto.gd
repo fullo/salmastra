@@ -213,7 +213,7 @@ func _physics_process(delta: float) -> void:
 			_locusta(delta)
 		"geco":
 			_geco(delta)
-	if _stato != "attesa" and _stato != "nascosto":
+	if monitoring and _stato != "attesa" and _stato != "nascosto":
 		for b in get_overlapping_bodies():
 			_su_corpo(b)
 
