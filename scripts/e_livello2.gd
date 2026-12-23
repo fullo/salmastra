@@ -91,7 +91,7 @@ func _zona1() -> void:
 	_cartello(75, "La patella chiusa para tutto. Trema, si apre e spara: colpiscila allora.")
 	_lanterna(Vector2(85.4, 10.4), "lanterna_della_volta", "rosa", "catena", 1.2)
 	_scena("attrezzi", 88, 5.4)
-	_lanterna_nel_blocco(Vector2(91.25, 6.15), "lanterna_murata", "dischi", "fragile_mattoni", 1.5, "terra")
+	_lanterna_nel_blocco(Vector2(91, 6.4), "lanterna_murata", "dischi", "fragile_mattoni", 2.0)
 	_suolo(92, 110, 8, "mattoni", 36.0)
 	_della_citta("topo", Vector2(102, 8))
 	# segreto: la cisterna sopra il getto; ci si arriva saltando dalla cima della colonna

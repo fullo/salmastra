@@ -446,7 +446,9 @@ class Valvola extends Area2D:
 		_lancetta = Condotte.sprite(self, "manometro", "manometro", 0.0)
 		_lancetta.position = Vector2(0, -52)
 
-	func colpisci(_danno: int) -> void:
+	## Le armi lente e pesanti (Calamita, Eco, Valanga, Folgore) la girano di più a ogni colpo: se no, con
+	## una di quelle in mano, tornerebbe indietro prima di aprirsi.
+	func colpisci(danno: int) -> void:
 		var n := Condotte.nives(self)
 		if n == null or _orologio - _ultimo < 0.045:
 			return
@@ -460,7 +462,7 @@ class Valvola extends Area2D:
 		_ultimo = _orologio
 		if signi(giro) == -senso:
 			giro = 0
-		giro = clampi(giro + senso, -COLPI, COLPI)
+		giro = clampi(giro + senso * clampi(danno, 1, 4), -COLPI, COLPI)
 		Suoni.suona("valvola", -9.0, 0.8 + 0.04 * absi(giro))
 		if giro == COLPI * senso:
 			_apre(senso)
@@ -493,9 +495,9 @@ class Valvola extends Area2D:
 						c.chiudi()
 				aperta = 0
 				giro = 0
-		elif aperta == 0 and giro != 0 and _orologio - _ultimo > 1.5:
+		elif aperta == 0 and giro != 0 and _orologio - _ultimo > 2.2:
 			giro -= signi(giro)
-			_ultimo = _orologio - 1.4
+			_ultimo = _orologio - 2.1
 		var piena := absf(giro) / COLPI
 		if aperta != 0 and dura > 0.0:
 			piena = clampf(resta / dura, 0.0, 1.0)

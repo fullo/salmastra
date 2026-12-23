@@ -102,7 +102,7 @@ func _zona1() -> void:
 	_verifica("aperta si abbatte", not p.attivo, p.vita)
 
 	# segreto: la cisterna sopra il getto
-	await _metti(Vector2(91, 5.5))
+	await _metti(Vector2(88.6, 5.5))
 	await _oltre(93.5)
 	_verifica("si sale sul pianoro della cisterna", absf(P().y - 8.0) < 0.1, P())
 	await _in_cima_al_getto(96.4, 8.1, 15.7)
@@ -118,6 +118,7 @@ func _zona1() -> void:
 
 
 func _zona2() -> void:
+	Partita.arma = "rosa"  # i segreti già trovati possono aver messo in mano un'altra arma
 	var vite: int = Partita.vite
 	await _metti(Vector2(109, 8.1))
 	await _oltre(114.0)
@@ -153,6 +154,22 @@ func _zona2() -> void:
 	Input.action_press("destra")
 	await _attendi(60)
 	_verifica("la saracinesca chiude il passaggio", P().x < 166.0, P())
+	# si apre con qualunque arma: chi ha appena completato la Calamita se la trova in mano
+	for a in Partita.ARMI:
+		if a == "rosa":
+			continue
+		v.giro = 0
+		v.aperta = 0
+		g.chiudi()
+		Partita.arma = a
+		Partita.lanterna = Partita.lanterna_max
+		await _metti(Vector2(157.0, 6.1))
+		await _spara_verso(1, 300)
+		_verifica("la valvola si apre con l'arma %s" % a, g.aperta and v.aperta == 1, v.giro)
+	Partita.arma = "rosa"
+	v.giro = 0
+	v.aperta = 0
+	g.chiudi()
 	await _metti(Vector2(157.0, 6.1))
 	await _spara_verso(1, 60)
 	_verifica("da sinistra la valvola alza la saracinesca", g.aperta and v.aperta == 1, [g.aperta, v.giro])
@@ -194,9 +211,10 @@ func _zona2() -> void:
 
 
 func _zona3() -> void:
+	Partita.arma = "rosa"
 	# il vapore che brucia
-	await _metti(Vector2(219.4, 7.1))
 	var c0: int = nives.colpi_subiti
+	await _metti(Vector2(219.4, 7.1))
 	Input.action_press("rotola")
 	await _attendi(200)
 	_rilascia()
