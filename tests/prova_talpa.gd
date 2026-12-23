@@ -117,6 +117,7 @@ func _prove() -> void:
 	_verifica("mentre ascolta la stella è scoperta", b.cristallo_aperto, b.stato)
 	await _fino("balzo", 300)
 	_verifica("in silenzio balza lontano da Nives", absf(b._a.x / U - P().x) > 3.5, b._a.x / U - P().x)
+	_verifica("e scuote la volta: tre sassi segnati", liv.get_children().filter(func(n): return n.get("tipo") == "sasso").size() == 3, "")
 	for i in 200:
 		if b.stato == "colpo" and b._fatti == 1:
 			break
@@ -147,7 +148,32 @@ func _prove() -> void:
 	await _fino("confusa", 100)
 	_verifica("schiantata sul cristallo resta confusa, stella scoperta", b.stato == "confusa" and b.cristallo_aperto and b.ingannata == 1, b.stato)
 	_verifica("il cristallo si spezza", not liv.cristalli[1].intero(), liv.cristalli[1].rotto)
-	await _attendi(560)
+	await _fino("ascolto", 400)
+	await _metti(702.5)
+	liv.cristalli[0].risuona()
+	_verifica("appena ingannata, per un turno i cristalli non la attirano", b._diffidente and liv.cristalli[0].suona <= 0.0, liv.cristalli[0].suona)
+	await _fino("dopo_colpo", 400)
+	await _fino("ascolto", 400)
+	liv.cristalli[0].risuona()
+	_verifica("al turno dopo i cristalli la ingannano di nuovo", liv.cristalli[0].suona > 0.0, liv.cristalli[0].suona)
+	liv.cristalli[0].suona = 0.0
+	b.vita = b.vita_max / 2
+	await _metti(710.0)
+	await _fino("balzo2_avviso", 500)
+	var segno2: float = b._segno.global_position.x / U if is_instance_valid(b._segno) else 0.0
+	_verifica("a metà energia prepara un secondo balzo dove si trova Nives, con un segno a terra", b.stato == "balzo2_avviso" and absf(segno2 - P().x) < 0.5, segno2)
+	await _metti(718.0)
+	nives._invulnerabile = 0.0
+	c0 = nives.colpi_subiti
+	await _fino("balzo", 100)
+	await _fino("colpo", 100)
+	_verifica("chi si sposta dal segno non viene colpito", nives.colpi_subiti == c0, nives.colpi_subiti - c0)
+	nives._invulnerabile = 9999.0
+	await _fino("dopo_colpo", 200)
+	await _attendi(25)
+	_verifica("dopo il secondo balzo la stella è scoperta", b.stato == "dopo_colpo" and b.cristallo_aperto, b.stato)
+	b.vita = b.vita_max
+	await _attendi(200)
 	_verifica("e poi ricresce", liv.cristalli[1].intero(), liv.cristalli[1].rotto)
 
 	# --- Fase 3 ---
