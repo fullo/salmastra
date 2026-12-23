@@ -72,7 +72,7 @@ persa fa ricominciare lo scontro. Vinta, la parete di destra va in frantumi; fin
 ## Taratura della Mantide
 
 Giocatore simulato, 3 vite e armi di partenza, sul vetro scivoloso: riflessi 0,15 s 8 vittorie su 8 senza
-ferite; 0,30 s 8 su 8, da 1 a 5 ferite; 0,40 s 6 su 6, una con una vita persa; 0,50 s 0 su 8. Non ancora
+ferite; 0,30 s 8 su 8, da 1 a 5 ferite; 0,40 s 6 su 6, una con una vita persa; 0,50 s 1 su 8. Non ancora
 provata da una persona.
 
 ## Prove
