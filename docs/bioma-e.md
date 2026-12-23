@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-15 e 17 su 67, livello 1 completo); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-15, 17 e 18 su 67, livello 1 completo); livelli e finale da costruire.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -57,7 +57,8 @@ qualunque bioma, altrimenti un potenziamento.
 - **Topo caldaia** (comune): si ferma, si gonfia e soffia vapore. Mentre si gonfia è vulnerabile.
 - **Ragno rammendatore** (comune): scende da un cavo e ripara i nemici feriti; conviene colpirlo per primo.
 - **Gargolla** (livello 1): sembra una statua sul cornicione; si sveglia e sputa un getto di sabbia.
-- **Anguilla di cavo** (livello 2): esce dai tubi e fa correre una scintilla a terra.
+- **Anguilla di tubo** (livello 2): corpo ad anelli di tubo e lampadina in coda. Esce dai tubi, arriccia la coda
+  sopra la testa, la lampadina si accende (preavviso) e una scintilla corre a terra.
 - **Patella corazzata** (livello 2): su muri e volte. Chiusa para i colpi, aperta spara ed è vulnerabile.
 - **Cane tenaglia** (livello 3): corre e balza; se manca il morso resta con le tenaglie nel terreno.
 - **Rana pressa** (livello 3): salta e schiaccia; dopo l'atterraggio sfiata e resta ferma.
@@ -202,3 +203,6 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
   prugna dopo il ritaglio. I lati sfumano nel buio.
 - `fondale-arena` (17): quattro bocche di tubo ben leggibili, due alte e due basse; il Siluro esce da lì. Le bocche
   sono vicine a un quarto e a tre quarti della larghezza.
+- `anguilla-tavola` (18): rifatta con un disegno nuovo, perché Gemini rifiutava il primo prompt. Alone attorno alla
+  lampadina accesa (riga 3, fotogrammi 4 e 6). Nella riga 1 il corpo è tagliato dritto a destra: è voluto, lì sta il
+  bordo del tubo. Nella riga 5 l'ultimo riquadro è vuoto.
