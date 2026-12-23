@@ -1,4 +1,4 @@
-extends LivelloBase
+extends LivelloDeserto
 ## Bioma D (il deserto di vetro), livello 3: «La Cattedrale del Vento». L'aria sale dalla sabbia e solleva.
 ##   1. Le prime arcate  (x -14..100)  le correnti che portano in alto, la prima traversata
 ##   2. Le canne         (x 100..200)  correnti che respirano a tempo, il pozzo d'aria, la discesa di vetro
@@ -8,7 +8,7 @@ extends LivelloBase
 ## Poi l'arena della Mantide di Vetro (x 500..528, quota -1). Vinta, la parete di destra va in frantumi.
 ## Design in docs/d_livello3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
 
-const Creatura := preload("res://scripts/deserto3/creatura_vento.gd")
+const CreaturaVento := preload("res://scripts/deserto3/creatura_vento.gd")
 const Corrente := preload("res://scripts/deserto3/corrente.gd")
 const Vela := preload("res://scripts/deserto3/vela.gd")
 const Lente := preload("res://scripts/deserto3/lente.gd")
@@ -21,7 +21,7 @@ const FINE_X := 548.0
 ## Chiazze di sabbia opaca nell'arena: qui la raffica della Mantide spinge poco.
 const CHIAZZE := [[504.0, 508.0], [520.0, 524.0]]
 
-const ZONE := [
+const NOMI_ZONE := [
 	[-100.0, "Le prime arcate"],
 	[100.0, "Le canne"],
 	[200.0, "Le vele"],
@@ -30,15 +30,9 @@ const ZONE := [
 ]
 
 var nome_livello := "La Cattedrale del Vento"
-var boss: Node2D
-var combattimento := false
-var vinto := false
 var finito := false
-var _zona := -1
-var _cancello: StaticBody2D
 var _parete_destra: StaticBody2D
 var _correnti_arena: Array = []
-var _riarmo := 0.0
 
 
 func _crea_sfondo() -> Node:
@@ -48,7 +42,13 @@ func _crea_sfondo() -> Node:
 func _costruisci() -> void:
 	partenza = Vector2(-7, 0)
 	tratto_cartelli = 20.0
-	armi_da_trovare = ["folgore"] if Partita.PEZZI_ARMI.has("folgore") else []
+	armi_da_trovare = ["folgore"]
+	zone_nomi = NOMI_ZONE
+	musica_boss = "formicaleone"
+	for nome in ["vetro", "sabbia", "fragile"]:
+		materiali[nome + "_d3"] = [TER_D3, nome, nome, float(_terreno()[nome]["cima_bordo"])]
+	materiali["fondo"] = [TER_D3, "sabbia", "scura", 4.0]
+	lucidi.append("vetro_d3")
 	limiti = Rect2(-14 * U, -100000, (FINE_X + 22.0) * U, 200000)
 	_zona1()
 	_zona2()
@@ -56,18 +56,8 @@ func _costruisci() -> void:
 	_zona4()
 	_zona5()
 	_arena()
+	_raffiche()
 	_decori()
-
-
-func _dopo_nives() -> void:
-	nives.limite_caduta = 30.0 * U
-	Partita.vita_persa.connect(_dopo_vita_persa)
-	Partita.fine_partita.connect(_dopo_vita_persa)
-
-
-## Chiamata da gioco.gd quando si preme Invio sul titolo.
-func inizio() -> void:
-	_zona = -1
 
 
 # --- Zona 1: le prime arcate --------------------------------------------------------------
@@ -85,7 +75,8 @@ func _zona1() -> void:
 	_creatura("libellula", Vector2(30, 10.5))
 	_cartello(31, "In questo livello ci sono sei segreti. Dalla cima di una corrente guarda anche indietro.")
 	_baratro(34, 48, -14)
-	_rett(39.5, -30, 44.5, 2, "vetro_d3")
+	# i pilastri con le bocche sono di sabbia: ci si atterra senza scivolare nel vuoto
+	_rett(39.5, -30, 44.5, 2, "sabbia_d3")
 	_corrente(42, 2, 8.5)
 	# segreto 1: dalla cima della corrente, all'indietro
 	_rett(35, 10, 40.3, 10.8, "vetro_d3")
@@ -108,9 +99,9 @@ func _zona2() -> void:
 	_salvataggio(Vector2(102, 1))
 	_cartello(101, "Queste correnti respirano. Aspetta sulla bocca: quando la sabbia ribolle, stanno per ripartire.")
 	_baratro(108, 129, -16)
-	_rett(111.5, -30, 116.5, 0, "vetro_d3")
+	_rett(111.5, -30, 116.5, 0, "sabbia_d3")
 	_corrente(114, 0, 8, {"respiro": 1.7, "soffia": 2.6})
-	_rett(121, -30, 126, 2, "vetro_d3")
+	_rett(119.8, -30, 126, 2, "sabbia_d3")
 	_corrente(123.5, 2, 9, {"respiro": 1.7, "soffia": 2.6, "fase": 1.8})
 	_creatura("libellula", Vector2(119, 11))
 	# segreto 2: il pozzo d'aria. In piedi la corrente regge, a sfera si cade fino in fondo
@@ -150,19 +141,19 @@ func _zona3() -> void:
 	_salvataggio(Vector2(233, 7))
 	_baratro(240, 268, -14)
 	_cartello(233, "Una vela per tre bocche: salta, colpisci, risali.")
-	_rett(243, -30, 247, 5, "vetro_d3")
+	_rett(243, -30, 247, 5, "sabbia_d3")
 	_corrente(244.8, 5, 8, {"gruppo": "b", "lato": 0})
 	# segreto 3: dalla prima bocca, all'indietro sopra la lanterna
 	_rett(235, 12.2, 242.7, 13, "vetro_d3")
 	_segreto(Vector2(236.3, 13), "d3_vela", "eco")
-	_rett(248.4, -30, 250.2, 5.1, "vetro_d3")
+	_rett(248.4, -30, 250.2, 5.1, "sabbia_d3")
 	_vela(249.3, 5.1, "b")
-	_rett(251.6, -30, 256, 5, "vetro_d3")
+	_rett(251.6, -30, 256, 5, "sabbia_d3")
 	_corrente(253.8, 5, 9, {"gruppo": "b", "lato": 1})
 	_creatura("libellula", Vector2(258, 15.5))
-	_rett(259.6, -30, 264, 9, "vetro_d3")
+	_rett(259.6, -30, 264, 9, "sabbia_d3")
 	_corrente(262, 9, 9.5, {"gruppo": "b", "lato": 0})
-	_rett(265.6, -30, 267.2, 9.1, "vetro_d3")
+	_rett(265.6, -30, 267.2, 9.1, "sabbia_d3")
 	_vela(266.4, 9.1, "b")
 	_sabbia(268, 283, 14)
 	_vetro(283, 290, 14)
@@ -182,8 +173,8 @@ func _zona4() -> void:
 	_rett(314, 10.9, 317.4, 11.5, "vetro_d3")
 	_lente(Vector2(328, 14.2), Vector2(334, 8), Vector2(321, 8), 1.6)
 	_rett(325.6, 10.9, 329, 11.5, "vetro_d3")
-	_sabbia(330, 338, 8)
-	_vetro(338, 355, 8)
+	_sabbia(330, 342, 8)
+	_vetro(342, 355, 8)
 	_salvataggio(Vector2(336, 8))
 	_creatura("rotolacampo", Vector2(343, 8))
 	# la parete di vetro incrinato: la spacca la lente, se la si accende (o una mina)
@@ -268,26 +259,39 @@ func correnti_arena(si: bool) -> void:
 		c.accesa = si
 
 
-func _su_sabbia(x: float) -> bool:
-	return CHIAZZE.any(func(c): return x > c[0] - 0.3 and x < c[1] + 0.3)
+## Dove soffia il deserto: mai sopra i vuoti da passare con le correnti, che sono già la prova di questo livello.
+func _raffiche() -> void:
+	raffiche.zone = [[81.0, 106.0, -1.0], [218.0, 239.0, -1.0], [436.0, 492.0, 1.0]]
+	_onda(87.5, 1, -1.0)
+	_onda(225, 7, -1.0)
+	for b in [[80, 1.6], [99, 1], [219.5, 7], [237, 7], [438, 24], [470, 9], [498.5, ARENA_Y], [514, ARENA_Y]]:
+		_bandiera(b[0], b[1])
+	_cartello(84, "Quando le bandiere si alzano arriva la raffica: sulla sabbia opaca si resiste, dietro l'onda non soffia.")
+	_del_deserto("stercorario", Vector2(98, 1))
+	_del_deserto("geco", Vector2(163, 7))
+	_del_deserto("locusta", Vector2(228, 7), {"col_vento": true})
+	_del_deserto("stercorario", Vector2(281, 14))
+	_del_deserto("geco", Vector2(394.5, 2))
+	_del_deserto("locusta", Vector2(471, 9))
 
 
 func _decori() -> void:
 	for d in [[-8, 0], [12, 0], [27, 6], [62, 6], [86, 1], [105, 1], [137, 7], [161, 7], [199, -1], [225, 7], [238, 7],
 			[286, 14], [394, 2], [426, 24], [469, 9], [536, ARENA_Y], [544, ARENA_Y]]:
 		_colonna(Vector2(d[0], d[1]))
-	for d in [["canna", 3, 0], ["canna", 4.2, 0], ["cocci", 9, 0], ["bandiera_1", 24, 6], ["canna", 55, 6], ["canna_rotta", 56.2, 6],
-			["moncone", 68, 6], ["bandiera_0", 100, 1], ["canna", 134, 7], ["canna", 135.1, 7], ["canna_rotta", 136.2, 7],
-			["scacciavento", 158.5, 7], ["cocci", 206, -1], ["bandiera_1", 221, 7], ["moncone", 281, 14], ["cocci", 324, 8],
-			["cocci", 345, 8], ["canna_rotta", 369, 8], ["canna", 395.5, 2], ["cocci", 418, 2], ["bandiera_1", 437, 24],
-			["moncone", 472, 9], ["bandiera_0", 498, ARENA_Y], ["colonna_rotta", 532, ARENA_Y], ["cocci", 540, ARENA_Y]]:
-		_oggetto(d[0], d[1], d[2])
+	for d in [["canna", 3, 0], ["canna", 4.2, 0], ["cocci", 9, 0], ["canna", 55, 6], ["canna_rotta", 56.2, 6],
+			["moncone", 68, 6], ["canna", 134, 7], ["canna", 135.1, 7], ["canna_rotta", 136.2, 7],
+			["scacciavento", 158.5, 7], ["cocci", 206, -1], ["moncone", 281, 14], ["cocci", 324, 8],
+			["cocci", 345, 8], ["canna_rotta", 369, 8], ["canna", 395.5, 2], ["cocci", 418, 2], 
+			["moncone", 472, 9], ["colonna_rotta", 532, ARENA_Y], ["cocci", 540, ARENA_Y]]:
+		_arredo(d[0], d[1], d[2])
 	for d in [[28, 6], [64, 6], [98, 1], [162, 7], [224, 7], [480, 5]]:
 		_arco(Vector2(d[0], d[1]))
 
 
 func _inizia_boss() -> void:
 	combattimento = true
+	raffiche.ferme = true
 	_cancello = _rett(ARENA_X0 - 2.0, ARENA_Y, ARENA_X0, ARENA_Y + 16, "vetro_d3")
 	var quota := _cancello.position.y
 	_cancello.position.y -= 16 * U
@@ -306,7 +310,7 @@ func _inizia_boss() -> void:
 	boss.sconfitta.connect(_su_boss_sconfitto)
 	hud.boss = boss
 	hud.avviso("La Mantide di Vetro", 2.5)
-	Suoni.musica("opilione")
+	Suoni.musica(musica_boss)
 
 
 func _camera_libera() -> void:
@@ -316,7 +320,7 @@ func _camera_libera() -> void:
 	camera.limit_bottom = int(limiti.end.y)
 
 
-func _dopo_vita_persa() -> void:
+func _azzera_arena() -> void:
 	if not combattimento or vinto:
 		return
 	combattimento = false
@@ -331,14 +335,15 @@ func _dopo_vita_persa() -> void:
 	if is_instance_valid(_cancello):
 		_cancello.queue_free()
 	correnti_arena(false)
-	nives.vento = 0.0
+	raffiche.ferme = false
+	raffiche.smetti()
 	_camera_libera()
 	Suoni.musica("")
 
 
 func _su_boss_sconfitto() -> void:
 	vinto = true
-	nives.vento = 0.0
+	raffiche.smetti()
 	hud.boss = null
 	if is_instance_valid(_cancello):
 		_cancello.queue_free()
@@ -371,7 +376,7 @@ func _sabbia(x0: float, x1: float, y: float, profondita := 14.0) -> StaticBody2D
 
 
 func _creatura(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
-	var c := Creatura.new()
+	var c := CreaturaVento.new()
 	c.specie = specie
 	c.ricompare = ricompaiono
 	for k in opzioni:
@@ -452,7 +457,7 @@ func _volta(x0: float, x1: float, y: float) -> void:
 
 
 func _strato_volta(x0: float, x1: float, y: float) -> void:
-	var tex: Texture2D = load(TER + "volta.png")
+	var tex: Texture2D = load(TER_D3 + "volta.png")
 	var s := Sprite2D.new()
 	s.texture = tex
 	s.centered = false
@@ -463,9 +468,9 @@ func _strato_volta(x0: float, x1: float, y: float) -> void:
 	add_child(s)
 
 
-func _oggetto(nome: String, x: float, y: float, z := -1) -> Sprite2D:
+func _arredo(nome: String, x: float, y: float, z := -1) -> Sprite2D:
 	var s := Sprite2D.new()
-	s.texture = load(OGG + nome + ".png")
+	s.texture = load(OGG_D3 + nome + ".png")
 	s.offset.y = -s.texture.get_height() * 0.5 + 3.0
 	s.position = u(x, y)
 	s.z_index = z
@@ -484,7 +489,7 @@ func _colonna(pos: Vector2, fusti := 3) -> void:
 	var y := 3.0
 	for nome in ["base"] + range(fusti).map(func(_i): return "fusto") + ["capitello"]:
 		var s := Sprite2D.new()
-		s.texture = load(OGG + nome + ".png")
+		s.texture = load(OGG_D3 + nome + ".png")
 		y -= s.texture.get_height() * 0.5
 		s.position.y = y
 		y -= s.texture.get_height() * 0.5
@@ -493,49 +498,20 @@ func _colonna(pos: Vector2, fusti := 3) -> void:
 
 ## Arco di vetro sullo sfondo vicino (solo decoro).
 func _arco(pos: Vector2) -> void:
-	var s := _oggetto("arco", pos.x, pos.y, -3)
+	var s := _arredo("arco", pos.x, pos.y, -3)
 	s.scale = Vector2(1.6, 1.6)
 	s.modulate = Color(0.42, 0.33, 0.42)
 
 
-const TER := "res://assets/d3/terreno/"
-const OGG := "res://assets/d3/oggetti/"
-## materiale del gioco -> nome nelle texture
-const MATERIALI := {"vetro_d3": "vetro", "sabbia_d3": "sabbia", "fragile_d3": "fragile"}
+const TER_D3 := "res://assets/d3/terreno/"
+const OGG_D3 := "res://assets/d3/oggetti/"
 static var _info := {}
 
 
 static func _terreno() -> Dictionary:
 	if _info.is_empty():
-		_info = JSON.parse_string(FileAccess.get_file_as_string(TER + "terreno.json"))
+		_info = JSON.parse_string(FileAccess.get_file_as_string(TER_D3 + "terreno.json"))
 	return _info
-
-
-func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
-	if not MATERIALI.has(tipo):
-		return super._materiale(tipo, mezza, crosta)
-	var chiave := "%s_%d_%s" % [tipo, int(mezza), crosta]
-	if _materiali.has(chiave):
-		return _materiali[chiave]
-	var nome: String = MATERIALI[tipo]
-	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/roccia.gdshader")
-	mat.set_shader_parameter("mezza_altezza", mezza)
-	if not crosta:
-		mat.set_shader_parameter("crosta", 0.0)
-	mat.set_shader_parameter("usa_tavole", true)
-	mat.set_shader_parameter("tex_cima", load(TER + nome + "_cima.png"))
-	mat.set_shader_parameter("tex_pieno", load(TER + nome + "_pieno.png"))
-	mat.set_shader_parameter("cima_bordo", float(_terreno()[nome]["cima_bordo"]))
-	_materiali[chiave] = mat
-	return mat
-
-
-## Pareti di fondo delle camere nascoste: le tavole scure della riga in basso.
-func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "vetro_d3", _scuro := 0.42) -> Polygon2D:
-	var poli := super._fondo(x0, y0, x1, y1, tipo, 0.9)
-	(poli.material as ShaderMaterial).set_shader_parameter("tex_pieno", load(TER + "scura_pieno.png"))
-	return poli
 
 
 # --- Andamento ---------------------------------------------------------------------------
@@ -543,18 +519,9 @@ func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "vetro_d3", _scu
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	var x := nives.global_position.x / U
-	var z := 0
-	for i in ZONE.size():
-		if x >= ZONE[i][0]:
-			z = i
-	if z != _zona:
-		_zona = z
-		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
 	if Partita.in_gioco() and not combattimento and not vinto:
-		Suoni.musica("dune")
+		Suoni.musica(musica_livello)
 	sfondo.arena(clampf((x - 488.0) / 8.0, 0.0, 1.0) * clampf((ARENA_X1 + 8.0 - x) / 6.0, 0.0, 1.0), (ARENA_X0 + ARENA_X1) * 0.5 * U)
-	if combattimento and is_instance_valid(boss):
-		nives.vento = boss.vento(_su_sabbia(x) and nives.is_on_floor())
 	_riarmo -= delta
 	if _riarmo <= 0.0 and not combattimento and not vinto and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
 		_inizia_boss()

@@ -118,7 +118,7 @@ func _initialize() -> void:
 	nives.set("_invulnerabile", 0.0)
 	Partita.danno(500.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro ricomincia", not liv.combattimento and not is_instance_valid(b) and nives.vento == 0.0, liv.combattimento)
+	_verifica("dopo una vita persa lo scontro ricomincia", not liv.combattimento and not is_instance_valid(b) and liv.raffiche.comando == 0.0, liv.combattimento)
 	await _entra()
 	b = liv.boss
 	await _attendi(110)

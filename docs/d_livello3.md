@@ -16,6 +16,11 @@ progetto). Progetto del bioma: `docs/bioma-d.md`.
 - **Lenti** (`lente.gd`): si caricano (0,9 s, traccia sottile), poi il raggio spazza il suolo; le lastre
   fanno da riparo. Quelle spente bruciano una volta, se colpite, e spaccano il vetro incrinato.
 
+- **Vetro, sabbia e raffiche** vengono dalle parti comuni (`LivelloDeserto`, vedi `docs/bioma-d.md`). Sul vetro
+  si scivola; i pilastri con le bocche e il punto sotto la prima lente da colpire sono di sabbia, così ci si
+  ferma. Le raffiche soffiano a x 81-106 e 218-239 (contro) e a x 436-492 (alle spalle, giù per la vetrata):
+  mai sopra i vuoti da passare con le correnti.
+
 Tutto si supera con le armi di partenza.
 
 ## Zone (unità U = 29 px, Y in alto)
@@ -48,6 +53,8 @@ Danno il pezzo d'arma mancante, altrimenti il potenziamento indicato.
 - **Rotolacampo**: rotola verso Nives, drizza le spine per 0,75 s e scoppia in sei schegge. Abbattuto
   prima, si sbriciola senza far danno.
 
+Dalle parti comuni: Stercorari (x 98, 281), Gechi specchio (x 163, 394), Locuste (x 228, solo con la raffica, e 471).
+
 ## Boss intermedio: la Mantide di Vetro (`mantide.gd`)
 
 Una fase, vita 240, sala x 500..528. Una regola: ad ali aperte il cuore nel petto prende danno, al
@@ -55,12 +62,18 @@ massimo 44 per apertura. Il cuore è alto: lo si prende saltando, in diagonale o
 
 - **Fendente**: si avvicina, alza le lame per 0,75 s (zona segnata a terra), le cala davanti a sé.
 - **Lame di vento**: una riga di luce ne mostra la quota. Le basse si saltano, sotto le alte ci si accovaccia.
-- **Raffica**: apre le ali per 3,6 s e spinge via. Sulla sabbia opaca (x 504-508 e 520-524) si resta quasi
+- **Raffica**: apre le ali per 3,6 s, le bandiere si alzano e dopo 0,7 s soffia il vento comune del bioma. Sulla sabbia opaca (x 504-508 e 520-524) si resta quasi
   fermi; ai lati si svegliano due correnti.
 - **Salto**: vola ad ali aperte dall'altra parte; l'ombra segna dove atterra.
 
 Sotto metà vita è più veloce, lancia una lama in più e nella raffica alterna lame basse e alte. Una vita
 persa fa ricominciare lo scontro. Vinta, la parete di destra va in frantumi; fine del livello a x 548.
+
+## Taratura della Mantide
+
+Giocatore simulato, 3 vite e armi di partenza, sul vetro scivoloso: riflessi 0,15 s 8 vittorie su 8 senza
+ferite; 0,30 s 8 su 8, da 1 a 5 ferite; 0,40 s 6 su 6, una con una vita persa; 0,50 s 0 su 8. Non ancora
+provata da una persona.
 
 ## Prove
 

@@ -27,8 +27,7 @@ const ANIMAZIONI := {"cammina": [9.0, true], "alza": [6.0, false], "fendente": [
 const ALTA := 60.0  # quota delle lame alte (pixel dal suolo): Nives accovacciata è alta 34
 const BASSA := 15.0
 const PORTATA := 4.6 * U  # quanto arriva il fendente, dal centro
-const VENTO := 12.0 * U
-const VENTO_SABBIA := 2.5 * U
+const PREPARA := 0.7  # quanto apre le ali (e si alzano le bandiere) prima di soffiare
 
 var nome_boss := "La Mantide di Vetro"
 var livello: Node
@@ -40,7 +39,7 @@ var vita_max := VITA
 var stato := ""
 var cuore_scoperto := false
 var furia := false
-var spinta := 0.0  # vento su Nives chiesto dalla raffica: -1, 0 o 1 per la forza (lo applica il livello)
+var _soffia := false  # la raffica è in corso: il vento lo fanno le raffiche comuni del bioma
 
 var _t := 0.0
 var _tempo := 0.0
@@ -122,7 +121,12 @@ func _area(r: Rect2, parte: String) -> Area2D:
 func _cambia(s: String) -> void:
 	stato = s
 	_tempo = 0.0
-	spinta = 0.0
+	if livello:
+		livello.raffiche.smetti()
+		if s == "raffica":
+			_guarda()
+			livello.raffiche.comanda(_dir, 1.0, PREPARA)
+	_soffia = false
 
 
 func _apri(si: bool) -> void:
@@ -283,13 +287,12 @@ func _lancia(alta: bool, velocita: float) -> void:
 
 func _raffica() -> void:
 	var dura := 3.6
-	if _tempo < 0.7:
-		_guarda()
+	if _tempo < PREPARA:
 		_anima("ali")
 		return
 	_anima("raffica")
-	if spinta == 0.0:
-		spinta = _dir
+	if not _soffia:
+		_soffia = true
 		if livello:
 			livello.correnti_arena(true)
 		Suoni.suona("vento", 0.0)
@@ -319,11 +322,6 @@ func _salto() -> void:
 
 func cuore_globale() -> Vector2:
 	return _area_cuore.global_position
-
-
-## Vento su Nives (pixel/s²), più debole se sta sulla sabbia opaca.
-func vento(su_sabbia: bool) -> float:
-	return spinta * (VENTO_SABBIA if su_sabbia else VENTO)
 
 
 # --- Danni -------------------------------------------------------------------------------

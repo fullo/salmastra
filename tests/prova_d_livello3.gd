@@ -26,6 +26,7 @@ func _initialize() -> void:
 		await _prove_vele()
 		await _prove_lenti()
 		await _prove_creature()
+		await _prove_vento()
 	if tutte or "percorso" in arg:
 		await _prove_percorso()
 	if tutte or "segreti" in arg:
@@ -148,6 +149,35 @@ func _prove_creature() -> void:
 	_verifica("poi scoppia in schegge", root.get_tree().get_nodes_in_group("proiettile_nemico").size() >= 3, root.get_tree().get_nodes_in_group("proiettile_nemico").size())
 
 
+# --- Vetro, sabbia e raffiche (parti comuni del deserto) ---
+
+func _prove_vento() -> void:
+	_via_creature()
+	var strada := []
+	for x in [14.0, -10.0]:  # vetro, sabbia
+		await _metti(Vector2(x - 3.0, 0.1))
+		Input.action_press("destra")
+		await _attendi(50)
+		Input.action_release("destra")
+		var da := P().x
+		await _attendi(60)
+		strada.append(P().x - da)
+	_verifica("sul vetro si scivola, sulla sabbia ci si ferma", strada[0] > 1.5 and strada[1] < 1.0, strada)
+	var spinte := []
+	for q in [Vector2(84, 1.1), Vector2(95, 1.1), Vector2(87.5, 1.1), Vector2(59, 6.1)]:
+		await _metti(q)
+		var spinta := 0.0
+		for i in int(liv.raffiche.ciclo() * 60.0) + 10:
+			await physics_frame
+			spinta = maxf(spinta, absf(nives.vento))
+			nives.global_position.x = q.x * U
+		spinte.append(spinta / U)
+	_verifica("la raffica: forte sul vetro, debole sulla sabbia, niente dietro l'onda e fuori zona", spinte[0] > 10.0 and spinte[1] > 0.0 and spinte[1] < 4.0 and spinte[2] == 0.0 and spinte[3] == 0.0, spinte)
+	for c in root.get_tree().get_nodes_in_group("corrente"):
+		if not c.comandata and liv.raffiche.zona_in(c.global_position.x) >= 0:
+			_verifica("nessuna corrente dentro una zona di raffiche", false, c.global_position / U)
+
+
 # --- Segreti ---
 
 func _prove_segreti() -> void:
@@ -218,11 +248,13 @@ func _sali(x: float, t: Vector2) -> bool:
 	for prova in 3:
 		await _cammina_a(x)
 		var fermo := 0
+		var bocca: Node = _piu_vicino("corrente", Vector2(x, P().y))
 		for i in 420:
 			var dx := x - P().x
 			_verso(dx if absf(dx) > 0.3 else 0.0)
 			await physics_frame
-			fermo = fermo + 1 if P().y > t.y + 0.4 or (absf(nives.velocity.y) < 1.5 * U and not nives.is_on_floor()) else 0
+			# si salta dalla cima; se la corrente tace si aspetta sulla bocca che riparta
+			fermo = fermo + 1 if bocca.viva and absf(nives.velocity.y) < 1.5 * U and not nives.is_on_floor() else 0
 			if fermo > 8:
 				break
 		Input.action_press("su")
