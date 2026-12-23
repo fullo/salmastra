@@ -4,7 +4,7 @@ Crollata l'ultima duna del deserto di vetro (bioma D), Nives entra nella città 
 mare. La attraversa dai tetti alle condotte, poi al cantiere, fino al cimitero delle macchine, dove il
 gioco finisce. Questo documento fissa il progetto e guida la grafica.
 
-**Stato:** progetto e prompt pronti; grafica in arrivo (tavole 01-40, tranne la 21, e 48, 54, 56-60, 63-67 su 67); livelli e finale da costruire.
+**Stato:** progetto e prompt pronti; grafica in arrivo (arrivate 60 tavole su 67; mancano 21, 41, 55, 61, 62; la 63 è da allineare alla 62); livelli e finale da costruire.
 
 **La storia, in breve.** Gli abitanti della città costruirono le draghe per raccogliere sale e cristalli,
 e per arrivarci abbassarono il mare. La città è morta, ma l'ultima draga non si è mai fermata: da secoli
@@ -259,10 +259,31 @@ Sfondo verde pieno, circa (0, 255, 0), in tutte; creature già rivolte a sinistr
   lì la Piovra è tirata dagli ingranaggi (tavola 43).
 - `livello3/gru-pezzi` (32): arrivata. Il corpo ha il foro del collo; tre segmenti di collo; le zampe "lontane" non sono
   molto più scure: scurirle dal codice. Schegge e polvere in basso semitrasparenti.
+- `piovra-fase2` (42): i vuoti della cabina sono verdi: riempirli di bruno scuro dopo il ritaglio, tranne i finestrini
+  passanti. La seconda posa delle prime due righe ha la cabina già crepata: non usarla nel passo, tenerla per la cabina
+  danneggiata. Righe di movimento e polvere semitrasparenti da togliere.
+- `piovra-fase3` (43): appesa per due braccia, il cui bordo in alto è tagliato: prolungarle dal codice coi segmenti della
+  39b fino agli ingranaggi. Braccia lontane semitrasparenti e quindi verdi: ricolorarle in prugna scuro. Il fiotto d'olio
+  della quinta posa della seconda riga è troncato a sinistra e le braccia della terza posa della terza riga in basso:
+  usare gli effetti (45) e i segmenti. Nella sconfitta l'oblò si richiude dopo la prima posa: incollare il cuore spento.
+- `draga-pezzi` (44): la ruota è un disco pieno di profilo, dodici tazze: si può far girare. Le tazze singole guardano a
+  destra e sono di tre quarti, vanno bene come piattaforme. Il vapore esce verso destra e ha un contorno grigio azzurro.
+- `effetti` (45): l'onda di rottami è tagliata dritta a destra nelle pose centrali: smussarla. Polvere semitrasparente
+  nelle ultime pose della terza e della quinta riga: scartare i pixel verdi.
+- `elementi` (46): pavimenti e nastro si affiancano dopo il ritaglio. I vetri delle due lanterne sono tinti di verde:
+  ricolorarli in grigio prugna e in ambra. La pompa ha il volano di tre quarti, resta ferma.
 
 #### Tavole arrivate: finale
 
-- `bocca-acqua` (48), `citta-acqua` (54), `deserto-acqua` (56): buone; da confrontare con le versioni asciutte.
+- `bocca-asciutta` e `bocca-acqua` (47, 48), `citta-asciutta` e `citta-acqua` (53, 54): coppie allineate al pixel,
+  dissolvenza diretta. Due versioni spaiate della bocca e della città con l'acqua sono in `finale/prime-versioni/`.
+- `acqua-tavola` (49): le ultime due pose del rivolo (terza riga) si toccano: tagliare sul bordo della cella. Le due righe
+  di onde sono continue, da usare come striscia che scorre. Gli ultimi cerchi e i luccichii sono in parte semitrasparenti.
+- `nives-tavola` (50): guarda a destra. Il fucile sulla schiena sparisce mentre si rialza (quinta riga, dalla seconda
+  posa): lo ha posato, coerente con la 64. Il bordo più lontano del mantello è ombra, non alone.
+- `pozza` (51): il riflesso del cielo è già dentro; bordi dell'acqua verdi grigi: spostarli verso il blu ardesia.
+- `mano-tavola` (52): il braccio esce dal bordo sinistro della cella: tenerlo attaccato al bordo dello schermo.
+- `deserto-acqua` (56): da confrontare con la versione asciutta (55).
 - `grotta-asciutta` e `grotta-acqua` (57, 58), `montagna-asciutta` e `montagna-acqua` (59, 60): coppie allineate al
   pixel, dissolvenza diretta. L'acqua della grotta tende al grigio verde: spostarla verso il blu ardesia.
 - `salina-mare` (63): un faro acceso all'orizzonte, bel richiamo al primo livello.
