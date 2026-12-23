@@ -466,7 +466,7 @@ class Seme extends Area2D:
 		add_to_group("proiettile_nemico")
 		collision_layer = 0
 		collision_mask = 2
-		z_index = 1
+		z_index = 3
 		Bosco.forma(self, Vector2(16, 16), Vector2.ZERO).position.y = -ALTO
 		_sprite = Bosco.sprite(self, "oggetti", "seme", Vector2(0, -ALTO))
 		_sprite.rotation = PI * 0.5
@@ -495,5 +495,10 @@ class Seme extends Area2D:
 	func _draw() -> void:
 		var k := clampf(_t / ritardo, 0.0, 1.0)
 		var lampo := 0.5 + 0.5 * sin(_t * (10.0 + 14.0 * k))
-		draw_set_transform(Vector2(0, -1), 0.0, Vector2(1.0, 0.3))
-		draw_arc(Vector2.ZERO, 12.0 + 4.0 * k, 0.0, TAU, 20, Color(1.0, 0.65, 0.3, 0.45 + 0.5 * lampo), 3.0)
+		# lama di luce: il segno a terra da solo si perde nel micelio
+		var chiaro := Color(1.0, 0.7, 0.35, 0.10 + 0.22 * k)
+		var spento := Color(1.0, 0.7, 0.35, 0.0)
+		draw_polygon(PackedVector2Array([Vector2(-9, 0), Vector2(9, 0), Vector2(5, -90), Vector2(-5, -90)]), PackedColorArray([chiaro, chiaro, spento, spento]))
+		draw_set_transform(Vector2(0, -5), 0.0, Vector2(1.0, 0.35))
+		draw_circle(Vector2.ZERO, 14.0 * k, Color(1.0, 0.65, 0.3, 0.3))
+		draw_arc(Vector2.ZERO, 14.0 + 3.0 * k, 0.0, TAU, 20, Color(1.0, 0.72, 0.35, 0.55 + 0.45 * lampo), 4.0)
