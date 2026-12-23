@@ -1,0 +1,12 @@
+{
+ "piattaforme": {
+  "grande": {
+   "piano": 20,
+   "largo": 105
+  },
+  "piccola": {
+   "piano": 13,
+   "largo": 70
+  }
+ }
+}

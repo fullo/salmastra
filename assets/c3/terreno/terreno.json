@@ -1,0 +1,17 @@
+{
+ "geode": {
+  "cima_h": 42,
+  "cima_bordo": 6
+ },
+ "agata": {
+  "cima_h": 26,
+  "cima_bordo": 1
+ },
+ "fragile_c3": {
+  "cima_h": 14,
+  "cima_bordo": 6
+ },
+ "volta": {
+  "corpo": 26
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "lepisma": {
+  "pivot": "bottom-center",
+  "animations": {
+   "corsa": {
+    "file": "lepisma/corsa.png",
+    "frames": 6,
+    "fps": 14,
+    "loop": true
+   },
+   "arco": {
+    "file": "lepisma/arco.png",
+    "frames": 4,
+    "fps": 9,
+    "loop": false
+   },
+   "riflesso": {
+    "file": "lepisma/riflesso.png",
+    "frames": 2,
+    "fps": 10,
+    "loop": false
+   },
+   "rovesciata": {
+    "file": "lepisma/rovesciata.png",
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "colpito": {
+    "file": "lepisma/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "lepisma/distruzione.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "frame_h": 45,
+  "frame_w": 75
+ },
+ "campana": {
+  "pivot": "top-center",
+  "animations": {
+   "attesa": {
+    "file": "campana/attesa.png",
+    "frames": 6,
+    "fps": 5,
+    "loop": true
+   },
+   "sveglia": {
+    "file": "campana/sveglia.png",
+    "frames": 6,
+    "fps": 7,
+    "loop": false
+   },
+   "suona": {
+    "file": "campana/suona.png",
+    "frames": 6,
+    "fps": 12,
+    "loop": true
+   },
+   "colpito": {
+    "file": "campana/colpito.png",
+    "frames": 2,
+    "fps": 12,
+    "loop": false
+   },
+   "distruzione": {
+    "file": "campana/distruzione.png",
+    "frames": 4,
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "frame_h": 60,
+  "frame_w": 102
+ },
+ "onda": {
+  "pivot": "center",
+  "animations": {
+   "onda": {
+    "file": "onda/onda.png",
+    "frames": 5,
+    "fps": 9,
+    "loop": false
+   },
+   "fine": {
+    "file": "onda/fine.png",
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "frame_h": 65,
+  "frame_w": 122
+ }
+}
