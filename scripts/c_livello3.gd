@@ -255,15 +255,15 @@ func _zona5() -> void:
 	_creatura("lepisma", Vector2(456, 1))
 	_cavernicolo("chiocciola", Vector2(460, 1))
 	# segreto 6: la parete falsa nel gradino
-	var falsa := _falsa(466, 1, 467.2, 3.4, "geode")
+	var falsa := _falsa(466, 1, 467.2, 3.1, "geode")
 	((falsa.get_meta("blocco") as Polygon2D).material as ShaderMaterial).set_shader_parameter("crosta", 0.0)
-	_rett(466, 3.4, 473, 4.4, "geode")
-	_fondo(467.2, 1, 473, 3.4, "geode")
+	_rett(466, 3.1, 473, 3.6, "geode")
+	_fondo(467.2, 1, 473, 3.1, "geode")
 	_rett(466, -14, 473, 1, "geode")
 	_segreto(Vector2(471, 1), "c3_parete_falsa", "dischi")
-	_copertura(467.2, 1, 473, 3.4)
-	_rett(473, -14, 478, 4.4, "geode")
-	_rampa(Vector2(478, 4.4), Vector2(490, ARENA_Y), 12.0, "agata")
+	_copertura(467.2, 1, 473, 3.1)
+	_rett(473, -14, 478, 3.6, "geode")
+	_rampa(Vector2(478, 3.6), Vector2(490, ARENA_Y), 12.0, "agata")
 	_suolo(490, FINE_X + 24, ARENA_Y, "geode")
 	_salvataggio(Vector2(493, ARENA_Y))
 	_cassa(Vector2(496, ARENA_Y + 1.8), "energia")
@@ -285,7 +285,7 @@ func _decori() -> void:
 			["geode_rotto", 110, 3], ["gruppo_2", 174, -4], ["telescopio", 207.5, -4], ["gruppo_1", 215, -4],
 			["gruppo_2", 243.5, 0], ["geode_rotto", 271, 0], ["gruppo_1", 298, 4], ["gruppo_2", 309.5, 4],
 			["gruppo_1", 355, 4], ["geode_rotto", 383, -2], ["gruppo_2", 402, -2], ["gruppo_1", 451, 1],
-			["geode_rotto", 475.5, 4.4], ["gruppo_2", 536, ARENA_Y], ["gruppo_1", 543, ARENA_Y]]:
+			["geode_rotto", 475.5, 3.6], ["gruppo_2", 536, ARENA_Y], ["gruppo_1", 543, ARENA_Y]]:
 		_cristalli(Vector2(d[1], d[2]), d[0])
 	_trave(Vector2(238, 3.6))
 	_trave(Vector2(372, 3.0), true)
