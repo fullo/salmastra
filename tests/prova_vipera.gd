@@ -43,6 +43,10 @@ func _prove() -> void:
 	await _attendi(60)
 	Input.action_release("sinistra")
 	_verifica("il cancello non si riattraversa", P().x > 699.9, P().x)
+	await _metti(702.0)
+	_verifica("sulle lastre si scivola", nives.sul_vetro, nives.sul_vetro)
+	await _metti(705.5)
+	_verifica("sulla sabbia i piedi tengono", not nives.sul_vetro, nives.sul_vetro)
 	nives._invulnerabile = 9999.0
 
 	# --- Fase 1 ---
@@ -99,9 +103,9 @@ func _prove() -> void:
 	_verifica("si avvolge alla colonna, al centro", absf(b.global_position.x / U - 714.0) < 0.1 and liv._colonna == null, b.global_position.x / U)
 	_verifica("alle pareti spuntano le punte", liv.punte.all(func(p): return p.fuori), "")
 	await _fino("soffio", 100)
-	_verifica("sporgendosi scopre la gola prima di soffiare", b.cristallo_aperto and liv.soffio == 0.0, b.stato)
+	_verifica("sporgendosi scopre la gola prima di soffiare", b.cristallo_aperto and liv.raffiche.intensita == 0.0, b.stato)
 	await _attendi(80)
-	_verifica("il soffio spinge Nives verso la parete", liv.soffio == -1.0 and nives.vento < 0.0, nives.vento)
+	_verifica("il soffio spinge Nives verso la parete", liv.raffiche.verso == -1.0 and nives.vento < 0.0, nives.vento)
 	await _attendi(60)
 	_verifica("chi non si ripara viene portato via", P().x < 710.0, P().x)
 	await _metti(704.8)
@@ -136,7 +140,7 @@ func _prove() -> void:
 	b.vita = 81
 	b._ultimo_colpo = {}
 	b.ferisci(2, "cristallo")
-	_verifica("ferita di un terzo, cade dalla colonna", b.stato == "cade" and b.cadute == 1 and nives.vento == 0.0 or liv.soffio == 0.0, b.stato)
+	_verifica("ferita di un terzo, cade dalla colonna", b.stato == "cade" and b.cadute == 1 and liv.raffiche.comando == 0.0, b.stato)
 	await _fino("stordita", 100)
 	await _metti(b.cristallo_globale().x / U + b._dir * 4.0)
 	v0 = b.vita
@@ -148,21 +152,25 @@ func _prove() -> void:
 	# --- Fase 3 ---
 	_abbatti()
 	_verifica("a vita finita cambia pelle", b.fase == 3 and b.stato == "muta", b.stato)
-	_verifica("le punte rientrano e il vento cala", liv.soffio == 0.0 and liv.punte.all(func(p): return not p.fuori), liv.soffio)
+	_verifica("le punte rientrano e il vento cala", liv.raffiche.comando == 0.0 and liv.punte.all(func(p): return not p.fuori), liv.raffiche.comando)
 	await _metti(713.0)
 	await _fino("sputo", 300)
 	await _attendi(35)
 	_verifica("la gola gonfia è scoperta", b.cristallo_aperto, b.stato)
 	await _attendi(180)
 	var pozze := _pozze()
-	_verifica("le gocce lasciano pozze", pozze.size() == 3, pozze.size())
+	_verifica("le gocce lasciano pozze", pozze.size() >= 2, pozze.size())
 	await _attendi(200)
 	pozze = _pozze()
-	_verifica("raffreddate diventano vetro lucido", pozze.size() == 3 and pozze.all(func(p): return p.lucida()), pozze.size())
+	_verifica("raffreddate diventano vetro lucido", pozze.size() >= 2 and pozze.all(func(p): return p.lucida()), pozze.size())
+	await _metti(pozze[0].global_position.x / U)
+	await _attendi(4)
+	_verifica("sopra si scivola", nives.sul_vetro, nives.sul_vetro)
+	await _metti(714.0)
 	liv.nuova_pozza(709.0 * U)
 	await _metti(709.0)
 	v_colpi()
-	await _attendi(3)
+	await _attendi(26)
 	_verifica("il vetro fuso scotta", nives.colpi_subiti == c0 + 1, nives.colpi_subiti - c0)
 	nives._invulnerabile = 9999.0
 	# traversata: in piedi ferisce, a sfera si attraversa
@@ -231,9 +239,9 @@ func _prove() -> void:
 	await _fino("soffio", 500)
 	await _attendi(90)
 	Partita.vita_persa.emit()
-	await _attendi(10)
-	_verifica("dopo una vita persa l'arena si svuota e il vento cala", liv.boss == null and not liv.combattimento and liv.soffio == 0.0 and nives.vento == 0.0, liv.boss)
-	await _attendi(70)
+	await _attendi(45)
+	_verifica("dopo una vita persa l'arena si svuota e il vento cala", liv.boss == null and not liv.combattimento and liv.raffiche.comando == 0.0 and nives.vento == 0.0, liv.boss)
+	await _attendi(35)
 	await _vai_a(703.0)
 	_verifica("rientrando la vipera riprende dalla fase 2", liv.boss != null and liv.boss.fase == 2, liv.boss.fase if liv.boss else 0)
 

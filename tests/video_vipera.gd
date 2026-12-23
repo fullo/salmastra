@@ -96,10 +96,11 @@ func _scontro() -> float:
 			for p in get_nodes_in_group("proiettile_nemico"):
 				if p.global_position.distance_to(nives.global_position) < 2.0 * U:
 					cosa.append(str(p.get("aspetto")))
-			print("      colpita: %s %.2f  x %.1f  boss %.1f  %s  energia %.0f" % [b.stato, b._t, P().x, b.global_position.x / U, cosa, Partita.energia])
+			print("      colpita: %s %.2f  x %.1f  boss %.1f  %s  energia %.0f  vipera %d" % [b.stato, b._t, P().x, b.global_position.x / U, cosa, Partita.energia, b.vita])
 		_voglio.clear()
 		if not b._vinto:
 			_gioca(b, 1.0 / 60.0)
+			_non_nel_fuoco()
 		for a in TASTI:
 			if _voglio.has(a):
 				if not Input.is_action_pressed(a):
@@ -115,12 +116,13 @@ func _gioca(b: Node2D, dt: float) -> void:
 	var pericolo := ""
 	var da := 0.0
 	var largo := 2.0
+	var m_scatto: bool = b.stato in ["raccolta", "ricarica", "scatto"]
 	# segni a terra: scatto, scaglie, gocce
 	for m in liv.get_children():
 		if m.get("tipo") in ["lama", "sasso"] and not m.get("_fatto") and not m.is_queued_for_deletion():
 			var sx: float = m.global_position.x / U
 			var r: float = 2.6 if m.largo else 1.8
-			if absf(sx - x) < r and (m != b._segno or b._t > 0.5):
+			if absf(sx - x) < r and (m != b._segno or b._t > (b.BLOCCA_MIRA if b.stato == "raccolta" else 0.4) or b.stato == "scatto"):
 				pericolo = "segno%d" % m.get_instance_id()
 				da = sx
 				largo = r
@@ -159,6 +161,13 @@ func _gioca(b: Node2D, dt: float) -> void:
 				_premi("destra" if _scelte[pericolo] > 0.0 else "sinistra")
 				return
 			var verso := 1.0 if x >= da else -1.0
+			if m_scatto and pericolo.begins_with("segno"):
+				# dallo scatto si scappa all'indietro; con la parete vicina la si attraversa a sfera
+				verso = 1.0 if x > bx else -1.0
+				if x + verso * 2.6 > liv.ARENA_X1 - 0.5 or x + verso * 2.6 < liv.ARENA_X0 + 0.5:
+					_premi("rotola")
+					_premi("destra" if verso < 0.0 else "sinistra")
+					return
 			var bordo := 2.2 if b.fase == 2 else 0.8
 			if x + verso * largo > liv.ARENA_X1 - bordo or x + verso * largo < liv.ARENA_X0 + bordo:
 				verso = -verso
@@ -211,6 +220,19 @@ func _gioca(b: Node2D, dt: float) -> void:
 	var meta := 708.0 if bx > 714.0 else 720.0
 	if absf(x - meta) > 1.2:
 		_premi("destra" if meta > x else "sinistra")
+
+
+## Le pozze accese e i segni delle gocce si vedono: non ci cammina dentro (a sfera sì, non scottano).
+func _non_nel_fuoco() -> void:
+	if _voglio.has("rotola") or _voglio.has("mira_ferma"):
+		return
+	var verso := 1.0 if _voglio.has("destra") else (-1.0 if _voglio.has("sinistra") else 0.0)
+	for m in liv.get_children():
+		var acceso: bool = (m.has_method("scotta") and m.scotta()) or (m.get("tipo") == "lama" and m.get("fine") != null and m.fine > 0.0)
+		var d: float = (m.global_position.x / U - P().x) * verso if acceso else -1.0
+		if d > 0.6 and d < 2.4:
+			_voglio.erase("destra")
+			_voglio.erase("sinistra")
 
 
 func _mira_a(d: Vector2) -> void:

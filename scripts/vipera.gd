@@ -19,7 +19,7 @@ const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const Gipeto := preload("res://scripts/gipeto.gd")  # preavvisi a terra e anello del punto debole
 const Talpa := preload("res://scripts/talpa.gd")  # le parti colpibili
 const Grafica := preload("res://scripts/vipera_grafica.gd")
-const VITA_FASI := {1: 110, 2: 120, 3: 100}
+const VITA_FASI := {1: 110, 2: 120, 3: 85}
 const MOSSE := {
 	1: ["scatto", "scatto", "onde", "doppio", "scatto", "onde"],
 	2: ["soffio", "scaglie"],
@@ -29,8 +29,9 @@ const ANIMAZIONI := ["f1_striscia", "f1_raccolta", "f1_scatto", "f1_conficcata",
 	"f2_soffio", "f2_caduta", "f3_muta", "f3_striscia", "f3_sputo", "f3_statua"]
 const MEZZA := 100.0  # mezza lunghezza: quanto resta lontana dalle pareti
 const MORSO := 104.0  # distanza fra il centro del corpo e le zanne conficcate
-const PREAVVISO_SCATTO := 1.0
-const BLOCCA_MIRA := 0.7  # da qui il segno a terra non segue più Nives
+const PREAVVISO_SCATTO := 1.2
+const PREAVVISO_RISCATTO := 1.0  # il secondo dei due scatti di fila
+const BLOCCA_MIRA := 0.55  # da qui il segno a terra non segue più Nives
 const VOLO_SCATTO := 0.26
 const PREAVVISO_SOFFIO := 1.1
 const DURATA_SOFFIO := 3.2
@@ -323,7 +324,7 @@ func _fase1(delta: float) -> void:
 			if (absf(position.x - meta) < 0.6 * U and _t > 0.5) or _t > 1.8:
 				_raccogli()
 		"raccolta", "ricarica":
-			var preavviso := PREAVVISO_SCATTO if stato == "raccolta" else 0.75
+			var preavviso := PREAVVISO_SCATTO if stato == "raccolta" else PREAVVISO_RISCATTO
 			if _t < preavviso - (PREAVVISO_SCATTO - BLOCCA_MIRA):
 				_guarda_nives()
 				_mira = _punto_morso()
@@ -354,7 +355,7 @@ func _fase1(delta: float) -> void:
 					_guarda_nives()
 					_mira = _punto_morso()
 					_cambia("ricarica")
-					_nuovo_segno("lama", _mira, 0.75, true)
+					_nuovo_segno("lama", _mira, PREAVVISO_RISCATTO, true)
 					Suoni.suona("sonaglio", -6.0, 1.3)
 			elif _t > 2.5:
 				_nuova_mossa1()
@@ -390,7 +391,7 @@ func _raccogli() -> void:
 		_avviso_una_volta("onde", "Salta le onde di sabbia!", 2.0)
 	else:
 		_nuovo_segno("lama", _mira, PREAVVISO_SCATTO, true)
-		_avviso_una_volta("scatto", "Quando il segno si ferma, spostati!")
+		_avviso_una_volta("scatto", "Quando il segno si ferma, scappa lontano da lei!")
 
 
 ## Le zanne entrano nel pavimento: se Nives è lì sotto è morsa, altrimenti la gola resta scoperta.
@@ -399,7 +400,7 @@ func _affonda() -> void:
 	_togli_segno()
 	_cambia("conficcata")
 	var x := position.x + _dir * MORSO
-	_morde(x, 1.7 * U, 22.0)
+	_morde(x, 1.5 * U, 22.0)
 	cristallo_aperto = true
 	Effetti.scuoti(0.7)
 	Suoni.suona("schianto", -4.0)
@@ -461,7 +462,7 @@ func _fase2(_delta: float) -> void:
 				_cambia(_corrente)
 				if _corrente == "soffio":
 					cristallo_aperto = true
-					livello.annuncia_vento(_dir, PREAVVISO_SOFFIO)
+					livello.soffia(_dir, PREAVVISO_SOFFIO)
 					Suoni.suona("sibilo", -2.0, 1.2)
 					_avviso_una_volta("soffio", "Soffia! Dalla scia dell'onda di vetro colpisci la gola", 3.0)
 				else:
@@ -533,8 +534,6 @@ func _soffia() -> void:
 		livello.ferma_vento()
 		_cambia("smette")
 		return
-	if _fatti == 0:
-		livello.soffia(_dir)
 	# schegge portate dal soffio: ad altezza d'uomo, le ondate di vetro le fermano
 	if _t > PREAVVISO_SOFFIO + 0.25 + _fatti * 0.55:
 		_fatti += 1
@@ -662,7 +661,7 @@ func _rincorsa() -> void:
 
 ## Goccia di vetro fuso in arco: la prima su Nives, le altre ai suoi lati. Un segno dice dove cade.
 func _sputa() -> void:
-	var scarto: float = [0.0, 4.0, -4.0, 0.0][_fatti]
+	var scarto: float = [0.0, 5.5, -5.5, 0.0][_fatti]
 	var x := clampf(_nives.global_position.x + scarto * U, x_sinistra + 1.5 * U, x_destra - 1.5 * U)
 	var da := _gola.global_position + Vector2(_dir * 20.0, -8.0)
 	var volo := 1.1

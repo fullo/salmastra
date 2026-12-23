@@ -1,4 +1,4 @@
-extends LivelloBase
+extends LivelloDeserto
 ## Stage del boss del bioma D (il deserto di vetro): l'Ultima Duna, nell'occhio della tempesta.
 ## La Vipera Cornuta (tre fasi, vedi vipera.gd). Nella fase 2 il suo soffio spinge verso le punte di
 ## vetro alle pareti e ci si ripara dietro le onde di vetro; nella fase 3 le gocce di vetro fuso
@@ -18,26 +18,16 @@ const VOLTA := 36.5  # soffitto del varco d'ingresso
 const SABBIA := [[703.5, 707.5], [712.0, 716.0], [720.5, 724.5]]  # qui i piedi tengono; il resto è vetro
 const RIPARI := [706.5, 721.5]  # le due onde di vetro, una per lato
 const SCIA := 3.0  # quanto è lungo il tratto riparato dietro un'onda
-const FORZA_SOFFIO := 13.0 * U  # accelerazione del vento, pixel/s²
 
 var nome_livello := "L'ultima duna"
-var boss: Node2D
 var fase_boss := 1  # fase raggiunta: dopo una vita persa la vipera riprende da qui
-var combattimento := false
-var vinto := false
 var duna_crollata := false
 var uscita := false
 var ripari: Array = []
 var punte: Array = []
-var soffio := 0.0  # verso del vento della vipera (0: calma)
 var _guida: Node2D
 var _colonna: AnimatedSprite2D
-var _annuncio := 0.0
-var _verso_annuncio := 0.0
-var _sabbia_in_volo: CPUParticles2D
 var _x_camera := 0.0  # durante lo scontro la telecamera tiene in vista anche la vipera
-var _cancello: StaticBody2D
-var _riarmo := 0.0  # dopo una vita persa il varco si riarma solo quando Nives è tornata alla lanterna
 
 
 func _crea_sfondo() -> Node:
@@ -48,6 +38,9 @@ func _crea_sfondo() -> Node:
 
 func _costruisci() -> void:
 	partenza = Vector2(684, PAVIMENTO)
+	for nome in ["vetro", "sabbia"]:
+		materiali["duna_" + nome] = ["res://assets/vipera/arena/", nome, nome, 5.0]
+	lucidi.append("duna_vetro")
 	tratto_cartelli = 22.0
 	# la telecamera tiene il pavimento ben sopra la barra del boss: i segnali a terra restano visibili
 	limiti = Rect2(674 * U, -(PAVIMENTO - 2.2) * U - 360, (ARENA_X1 + 1.0 - 674) * U, 360)
@@ -55,7 +48,7 @@ func _costruisci() -> void:
 	_rett(660, 18, ARENA_X0, PAVIMENTO, "duna_sabbia")
 	_rett(660, PAVIMENTO, 676, 60, "duna_vetro")
 	_rett(676, VOLTA, ARENA_X0, VOLTA + 6.0, "duna_vetro")
-	_fondo(676, PAVIMENTO, ARENA_X0, VOLTA, "duna_vetro", 0.3)
+	_fondo(676, PAVIMENTO, ARENA_X0, VOLTA)
 	_salvataggio(Vector2(690, PAVIMENTO))
 	_cartello(686, "L'ultima duna. Il vetro scivola, la sabbia tiene; e qualcosa di grande striscia là fuori.")
 	cartelli[-1][2] = (ARENA_X0 + 1.0) * U
@@ -99,18 +92,6 @@ func _arredo(nome: String, x: float, girato: bool, luce := 1.0) -> void:
 	add_child(s)
 
 
-## Vetro e sabbia dell'ultima duna, dalla tavola dell'arena.
-func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
-	var mat := super._materiale(tipo, mezza, crosta)
-	if tipo.begins_with("duna_"):
-		var nome := tipo.trim_prefix("duna_")
-		mat.set_shader_parameter("usa_tavole", true)
-		mat.set_shader_parameter("tex_cima", load("res://assets/vipera/arena/%s_cima.png" % nome))
-		mat.set_shader_parameter("tex_pieno", load("res://assets/vipera/arena/%s_pieno.png" % nome))
-		mat.set_shader_parameter("cima_bordo", 5.0)
-	return mat
-
-
 ## Nell'occhio della tempesta l'aria è quasi ferma: granelli di sabbia che girano piano.
 func _vento() -> void:
 	var v := CPUParticles2D.new()
@@ -127,29 +108,12 @@ func _vento() -> void:
 	v.color = Color(1.0, 0.82, 0.58, 0.55)
 	v.z_index = -2
 	add_child(v)
-	# la sabbia del soffio
-	_sabbia_in_volo = CPUParticles2D.new()
-	_sabbia_in_volo.amount = 150
-	_sabbia_in_volo.lifetime = 0.8
-	_sabbia_in_volo.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	_sabbia_in_volo.emission_rect_extents = Vector2(4.0 * U, 2.2 * U)
-	_sabbia_in_volo.spread = 5.0
-	_sabbia_in_volo.gravity = Vector2.ZERO
-	_sabbia_in_volo.initial_velocity_min = 420.0
-	_sabbia_in_volo.initial_velocity_max = 620.0
-	_sabbia_in_volo.scale_amount_min = 1.0
-	_sabbia_in_volo.scale_amount_max = 3.0
-	_sabbia_in_volo.color = Color(0.97, 0.8, 0.56, 0.75)
-	_sabbia_in_volo.emitting = false
-	_sabbia_in_volo.z_index = 2
-	add_child(_sabbia_in_volo)
 
 
 func _dopo_nives() -> void:
-	nives.limite_caduta = 50.0 * U
+	super._dopo_nives()
+	raffiche.ferme = true  # qui il vento lo fa solo la vipera
 	hud_senza_aiuto.call_deferred()
-	Partita.vita_persa.connect(_azzera_arena)
-	Partita.fine_partita.connect(_azzera_arena)
 
 
 func hud_senza_aiuto() -> void:
@@ -193,38 +157,26 @@ func finisce_bufera() -> void:
 		p.fuori = false
 
 
-## Il soffio sta per arrivare: strisce di sabbia corrono nel verso in cui spingerà.
-func annuncia_vento(verso: float, durata: float) -> void:
-	_verso_annuncio = verso
-	_annuncio = durata
-
-
-func soffia(verso: float) -> void:
-	soffio = verso
-	_annuncio = 0.0
-	_sabbia_in_volo.position = u(CENTRO + verso * 5.0, PAVIMENTO + 2.0)
-	_sabbia_in_volo.direction = Vector2(verso, 0)
-	_sabbia_in_volo.emitting = true
-	Suoni.suona("raffica", -2.0)
+## La vipera sta per soffiare: dopo la preparazione il vento spinge dal suo lato della sala.
+func soffia(verso: float, preparazione: float) -> void:
+	raffiche.comanda(verso, 1.0, preparazione)
+	_aggiorna_ripari()
 
 
 func ferma_vento() -> void:
-	soffio = 0.0
-	_annuncio = 0.0
-	if _sabbia_in_volo:
-		_sabbia_in_volo.emitting = false
-	if nives:
-		nives.vento = 0.0
-	Suoni.vento(0.0)
+	raffiche.smetti()
 
 
-## Il punto è nella scia di un'onda di vetro intera?
-func al_riparo(p: Vector2) -> bool:
+## Dove il vento non arriva: alle spalle della vipera e nella scia delle onde di vetro intere.
+func _aggiorna_ripari() -> void:
+	var verso: float = raffiche.verso
+	var alto := 12.0 * U
+	var spalle := CENTRO - 30.0 if verso > 0.0 else CENTRO
+	raffiche.ripari.assign([Rect2(spalle * U, quota(0) - alto, 30.0 * U, alto + U)])
 	for r in ripari:
-		var d: float = (p.x - r.global_position.x) * soffio
-		if r.intero() and r.verso == soffio and d > -0.8 * U and d < SCIA * U and p.y > quota(0) - 2.6 * U:
-			return true
-	return false
+		if r.intero() and r.verso == verso:
+			var x: float = r.global_position.x - 0.8 * U if verso > 0.0 else r.global_position.x - SCIA * U
+			raffiche.ripari.append(Rect2(x, quota(0) - 2.6 * U, (SCIA + 0.8) * U, 3.6 * U))
 
 
 ## Una scheggia del soffio incontra un'onda di vetro: si ferma lì e la consuma.
@@ -234,16 +186,6 @@ func riparo_ferma(p: Vector2, verso: float) -> bool:
 			r.colpita()
 			return true
 	return false
-
-
-func _soffio_su_nives() -> void:
-	if not combattimento:
-		return
-	var v := 0.0
-	if soffio != 0.0 and (nives.global_position.x - CENTRO * U) * soffio > 0.0 and not al_riparo(nives.global_position):
-		v = soffio * FORZA_SOFFIO
-	nives.vento = v
-	Suoni.vento(0.9 if soffio != 0.0 else 0.0)
 
 
 ## L'ombra guida mostra dove ripararsi, finché la vipera non cade una volta.
@@ -350,7 +292,7 @@ func crolla_duna() -> void:
 func _su_boss_sconfitto() -> void:
 	vinto = true
 	hud.boss = null
-	nives.vento = 0.0
+	raffiche.smetti()
 	hud.avviso("Sotto la duna c'era una città", 3.0)
 
 
@@ -361,10 +303,7 @@ func _physics_process(delta: float) -> void:
 	var x := nives.global_position.x / U
 	if not combattimento and not vinto:
 		Suoni.musica("")
-	_soffio_su_nives()
-	if _annuncio > 0.0:
-		_annuncio -= delta
-	queue_redraw()
+	_aggiorna_ripari()
 	if is_instance_valid(boss) or vinto:
 		var altro: float = boss.global_position.x if is_instance_valid(boss) else nives.global_position.x
 		var meta := clampf((nives.global_position.x + altro) * 0.5, nives.global_position.x - 230.0, nives.global_position.x + 230.0)
@@ -372,23 +311,11 @@ func _physics_process(delta: float) -> void:
 		camera.global_position.x = _x_camera
 	else:
 		_x_camera = camera.global_position.x
-	_riarmo -= delta
+	_riarmo -= delta  # dopo una vita persa il varco si riarma quando Nives è tornata alla lanterna
 	if _riarmo <= 0.0 and not combattimento and not vinto and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
 		_inizia_boss()
 	if vinto and not uscita and absf(x - CENTRO) < 1.4 and nives.is_on_floor():
 		_esce()
-
-
-func _draw() -> void:
-	if _annuncio <= 0.0:
-		return
-	# preavviso del soffio: strisce che partono dalla bocca verso la parete
-	var t := Time.get_ticks_msec() / 1000.0
-	for i in 12:
-		var y := quota(0) - 10.0 - i * 9.0
-		var k := fposmod(t * 1.1 + i * 0.37, 1.0)
-		var x := (CENTRO + _verso_annuncio * (3.0 + k * 10.0)) * U
-		draw_line(Vector2(x, y), Vector2(x + _verso_annuncio * 46.0, y), Color(1.0, 0.9, 0.7, 0.6 * sin(k * PI)), 2.0)
 
 
 ## Nives si incammina fra le dune aperte, verso la città.
@@ -474,10 +401,10 @@ class Punte extends Node2D:
 
 ## Vetro fuso: prima scotta (non a sfera), poi si raffredda e resta una chiazza su cui si scivola.
 class Pozza extends Node2D:
-	const SCOTTA := 1.6
+	const SCOTTA := 1.4
 	const FREDDA := 3.2  # da qui è vetro lucido
 	const DURATA := 11.0
-	const MEZZA := 1.4  # mezza larghezza, in unità
+	const MEZZA := 1.3  # mezza larghezza, in unità
 
 	var livello: Node
 	var t := 0.0
@@ -496,16 +423,20 @@ class Pozza extends Node2D:
 		return t < SCOTTA
 
 	func lucida() -> bool:
-		return t >= FREDDA and t < DURATA
+		return is_in_group("chiazza_vetro")
 
 	func _physics_process(delta: float) -> void:
 		t += delta
 		_vista.frame = clampi(int(t / SCOTTA * 3.0), 0, 2) if scotta() else clampi(3 + int((t - SCOTTA) / (FREDDA - SCOTTA) * 4.0), 3, 7)
 		var n: CharacterBody2D = livello.nives
-		if scotta() and livello.combattimento and not n.raccolta and n.is_on_floor() \
+		if scotta() and t > 0.35 and livello.combattimento and not n.raccolta and n.is_on_floor() \
 				and absf(n.global_position.x - global_position.x) < MEZZA * U:
-			n.ferisci(12.0, global_position)
+			n.ferisci(8.0, global_position)
+		if t >= FREDDA and t < DURATA and not lucida():
+			set_meta("mezza", MEZZA * U)
+			add_to_group("chiazza_vetro")  # da qui ci si scivola (vedi giocatrice.gd)
 		if t > DURATA:
+			remove_from_group("chiazza_vetro")
 			modulate.a = 1.0 - (t - DURATA) / 0.6
 			if t > DURATA + 0.6:
 				queue_free()
