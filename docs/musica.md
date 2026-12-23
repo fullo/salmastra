@@ -20,7 +20,7 @@ finali di bioma, quella del tema principale (il primo della riga).
 | B, montagna | `montagna` |
 | C, grotta | `grotta` |
 | D, deserto di vetro | `deserto`, `temporale` |
-| E, città riemersa | `citta`, `cantiere` |
+| E, città riemersa | `citta`, `condotte`, `cantiere` |
 
 Il resto `Suoni` lo legge da solo, senza chiamate dal livello:
 
