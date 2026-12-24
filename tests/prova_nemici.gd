@@ -123,7 +123,7 @@ func _prove() -> void:
 		for n in get_nodes_in_group("proiettile_nemico"):
 			if n.aspetto == "onda":
 				onde += 1
-		if i == 60:
+		if i == 30:
 			Input.action_release("sparo")
 	Input.action_release("sparo")
 	_verifica("la Corazza para i colpi davanti", c.vita == c.vita_max, c.vita)

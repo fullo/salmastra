@@ -31,6 +31,7 @@ func _initialize() -> void:
 	_verifica("senza Fascio la sua cassa potenzia l'arma in mano", Partita.arma == "rosa" and Partita.livelli_armi["rosa"] == 2, Partita.livelli_armi)
 
 	var segreti: Array = liv.get_children().filter(func(n): return n.is_in_group("segreto"))
+	segreti = segreti.filter(func(n): return n.id != "parete_di_partenza")  # dà sempre la Rosa: prova a parte
 	segreti.sort_custom(func(a, b): return a.position.x < b.position.x)
 	# tocca i primi tre segreti: tre pezzi e il Fascio è ricomposto
 	for i in 3:

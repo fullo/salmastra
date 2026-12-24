@@ -1,0 +1,25 @@
+SALMASTRA per Mac
+
+Serve un Mac con processore Apple (M1 o successivo) e macOS 11 o successivo.
+
+COME AVVIARLO
+Il gioco non è registrato presso Apple, quindi la prima volta macOS lo blocca.
+1. Apri lo zip con un doppio clic: compare Salmastra.app.
+2. Apri il Terminale (Applicazioni > Utility > Terminale).
+3. Vai nella cartella dove si trova Salmastra.app, per esempio:
+     cd ~/Downloads
+4. Copia questa riga nel Terminale e premi Invio:
+     xattr -dr com.apple.quarantine Salmastra.app
+5. Apri Salmastra.app con un doppio clic.
+I passi dal 2 al 4 servono una volta sola per ogni versione scaricata.
+
+COMANDI (si vedono anche nel menu)
+  A / D      correre            W / S      mirare
+  Spazio     saltare (due volte in aria)
+  J          sparare            K          rotolare
+  S          accovacciarsi      S + J      mina
+  L          mira ferma         Q          cambiare arma
+  E          Lampo del faro     Esc        pausa
+Funziona anche con un joypad.
+
+La partita si salva da sola a ogni lanterna.

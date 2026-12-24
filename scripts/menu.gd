@@ -143,7 +143,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 
 
 func _riga_arma(a: String) -> String:
-	return "%s  %s%s" % [Partita.NOMI_ARMI[a], "I".repeat(Partita.livelli_armi[a]), "" if Partita.porta(a) else "   (messa via)"]
+	return "%s  %s%s" % [Partita.NOMI_ARMI[a], Partita.ROMANI[Partita.livello_arma(a)], "" if Partita.porta(a) else "   (messa via)"]
 
 
 func _riga_conferma() -> String:

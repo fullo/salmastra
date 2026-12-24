@@ -66,7 +66,7 @@ func _prove() -> void:
 	_verifica("le branchie aperte subiscono il colpo", m.vita == v0 - 5, m.vita)
 	# un colpo vero: Rosa di schegge in diagonale verso le branchie
 	nives._invulnerabile = 999.0
-	Partita.livelli_armi["rosa"] = 3
+	Partita.livelli_armi["rosa"] = 5
 	var bx: float = m.branchie_globali().x / U
 	await _metti_qui(Vector2(bx - 4.0, 14.1))
 	v0 = m.vita
@@ -170,6 +170,8 @@ func _vai_a(x: float) -> void:
 
 func _attendi(n: int) -> void:
 	for i in n:
+		await physics_frame
+	while root.get_node("Partita").stato == 5:  # CADUTA: Nives si accascia, poi riparte dalla lanterna
 		await physics_frame
 
 

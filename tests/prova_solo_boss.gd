@@ -7,7 +7,7 @@ const FILE := "user://prova_solo_boss.cfg"
 const Progressi := preload("res://scripts/progressi.gd")
 const ATTESI := ["stage_boss_a.tscn", "stage_boss_b.tscn", "stage_boss_c.tscn", "stage_boss_d.tscn", "stage_boss_e.tscn"]
 const ARMI := ["rosa", "dischi", "fascio", "valanga", "eco", "folgore", "calamita"]
-const LIVELLI := [[3, 3, 2], [3, 3, 3, 1], [3, 3, 3, 3, 2], [3, 3, 3, 3, 3, 2], [3, 3, 3, 3, 3, 3, 1]]
+const LIVELLI := [[5, 3, 2], [5, 3, 3, 1], [5, 3, 3, 3, 2], [5, 3, 3, 3, 3, 2], [5, 3, 3, 3, 3, 3, 1]]
 var falliti := 0
 var Partita: Node:
 	get: return root.get_node("/root/Partita")

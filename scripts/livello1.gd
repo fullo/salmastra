@@ -102,12 +102,28 @@ func inizio() -> void:
 
 # --- Zona 1: l'approdo nelle dune --------------------------------------------------
 
+## Voluto da Francesco: subito a sinistra della partenza, sparando alla parete all'altezza di un salto compare
+## uno scrigno con un potenziamento della Rosa. Nessun indizio: lo trova chi prova.
+func _scrigno_nella_parete() -> void:
+	var s := _segreto(Vector2(-10.6, 0), "parete_di_partenza", "rosa")
+	s.sempre_premio = true
+	var p: StaticBody2D = load("res://scripts/parete_scrigno.gd").new()
+	p.scrigno = s
+	var f := CollisionShape2D.new()
+	var r := RectangleShape2D.new()
+	r.size = Vector2(0.4, 2.6) * U
+	f.shape = r
+	p.add_child(f)
+	p.position = u(-12.15, 3.5)  # sporge di un pixel o poco più: da terra i colpi passano sotto
+	add_child(p)
+
 func _zona1() -> void:
 	_rett(-20, -12, -12, 24, "sale")
 	_suolo(-14, 30, 0)
+	_scrigno_nella_parete()
 	_salvataggio(Vector2(-3, 0))
 	_cartello(-6, "Corri, salta (più a lungo tieni Spazio, più in alto) e spara con J. Tieni L per mirare da fermo in 8 direzioni.")
-	_cassa(Vector2(8, 3.2), "rosa")
+	_cassa(Vector2(8, 3.2), "lampo")  # la Rosa cresce più avanti: qui si parte con un colpo solo
 	_piattaforma(12, 16, 2.5)
 	_premio(Vector2(14, 3.4), "punti")
 	_mostro("scarabeo", Vector2(18, 0))
