@@ -80,6 +80,18 @@ func _stage(nome: String) -> void:
 		await _attendi(40)
 		_verifica("%s, %s: in piedi e in gioco" % [nome, modo], Partita.vite == vite - 1 and Partita.in_gioco() and nives._sprite.animation != "caduta" and nives._invulnerabile > 0.0 and Partita.energia == Partita.ENERGIA_MAX, [Partita.vite, nives._sprite.animation, nives.global_position / U])
 		await _attendi(30)
+	# col boss sempre addosso: niente danni per tre secondi, poi sì
+	if is_instance_valid(boss) and nives.contro_un_boss():
+		Partita.vite = 3
+		Partita.danno(500.0)
+		while Partita.stato == Partita.Stato.CADUTA:
+			await physics_frame
+		var illesa := 0
+		while Partita.energia == Partita.ENERGIA_MAX and illesa < 300:
+			nives.ferisci(20.0, nives.global_position + Vector2(5, 0))
+			await physics_frame
+			illesa += 1
+		_verifica(nome + ": tre secondi di invulnerabilità", absi(illesa - 180) <= 3, illesa)
 	# l'ultima vita: caduta intera e fine della partita
 	if is_instance_valid(boss) and nives.contro_un_boss():
 		Partita.vite = 1

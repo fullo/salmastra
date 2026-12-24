@@ -775,7 +775,7 @@ func _posa_caduta() -> int:
 # --- Rialzarsi contro un boss -----------------------------------------------------
 # Richiesta di Francesco: persa una vita contro un boss, Nives si rialza dov'è e continua; il boss non ricomincia.
 
-const INVULNERABILE_RIALZATA := 2.5
+const INVULNERABILE_RIALZATA := 3.0  # secondi (Francesco): il boss può esserle addosso
 var _posti_sicuri: Array[Vector2] = []  # gli ultimi punti in cui poggiava bene i piedi, dal più vecchio
 var _t_posto := 0.0
 var _alzata := false
