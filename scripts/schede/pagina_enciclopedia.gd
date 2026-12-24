@@ -24,6 +24,7 @@ var sezione := ARMI
 var indice := 0
 var _voci: Array = []  # nomi delle armi, o voci del bestiario. L'ultima riga dell'elenco è «Indietro»
 var _figura: Node2D
+var _nomi_stage := {}
 
 
 func _ready() -> void:
@@ -192,14 +193,14 @@ func _disegna_mostro(v: Dictionary) -> void:
 	if v.has("boss"):
 		righe.push_front(["Tipo", "Boss di fine livello" if v["boss"] == 1 else "Grande boss"])
 	else:
-		righe.append(["Uccisi", "%d" % Schede.quanti(v["id"]) if completa else "%d su %d" % [Schede.quanti(v["id"]), Bestiario.da_uccidere(v)]])
+		righe.append(["Stormi colpiti" if v["id"] == "rondine" else "Uccisi", "%d su %d" % [Schede.diversi(v), Bestiario.da_uccidere(v)]])
 	if completa:
-		righe.append(["Energia", " + ".join(Bestiario.energia(v).map(func(n): return str(int(n))))])
+		righe.append(["Punti ferita", " + ".join(Bestiario.energia(v).map(func(n): return str(int(n))))])
 		var contro := _armi_contro(v["id"])
 		if contro.get("migliori", []).size() > 0:
-			righe.append(["Armi migliori", _nomi_armi(contro["migliori"])])
+			righe.append(["Arma preferita" if contro["migliori"].size() == 1 else "Armi preferite", _nomi_armi(contro["migliori"])])
 		if contro.get("inefficaci", []).size() > 0:
-			righe.append(["Armi inefficaci", _nomi_armi(contro["inefficaci"])])
+			righe.append(["Arma inutile" if contro["inefficaci"].size() == 1 else "Armi inutili", _nomi_armi(contro["inefficaci"])])
 	for i in righe.size():
 		var yr := 95.0 + i * 21.5
 		_scritta(Vector2(410, yr), righe[i][0], 9, SOTTO)
@@ -208,7 +209,17 @@ func _disegna_mostro(v: Dictionary) -> void:
 	if completa:
 		_paragrafo(y + 6.0, "Tattica", v["fa"] + " " + v["batte"])
 	else:
-		_paragrafo(y + 6.0, "Tattica", "Uccidine ancora %d per scoprire come si batte." % (Bestiario.da_uccidere(v) - Schede.quanti(v["id"])))
+		_paragrafo(y + 6.0, "Tattica", _dove_mancano(v))
+
+
+## Che cosa resta da fare per scoprire le informazioni tattiche.
+func _dove_mancano(v: Dictionary) -> String:
+	var dove: Dictionary = Schede.mancanti(v)
+	var posti := []
+	for stage in dove:
+		posti.append("%s (%d)" % [_nome_stage(stage), dove[stage]])
+	var che := "Si scopre colpendo almeno una rondine di ogni stormo." if v["id"] == "rondine" else "Si scopre uccidendo tutti quelli del gioco."
+	return "%s Mancano: %s." % [che, ", ".join(posti)]
 
 
 ## Le armi adatte e quelle inutili contro un mostro, se i dati delle armi lo dicono.
@@ -228,8 +239,10 @@ func _nomi_armi(armi: Array) -> String:
 
 
 func _nome_stage(n: int) -> String:
-	var scena: String = load("res://scripts/gioco.gd").ECOSISTEMI[n / 4][n % 4]
-	return Bestiario.iniziale("res://scripts/%s.gd" % scena.get_file().get_basename(), "nome_livello")
+	if not _nomi_stage.has(n):
+		var scena: String = load("res://scripts/gioco.gd").ECOSISTEMI[n / 4][n % 4]
+		_nomi_stage[n] = Bestiario.iniziale("res://scripts/%s.gd" % scena.get_file().get_basename(), "nome_livello")
+	return _nomi_stage[n]
 
 
 func _disegna_arma(nome: String) -> void:

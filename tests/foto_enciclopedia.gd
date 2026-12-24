@@ -22,6 +22,8 @@ func _initialize():
 	root.add_child(gioco)
 	Schede.armi = {"rosa": 5, "dischi": 1, "fascio": 3}
 	Schede.uccisi = {"scarabeo": 12, "falena": 4, "manta": 1}
+	_uccidi(Schede, "scarabeo", 99)
+	_uccidi(Schede, "falena", 9)
 	gioco.menu.apri("titolo", {"salvata": "La Gola Buia"})
 	await _scatta("titolo")
 	gioco._nuova_partita()
@@ -46,7 +48,9 @@ func _initialize():
 	e.muovi(1)
 	await _scatta("mostro_ignoto")
 	for v in Bestiario.VOCI:
-		Schede.uccisi[v["id"]] = 10
+		Schede.uccisi[v["id"]] = 1
+		if not v.has("boss"):
+			_uccidi(Schede, v["id"], 99)
 	var foglio := Image.create(1920, 1380, false, Image.FORMAT_RGB8)
 	for n in Bestiario.VOCI.size():
 		var v: Dictionary = Bestiario.VOCI[n]
@@ -61,3 +65,12 @@ func _initialize():
 			foglio.save_jpg("/tmp/enc_foglio_%d.jpg" % (n / 9), 0.9)
 			foglio.fill(Color.BLACK)
 	quit()
+
+
+## I primi `quanti` esemplari di una specie risultano uccisi.
+func _uccidi(schede: Node, id: String, quanti: int) -> void:
+	schede.esemplari[id] = []
+	for stage in Bestiario.ESEMPLARI[id]:
+		for i in Bestiario.ESEMPLARI[id][stage]:
+			if schede.esemplari[id].size() < quanti:
+				schede.esemplari[id].append(stage * schede.PASSO_STAGE + i)

@@ -20,6 +20,7 @@ func _initialize() -> void:
 	Progressi.percorso = FILE_PARTITA
 	_pulisci()
 	_catalogo()
+	await _censimento()
 	gioco = load("res://scenes/main.tscn").instantiate()
 	root.add_child(gioco)
 	gioco.salva_su_disco = false
@@ -93,17 +94,47 @@ func _initialize() -> void:
 	for i in 120: await physics_frame
 	_verifica("la Sentinella conta per sé, non come Corazza", Schede.quanti("sentinella") == 1 and Schede.quanti("corazza") == 1, [Schede.quanti("sentinella"), Schede.quanti("corazza")])
 
-	# scheda completa alla soglia
+	# scheda completa solo dopo averli uccisi tutti, ciascuno una volta
 	var sca := Bestiario.voce("scarabeo")
-	for i in Bestiario.da_uccidere(sca) - 2:
-		Schede.conta(sca)
-	_verifica("una prima della soglia: tattica ancora nascosta", not Schede.completa(sca), Schede.quanti("scarabeo"))
-	Schede.conta(sca)
-	_verifica("alla soglia: scheda completa", Schede.completa(sca), Schede.quanti("scarabeo"))
+	_verifica("un mostro senza numero apre la scheda ma non conta fra gli esemplari", Schede.quanti("scarabeo") == 1 and Schede.diversi(sca) == 0, Schede.esemplari)
+	var veri := get_nodes_in_group("creatura").filter(func(c): return c.get("specie") == "scarabeo" and c.has_meta("esemplare"))
+	_verifica("nel livello ogni scarabeo ha un numero diverso", veri.size() > 1 and veri[0].get_meta("esemplare") != veri[1].get_meta("esemplare"), veri.size())
+	var numero: int = veri[0].get_meta("esemplare")
+	veri[0].vita = 0
+	veri[0].attivo = false
+	veri[0].queue_free()
+	await _attendi(5)
+	_verifica("ucciso davvero, conta come esemplare", Schede.esemplari.get("scarabeo") == [numero], Schede.esemplari)
+	for i in 50:
+		Schede.conta(sca, numero)
+	_verifica("lo stesso ucciso cinquanta volte vale uno", Schede.diversi(sca) == 1 and not Schede.completa(sca), Schede.diversi(sca))
+	var tutti := []
+	for stage in Bestiario.ESEMPLARI["scarabeo"]:
+		for i in Bestiario.ESEMPLARI["scarabeo"][stage]:
+			tutti.append(stage * Schede.PASSO_STAGE + i)
+	tutti.erase(numero)
+	var ultimo: int = tutti.pop_back()
+	for n in tutti:
+		Schede.conta(sca, n)
+	_verifica("ne manca uno: tattica nascosta, e si sa dove", not Schede.completa(sca) and Schede.mancanti(sca) == {ultimo / Schede.PASSO_STAGE: 1}, Schede.mancanti(sca))
 	gioco.solo_boss = true
-	Schede.conta(sca)
+	Schede.conta(sca, ultimo)
 	gioco.solo_boss = false
-	_verifica("con --boss non si conta", Schede.quanti("scarabeo") == Bestiario.da_uccidere(sca), Schede.quanti("scarabeo"))
+	_verifica("con --boss non si conta", not Schede.completa(sca), Schede.diversi(sca))
+	Schede.conta(sca, ultimo)
+	_verifica("uccisi tutti: scheda completa", Schede.completa(sca) and Schede.mancanti(sca).is_empty(), Schede.diversi(sca))
+
+	# mostri di una lanterna segreta e stormi
+	var lan = get_nodes_in_group("lanterna_segreta").filter(func(l): return not l.mostri.is_empty())[0]
+	lan._nives = gioco.nives
+	lan._da_creare = lan.mostri.duplicate()
+	lan._evoca(0.1)
+	_verifica("i mostri della lanterna portano il loro numero", lan._creati.map(func(c): return c.get_meta("esemplare")) == lan.get_meta("esemplari"), lan.get_meta("esemplari"))
+	var stormo = get_nodes_in_group("stormo")[1]
+	stormo._lancia(gioco.nives)
+	await _attendi(2)
+	var rondini := get_nodes_in_group("creatura").filter(func(c): return c.get("specie") == "rondine")
+	_verifica("le rondini portano il numero del loro stormo", rondini.size() > 0 and rondini[-1].get_meta("esemplare") == 1, rondini.size())
 
 	# menu, dalla pausa
 	await _attendi(20)
@@ -143,15 +174,16 @@ func _initialize() -> void:
 	Schede.salva()
 	var armi: Dictionary = Schede.armi.duplicate()
 	var uccisi: Dictionary = Schede.uccisi.duplicate()
+	var esemplari: Dictionary = Schede.esemplari.duplicate(true)
 	Schede.carica()
-	_verifica("riaprendo si ritrova tutto", Schede.armi == armi and Schede.uccisi == uccisi, Schede.armi)
+	_verifica("riaprendo si ritrova tutto", Schede.armi == armi and Schede.esemplari == esemplari and Schede.uccisi == uccisi, Schede.armi)
 	Partita.nuova_partita()
 	_verifica("ricominciando da capo l'Enciclopedia resta", Schede.armi == armi and Schede.uccisi == uccisi, Schede.armi)
 	var f := FileAccess.open(FILE, FileAccess.WRITE)
-	f.store_string("[enciclopedia]\narmi={\"rosa\": \"x\", \"boh\": 2, 3: 1, \"eco\": 2}\nuccisi=[1]\n")
+	f.store_string("[enciclopedia]\narmi={\"rosa\": \"x\", \"boh\": 2, 3: 1, \"eco\": 2}\nuccisi=[1]\nesemplari={\"boh\": [1], \"scarabeo\": [0, 0, 999, 3000, -1, \"x\"]}\n")
 	f.close()
 	Schede.carica()
-	_verifica("un file rovinato: si tiene solo ciò che ha senso", Schede.armi == {"eco": 2} and Schede.uccisi.is_empty(), Schede.armi)
+	_verifica("un file rovinato: si tiene solo ciò che ha senso", Schede.armi == {"eco": 2} and Schede.uccisi.is_empty() and Schede.esemplari == {"scarabeo": [0]}, Schede.armi)
 
 	# partita salvata prima che esistesse l'Enciclopedia
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE))
@@ -193,6 +225,30 @@ func _catalogo() -> void:
 	for script in [Bestiario.M, Bestiario.PORTO, Bestiario.TEMPESTA, Bestiario.MONTE, Bestiario.MONTE2, Bestiario.CRESTA, Bestiario.GROTTA, Bestiario.BOSCO, Bestiario.CRISTALLI, Bestiario.DESERTO, Bestiario.FULMINI, Bestiario.VENTO, Bestiario.CITTA, Bestiario.CONDOTTE, Bestiario.CANTIERE]:
 		for specie in load(script).get_script_constant_map()["VITA"]:
 			_verifica("%s ha la sua scheda" % specie, visti.has(specie), script)
+
+
+## La tabella degli esemplari corrisponde ai mostri collocati davvero in tutti gli stage.
+func _censimento() -> void:
+	var trovati := {}
+	var stage := 0
+	for bioma in load("res://scripts/gioco.gd").ECOSISTEMI:
+		for scena in bioma:
+			var l: Node = load(scena).instantiate()
+			root.add_child(l)
+			var qui: Dictionary = Schede.numera(l)
+			for id in qui:
+				if not trovati.has(id):
+					trovati[id] = {}
+				trovati[id][stage] = qui[id]
+			l.free()
+			stage += 1
+			await process_frame
+	Partita.nuova_partita()
+	Schede.armi = {}
+	if trovati != Bestiario.ESEMPLARI:
+		for id in trovati:
+			print('\t"%s": %s,' % [id, str(trovati[id]).replace("{ ", "{").replace(" }", "}")])
+	_verifica("ESEMPLARI uguale ai mostri collocati negli stage", trovati == Bestiario.ESEMPLARI, trovati.size())
 
 
 func _crea(v: Dictionary, posto := 0) -> Node2D:

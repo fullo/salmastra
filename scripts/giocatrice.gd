@@ -742,21 +742,23 @@ func _accasciati(delta: float) -> void:
 	velocity.y = minf(velocity.y + gravita * delta, caduta_max)
 	velocity.x = move_toward(velocity.x, 0.0, 20.0 * U * delta)
 	move_and_slide()
-	# in volo resta nella posa del colpo; dove non c'è spazio per stare in piedi è già distesa
+	# in volo resta nella posa del colpo; dove non c'è spazio per stare in piedi è già in ginocchio
 	if is_on_floor() or _caduta > 0.0:
 		var prima := _posa_caduta()
 		_caduta += delta
-		if raccolta and _caduta < 4.0 / FPS_CADUTA:
-			_caduta = 4.0 / FPS_CADUTA
-		if prima < 4 and _posa_caduta() >= 4:
+		if raccolta and _caduta < POSA_IN_GINOCCHIO / FPS_CADUTA:
+			_caduta = POSA_IN_GINOCCHIO / FPS_CADUTA
+		if prima < POSA_IN_GINOCCHIO and _posa_caduta() >= POSA_IN_GINOCCHIO:
 			Suoni.suona("colpo_a_terra", -8.0, 0.8)
 	_mostra("caduta", _posa_caduta())
 
 
 const FPS_CADUTA := 8.0
+const POSE_CADUTA := 9
+const POSA_IN_GINOCCHIO := 3
 
 func _posa_caduta() -> int:
-	return clampi(int(_caduta * FPS_CADUTA), 0, 5)
+	return clampi(int(_caduta * FPS_CADUTA), 0, POSE_CADUTA - 1)
 
 
 func _su_vita_persa() -> void:

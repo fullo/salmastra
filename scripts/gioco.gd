@@ -118,6 +118,7 @@ func _carica_livello(continua_partita := false) -> void:
 	livello = load(scena_livello).instantiate()
 	livello.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(livello)
+	Schede.numera(livello)
 
 
 func _crea_schermate() -> void:
@@ -137,16 +138,15 @@ func _crea_schermate() -> void:
 	m.shader.code = "shader_type canvas_item;\nvoid fragment(){ float d = abs(UV.y - 0.5) * 2.0; COLOR = vec4(0.07, 0.02, 0.06, 0.72 * (1.0 - smoothstep(0.7, 1.0, d))); }"
 	_fascia.material = m
 	_strato.add_child(_fascia)
+	_quadro = QuadroCaduta.new()
+	_quadro.visible = false
+	_strato.add_child(_quadro)
 	_titolo = _etichetta(40, Color(1.0, 0.82, 0.55))
 	_titolo.offset_top = 62
 	_testo = _etichetta(12, Color(1.0, 0.93, 0.82))
 	_testo.offset_top = 136
 	_sotto = _etichetta(10, Color(1.0, 0.75, 0.45))
 	_sotto.offset_top = 290
-	_quadro = QuadroCaduta.new()
-	_quadro.position = Vector2(320, 262)
-	_quadro.visible = false
-	_strato.add_child(_quadro)
 
 
 func _etichetta(dim: int, colore: Color) -> Label:
@@ -165,6 +165,7 @@ func _schermata(titolo: String, testo: String, sotto: String, velo := 0.6) -> vo
 	_strato.visible = true
 	_quadro.visible = false
 	_fascia.visible = true
+	_titolo.offset_top = 62
 	_testo.offset_top = 136
 	_titolo.text = titolo
 	_testo.text = testo
@@ -389,11 +390,12 @@ func _mostra_caduta() -> void:
 	menu.chiudi()
 	_schermata("NIVES È CADUTA", CAUSE[Partita.causa] + ("  Resta una vita." if Partita.vite == 1 else "  Restano %d vite." % Partita.vite),
 		"Spazio: continua dalla precedente lanterna", 0.2)
-	_quadro.visible = true
-	_testo.offset_top = 114
+	_quadro.mostra(Partita.livello_corrente)
+	_titolo.offset_top = 26
+	_testo.offset_top = 78
 	_fascia.visible = false
 	_da_continuare = true
-	_sotto.offset_top = 314
+	_sotto.offset_top = 334
 	create_tween().tween_property(_velo, "color:a", 1.0, 0.3)
 
 

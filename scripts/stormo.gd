@@ -10,6 +10,10 @@ const Mostro := preload("res://scripts/mostro.gd")
 var _partito := false
 
 
+func _ready() -> void:
+	add_to_group("stormo")
+
+
 func _physics_process(_delta: float) -> void:
 	if _partito:
 		return
@@ -29,6 +33,7 @@ func _lancia(nives: Node2D) -> void:
 		r.specie = "rondine"
 		r.stormo = true
 		r.raggio_azione = 40.0
+		r.set_meta("esemplare", get_meta("esemplare", -1))
 		get_parent().add_child(r)
 		r.global_position = centro + Vector2(lato * (340 + (i % 4) * 18), -110 + (i % 5) * 24 + randf_range(-6, 6))
 		r.set("_vel", Vector2(-lato * 7.0 * U, 0))
