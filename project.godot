@@ -15,6 +15,7 @@ Comandi="*res://scripts/comandi.gd"
 Partita="*res://scripts/partita.gd"
 Suoni="*res://scripts/suoni.gd"
 Opzioni="*res://scripts/opzioni.gd"
+Schede="*res://scripts/schede/schede.gd"
 
 [display]
 
