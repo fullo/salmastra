@@ -85,6 +85,7 @@ func _ready() -> void:
 	z_index = -1
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = Grafica.strisce(ANIMAZIONI)
 	add_child(_sprite)
 	var cerchio := CircleShape2D.new()
@@ -106,7 +107,7 @@ func _ready() -> void:
 	_segnale = Gipeto.Segnale.new()
 	_segnale.boss = self
 	add_child(_segnale)
-	vita_max = VITA_FASI[fase]
+	vita_max = Partita.vita_mostro(VITA_FASI[fase])
 	vita = vita_max
 	position.y = suolo()
 	match fase:
@@ -145,6 +146,7 @@ func cristallo_globale() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_orologio += delta
 	queue_redraw()
@@ -439,7 +441,7 @@ func _onde() -> void:
 
 func _inizia_fase2() -> void:
 	fase = 2
-	vita_max = VITA_FASI[2]
+	vita_max = Partita.vita_mostro(VITA_FASI[2])
 	vita = vita_max
 	cadute = 0
 	cristallo_aperto = false
@@ -599,7 +601,7 @@ func _cade() -> void:
 
 func _inizia_fase3() -> void:
 	fase = 3
-	vita_max = VITA_FASI[3]
+	vita_max = Partita.vita_mostro(VITA_FASI[3])
 	vita = vita_max
 	cristallo_aperto = false
 	_contatto = false
@@ -836,6 +838,7 @@ class Onda extends "res://scripts/proiettile_nemico.gd":
 		super._ready()
 		_sprite.visible = false
 		_vista = Grafica.sprite("ondata")
+		_vista.speed_scale = Partita.ritmo
 		_vista.flip_h = velocita.x < 0.0
 		_vista.play("ondata")
 		add_child(_vista)
@@ -877,6 +880,7 @@ class Goccia extends "res://scripts/proiettile_nemico.gd":
 		super._ready()
 		_sprite.visible = false
 		_vista = Grafica.sprite("goccia")
+		_vista.speed_scale = Partita.ritmo
 		_vista.offset = Vector2.ZERO
 		_vista.play("goccia")
 		add_child(_vista)
@@ -903,7 +907,7 @@ class Scaglia extends "res://scripts/gipeto.gd".Segno:
 		tipo = "sasso"
 
 	func _physics_process(delta: float) -> void:
-		if _t + delta > preavviso and not _fatto:
+		if _t + Partita.passo(delta) > preavviso and not _fatto:
 			_fatto = true
 			var p := ScagliaInVolo.new()
 			p.aspetto = "mortaio"

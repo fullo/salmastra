@@ -56,6 +56,8 @@ const PERCORSO := "res://assets/mostri3/manta/"
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_pezzi = Node2D.new()
 	add_child(_pezzi)
@@ -65,6 +67,7 @@ func _ready() -> void:
 	_corpo = _pezzo("corpo.png", Vector2.ZERO, true)
 	_occhio = _pezzo("occhio.png", Vector2(-37, -4), true)
 	_branchie = AnimatedSprite2D.new()
+	_branchie.speed_scale = Partita.ritmo
 	var sf := SpriteFrames.new()
 	sf.add_animation("aperte")
 	sf.set_animation_speed("aperte", 8.0)
@@ -128,6 +131,7 @@ func _cambia(s: String) -> void:
 # --- Andamento ----------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_tempo_stato += delta
 	if _nives == null or not is_instance_valid(_nives):
@@ -149,7 +153,7 @@ func _physics_process(delta: float) -> void:
 func _entrata() -> void:
 	var k := clampf(_tempo_stato / 1.6, 0.0, 1.0)
 	global_position = _da.lerp(_a, k * k * (3.0 - 2.0 * k))
-	if _tempo_stato > 1.6 and _tempo_stato - get_physics_process_delta_time() <= 1.6:
+	if _tempo_stato > 1.6 and _tempo_stato - Partita.passo(get_physics_process_delta_time()) <= 1.6:
 		Suoni.suona("manta_grido")
 		Effetti.scuoti(0.5)
 	if _tempo_stato > 2.4:
@@ -214,7 +218,7 @@ func _radente() -> void:
 				Suoni.suona("manta_tuffo", -2.0)
 				_battito_ali = 2.0
 		2:
-			global_position.x += _dir * (18.0 if furia else 14.0) * U * get_physics_process_delta_time()
+			global_position.x += _dir * (18.0 if furia else 14.0) * U * Partita.passo(get_physics_process_delta_time())
 			global_position.y = quota + sin(_tempo_stato * 6.0) * 3.0
 			if (_dir < 0.0 and global_position.x < x_sinistra - 3.0 * U) or (_dir > 0.0 and global_position.x > x_destra + 3.0 * U):
 				_vai_in_attesa()
@@ -268,7 +272,7 @@ func _battito() -> void:
 	_battito_ali = 3.0 if soffia else 1.2
 	if bufera:
 		bufera.spinta_extra = _dir * 15.0 * U if soffia else 0.0
-	if soffia and int((_tempo_stato - 1.0) / 0.45) != int((_tempo_stato - 1.0 - get_physics_process_delta_time()) / 0.45):
+	if soffia and int((_tempo_stato - 1.0) / 0.45) != int((_tempo_stato - 1.0 - Partita.passo(get_physics_process_delta_time())) / 0.45):
 		Suoni.suona("manta_battito", -4.0)
 	var tempi := [1.6, 3.0, 4.0] if furia else [1.8, 3.4]
 	if _raffiche < tempi.size() and _tempo_stato > tempi[_raffiche]:
@@ -312,7 +316,7 @@ func ferisci(danno: int, parte: String) -> void:
 	Suoni.suona("colpo_boss", -4.0)
 	_corpo.modulate = Color(2.0, 1.8, 1.7)
 	create_tween().tween_property(_corpo, "modulate", Color.WHITE, 0.12)
-	if not furia and vita <= VITA / 2:
+	if not furia and vita <= vita_max / 2:
 		furia = true
 		Suoni.suona("manta_grido", 0.0, 0.85)
 		Effetti.scuoti(0.4)
@@ -359,7 +363,7 @@ func _sconfitta() -> void:
 		if int(_tempo_stato * 20.0) % 2 == 0:
 			_zolla()
 		_pezzi.modulate.a = 0.0
-		if _tempo_stato - get_physics_process_delta_time() <= 1.2:
+		if _tempo_stato - Partita.passo(get_physics_process_delta_time()) <= 1.2:
 			Suoni.suona("sgretola")
 			Effetti.scuoti(0.6)
 			_crollo()
@@ -382,6 +386,7 @@ func _crollo() -> void:
 		at.region = Rect2(i * w, 0, w, tex.get_height())
 		sf.add_frame("default", at)
 	var a := AnimatedSprite2D.new()
+	a.speed_scale = Partita.ritmo
 	a.sprite_frames = sf
 	a.flip_h = _dir > 0.0
 	a.centered = false

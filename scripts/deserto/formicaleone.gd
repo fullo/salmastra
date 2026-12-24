@@ -77,6 +77,7 @@ class Zolla extends Node2D:
 		vel = Vector2(d.x / TEMPO_ZOLLA, d.y / TEMPO_ZOLLA - gravita * TEMPO_ZOLLA * 0.5)
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		queue_redraw()
 		if _scoppio >= 0.0:
 			_scoppio += delta
@@ -122,6 +123,8 @@ class Zolla extends Node2D:
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CARTELLA + "animazioni.json"))["formicaleone"]
 	_tana = position
 	var imbuto := Sprite2D.new()
@@ -131,6 +134,7 @@ func _ready() -> void:
 	get_parent().add_child.call_deferred(imbuto)
 	tree_exiting.connect(imbuto.queue_free)
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	var sf := SpriteFrames.new()
 	for anim in man["animations"]:
 		var a: Dictionary = man["animations"][anim]
@@ -217,6 +221,7 @@ func _cambia(s: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if _vinta:
 		return
 	_t += delta
@@ -401,7 +406,7 @@ func _ferisci(d: int) -> void:
 	_danno_volta += d
 	_lampo = 0.07
 	Suoni.suona("colpo_boss", -8.0, 1.1)
-	if vita <= VITA / 2:
+	if vita <= vita_max / 2:
 		furia = true
 	if vita <= 0:
 		_sconfitta()

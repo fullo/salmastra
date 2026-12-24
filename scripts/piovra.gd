@@ -99,6 +99,7 @@ func _ready() -> void:
 	z_index = -1
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = Grafica.strisce(ANIMAZIONI)
 	add_child(_sprite)
 	var cerchio := CircleShape2D.new()
@@ -115,7 +116,7 @@ func _ready() -> void:
 	_segnale = Gipeto.Segnale.new()
 	_segnale.boss = self
 	add_child(_segnale)
-	vita_max = VITA_FASI[fase]
+	vita_max = Partita.vita_mostro(VITA_FASI[fase])
 	vita = vita_max
 	position.y = suolo()
 	match fase:
@@ -168,6 +169,7 @@ func cristallo_globale() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_orologio += delta
 	queue_redraw()
@@ -598,7 +600,7 @@ func _togli_braccio() -> void:
 
 func _inizia_fase2() -> void:
 	fase = 2
-	vita_max = VITA_FASI[2]
+	vita_max = Partita.vita_mostro(VITA_FASI[2])
 	vita = vita_max
 	_mossa = 0
 	cabine = 0
@@ -819,7 +821,7 @@ func _perde_pezzi() -> void:
 func _inizia_fase3() -> void:
 	var da_cabina := fase == 2
 	fase = 3
-	vita_max = VITA_FASI[3]
+	vita_max = Partita.vita_mostro(VITA_FASI[3])
 	vita = vita_max
 	cristallo_aperto = false
 	_contatto = false
@@ -1167,7 +1169,7 @@ class Ruota extends "res://scripts/proiettile_nemico.gd":
 
 	func _physics_process(delta: float) -> void:
 		super._physics_process(delta)
-		_vista.rotation += velocita.x / 24.0 * delta
+		_vista.rotation += velocita.x / 24.0 * Partita.passo(delta)
 
 	func _fine() -> void:
 		if is_queued_for_deletion():
@@ -1191,7 +1193,7 @@ class Rottame extends "res://scripts/proiettile_nemico.gd":
 
 	func _physics_process(delta: float) -> void:
 		super._physics_process(delta)
-		_vista.rotation += 7.0 * delta
+		_vista.rotation += 7.0 * Partita.passo(delta)
 
 	func _fine() -> void:
 		if is_queued_for_deletion():
@@ -1210,6 +1212,7 @@ class Olio extends "res://scripts/proiettile_nemico.gd":
 		super._ready()
 		_sprite.visible = false
 		_vista = Grafica.sprite("olio")
+		_vista.speed_scale = Partita.ritmo
 		_vista.offset = Vector2.ZERO
 		_vista.play("olio")
 		add_child(_vista)

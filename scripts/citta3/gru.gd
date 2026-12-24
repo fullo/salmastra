@@ -65,6 +65,8 @@ var _tex_gancio: Texture2D
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_tex_gancio = load(PERCORSO + "gancio.png")
 	_pezzi = Node2D.new()
@@ -88,6 +90,7 @@ func _ready() -> void:
 			at.region = Rect2(i * fw, 0, fw, fh)
 			sf.add_frame(a, at)
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = sf
 	_sprite.centered = false
 	_sprite.offset = -piedi
@@ -148,6 +151,7 @@ func _apri(si: bool) -> void:
 # --- Andamento ----------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_tempo += delta
 	_cammina_ora = false
@@ -413,7 +417,7 @@ func ferisci(danno: int, parte: String) -> void:
 	Suoni.suona("colpo_boss", -4.0, 1.1)
 	_pezzi.modulate = Color(1.8, 1.4, 1.1)
 	create_tween().tween_property(_pezzi, "modulate", Color.WHITE, 0.14)
-	if not furia and vita <= VITA / 2:
+	if not furia and vita <= vita_max / 2:
 		furia = true
 		Suoni.suona("gru", 2.0, 0.8)
 		Effetti.scuoti(0.4)
@@ -441,7 +445,7 @@ func _cede() -> void:
 
 
 func _sconfitta() -> void:
-	var dt := get_physics_process_delta_time()
+	var dt := Partita.passo(get_physics_process_delta_time())
 	_anima("sconfitta")
 	if int(_tempo * 5.0) != int((_tempo - dt) * 5.0) and _tempo < 2.4:
 		Effetti.scintille(get_parent(), global_position + Vector2(randf_range(-80, 80), randf_range(-120, -10)), Color(1.0, 0.7, 0.4))
@@ -458,7 +462,7 @@ func _anima(nome: String, velocita := 1.0) -> void:
 	if velocita == 0.0:
 		_sprite.pause()
 	else:
-		_sprite.speed_scale = velocita
+		_sprite.speed_scale = velocita * Partita.ritmo
 		if not _sprite.is_playing() and ANIMAZIONI[nome][1]:
 			_sprite.play(nome)
 

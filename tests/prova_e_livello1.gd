@@ -348,7 +348,7 @@ func _sfida(seme: int, chi: String) -> void:
 	var t := 0
 	var danni := {}
 	var energia: float = Partita.energia
-	while not liv.vinto and t < 60 * 600 and Partita.stato == Partita.Stato.GIOCO:
+	while not liv.vinto and t < 60 * int(OS.get_environment("LIMITE") if OS.has_environment("LIMITE") else "600") and Partita.stato == Partita.Stato.GIOCO:
 		t += 1
 		_capito = t / 60.0 > p[2]
 		_combatti()

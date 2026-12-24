@@ -45,11 +45,12 @@ func _ready() -> void:
 	add_to_group("creatura")
 	collision_layer = 4
 	collision_mask = 2
-	vita_max = VITA[specie]
+	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	danno_contatto = DANNO[specie]
 	var d: Dictionary = _carica()[specie]
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = fotogrammi(specie)
 	if d["pivot"] == "bottom-center":
 		_sprite.position.y = float(d["frame_h"]) * -0.5 + 2.0
@@ -104,6 +105,7 @@ func _anima(nome: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if not attivo:
 		return
 	if _nives == null or not is_instance_valid(_nives):
@@ -316,4 +318,5 @@ class Scheggia extends "res://scripts/proiettile_nemico.gd":
 		add_child(s)
 
 	func _process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		rotation += delta * 14.0

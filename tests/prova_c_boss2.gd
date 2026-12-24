@@ -145,8 +145,9 @@ func _sfida() -> void:
 	var inizio := 0.0
 	var tot := 0.0
 	var fonti := {}
+	var limite := float(OS.get_environment("LIMITE")) if OS.has_environment("LIMITE") else 420.0
 	await _entra()
-	while _orologio < 420.0:
+	while _orologio < limite:
 		await physics_frame
 		_orologio += 1.0 / 60.0
 		if Partita.stato == Partita.Stato.VINTO or liv.vinto:
@@ -164,7 +165,7 @@ func _sfida() -> void:
 			tot = nives.colpi_subiti
 			var s: String = liv.boss.stato
 			fonti[s] = fonti.get(s, 0) + 1
-	print("SFIDA %s seme %s: non vinto in 420 s, tentativi %d, vita del boss %d, colpi da %s" % [nome, OS.get_environment("SFIDA"), tentativi, liv.boss.vita if liv.boss else -1, fonti])
+	print("SFIDA %s seme %s: non vinto in %.0f s, tentativi %d, vita del boss %d, colpi da %s" % [nome, OS.get_environment("SFIDA"), limite, tentativi, liv.boss.vita if liv.boss else -1, fonti])
 
 
 ## Vero se il pericolo è già stato notato (dopo la reazione) e il giocatore ha deciso di schivarlo.

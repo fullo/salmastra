@@ -75,9 +75,12 @@ const NUCLEO_X := 22.0
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	z_index = 1
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = Teleferica.sprite(self, "cabina_madre", Vector2.ZERO)
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.centered = false
 	_sprite.play("corsa")
 	# il corpo in due pezzi ai lati della porta: davanti alla porta c'è solo il nucleo, così a porte
@@ -126,6 +129,7 @@ func centro() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_orologio += delta
 	if _vinto:
 		_sprite.position = Vector2(0, calo)
@@ -567,6 +571,7 @@ class BennaCadente extends Node2D:
 		Teleferica.sprite(self, "colpi_cabina", Vector2(0, 2)).play("benna")
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_v += 24.0 * U * delta
 		position.y += _v * delta
 		if position.y >= suolo - 8.0:
@@ -602,11 +607,13 @@ class Masso extends Area2D:
 		add_child(f)
 		body_entered.connect(_su_corpo)
 		_sp = Teleferica.sprite(self, "colpi_cabina", Vector2(0, -R - 1.5))
+		_sp.speed_scale = Partita.ritmo
 		_sp.play("masso")
 		_sp.flip_h = verso < 0.0
 		Suoni.suona("sgretola", -6.0, 0.7)
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		position.x += verso * velocita * delta
 		_giro += verso * velocita * delta / R
 		var gx := global_position.x

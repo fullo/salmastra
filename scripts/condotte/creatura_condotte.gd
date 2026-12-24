@@ -36,7 +36,7 @@ func _ready() -> void:
 	add_to_group("creatura")
 	collision_layer = 4
 	collision_mask = 2
-	vita_max = VITA[specie]
+	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	danno_contatto = DANNO[specie]
 	leggero = specie == "anguilla"
@@ -49,12 +49,14 @@ func _ready() -> void:
 		t.z_index = 1
 		get_parent().add_child.call_deferred(t)
 		_sprite = Condotte.sprite(self, "anguilla", "esce", 2.0)
+		_sprite.speed_scale = Partita.ritmo
 		_forma = Condotte.forma(self, Vector2(66, 26), Vector2(0, -14))
 		_sprite.visible = false
 		stato = "nel_tubo"
 	else:
 		rotation = posa
 		_sprite = Condotte.sprite(self, "patella", "chiusa", 1.0)
+		_sprite.speed_scale = Partita.ritmo
 		_forma = Condotte.forma(self, Vector2(48, 32), Vector2(0, -16))
 		_stato("chiusa")
 		_t = randf() * 0.8
@@ -68,6 +70,7 @@ func _stato(s: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if not attivo:
 		return
 	_t += delta
@@ -240,10 +243,12 @@ class Scintilla extends Area2D:
 		z_index = 2
 		Condotte.forma(self, Vector2(24, 18), Vector2(0, -9))
 		var s := Condotte.sprite(self, "scintilla", "scintilla", 1.0)
+		s.speed_scale = Partita.ritmo
 		s.sprite_frames.set_animation_loop("scintilla", true)
 		s.play("scintilla")
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_eta += delta
 		position.x += verso * 6.5 * U * delta
 		if _eta > 2.6 or position.x < x_min or position.x > x_max:
@@ -269,10 +274,12 @@ class Palla extends Area2D:
 		z_index = 2
 		Condotte.forma(self, Vector2(10, 10), Vector2.ZERO)
 		_sprite = Condotte.sprite(self, "palla", "palla")
+		_sprite.speed_scale = Partita.ritmo
 		_sprite.offset = Vector2(-8, -8)
 		body_entered.connect(_su)
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_eta += delta
 		velocita.y += peso * delta
 		position += velocita * delta

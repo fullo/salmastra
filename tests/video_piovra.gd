@@ -74,7 +74,7 @@ func _salvagente() -> void:
 func _scontro() -> float:
 	var t := 0
 	var fase_vista := 0
-	while t < 60 * 600 and not liv.vinto:
+	while t < 60 * int(OS.get_environment("LIMITE") if OS.has_environment("LIMITE") else "600") and not liv.vinto:
 		t += 1
 		await physics_frame
 		var b: Node2D = liv.boss

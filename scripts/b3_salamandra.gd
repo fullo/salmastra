@@ -63,6 +63,8 @@ var _parete := 0.0  # 0 a terra, 1 aggrappata alla parete
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_pezzi = Node2D.new()
 	add_child(_pezzi)
@@ -84,6 +86,7 @@ func _ready() -> void:
 			at.region = Rect2(i * fw, 0, fw, fh)
 			sf.add_frame(a, at)
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = sf
 	_sprite.centered = false
 	_sprite.offset = -centro
@@ -148,6 +151,7 @@ func _cambia(s: String) -> void:
 # --- Andamento ----------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_tempo_stato += delta
 	if _nives == null or not is_instance_valid(_nives):
@@ -252,7 +256,7 @@ func _coda_stato() -> void:
 	if _tempo_stato < 0.6:
 		_anima("coda")
 		return
-	if _tempo_stato - get_physics_process_delta_time() < 0.6:
+	if _tempo_stato - Partita.passo(get_physics_process_delta_time()) < 0.6:
 		Suoni.suona("colpo_a_terra", 0.0, 0.6)
 		Effetti.scuoti(0.7)
 		var clava := global_position.x - _dir * 6.0 * U
@@ -395,7 +399,7 @@ func ferisci(danno: int, parte: String) -> void:
 	Suoni.suona("colpo_boss", -4.0)
 	_pezzi.modulate = Color(1.7, 1.15, 0.75)
 	create_tween().tween_property(_pezzi, "modulate", Color.WHITE, 0.14)
-	if not furia and vita <= VITA / 2:
+	if not furia and vita <= vita_max / 2:
 		furia = true
 		Suoni.suona("ruggito", 0.0, 0.9)
 		Effetti.scuoti(0.4)
@@ -430,15 +434,15 @@ func _sconfitta_inizia() -> void:
 
 
 func _sconfitta() -> void:
-	_parete = maxf(_parete - get_physics_process_delta_time() * 3.0, 0.0)
+	_parete = maxf(_parete - Partita.passo(get_physics_process_delta_time()) * 3.0, 0.0)
 	global_position.y = lerpf(global_position.y, suolo, 0.2)
 	_anima("sconfitta")
 	if _tempo_stato > 0.8 and _tempo_stato < 3.0:
 		_pezzi.position = Vector2(randf_range(-2, 2), randf_range(-1, 1))
-		if int(_tempo_stato * 12.0) != int((_tempo_stato - get_physics_process_delta_time()) * 12.0):
+		if int(_tempo_stato * 12.0) != int((_tempo_stato - Partita.passo(get_physics_process_delta_time())) * 12.0):
 			Effetti.polvere(get_parent(), global_position + Vector2(randf_range(-90, 90), randf_range(-40, 0)))
 		_pezzi.modulate.a = 1.0 - (_tempo_stato - 0.8) / 2.2
-		if _tempo_stato - get_physics_process_delta_time() <= 0.8:
+		if _tempo_stato - Partita.passo(get_physics_process_delta_time()) <= 0.8:
 			Suoni.suona("sgretola")
 	if _tempo_stato > 3.0 and visible:
 		visible = false
@@ -450,7 +454,7 @@ func _sconfitta() -> void:
 func _anima(nome: String, velocita := 1.0) -> void:
 	if _sprite.animation != nome:
 		_sprite.play(nome)
-	_sprite.speed_scale = velocita / ANIMAZIONI[nome][0] if nome == "carica" and velocita > 0.0 else 1.0
+	_sprite.speed_scale = Partita.ritmo * (velocita / ANIMAZIONI[nome][0] if nome == "carica" and velocita > 0.0 else 1.0)
 	if velocita == 0.0:
 		_sprite.pause()
 
@@ -481,9 +485,10 @@ func _draw() -> void:
 		var x: float = sg[0] - global_position.x
 		var y := suolo - global_position.y
 		var k := 1.0 - clampf(float(sg[1]) / 1.3, 0.0, 1.0)
-		draw_rect(Rect2(x - 12.0, y - 90.0, 24.0, 90.0), Color(1.0, 0.9, 0.7, 0.12 + 0.18 * k))
-		draw_colored_polygon(PackedVector2Array([Vector2(x - 8, y - 46), Vector2(x + 8, y - 46), Vector2(x, y - 34)]), Color(1.0, 0.7, 0.3, 0.6 + 0.4 * k))
-		draw_line(Vector2(x - 14, y - 1), Vector2(x + 14, y - 1), Color(1.0, 0.8, 0.5, 0.9), 2.0)
+		var a: float = Partita.segno(k)
+		draw_rect(Rect2(x - 12.0, y - 90.0, 24.0, 90.0), Color(1.0, 0.9, 0.7, (0.12 + 0.18 * k) * a))
+		draw_colored_polygon(PackedVector2Array([Vector2(x - 8, y - 46), Vector2(x + 8, y - 46), Vector2(x, y - 34)]), Color(1.0, 0.7, 0.3, (0.6 + 0.4 * k) * a))
+		draw_line(Vector2(x - 14, y - 1), Vector2(x + 14, y - 1), Color(1.0, 0.8, 0.5, 0.9 * a), 2.0)
 	# onde d'urto sul suolo
 	for o in _onde:
 		var x: float = o[0] - global_position.x

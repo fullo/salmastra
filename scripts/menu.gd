@@ -25,6 +25,12 @@ const PREGI := {
 	"calamita": "Attira colpi e nemici leggeri, poi scoppia. Piega le saracinesche.",
 }
 
+const TESTI_MODALITA := {
+	"normale": "Il gioco come lo conosci.",
+	"difficile": "Mostri più veloci, più forti e con il doppio dell'energia.\nI segni a terra svaniscono prima del colpo: ricordati dov'erano.",
+	"inferno": "Mostri veloci come nella difficile, con il triplo dell'energia.\nBasta un tocco per morire.",
+}
+
 var scrivi: Callable  # gioco._schermata(titolo, testo, sotto, velo)
 var pagina := ""
 var voci: Array = []  # [nome, testo]
@@ -34,6 +40,7 @@ var _pila: Array = []  # [pagina, indice, dati] delle pagine sotto quella aperta
 var _dati := {}
 var _attesa := 0.0
 var _gemme: Array[Gemma] = []
+var _poi := ""  # voce da eseguire dopo aver scelto la modalità
 var _via := ""  # arma scelta da mettere via, in attesa di conferma
 var _enciclopedia: PaginaEnciclopedia  # si disegna da sé; qui la si apre e la si comanda
 
@@ -58,6 +65,13 @@ func chiudi() -> void:
 	_pila.clear()
 	_enciclopedia.chiudi()
 	visible = false
+
+
+## Prima di cominciare `poi` ("nuova" o "boss_N") si sceglie la modalità.
+func scegli_modalita(poi: String) -> void:
+	_poi = poi
+	var finite: Array = _dati["finite"]
+	_entra("modalita", clampi(finite.size(), 0, 2) if poi == "nuova" else Partita.MODALITA.keys().find(Partita.modalita))
 
 
 func aperto() -> bool:
@@ -97,6 +111,10 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 				voci.append(ENCICLOPEDIA)
 			voci += [["opzioni", "Opzioni"], ["chiedi_uscita", "Esci"]]
 			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if not boss.is_empty() else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
+		"modalita":
+			voci = Partita.MODALITA.keys().map(func(m): return ["modo_" + m, Partita.MODALITA[m]["nome"] + ("  (completata)" if m in dati["finite"] else "")])
+			voci.append(["indietro", "Indietro"])
+			_descrivi(clampi(da, 0, voci.size() - 1))
 		"scegli_boss":
 			y = 142.0
 			voci = range(dati["boss"].size()).map(func(i): return ["boss_%d" % i, "%d  ·  %s" % [i + 1, dati["boss"][i]]])
@@ -153,8 +171,11 @@ func _riga_conferma() -> String:
 	return "Mettine via ancora %d" % n if n > 0 else "Scegline ancora %d" % -n
 
 
-## Testi delle due schermate delle armi: in basso, i pregi di quella indicata.
+## Testi delle schermate che cambiano con la voce indicata: per le armi, in basso, i loro pregi.
 func _descrivi(i: int) -> void:
+	if pagina == "modalita":
+		scrivi.call("MODALITÀ", TESTI_MODALITA.get(voci[i][0].trim_prefix("modo_"), ""), "", 0.7)
+		return
 	var pregio: String = PREGI.get(voci[i][0], "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta." if Partita.ultimo_bioma else "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina nascosta.")
 	if pagina == "arsenale":
 		scrivi.call("ARSENALE", "Nives porta quattro armi. Quali, da qui in poi?", pregio, 0.8)
@@ -225,7 +246,7 @@ func _colora() -> void:
 func _indica(i: int) -> void:
 	indice = i
 	_colora()
-	if pagina in ["arsenale", "metti_via"]:
+	if pagina in ["arsenale", "metti_via", "modalita"]:
 		_descrivi(i)
 
 
@@ -285,6 +306,13 @@ func _conferma() -> void:
 	Suoni.suona("tintinnio", -8.0)
 	if voce in PREGI:
 		_tocca_arma(voce)
+		return
+	if voce.begins_with("modo_"):
+		scelto.emit(voce)
+		scelto.emit(_poi)
+		return
+	if (voce == "nuova" or voce.begins_with("boss_")) and _dati.get("modalita", false):
+		scegli_modalita(voce)
 		return
 	match voce:
 		"indietro": _torna()

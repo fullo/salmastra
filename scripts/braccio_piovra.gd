@@ -20,6 +20,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if attrezzo == "sega":
 		giri += delta * 26.0
 	queue_redraw()

@@ -45,6 +45,8 @@ var _vinta := false
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/montagna/testuggine/animazioni.json"))
 	var d: Dictionary = man["testuggine"]
 	var sf := SpriteFrames.new()
@@ -63,6 +65,7 @@ func _ready() -> void:
 			at.region = Rect2(i * a["frame_w"], 0, a["frame_w"], a["frame_h"])
 			sf.add_frame(anim, at)
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = sf
 	_sprite.position.y = -float(d["frame_h"]) * 0.5 + 2.0
 	add_child(_sprite)
@@ -141,6 +144,7 @@ func _aggiorna_zone() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if _vinta:
 		return
 	_t_stato += delta
@@ -181,10 +185,10 @@ func _physics_process(delta: float) -> void:
 		"rotola":
 			_vx = maxf(_vx - 9.0 * U * delta, -13.0 * U)
 			position.x += _vx * delta
-			_sprite.speed_scale = clampf(absf(_vx) / (6.0 * U), 0.6, 2.0)
+			_sprite.speed_scale = Partita.ritmo * clampf(absf(_vx) / (6.0 * U), 0.6, 2.0)
 			if position.x <= x_sinistra + RAGGIO_MACINA + 4.0:
 				position.x = x_sinistra + RAGGIO_MACINA + 4.0
-				_sprite.speed_scale = 1.0
+				_sprite.speed_scale = Partita.ritmo
 				_cambia("ribalta")
 				_anima("ribalta")
 				Effetti.scuoti(0.9)
@@ -351,7 +355,7 @@ func _ferisci(d: int) -> void:
 	Suoni.suona("colpo_boss", -6.0)
 	_sprite.modulate = Color(2.0, 1.8, 1.9)
 	create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.12)
-	if not furia and vita <= VITA / 2:
+	if not furia and vita <= vita_max / 2:
 		furia = true
 	if vita <= 0:
 		_sconfitta()

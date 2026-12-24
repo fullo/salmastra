@@ -38,6 +38,7 @@ func _ready() -> void:
 		create_tween().set_loops().tween_property(b, "rotation", TAU, 0.6).from(0.0)
 		return
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _frames() if aspetto != "sasso" else load("res://scripts/montagna/creatura_montagna.gd").fotogrammi("sasso")
 	add_child(_sprite)
 	match aspetto:
@@ -89,6 +90,7 @@ static func _frames() -> SpriteFrames:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	velocita.y += gravita * delta
 	position += velocita * delta
 	if aspetto == "dardo" or aspetto == "mortaio":

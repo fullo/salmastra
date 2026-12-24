@@ -62,17 +62,18 @@ func _ready() -> void:
 	collision_layer = 4
 	collision_mask = 2
 	_dati = _carica()[specie]
-	vita_max = VITA.get(specie, 4)
+	vita_max = Partita.vita_mostro(VITA.get(specie, 4))
 	vita = vita_max
 	danno_contatto = DANNO.get(specie, 15.0)
 	if sentinella:
-		vita_max = 100
+		vita_max = Partita.vita_mostro(100)
 		vita = vita_max
 		danno_contatto = 25.0
 		raggio_azione = 30.0
 		nome_boss = "La Sentinella di Sale"
 		scale = Vector2(2.0, 2.0)
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
 	var w: float = _dati["frame_w"]
@@ -170,6 +171,7 @@ func _verso_nives() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	if not attivo:
 		return
@@ -343,7 +345,7 @@ func _verme(_delta: float) -> void:
 			# ma non si allontana troppo dalla tana
 			var meta := clampf(_nives.global_position.x, _origine.x - 3.0 * U, _origine.x + 3.0 * U)
 			if absf(_nives.velocity.x) > 0.5 * U:
-				position.x = move_toward(position.x, meta, 5.0 * U * get_physics_process_delta_time())
+				position.x = move_toward(position.x, meta, 5.0 * U * Partita.passo(get_physics_process_delta_time()))
 			if _finita():
 				_esposto = true
 				_anima("uscita")

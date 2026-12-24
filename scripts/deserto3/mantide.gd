@@ -61,6 +61,8 @@ var _area_cuore: Area2D
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_pezzi = Node2D.new()
 	_pezzi.show_behind_parent = true  # l'anello e i segni a terra stanno davanti
@@ -82,6 +84,7 @@ func _ready() -> void:
 			at.region = Rect2(i * fw, 0, fw, fh)
 			sf.add_frame(a, at)
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = sf
 	_sprite.centered = false
 	_sprite.offset = -piedi
@@ -138,6 +141,7 @@ func _apri(si: bool) -> void:
 # --- Andamento ----------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_tempo += delta
 	if _nives == null or not is_instance_valid(_nives):
@@ -337,7 +341,7 @@ func ferisci(danno: int, parte: String) -> void:
 	Suoni.suona("colpo_boss", -4.0, 1.2)
 	_pezzi.modulate = Color(1.8, 1.4, 1.1)
 	create_tween().tween_property(_pezzi, "modulate", Color.WHITE, 0.14)
-	if not furia and vita <= VITA / 2:
+	if not furia and vita <= vita_max / 2:
 		furia = true
 		Suoni.suona("stridio", 0.0, 0.8)
 		Effetti.scuoti(0.4)
@@ -375,7 +379,7 @@ func _cede() -> void:
 
 
 func _sconfitta() -> void:
-	var dt := get_physics_process_delta_time()
+	var dt := Partita.passo(get_physics_process_delta_time())
 	global_position.y = move_toward(global_position.y, suolo, 14.0 * U * dt)
 	_anima("sconfitta")
 	if int(_tempo * 5.0) != int((_tempo - dt) * 5.0) and _tempo < 2.4:
@@ -440,6 +444,7 @@ class Lama extends "res://scripts/proiettile_nemico.gd":
 		for i in [0, 1, 2, 1]:
 			sf.add_frame("default", load("res://assets/d3/mantide/lama_%d.png" % i))
 		var s := AnimatedSprite2D.new()
+		s.speed_scale = Partita.ritmo
 		s.sprite_frames = sf
 		s.scale = Vector2(0.8, 0.8)
 		s.rotation = 0.75 if velocita.x < 0.0 else -0.75  # la pancia della falce guarda avanti

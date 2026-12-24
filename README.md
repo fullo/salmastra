@@ -60,6 +60,7 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 - **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti; dalla grotta in poi può farlo anche in certe officine nascoste. Nessuna è obbligatoria, ma solo il Fascio accende le lanterne segrete (docs/arsenale.md).
   Che cosa fa ogni arma, livello per livello: [guida alle armi](docs/armi.md).
 - **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Fascio della lanterna, Dischi rimbalzanti (la Rosa fino al livello 5, le altre fino al 3), energia, Lampi, vite, punti.
+- **Difficile e inferno**: due modalità che si aprono finendo il gioco (docs/modalita.md).
 - **Cinque frammenti di lente** nascosti nel livello: raccolti tutti, la lanterna di Nives dura di più.
 
 ## Il livello: la Salina dei Relitti
@@ -105,6 +106,7 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 
 ```
 godot --headless --path . --fixed-fps 60 -s tests/prova_menu.gd        # menu, opzioni e salvataggio
+godot --headless --path . --fixed-fps 60 -s tests/prova_modalita.gd    # difficile e inferno
 godot --headless --path . --fixed-fps 60 -s tests/prova_movimento.gd   # 37 prove del movimento
 godot --headless --path . --fixed-fps 60 -s tests/prova_comandi.gd     # accovacciarsi, secondo salto, origine dei colpi
 godot --headless --path . --fixed-fps 60 -s tests/prova_nemici.gd      # 16 prove delle creature

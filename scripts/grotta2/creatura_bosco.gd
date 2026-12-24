@@ -41,18 +41,20 @@ func _ready() -> void:
 	add_to_group("creatura")
 	collision_layer = 4
 	collision_mask = 2
-	vita_max = VITA[specie]
+	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	danno_contatto = DANNO[specie]
 	body_entered.connect(_su_corpo)
 	if specie == "vescia":
 		_sprite = Bosco.sprite(self, "vescia", "cammina")
+		_sprite.speed_scale = Partita.ritmo
 		_sprite.centered = false
 		_sprite.offset = Vector2(-32, -49)
 		_forma = Bosco.forma(self, Vector2(28, 30), Vector2(0, -15))
 		_stato("cammina")
 	else:
 		_sprite = Bosco.sprite(self, "larva", "riposo")
+		_sprite.speed_scale = Partita.ritmo
 		_sprite.centered = false
 		_sprite.offset = Vector2(-39, -2)
 		_forma = Bosco.forma(self, Vector2(44, 24), Vector2(0, 14))
@@ -75,6 +77,7 @@ func _stato(s: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if not attivo:
 		return
 	_t += delta

@@ -18,7 +18,7 @@ const CASELLE := 5  # caselle della barra dell'energia
 const CASELLA := ENERGIA_MAX / CASELLE  # quanto toglie il contatto con un mostro comune (Francesco)
 const DURATA_CADUTA := 2.4  # secondi: Nives si accascia e resta a terra un momento
 const DURATA_NEL_VUOTO := 0.8
-const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare
+const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare; di più nelle modalità dure (tempo_limite)
 const SOGLIA_VITA_EXTRA := 50000
 const CARICHE_LAMPO := 2
 const LANTERNA_MAX := 100.0
@@ -55,6 +55,22 @@ const PEZZI_ARMI := {"fascio": 3, "valanga": 3, "eco": 3, "folgore": 3, "calamit
 ## Calamita trovano pochi potenziamenti, o nessuno, dopo essere state ricomposte.
 const LIVELLO_APPENA_TROVATA := {"fascio": 2, "valanga": 1, "eco": 2, "folgore": 2, "calamita": 1}
 
+## Modalità di gioco. «Difficile» e «inferno» si aprono finendo il gioco (scripts/traguardi.gd). Numeri di Francesco
+## per la difficile: mostri più veloci del 10%, energia doppia, «un po' più danno». Nell'inferno i mostri corrono
+## uguale, l'energia è tripla e ogni ferita è mortale (danno_mostro). Vedi docs/modalita.md.
+const MODALITA := {
+	"normale": {"nome": "Normale", "ritmo": 1.0, "vita": 1, "danno": 1.0},
+	"difficile": {"nome": "Difficile", "ritmo": 1.1, "vita": 2, "danno": 1.25},
+	"inferno": {"nome": "Inferno", "ritmo": 1.1, "vita": 3, "danno": 1.25},
+}
+const SEGNO_FINO := 0.55  # nelle modalità dure, quota del preavviso dopo cui i segni a terra svaniscono...
+const SEGNO_SPARITO := 0.75  # ...e quota a cui non si vedono più
+
+var modalita := "normale":
+	set(v):
+		modalita = v if MODALITA.has(v) else "normale"
+		ritmo = MODALITA[modalita]["ritmo"]
+var ritmo := 1.0  # quanto corre il tempo dei mostri: passi, animazioni, preavvisi e colpi insieme
 var stato := Stato.TITOLO
 var salta_titolo := false  # le prove automatiche partono direttamente in gioco
 var vite := VITE_INIZIALI
@@ -84,13 +100,15 @@ var causa := ""  # dell'ultima caduta: "energia", "vuoto" o "tempo"
 var _t_caduta := -1.0  # secondi che restano prima della schermata (-1: nessuna caduta in corso)
 
 ## Ciò che si conserva su disco. Energia, cariche e lanterna di Nives ripartono piene.
-const DA_CONSERVARE := ["vite", "punteggio", "tempo", "arma", "livelli_armi", "lampi", "lanterna_max", "frammenti_lente",
+const DA_CONSERVARE := ["modalita", "vite", "punteggio", "tempo", "arma", "livelli_armi", "lampi", "lanterna_max", "frammenti_lente",
 	"segreti_trovati", "armi_possedute", "messe_via", "arsenale_da_rifare", "pezzi", "armi_da_assemblare", "livello_corrente", "segreti_livello",
 	"presi_livello", "_prossima_vita_extra", "rosa_a_cinque"]
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if get_tree().get_script() != null:
+		modalita = OS.get_environment("MODALITA")  # le prove si possono rifare in difficile o in inferno
 
 
 func nuova_partita() -> void:
@@ -98,7 +116,7 @@ func nuova_partita() -> void:
 	vite = VITE_INIZIALI
 	energia = ENERGIA_MAX
 	punteggio = 0
-	tempo = TEMPO_LIMITE
+	tempo = tempo_limite()
 	arma = "rosa"
 	livelli_armi = {"rosa": 1, "fascio": 1, "dischi": 1, "valanga": 1, "eco": 1, "folgore": 1, "calamita": 1}
 	lampi = CARICHE_LAMPO
@@ -132,6 +150,7 @@ func istantanea() -> Dictionary:
 ## valori iniziali.
 func ripristina(d: Dictionary) -> void:
 	nuova_partita()
+	modalita = "normale"  # se manca, la partita è di prima delle modalità
 	for k in DA_CONSERVARE:
 		if d.has(k) and typeof(d[k]) == typeof(get(k)):
 			if k == "livelli_armi":
@@ -154,7 +173,7 @@ static func chiave_preso(tipo: String, posizione: Vector2) -> String:
 ## Si passa allo stage successivo: vite, punteggio, armi e frammenti restano; tempo ed energia ripartono pieni.
 func prossimo_stage() -> void:
 	energia = ENERGIA_MAX
-	tempo = TEMPO_LIMITE
+	tempo = tempo_limite()
 	lanterna = lanterna_max
 	stato = Stato.GIOCO
 	cambiato.emit()
@@ -189,7 +208,7 @@ func continua() -> void:
 
 
 func valori_continua() -> Dictionary:
-	return {"vite": VITE_INIZIALI, "lampi": CARICHE_LAMPO, "punteggio": 0, "_prossima_vita_extra": SOGLIA_VITA_EXTRA, "tempo": maxf(tempo, 300.0)}
+	return {"vite": VITE_INIZIALI, "lampi": CARICHE_LAMPO, "punteggio": 0, "_prossima_vita_extra": SOGLIA_VITA_EXTRA, "tempo": maxf(tempo, tempo_limite() / 3.0)}
 
 
 func in_gioco() -> bool:
@@ -207,7 +226,7 @@ func _process(delta: float) -> void:
 	if tempo <= 0.0:
 		tempo = 0.0
 		danno(ENERGIA_MAX * 2.0, "tempo")
-		tempo = 120.0
+		tempo = tempo_limite() * 2.0 / 15.0
 
 
 func punti(n: int) -> void:
@@ -216,6 +235,37 @@ func punti(n: int) -> void:
 		vite += 1
 		_prossima_vita_extra += SOGLIA_VITA_EXTRA
 	cambiato.emit()
+
+
+func dura() -> bool:
+	return modalita != "normale"
+
+
+## Il tempo dei mostri. Chi si muove, anima e conta i secondi con questo delta va più svelto senza pattinare; gli
+## sprite che si animano da soli hanno speed_scale moltiplicato per `ritmo`.
+func passo(delta: float) -> float:
+	return delta * ritmo
+
+
+## Il tempo a disposizione cresce quanto l'energia dei mostri: contro un boss che dura il doppio, 15 minuti con
+## qualche vita persa non basterebbero.
+func tempo_limite() -> float:
+	return TEMPO_LIMITE * MODALITA[modalita]["vita"]
+
+
+func vita_mostro(quanta: int) -> int:
+	return quanta * int(MODALITA[modalita]["vita"])
+
+
+## Quanto toglie davvero una ferita: nell'inferno, tutta l'energia.
+func danno_mostro(quanto: float) -> float:
+	return energia if modalita == "inferno" else quanto * MODALITA[modalita]["danno"]
+
+
+## Quanto si vede un segno a terra (1 = del tutto), con `k` la parte di preavviso già passata. Nelle modalità dure
+## svanisce prima del colpo: bisogna ricordarsi dov'era.
+func segno(k: float) -> float:
+	return 1.0 - smoothstep(SEGNO_FINO, SEGNO_SPARITO, k) if dura() else 1.0
 
 
 ## Ritorna true se il colpo ha fatto perdere una vita.

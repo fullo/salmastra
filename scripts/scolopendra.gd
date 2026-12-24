@@ -53,6 +53,8 @@ var _segnale: Segnale
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	z_index = 1
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	var sf := CreaturaPorto.fotogrammi("scolopendra")
@@ -76,6 +78,7 @@ func _parte(sf: SpriteFrames, anim: String, indice: int) -> Parte:
 	p.indice = indice
 	p.testa = indice == 0
 	p.sprite = AnimatedSprite2D.new()
+	p.sprite.speed_scale = Partita.ritmo
 	p.sprite.sprite_frames = sf
 	p.sprite.play(anim)
 	p.sprite.frame = indice % 4
@@ -96,6 +99,7 @@ func _cambia(s: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if _vinto:
 		return
 	_t += delta
@@ -374,7 +378,7 @@ func _aggiorna_corpo() -> void:
 	var in_moto := stato in ["salto", "corsa", "emersione", "rientro"]
 	for p in _parti:
 		if p.sprite.animation == "segmento":
-			p.sprite.speed_scale = 1.6 if in_moto else 0.3
+			p.sprite.speed_scale = Partita.ritmo * (1.6 if in_moto else 0.3)
 
 
 func _metti(p: Parte, pos: Vector2, dir: Vector2) -> void:
@@ -549,7 +553,9 @@ class Segno extends Node2D:
 		add_to_group("segno_cristallo")
 
 	func _process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
+		self_modulate.a = Partita.segno(_t / durata)
 		if _t > durata + 0.1:
 			queue_free()
 		queue_redraw()

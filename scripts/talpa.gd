@@ -85,6 +85,7 @@ func _ready() -> void:
 	z_index = -1
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = Grafica.strisce(ANIMAZIONI)
 	add_child(_sprite)
 	_cristallo = _area(Vector2(54, 54), true, "cristallo")
@@ -103,7 +104,7 @@ func _ready() -> void:
 	_segnale = Gipeto.Segnale.new()
 	_segnale.boss = self
 	add_child(_segnale)
-	vita_max = VITA_FASI[fase]
+	vita_max = Partita.vita_mostro(VITA_FASI[fase])
 	vita = vita_max
 	match fase:
 		1:
@@ -161,6 +162,7 @@ func blocca_udito() -> float:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_orologio += delta
 	queue_redraw()
@@ -462,7 +464,7 @@ func _stana() -> void:
 
 func _inizia_fase2() -> void:
 	fase = 2
-	vita_max = VITA_FASI[2]
+	vita_max = Partita.vita_mostro(VITA_FASI[2])
 	vita = vita_max
 	cristallo_aperto = false
 	_mossa = 0
@@ -679,7 +681,7 @@ func _colpo_a_terra() -> void:
 
 func _inizia_fase3() -> void:
 	fase = 3
-	vita_max = VITA_FASI[3]
+	vita_max = Partita.vita_mostro(VITA_FASI[3])
 	vita = vita_max
 	cristallo_aperto = false
 	_sprite.visible = true
@@ -944,7 +946,7 @@ class Sasso extends "res://scripts/gipeto.gd".Segno:
 		tipo = "sasso"
 
 	func _physics_process(delta: float) -> void:
-		if _t + delta > preavviso and not _fatto:
+		if _t + Partita.passo(delta) > preavviso and not _fatto:
 			_fatto = true
 			var p := Zolla.new()
 			p.aspetto = "mortaio"

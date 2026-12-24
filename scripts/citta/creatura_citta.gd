@@ -59,12 +59,13 @@ func _ready() -> void:
 	add_to_group("creatura_citta")
 	collision_layer = 4
 	collision_mask = 2
-	vita_max = VITA[specie]
+	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	leggero = specie in ["piccione", "ragno"]
 	danno_contatto = DANNO[specie]
 	_origine = position
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = fotogrammi(specie)
 	_sprite.offset.y = -float(_carica()[specie]["frame_h"]) * 0.5 + 1.0  # ruota sui piedi
 	add_child(_sprite)
@@ -147,6 +148,7 @@ func _verso_nives() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_attesa -= delta
 	_ricarica -= delta
@@ -318,6 +320,7 @@ func _topo(delta: float) -> void:
 func _nuvola() -> void:
 	for i in 3:
 		var s := AnimatedSprite2D.new()
+		s.speed_scale = Partita.ritmo
 		s.sprite_frames = fotogrammi("vapore")
 		s.flip_h = verso < 0
 		s.position = Vector2(verso * (BOCCA["topo"].x + 30.0 + i * 9.0), BOCCA["topo"].y - 6.0)

@@ -56,8 +56,11 @@ var _fulmini_alberi := 0
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = Folgoriti.sprite(self, "scorpione", "cammina")
+	_sprite.speed_scale = Partita.ritmo
 	_corpo = _parte(false, Vector2(110, 70), Vector2(0, -38))
 	_bulbo = _parte(true, Vector2(40, 46), Vector2.ZERO)
 	_segnale = Segnale.new()
@@ -113,6 +116,7 @@ func _conta_alberi() -> int:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_orologio += delta
 	if _nives == null:
 		_nives = get_tree().get_first_node_in_group("giocatrice")
@@ -464,9 +468,11 @@ class Scintilla extends Area2D:
 		z_index = 2
 		Folgoriti.forma(self, Vector2(26, 18), Vector2(0, -9))
 		var s := Folgoriti.sprite(self, "saetta", "scintilla", 1.0)
+		s.speed_scale = Partita.ritmo
 		s.play("scintilla")
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		position.x += verso * 7.0 * U * delta
 		if position.x < x_min + 0.4 * U or position.x > x_max - 0.4 * U:
 			Effetti.scintille(get_parent(), global_position, Color(1.0, 0.85, 0.5))

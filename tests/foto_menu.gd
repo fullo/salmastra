@@ -22,6 +22,13 @@ func _initialize():
 	gioco.menu._entra("opzioni")
 	await _scatta("opzioni")
 	gioco.menu._torna()
+	gioco.menu.apri("titolo", {"salvata": "Il Cimitero delle Macchine (difficile)", "modalita": true, "finite": ["normale"]})
+	await _scatta("titolo_modalita")
+	gioco.menu.scegli_modalita("nuova")
+	await _scatta("modalita_difficile")
+	gioco.menu._indica(2)
+	await _scatta("modalita_inferno")
+	gioco.menu._torna()
 	gioco._nuova_partita()
 	for i in 60: await physics_frame
 	Input.action_press("pausa")

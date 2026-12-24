@@ -50,10 +50,11 @@ func _ready() -> void:
 	collision_layer = 4
 	collision_mask = 2
 	var d: Dictionary = _carica()[specie]
-	vita_max = VITA[specie]
+	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	danno_contatto = DANNO[specie]
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
 	var a_terra: bool = d["pivot"] == "bottom-center"
@@ -118,6 +119,7 @@ func _vento() -> float:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	if not attivo:
 		return

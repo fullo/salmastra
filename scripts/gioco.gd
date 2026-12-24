@@ -22,6 +22,7 @@ const Menu := preload("res://scripts/menu.gd")
 const QuadroCaduta := preload("res://scripts/quadro_caduta.gd")
 const CAUSE := {"energia": "L'energia è finita.", "vuoto": "È precipitata nel vuoto.", "tempo": "Il tempo è scaduto."}
 const Progressi := preload("res://scripts/progressi.gd")
+const Traguardi := preload("res://scripts/traguardi.gd")
 @export var scena_livello := "res://scenes/livello1.tscn"
 ## Modalità «solo boss», accesa avviando il gioco con --boss: in sequenza restano i cinque stage dei mega boss
 ## e il finale. Non legge e non scrive la partita salvata. Con --boss=N (da 1 a 5) si parte dal boss N; nel menu si
@@ -29,6 +30,9 @@ const Progressi := preload("res://scripts/progressi.gd")
 static var solo_boss := false
 const MUSICHE_BIOMI := ["salina", "montagna", "grotta", "deserto", "citta"]
 const NOMI_BOSS := ["Paguro della Lente", "Gipeto delle Frane", "Talpa della Stella", "Vipera Cornuta", "Piovra di Ruggine"]
+## Con --modalita «difficile» e «inferno» si possono scegliere anche senza aver finito il gioco (per provarle).
+static var modalita_aperte := false
+var _modalita_livello := ""  # quella con cui è stato costruito il livello caricato: i mostri ne prendono l'energia
 var _stage := 0
 var livello: Node
 var finale: Node
@@ -56,6 +60,7 @@ func _ready() -> void:
 	if primo > 0:
 		solo_boss = true
 		_stage = primo - 1
+	modalita_aperte = "--modalita" in OS.get_cmdline_args() + OS.get_cmdline_user_args()
 	if sequenza().is_empty():
 		scena_livello = "res://scenes/palestra.tscn"
 	else:
@@ -115,6 +120,7 @@ func _carica_livello(continua_partita := false) -> void:
 	# passando allo stage successivo la partita continua (il livello non la azzera)
 	Partita.stato = Partita.Stato.GIOCO if continua_partita else Partita.Stato.TITOLO
 	Partita.ultimo_bioma = scena_livello in ECOSISTEMI[-1]
+	_modalita_livello = Partita.modalita
 	livello = load(scena_livello).instantiate()
 	livello.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(livello)
@@ -188,7 +194,19 @@ func _mostra_titolo() -> void:
 	livello.camera.global_position = nives.global_position + Vector2(0, -260)
 	livello.camera.reset_smoothing()
 	Suoni.musica("titolo")
-	menu.apri("titolo", {"salvata": _nome_salvata(), "boss": NOMI_BOSS if solo_boss else [], "scelto": _stage})
+	menu.apri("titolo", {"salvata": _nome_salvata(), "boss": NOMI_BOSS if solo_boss else [], "scelto": _stage,
+		"modalita": _scelta_modalita(), "finite": _finite()})
+
+
+## Le modalità in cui il gioco è già stato finito. Chi l'ha finito prima che esistessero si riconosce
+## dall'Enciclopedia, dove la Piovra risulta sconfitta.
+func _finite() -> Array:
+	var m := Traguardi.finite() if salva_su_disco or solo_boss else []
+	return ["normale"] if m.is_empty() and Schede.quanti("piovra") > 0 else m
+
+
+func _scelta_modalita() -> bool:
+	return modalita_aperte or not _finite().is_empty()
 
 
 func _process(delta: float) -> void:
@@ -209,7 +227,7 @@ func _process(delta: float) -> void:
 				Partita.stato = Partita.Stato.PAUSA
 				get_tree().paused = true
 				Suoni.suona("pausa")
-				menu.apri("pausa", {"testo": "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali], "solo_boss": solo_boss}, 0.15)
+				menu.apri("pausa", {"testo": "Punteggio %07d%s\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, "   Modalità %s" % Partita.MODALITA[Partita.modalita]["nome"].to_lower() if Partita.dura() else "", Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali], "solo_boss": solo_boss}, 0.15)
 		Partita.Stato.CADUTA:
 			if _da_continuare and ["salto", "sparo", "conferma", "pausa"].any(func(a): return Input.is_action_just_pressed(a)):
 				_continua_dalla_lanterna()
@@ -233,6 +251,9 @@ func _process(delta: float) -> void:
 
 ## Le voci dei menu che riguardano la partita (le altre le gestisce menu.gd).
 func _su_scelta(voce: String) -> void:
+	if voce.begins_with("modo_"):  # subito dopo arriva la voce che fa cominciare la partita
+		Partita.modalita = voce.trim_prefix("modo_")
+		return
 	if voce.begins_with("boss_"):
 		_stage = voce.trim_prefix("boss_").to_int()
 		scena_livello = sequenza()[_stage]
@@ -263,6 +284,8 @@ func _su_scelta(voce: String) -> void:
 
 
 func _nuova_partita() -> void:
+	if Partita.modalita != _modalita_livello:
+		_carica_livello()
 	Partita.nuova_partita()
 	if solo_boss:
 		Partita.equipaggia_per_bioma(_stage)
@@ -319,7 +342,7 @@ func _salva_stage_seguente() -> void:
 	if not salva_su_disco or _stage + 1 >= sequenza().size():
 		return
 	var p := Partita.istantanea()
-	p["tempo"] = Partita.TEMPO_LIMITE
+	p["tempo"] = Partita.tempo_limite()
 	Progressi.scrivi({"scena": sequenza()[_stage + 1], "nome": "dopo %s" % _nome_livello(), "partita": p})
 
 
@@ -329,7 +352,11 @@ func _leggi_salvata() -> Dictionary:
 
 
 func _nome_salvata() -> String:
-	return _leggi_salvata().get("nome", "")
+	var dati := _leggi_salvata()
+	if dati.is_empty():
+		return ""
+	var m: String = str(dati["partita"].get("modalita", "normale"))
+	return dati["nome"] + ("" if m == "normale" or not Partita.MODALITA.has(m) else " (%s)" % Partita.MODALITA[m]["nome"].to_lower())
 
 
 func _nome_livello() -> String:
@@ -338,10 +365,18 @@ func _nome_livello() -> String:
 
 ## Dopo l'ultimo stage (o la scena finale) non c'è più niente da continuare: si torna al titolo.
 func _partita_completata() -> void:
+	_segna_finito()
 	if salva_su_disco:
 		Progressi.cancella()
 	_stage = 0
 	_torna_al_primo()
+	if _scelta_modalita() and not solo_boss:
+		menu.scegli_modalita("nuova")
+
+
+func _segna_finito() -> void:
+	if salva_su_disco:
+		Traguardi.segna(Partita.modalita)
 
 
 func _notification(cosa: int) -> void:
@@ -420,6 +455,7 @@ func _su_fine_partita() -> void:
 ## Dallo stage della Piovra alla scena finale: il gioco non è in pausa e lo stato resta VINTO, quindi tempo e
 ## danni sono fermi.
 func _vai_al_finale() -> void:
+	_segna_finito()  # vale anche chiudendo il gioco durante i titoli
 	remove_child(livello)
 	livello.queue_free()
 	livello = null

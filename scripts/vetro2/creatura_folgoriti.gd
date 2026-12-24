@@ -44,7 +44,7 @@ func _ready() -> void:
 	add_to_group("creatura")
 	collision_layer = 4
 	collision_mask = 2
-	vita_max = VITA[specie]
+	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	danno_contatto = DANNO[specie]
 	_casa = position
@@ -53,19 +53,23 @@ func _ready() -> void:
 	match specie:
 		"istrice":
 			_sprite = Folgoriti.sprite(self, "istrice", "cammina", 2.0)
+			_sprite.speed_scale = Partita.ritmo
 			_forma = Folgoriti.forma(self, Vector2(50, 36), Vector2(0, -18))
 			_stato("cammina")
 		"lucciola":
 			_sprite = Folgoriti.sprite(self, "lucciola", "vola")
+			_sprite.speed_scale = Partita.ritmo
 			_sprite.offset = Vector2(-38, -24)
 			_forma = Folgoriti.forma(self, Vector2(32, 28), Vector2(2, 0))
 			_stato("vola")
 			_t = scarto
 		"tarantola":
 			_tubo = Folgoriti.sprite(get_parent(), "tubo", "spia", 1.0)
+			_tubo.speed_scale = Partita.ritmo
 			_tubo.position = position
 			_tubo.z_index = -1
 			_sprite = Folgoriti.sprite(self, "tarantola", "corre", 2.0)
+			_sprite.speed_scale = Partita.ritmo
 			_sprite.visible = false
 			_forma = Folgoriti.forma(self, Vector2(36, 40), Vector2(0, -20))
 			stato = "chiusa"
@@ -79,6 +83,7 @@ func _stato(s: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if not attivo:
 		return
 	_t += delta
@@ -317,10 +322,12 @@ class Aculeo extends Area2D:
 		z_index = 2
 		Folgoriti.forma(self, Vector2(10, 8), Vector2.ZERO)
 		_sprite = Folgoriti.sprite(self, "aculeo", "aculeo")
+		_sprite.speed_scale = Partita.ritmo
 		_sprite.offset = Vector2(-16, -4)
 		body_entered.connect(_su)
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_eta += delta
 		vel.y += PESO * delta
 		position += vel * delta

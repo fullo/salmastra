@@ -17,6 +17,7 @@ func _initialize() -> void:
 	await process_frame
 	# la partita di chi gioca normalmente, che deve restare identica
 	Progressi.percorso = FILE
+	load("res://scripts/traguardi.gd").percorso = "user://prova_solo_boss_traguardi.cfg"  # non esiste: niente modalità
 	Progressi.scrivi({"scena": "res://scenes/livello2.tscn", "nome": "Prova", "punto": Vector2(10, 20), "partita": {"vite": 5}})
 	var salvata := FileAccess.get_file_as_string(FILE)
 

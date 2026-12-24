@@ -65,7 +65,7 @@ func _ready() -> void:
 	add_to_group("creatura")
 	collision_layer = 4
 	collision_mask = 2
-	vita_max = VITA[specie]
+	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	danno_contatto = DANNO[specie]
 	_forma = CollisionShape2D.new()
@@ -80,6 +80,7 @@ func _ready() -> void:
 		_pendolo = Node2D.new()
 		add_child(_pendolo)
 		_sprite = Teleferica.sprite(_pendolo, "manutentore", Vector2(0.5, 18.5))
+		_sprite.speed_scale = Partita.ritmo
 		_ruota = Sprite2D.new()
 		_ruota.texture = _tex_ruota(_sprite.sprite_frames.get_frame_texture("scorre", 0))
 		_ruota.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -92,6 +93,7 @@ func _ready() -> void:
 		_x_prima = position.x
 	else:
 		_sprite = Teleferica.sprite(self, "rocchetto", Vector2(0, -24))
+		_sprite.speed_scale = Partita.ritmo
 		r.size = Vector2(36, 38)
 		_forma.position.y = -19
 		stato = "cammina"
@@ -108,6 +110,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_attesa -= delta
 	_ricarica -= delta
@@ -368,7 +371,9 @@ class SegnoBullone extends Node2D:
 		z_index = 1
 
 	func _process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
+		self_modulate.a = Partita.segno(_t / durata)
 		if _t > durata + 0.05:
 			queue_free()
 		queue_redraw()

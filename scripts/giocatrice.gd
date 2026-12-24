@@ -705,7 +705,7 @@ func ferisci(quanto: float, da: Vector2, intero := false) -> void:
 	velocity = Vector2(lato * 8.0 * U, -8.0 * U)
 	_blocco_input = 0.25
 	Suoni.suona("ferita", -4.0)
-	Partita.danno(quanto * (DANNO_COI_BOSS if contro_un_boss() and not intero else 1.0))
+	Partita.danno(Partita.danno_mostro(quanto * (DANNO_COI_BOSS if contro_un_boss() and not intero else 1.0)))
 
 
 ## C'è uno scontro col boss in corso? (è quando in basso compare la sua barra)
