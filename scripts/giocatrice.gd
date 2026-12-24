@@ -107,6 +107,7 @@ var _forma_sfera: CollisionShape2D
 var _sprite: AnimatedSprite2D
 var _misure := {}
 var _fascio: Node2D
+var _t_vittoria := 0.0  # da quanto alza il fucile, a livello superato
 var _caduta := -1.0  # secondi da quando si accascia (-1: è in piedi)
 
 
@@ -921,6 +922,11 @@ func _scegli_animazione() -> void:
 		_mostra("lascia_mina")
 	elif accovacciata:
 		_mostra("accovacciata")
+	elif Partita.stato == Partita.Stato.VINTO and a_terra and absf(velocity.x) < 0.8 * U and not sparando:
+		# livello superato: tre pose di slancio, poi il fucile al cielo e il mantello al vento
+		_t_vittoria += dt
+		var f := int(_t_vittoria * _misure["vittoria"]["fps"])
+		_mostra("vittoria", f if f < 3 else 3 + (f - 3) % (int(_misure["vittoria"]["fotogrammi"]) - 3))
 	elif sparando and (not a_terra or mira.y != 0.0):
 		var posa := _posa_di_tiro()
 		_mostra(posa[0], -1 if posa[0] in PASSI_TIRO else posa[1])

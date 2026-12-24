@@ -230,6 +230,7 @@ func _disegna(y: float, passo := PASSO) -> void:
 			g.tipo = voci[i][0]
 			g.position = Vector2(176, y + (i + 0.5) * passo + 1)
 			g.scale = Vector2(0.75, 0.75)
+			g.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			g.modulate.a = 1.0 if Partita.porta(g.tipo) else 0.3
 			add_child(g)
 			_gemme.append(g)

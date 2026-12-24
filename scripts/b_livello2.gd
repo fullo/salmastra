@@ -727,6 +727,7 @@ class SfondoMonte extends Sfondo:
 		cielo.sprite_frames = sf
 		cielo.position.y = 0.0
 		cielo.play("default")
+		cielo.material = _cielo_mosso(DIR + "cielo", 3.0)
 		_sostituisci(0, "vette", 0.03, 0.03, 60.0)
 		# gli impianti lontani stanno bassi e velati: non devono sembrare terreno su cui saltare
 		_sostituisci(1, "impianti", 0.22, 0.12, 165.0)

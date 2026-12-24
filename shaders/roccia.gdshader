@@ -37,6 +37,8 @@ uniform sampler2D tex_pieno : filter_nearest, repeat_enable;
 uniform float cima_bordo = 2.0;   // righe della cima sopra il bordo della collisione
 uniform float estremi = 14.0;     // piattaforme: pixel delle due estremità da non ripetere
 
+uniform float onda = 0.0;         // strati: di quanti pixel salgono e scendono su lunga distanza (0: tavola ripetuta com'è)
+
 varying vec2 lpos;
 varying vec2 wpos;
 
@@ -51,6 +53,20 @@ float noise(vec2 p) {
 void vertex() {
 	lpos = VERTEX;
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+// Il riempimento al punto q del mondo. La tavola si ripete ogni pochi blocchi: gli strati si piegano piano (onda) e
+// la luce cambia a chiazze larghe, a gradini retinati, così l'occhio non trova la ripetizione.
+vec3 colore_pieno(vec2 q) {
+	vec2 tp = vec2(textureSize(tex_pieno, 0));
+	vec2 u = q;
+	if (onda > 0.0) {
+		u.y += floor(onda * noise(vec2(q.x / 110.0, 3.0)) + 0.35 * onda * noise(vec2(q.x / 37.0, 5.0)));
+		u.x += floor(3.0 * onda * noise(vec2(7.0, q.y / 70.0)));
+	}
+	float luce = 0.65 * noise(q / vec2(120.0, 84.0) + 31.0) + 0.35 * noise(q / vec2(43.0, 31.0) + 57.0);
+	luce = floor(luce * 9.0 + mod(q.x + q.y, 2.0) * 0.5 + 0.25) / 9.0;
+	return texelFetch(tex_pieno, ivec2(int(mod(u.x, tp.x)), int(mod(u.y, tp.y))), 0).rgb * mix(0.76, 1.16, luce);
 }
 
 // gobba della crosta sopra il bordo (pixel) alla colonna x
@@ -175,11 +191,10 @@ void fragment() {
 			if (t.a < 0.5) discard;
 			COLOR = vec4(t.rgb * tinta.rgb, 1.0);
 		} else if (riempimento) {
-			vec2 tp = vec2(textureSize(tex_pieno, 0));
 			vec2 yy = floor(wpos);
 			float k = clamp((wpos.x - linea_cima.x) / max(linea_cima.z - linea_cima.x, 1.0), 0.0, 1.0);
 			float sotto = wpos.y - mix(linea_cima.y, linea_cima.w, k);
-			vec3 c = texelFetch(tex_pieno, ivec2(int(mod(yy.x, tp.x)), int(mod(yy.y, tp.y))), 0).rgb;
+			vec3 c = colore_pieno(yy);
 			c *= mix(1.0, 0.62, smoothstep(2.5, 9.0, sotto / 29.0));
 			COLOR = vec4(c * tinta.rgb, 1.0);
 		} else {
@@ -191,9 +206,8 @@ void fragment() {
 			float ry = dal_top + cima_bordo;
 			if (crosta > 0.5 && ry < 0.0) discard;
 			if (profilo > 0.0 && crosta < 0.5 && dal_top < 0.0) discard;
-			vec2 tp = vec2(textureSize(tex_pieno, 0));
 			vec2 yy = floor(wpos);  // il riempimento segue il mondo, come i blocchi piani e il riempimento delle rampe
-			vec3 c = texelFetch(tex_pieno, ivec2(int(mod(yy.x, tp.x)), int(mod(yy.y, tp.y))), 0).rgb;
+			vec3 c = colore_pieno(yy);
 			if (crosta > 0.5 && ry < tc.y) {
 				vec4 t = texelFetch(tex_cima, ivec2(int(mod(xx, tc.x)), int(ry)), 0);
 				// in fondo alla cima si passa al riempimento, con una retinatura a scacchi

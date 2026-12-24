@@ -429,6 +429,8 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	var pieno: String = nomi[1] if crosta else FONDI.get(tipo, nomi[1])
 	mat.set_shader_parameter("tex_pieno", load(TER + pieno + "_pieno.png"))
 	mat.set_shader_parameter("cima_bordo", float(_terreno()[nomi[0]]["cima_bordo"]))
+	if pieno in ["roccia", "sentiero", "profonda", "scura"]:
+		mat.set_shader_parameter("onda", 26.0)  # roccia a strati
 	return mat
 
 

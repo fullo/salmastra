@@ -571,6 +571,7 @@ class SfondoCantiere extends Sfondo:
 		nodo.add_child(sp)
 		if fy > 0.0:
 			_fondo_piano(nodo, tex)
+		muovi_cielo(sp, "res://assets/e3/fondali/" + nome, 0.0, true)
 		_piani.append([nodo, fx, fy, float(tex.get_width()), quota])
 
 	## Il bacino della Gru (k da 0 a 1), centrato su `centro` (pixel del livello).

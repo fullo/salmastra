@@ -3,6 +3,8 @@ extends CanvasLayer
 ## carica della lanterna, frammenti della lente. In basso le indicazioni (cartelli) e,
 ## nella zona di prova, i comandi.
 
+const Premio := preload("res://scripts/premio.gd")
+
 var nives: Node
 var cartelli: Array = []
 var mostra_aiuto := true
@@ -23,6 +25,7 @@ var boss: Node = null  # se presente, in basso compare la sua barra dell'energia
 func _etichetta(dim: int, colore := Color(1.0, 0.93, 0.8)) -> Label:
 	var l := Label.new()
 	l.add_theme_font_size_override("font_size", dim)
+	Caratteri.titolo(l, dim)
 	l.add_theme_color_override("font_color", colore)
 	l.add_theme_color_override("font_outline_color", Color(0.13, 0.05, 0.09))
 	l.add_theme_constant_override("outline_size", 5)
@@ -48,7 +51,7 @@ func _ready() -> void:
 	add_child(_tempo)
 	_arma = _etichetta(9)
 	_arma.position = Vector2(330, 1)
-	_arma.size = Vector2(304, 12)
+	_arma.size = Vector2(278, 12)  # a destra resta il posto dell'icona
 	_arma.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_arma)
 	_consiglio = _etichetta(10, Color(1.0, 0.9, 0.7))
@@ -109,58 +112,55 @@ func _process(delta: float) -> void:
 	_pannello.queue_redraw()
 
 
-func _barra(r: Rect2, quota: float, pieno: Color, vuoto: Color, tacche := 0) -> void:
+## Una barra piena per `quota`, nella cornice di bronzo assets/icone/barra_<cornice>.png.
+func _barra(r: Rect2, quota: float, pieno: Color, vuoto: Color, cornice: String, tacche := 0) -> void:
 	var c := _pannello
-	c.draw_rect(r.grow(1), Color(0.13, 0.05, 0.09))
 	c.draw_rect(r, vuoto)
 	var w := floorf(r.size.x * clampf(quota, 0.0, 1.0))
-	c.draw_rect(Rect2(r.position, Vector2(w, r.size.y)), pieno)
-	c.draw_rect(Rect2(r.position, Vector2(w, 1)), pieno.lightened(0.4))
-	if tacche > 0:
-		for i in range(1, tacche):
-			var x := r.position.x + roundf(r.size.x * i / tacche)
-			c.draw_rect(Rect2(x, r.position.y, 1, r.size.y), Color(0.13, 0.05, 0.09, 0.6))
+	if w > 0.0:
+		c.draw_rect(Rect2(r.position, Vector2(w, r.size.y)), pieno)
+		c.draw_rect(Rect2(r.position, Vector2(w, 1)), pieno.lightened(0.45))
+		c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 1), Vector2(w, 1)), pieno.darkened(0.25))
+	for i in range(1, tacche):
+		c.draw_rect(Rect2(r.position.x + roundf(r.size.x * i / tacche) - 1, r.position.y, 1, r.size.y), Color(0.13, 0.05, 0.09, 0.75))
+	c.draw_texture(Premio.icona("barra_" + cornice), r.position - Vector2(2, 2))
 
 
 func _disegna() -> void:
 	var c := _pannello
-	# fascia scura in alto
-	c.draw_rect(Rect2(0, 0, 640, 28), Color(0.12, 0.04, 0.1, 0.55))
-	c.draw_rect(Rect2(0, 28, 640, 1), Color(0.95, 0.6, 0.35, 0.5))
+	c.draw_texture(Premio.icona("fascia"), Vector2.ZERO)
 	# energia
 	var e := Partita.energia / Partita.ENERGIA_MAX
 	var col_e := Color(0.95, 0.75, 0.35) if e > 0.3 else Color(1.0, 0.35, 0.25)
-	_barra(Rect2(8, 5, 48, 7), e, col_e, Color(0.3, 0.12, 0.14), Partita.CASELLE)
-	# vite: scaglie
+	_barra(Rect2(8, 4, 60, 7), e, col_e, Color(0.3, 0.12, 0.14), "energia", Partita.CASELLE)
+	# vite: scaglie della corazza
 	for i in mini(Partita.vite, 9):
-		var x := 8 + i * 11
-		c.draw_colored_polygon(PackedVector2Array([Vector2(x, 16), Vector2(x + 9, 16), Vector2(x + 8, 21), Vector2(x + 4.5, 25), Vector2(x + 1, 21)]), Color(0.13, 0.05, 0.09))
-		c.draw_colored_polygon(PackedVector2Array([Vector2(x + 1, 17), Vector2(x + 8, 17), Vector2(x + 7, 21), Vector2(x + 4.5, 23), Vector2(x + 2, 21)]), Color(1.0, 0.78, 0.35))
-		c.draw_rect(Rect2(x + 2, 18, 2, 3), Color(1.0, 0.95, 0.7))
+		c.draw_texture(Premio.icona("vita_piccola"), Vector2(6 + i * 11, 14))
 	if Partita.vite > 9:
-		c.draw_string(ThemeDB.fallback_font, Vector2(110, 24), "+%d" % (Partita.vite - 9), HORIZONTAL_ALIGNMENT_LEFT, -1, 8)
+		c.draw_string(ThemeDB.fallback_font, Vector2(108, 24), "+%d" % (Partita.vite - 9), HORIZONTAL_ALIGNMENT_LEFT, -1, 8)
 	# frammenti della lente
 	for i in 5:
-		var preso := i < Partita.frammenti_lente
-		var p := Vector2(130 + i * 9, 20)
-		c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -4), p + Vector2(3, 0), p + Vector2(0, 4), p + Vector2(-3, 0)]), Color(0.7, 0.95, 1.0) if preso else Color(0.3, 0.25, 0.32))
-	# livello dell'arma
+		c.draw_texture(Premio.icona("lente_piccola" if i < Partita.frammenti_lente else "lente_spenta"), Vector2(128 + i * 12, 14))
+	# arma in mano e suo livello
+	c.draw_set_transform(Vector2(624, 13))
+	Premio.gemma(c, Partita.arma)
+	c.draw_set_transform(Vector2.ZERO)
 	var liv: int = Partita.livello_arma(Partita.arma)
 	var tacche: int = Partita.livello_massimo(Partita.arma)
 	var passo := 30 / tacche
 	for i in tacche:
-		var r := Rect2(604 + i * passo, 15, passo - 2, 4)
+		var r := Rect2(578 + i * passo, 17, passo - 2, 4)
 		c.draw_rect(r.grow(1), Color(0.13, 0.05, 0.09))
 		c.draw_rect(r, Color(1.0, 0.6, 0.35) if i < liv else Color(0.3, 0.2, 0.22))
+		if i < liv:
+			c.draw_rect(Rect2(r.position, Vector2(r.size.x, 1)), Color(1.0, 0.82, 0.6))
 	# lanterna (il Fascio e le miniere buie la consumano)
-	_barra(Rect2(536, 15, 60, 4), Partita.lanterna / Partita.lanterna_max, Color(1.0, 0.88, 0.5), Color(0.3, 0.22, 0.16))
+	_barra(Rect2(508, 17, 60, 4), Partita.lanterna / Partita.lanterna_max, Color(1.0, 0.88, 0.5), Color(0.3, 0.22, 0.16), "lanterna")
 	# cariche del Lampo
 	for i in Partita.lampi:
-		var p := Vector2(526 - i * 10, 17)
-		c.draw_circle(p, 4.0, Color(0.13, 0.05, 0.09))
-		c.draw_circle(p, 3.0, Color(1.0, 0.96, 0.8))
+		c.draw_texture(Premio.icona("lampo_piccola"), Vector2(492 - i * 11, 14))
 	# barra del boss
 	if boss != null and is_instance_valid(boss) and boss.get("vita_max"):
 		var q: float = float(boss.vita) / float(boss.vita_max)
-		_barra(Rect2(170, 338, 300, 6), q, Color(0.95, 0.45, 0.35), Color(0.25, 0.1, 0.12))
-		c.draw_string(ThemeDB.fallback_font, Vector2(170, 334), boss.get("nome_boss") if boss.get("nome_boss") else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 0.9, 0.75))
+		_barra(Rect2(170, 338, 300, 6), q, Color(0.95, 0.45, 0.35), Color(0.25, 0.1, 0.12), "boss")
+		c.draw_string(ThemeDB.fallback_font, Vector2(170, 333), boss.get("nome_boss") if boss.get("nome_boss") else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 0.9, 0.75))

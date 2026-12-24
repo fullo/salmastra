@@ -139,7 +139,10 @@ func _gui_input(ev: InputEvent) -> void:
 
 
 func _scritta(pos: Vector2, testo: String, dim: int, colore: Color, largo := -1.0, dove := HORIZONTAL_ALIGNMENT_LEFT) -> void:
-	var f := ThemeDB.fallback_font
+	var f: Font = ThemeDB.fallback_font
+	if dim > 20:
+		f = Caratteri.GRANDE
+		dim = Caratteri.DIM_GRANDE
 	draw_string_outline(f, pos, testo, dove, largo, dim, 4, CONTORNO)
 	draw_string(f, pos, testo, dove, largo, dim, colore)
 
@@ -157,7 +160,7 @@ func _paragrafo(y: float, titolo: String, testo: String) -> float:
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), Color(0.09, 0.03, 0.08, 0.93))
 	var note := range(_voci.size()).filter(func(i): return _nota(i)).size()
-	_scritta(Vector2(0, 28), "ENCICLOPEDIA", 22, Color(1.0, 0.82, 0.55), 640, HORIZONTAL_ALIGNMENT_CENTER)
+	_scritta(Vector2(0, 27), "ENCICLOPEDIA", 22, Color(1.0, 0.82, 0.55), 640, HORIZONTAL_ALIGNMENT_CENTER)
 	var nome_sezione: String = "Armi" if sezione == ARMI else Bestiario.BIOMI[sezione - 1] if note > 0 else "Regione da esplorare"
 	_scritta(Vector2(0, 48), "‹   %s  ·  %d su %d   ›" % [nome_sezione, note, _voci.size()], 12, SOTTO, 640, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in _voci.size() + 1:

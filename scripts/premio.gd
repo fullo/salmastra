@@ -1,7 +1,7 @@
 extends Area2D
 ## Premi raccolti da Nives toccandoli: potenziamenti delle armi, energia, cariche del Lampo,
 ## vite, cristalli di sale (punti), frammenti della lente e olio per la lanterna.
-## Disegnati in pixel art direttamente nel codice.
+## Le icone (assets/icone) le disegna tools/disegna_icone.py.
 
 const U := 29.0
 
@@ -22,7 +22,6 @@ const COLORI := {
 	"energia": Color(0.55, 0.8, 1.0), "lampo": Color(1.0, 0.98, 0.85), "vita": Color(1.0, 0.78, 0.3),
 	"punti": Color(0.8, 0.65, 1.0), "lente": Color(0.7, 0.95, 1.0), "lanterna": Color(1.0, 0.7, 0.3), "mine": Color(1.0, 0.6, 0.4),
 }
-const BORDO := Color(0.16, 0.08, 0.1)
 const PUNTI := {"punti": 500, "lente": 2000, "vita": 1000}
 
 
@@ -112,100 +111,24 @@ func _nome() -> String:
 	return "+%d" % PUNTI.get(tipo, 100)
 
 
-func _px(x: int, y: int, w: int, h: int, c: Color) -> void:
-	draw_rect(Rect2(x, y, w, h), c)
+## Le icone restano in memoria: una texture che nessuno trattiene, disegnata, diventa un quadrato bianco.
+static var _icone := {}
 
 
-## La gemma di un'arma, centrata nell'origine del disegno di `c` (la usa anche la schermata dell'arsenale).
+static func icona(nome: String) -> Texture2D:
+	if not _icone.has(nome):
+		_icone[nome] = load("res://assets/icone/%s.png" % nome)
+	return _icone[nome]
+
+
+## L'icona di un'arma, centrata nell'origine del disegno di `c` (la usano anche l'interfaccia, l'arsenale e
+## l'Enciclopedia).
 static func gemma(c: CanvasItem, tipo: String) -> void:
-	var col: Color = COLORI[tipo]
-	# gemma tagliata con il segno dell'arma
-	var fuori := PackedVector2Array([Vector2(0, -10), Vector2(8, -3), Vector2(8, 3), Vector2(0, 10), Vector2(-8, 3), Vector2(-8, -3)])
-	c.draw_colored_polygon(fuori, BORDO)
-	var dentro := PackedVector2Array([Vector2(0, -8), Vector2(6, -2), Vector2(6, 2), Vector2(0, 8), Vector2(-6, 2), Vector2(-6, -2)])
-	c.draw_colored_polygon(dentro, col)
-	c.draw_colored_polygon(PackedVector2Array([Vector2(0, -8), Vector2(6, -2), Vector2(0, 0), Vector2(-6, -2)]), col.lightened(0.5))
-	if tipo == "rosa":
-		for d in [Vector2(-3, 1), Vector2(0, 3), Vector2(3, 1)]:
-			c.draw_rect(Rect2(int(d.x) - 1, int(d.y) - 1, 2, 2), BORDO)
-	elif tipo == "fascio":
-		c.draw_rect(Rect2(-1, -3, 2, 8), BORDO)
-	elif tipo == "folgore":
-		c.draw_polyline(PackedVector2Array([Vector2(2, -5), Vector2(-2, 0), Vector2(2, 1), Vector2(-1, 6)]), BORDO, 1.5)
-	elif tipo == "calamita":
-		c.draw_arc(Vector2(0, -1), 3.5, PI, TAU, 8, BORDO, 2.0)
-		c.draw_rect(Rect2(-4, -1, 2, 5), BORDO)
-		c.draw_rect(Rect2(3, -1, 2, 5), BORDO)
-	elif tipo == "eco":
-		for k in 2:
-			c.draw_arc(Vector2(-3, 1), 3.0 + k * 3.0, -PI * 0.35, PI * 0.35, 6, BORDO, 1.5)
-	else:
-		c.draw_arc(Vector2(0, 2), 3.0, 0, TAU, 8, BORDO, 1.5)
+	c.draw_texture(icona(tipo), Vector2(-12, -12))
 
 
 func _draw() -> void:
-	var oy := roundf(sin(_t * 3.0) * 2.0)
-	draw_set_transform(Vector2(0, oy))
 	var c: Color = COLORI.get(tipo, Color.WHITE)
-	var bordo := BORDO
-	var scuro := c.darkened(0.45)
-	var chiaro := c.lightened(0.5)
 	# alone che pulsa
-	var a := 0.18 + 0.08 * sin(_t * 6.0)
-	draw_circle(Vector2.ZERO, 13.0, Color(c.r, c.g, c.b, a))
-	match tipo:
-		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
-			gemma(self, tipo)
-		"energia":
-			# borraccia d'acqua dolce
-			_px(-5, -6, 10, 14, bordo)
-			_px(-4, -5, 8, 12, c)
-			_px(-4, -5, 3, 12, chiaro)
-			_px(-2, -10, 4, 5, bordo)
-			_px(-1, -9, 2, 3, Color(0.6, 0.42, 0.3))
-			_px(-4, 1, 8, 2, scuro)
-		"lampo":
-			# piccola lente del faro con i raggi
-			draw_circle(Vector2.ZERO, 7.0, bordo)
-			draw_circle(Vector2.ZERO, 5.5, c)
-			draw_arc(Vector2.ZERO, 3.0, 0, TAU, 10, Color(0.85, 0.7, 0.4), 1.0)
-			for i in 8:
-				var d := Vector2.RIGHT.rotated(i * TAU / 8.0 + _t)
-				draw_line(d * 8.0, d * 11.0, chiaro, 1.5)
-		"vita":
-			# scaglia d'oro della corazza
-			var s := PackedVector2Array([Vector2(-8, -6), Vector2(8, -6), Vector2(6, 4), Vector2(0, 10), Vector2(-6, 4)])
-			draw_colored_polygon(s, bordo)
-			draw_colored_polygon(PackedVector2Array([Vector2(-6, -4), Vector2(6, -4), Vector2(4, 3), Vector2(0, 7), Vector2(-4, 3)]), c)
-			_px(-4, -3, 3, 6, chiaro)
-			_px(-1, -6, 2, 12, scuro)
-		"punti":
-			# cristallo di sale viola
-			draw_colored_polygon(PackedVector2Array([Vector2(-3, -10), Vector2(3, -10), Vector2(5, 6), Vector2(-5, 6)]), bordo)
-			draw_colored_polygon(PackedVector2Array([Vector2(-2, -8), Vector2(2, -8), Vector2(3, 5), Vector2(-3, 5)]), c)
-			_px(-2, -8, 2, 12, chiaro)
-			draw_colored_polygon(PackedVector2Array([Vector2(-8, -2), Vector2(-5, -4), Vector2(-3, 6), Vector2(-7, 6)]), scuro)
-		"lente":
-			# frammento curvo della grande lente, che brilla
-			var f := PackedVector2Array([Vector2(-8, -8), Vector2(4, -10), Vector2(9, 4), Vector2(-2, 9)])
-			draw_colored_polygon(f, bordo)
-			draw_colored_polygon(PackedVector2Array([Vector2(-6, -6), Vector2(3, -8), Vector2(7, 3), Vector2(-2, 7)]), c)
-			draw_line(Vector2(-4, -4), Vector2(5, 2), chiaro, 1.5)
-			draw_line(Vector2(-3, 1), Vector2(1, 4), chiaro, 1.0)
-			var b := 0.5 + 0.5 * sin(_t * 8.0)
-			draw_circle(Vector2(3, -6), 1.5 + b, Color(1, 1, 1, 0.8))
-		"mine":
-			# mina a scaglia con la miccia accesa
-			draw_circle(Vector2(0, 2), 7.0, bordo)
-			draw_circle(Vector2(0, 2), 5.5, c)
-			_px(-4, -1, 3, 3, chiaro)
-			_px(-1, -8, 2, 4, bordo)
-			draw_circle(Vector2(1, -9), 1.5 + 0.8 * sin(_t * 14.0), Color(1, 0.95, 0.6))
-		"lanterna":
-			# ampolla d'olio
-			_px(-6, -2, 12, 10, bordo)
-			_px(-5, -1, 10, 8, c)
-			_px(-5, 3, 10, 4, scuro)
-			_px(-3, -1, 2, 4, chiaro)
-			_px(-2, -8, 4, 6, bordo)
-			_px(-1, -7, 2, 5, Color(0.8, 0.7, 0.55))
+	draw_circle(Vector2.ZERO, 14.0, Color(c.r, c.g, c.b, 0.18 + 0.08 * sin(_t * 6.0)))
+	draw_texture(icona(tipo), Vector2(-12, -12 + roundf(sin(_t * 3.0) * 2.0)))

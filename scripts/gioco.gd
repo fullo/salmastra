@@ -160,6 +160,7 @@ func _etichetta(dim: int, colore: Color) -> Label:
 	l.anchor_right = 1.0
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_font_size_override("font_size", dim)
+	Caratteri.titolo(l, dim)
 	l.add_theme_color_override("font_color", colore)
 	l.add_theme_color_override("font_outline_color", Color(0.15, 0.04, 0.1))
 	l.add_theme_constant_override("outline_size", 6 if dim > 20 else 3)

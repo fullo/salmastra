@@ -68,7 +68,26 @@ func _piano(strato: int, nome: String, fx: float, fy: float, quota: float) -> vo
 	sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
 	nodo.add_child(sp)
 	_fondo_piano(nodo, tex)
+	muovi_cielo(sp, "res://assets/fondali/" + nome)
 	_piani.append([nodo, fx, fy, float(tex.get_width()), quota])
+
+
+## Se accanto a un cielo ci sono le tavole separate da tools/cieli_mossi.py, le sue nuvole scorrono piano (o, con
+## `stelle`, palpitano le stelle). `percorso` è quello del cielo intero, senza .png.
+static func muovi_cielo(sp: Sprite2D, percorso: String, velocita := 3.0, stelle := false) -> void:
+	if ResourceLoader.exists(percorso + "_sgombro.png"):
+		sp.material = _cielo_mosso(percorso, velocita, stelle)
+
+
+static func _cielo_mosso(percorso: String, velocita: float, stelle := false) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/nuvole.gdshader")
+	m.set_shader_parameter("sgombro", load(percorso + "_sgombro.png"))
+	m.set_shader_parameter("nuvole", load(percorso + "_nuvole.png"))
+	m.set_shader_parameter("davanti", load(percorso + "_davanti.png"))
+	m.set_shader_parameter("velocita", velocita)
+	m.set_shader_parameter("stelle", stelle)
+	return m
 
 
 ## Sotto la striscia di un piano, il colore della sua ultima riga che scurisce in basso: così,

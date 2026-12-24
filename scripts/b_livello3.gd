@@ -588,6 +588,7 @@ class SfondoCresta extends Sfondo:
 		sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
 		nodo.add_child(sp)
 		_fondo_piano(nodo, tex)
+		muovi_cielo(sp, "res://assets/b3/fondali/" + nome)
 		_piani.append([nodo, fx, fy, float(tex.get_width()), quota])
 
 	## Il fondale dell'ultima sella (k da 0 a 1).

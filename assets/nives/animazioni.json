@@ -367,5 +367,13 @@
   "fps": 12,
   "ciclo": false,
   "sfera": false
+ },
+ "vittoria": {
+  "fotogrammi": 9,
+  "larghezza": 96,
+  "altezza": 74,
+  "fps": 9,
+  "ciclo": false,
+  "sfera": false
  }
 }

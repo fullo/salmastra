@@ -583,6 +583,7 @@ class SfondoCattedrale extends Sfondo:
 		sp.region_enabled = true
 		sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
 		nodo.add_child(sp)
+		muovi_cielo(sp, "res://assets/d3/fondali/" + nome)
 		_piani.append([nodo, fx, 0.0, float(tex.get_width()), quota])
 
 	## La sala della Mantide (k da 0 a 1), centrata su `centro` (pixel del livello).

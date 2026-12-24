@@ -180,6 +180,38 @@ X = [22, 194.5, 367, 539.5, 711.5, 884, 1056, 1228.5]
 W = 149
 
 
+def lamiere(cella, colonne=5, file=4):
+    """Una parete di lastre diverse una dall'altra: file sfalsate, lastre più chiare o più scure, colate di ruggine.
+    Il tono cambia sulle giunture, mai a metà lastra. Il viola della tavola va verso il ferro bruno, come la
+    banchina e i tubi che le stanno accanto."""
+    caso = np.random.default_rng(34)
+    h, w, _ = cella.shape
+    giunto = 24                 # riga fra la lastra di sopra e quella di sotto
+    fasce = ((0, giunto + 1, 24), (giunto + 1, h, 14))   # da, a, colonna della giuntura verticale
+    esito = np.zeros((h * file, w * colonne, 3))
+    for r in range(file):
+        fila = np.tile(cella, (1, colonne, 1)).astype(float)
+        luce = fila.mean(-1, keepdims=True)
+        for da, a, x0 in fasce:
+            for n in range(colonne):
+                x = (x0 + n * w + np.arange(w)) % (w * colonne)
+                y = np.arange(da, a)[:, None]
+                tinta = np.array((1.06, 0.93, 0.98)) if caso.random() < 0.7 else np.array((1.0, 0.94, 1.05))
+                fila[y, x] = (fila[y, x] * 0.3 + luce[y, x] * tinta * 0.7) * caso.uniform(0.64, 0.8)
+                # colate di ruggine: nascono dai chiodi del bordo alto e si assottigliano
+                for _ in range(caso.integers(0, 3)):
+                    c, lungo = caso.integers(5, w - 6), caso.integers(8, a - da - 2)
+                    for j in range(lungo):
+                        k = 0.42 * (1 - j / lungo)
+                        for d in range(2 if j < lungo * 0.55 else 1):
+                            q = (x[0] + c + d) % (w * colonne)
+                            fila[da + j, q] = fila[da + j, q] * (1 - k) + luce[da + j, q] * np.array((1.1, 0.72, 0.52)) * k
+        if r % 2:
+            fila = fila[:, ::-1]
+        esito[r * h:(r + 1) * h] = np.roll(fila, (r % 2) * (w // 2) + r * 7, axis=1)
+    return esito.clip(0, 255).astype(np.uint8)
+
+
 def terreno():
     t = tavola("tavola-cantiere")
     t.rgb = viola(t.rgb)
@@ -211,7 +243,7 @@ def terreno():
     cima("rottami", [cella(c, 200, 270) for c in (0, 1, 2, 3)])
     salva_png(pieno([cella(c, 232, 341) for c in (1, 2, 1)], 0.66, 6, 3), cart / "rottami_pieno.png")
     # lamiera chiodata: pareti e soffitti dello scafo e delle officine
-    salva_png(pieno([cella(0, 880, 1027), cella(0, 880, 1027)[:, ::-1]], 1.35, 4, 4), cart / "lamiera_pieno.png")
+    salva_png(lamiere(pieno([cella(0, 880, 1027)], 1.35, 4, 4)), cart / "lamiera_pieno.png")
     salva_png(np.asarray(Image.open(cart / "banchina_cima.png"))[:9], cart / "lamiera_cima.png")
     info["lamiera"] = {"cima_h": 9, "cima_bordo": info["banchina"]["cima_bordo"]}
     # sfondo di tubi per gli interni
