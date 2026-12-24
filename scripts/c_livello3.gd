@@ -271,6 +271,7 @@ func _zona5() -> void:
 	_fondo(467.2, 1, 473, 3.1, "geode")
 	_rett(466, -14, 473, 1, "geode")
 	_segreto(Vector2(471, 1), "c3_parete_falsa", "dischi")
+	_officina(Vector2(469.2, 1))
 	_copertura(467.2, 1, 473, 3.1)
 	_rett(473, -14, 478, 3.6, "geode")
 	_rampa(Vector2(478, 3.6), Vector2(490, ARENA_Y), 12.0, "agata")

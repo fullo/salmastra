@@ -22,6 +22,11 @@ func _ready() -> void:
 	material = m
 
 
+## Metà di com'era fino alla 0.8 (Francesco, 2026-12-24): il Fascio serve soprattutto a scoprire i segreti.
+static func danno_al_secondo(livello: int) -> float:
+	return 2.5 + 1.5 * livello
+
+
 func _physics_process(delta: float) -> void:
 	_t += delta
 	var livello: int = Partita.livelli_armi["fascio"]
@@ -57,7 +62,7 @@ func _physics_process(delta: float) -> void:
 		fine = colpo["position"]
 		var c: Object = colpo["collider"]
 		if c.has_method("colpisci"):
-			var acc: float = _danni.get(c.get_instance_id(), 0.0) + (5.0 + 3.0 * livello) * delta
+			var acc: float = _danni.get(c.get_instance_id(), 0.0) + danno_al_secondo(livello) * delta
 			if acc >= 1.0:
 				c.colpisci(int(acc))
 				acc -= int(acc)

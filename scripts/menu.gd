@@ -12,6 +12,17 @@ const AIUTO_TASTIERA := "A/D corri   W/S mira   Spazio salta (due volte in aria)
 const AIUTO_JOYPAD := "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   Y Lampo del faro   Start pausa"
 const OPZIONI := {"comandi": "Comandi", "musica": "Musica", "effetti": "Effetti sonori", "tutto_schermo": "Schermo"}
 
+const Premio := preload("res://scripts/premio.gd")
+const PREGI := {
+	"rosa": "Schegge veloci, buone a ogni distanza.",
+	"fascio": "Raggio continuo: fa poco danno, ma è la sola luce che accende le lanterne segrete.",
+	"dischi": "Rimbalzano su pareti e soffitti: arrivano anche dietro gli angoli.",
+	"valanga": "Palla pesante che rotola lungo i pendii e travolge i nemici.",
+	"eco": "Onda corta e larga: attraversa i nemici e le pareti sottili.",
+	"folgore": "Arco corto che salta da un nemico all'altro e riaccende le folgoriti.",
+	"calamita": "Attira colpi e nemici leggeri, poi scoppia. Piega le saracinesche.",
+}
+
 var scrivi: Callable  # gioco._schermata(titolo, testo, sotto, velo)
 var pagina := ""
 var voci: Array = []  # [nome, testo]
@@ -20,6 +31,8 @@ var _righe: Array[Label] = []
 var _pila: Array = []  # [pagina, indice, dati] delle pagine sotto quella aperta
 var _dati := {}
 var _attesa := 0.0
+var _gemme: Array[Gemma] = []
+var _via := ""  # arma scelta da mettere via, in attesa di conferma
 
 
 func _ready() -> void:
@@ -31,7 +44,7 @@ func _ready() -> void:
 ## Apre una pagina come radice: "titolo", "pausa" o "fine". `dati` sono i testi che la riguardano.
 func apri(nome: String, dati := {}, attesa := 0.4) -> void:
 	_pila.clear()
-	_mostra(nome, 0, dati, attesa)
+	_mostra(nome, -1 if nome in ["arsenale", "metti_via"] else 0, dati, attesa)
 
 
 func chiudi() -> void:
@@ -90,11 +103,64 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 		"ricomincia":
 			voci = [["indietro", "No, torna indietro"], ["nuova", "Sì, ricomincia da capo"]]
 			scrivi.call("RICOMINCIARE?", "La partita salvata (%s) sarà cancellata:\npunteggio, armi e segreti trovati andranno persi." % dati.get("salvata", ""), "", 0.7)
+		"arsenale":
+			y = 153.0
+			voci = Partita.ARMI.filter(Partita.possiede).map(func(a): return [a, _riga_arma(a)])
+			voci.append(["armi_scelte", _riga_conferma()])
+			if da < 0:
+				da = voci.size() - 1
+			_descrivi(clampi(da, 0, voci.size() - 1))
+		"metti_via":
+			y = 176.0
+			voci = Partita.armi_portate().map(func(a): return [a, _riga_arma(a)])
+			if da < 0:
+				da = voci.map(func(v): return v[0]).find(Partita.arma)
+			_descrivi(clampi(da, 0, voci.size() - 1))
+		"conferma_via":
+			voci = [["via_si", "Sì, mettila via"], ["indietro", "No, scegli un'altra"]]
+			scrivi.call("METTERLA VIA?", "%s\n%s" % [Partita.NOMI_ARMI[_via], "Potrai riprenderla, coi suoi potenziamenti, solo in un'officina nascosta." if Partita.ultimo_bioma else "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina nascosta."], "", 0.75)
 		"chiedi_uscita":
 			voci = [["indietro", "No, resta"], ["esci", "Sì, esci"]]
 			scrivi.call("USCIRE DAL GIOCO?", "", "", 0.7)
 	indice = clampi(da, 0, voci.size() - 1)
-	_disegna(y)
+	_disegna(y, 17.0 if nome == "arsenale" else PASSO)
+
+
+func _riga_arma(a: String) -> String:
+	return "%s  %s%s" % [Partita.NOMI_ARMI[a], "I".repeat(Partita.livelli_armi[a]), "" if Partita.porta(a) else "   (messa via)"]
+
+
+func _riga_conferma() -> String:
+	var n: int = Partita.armi_portate().size() - Partita.ARMI_MAX
+	if n == 0:
+		return "Riparti con queste quattro"
+	return "Mettine via ancora %d" % n if n > 0 else "Scegline ancora %d" % -n
+
+
+## Testi delle due schermate delle armi: in basso, i pregi di quella indicata.
+func _descrivi(i: int) -> void:
+	var pregio: String = PREGI.get(voci[i][0], "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta." if Partita.ultimo_bioma else "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina nascosta.")
+	if pagina == "arsenale":
+		scrivi.call("ARSENALE", "Nives porta quattro armi. Quali, da qui in poi?", pregio, 0.8)
+	else:
+		scrivi.call("TROPPE ARMI", "%s: completa! Ma Nives porta solo quattro armi.\nQuale metti via?" % Partita.NOMI_ARMI[Partita.arma], pregio, 0.8)
+
+
+func _tocca_arma(a: String) -> void:
+	if pagina == "metti_via":
+		_via = a
+		_entra("conferma_via")
+		return
+	if Partita.porta(a):
+		if Partita.armi_portate().size() <= 1:
+			return
+		Partita.metti_via(a)
+	elif Partita.armi_portate().size() >= Partita.ARMI_MAX:
+		scrivi.call("ARSENALE", "Ne porti già quattro: prima mettine via una.", PREGI[a], 0.8)
+		return
+	else:
+		Partita.riprendi_arma(a)
+	_mostra(pagina, indice, _dati)
 
 
 func _aiuto() -> String:
@@ -104,10 +170,11 @@ func _aiuto() -> String:
 	return AIUTO_TASTIERA + "\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, RB mira ferma, Start pausa"
 
 
-func _disegna(y: float) -> void:
-	for r in _righe:
+func _disegna(y: float, passo := PASSO) -> void:
+	for r in _righe + _gemme:
 		r.queue_free()
 	_righe.clear()
+	_gemme.clear()
 	for i in voci.size():
 		var l := Label.new()
 		l.text = voci[i][1]
@@ -115,25 +182,40 @@ func _disegna(y: float) -> void:
 		l.add_theme_color_override("font_outline_color", Color(0.15, 0.04, 0.1))
 		l.add_theme_constant_override("outline_size", 4)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.position = Vector2(160, y + i * PASSO)
-		l.size = Vector2(320, PASSO)
+		l.position = Vector2(160, y + i * passo)
+		l.size = Vector2(320, passo)
 		l.mouse_filter = Control.MOUSE_FILTER_STOP
 		l.gui_input.connect(_su_mouse.bind(i))
 		add_child(l)
 		_righe.append(l)
+		if voci[i][0] in PREGI:
+			var g := Gemma.new()
+			g.tipo = voci[i][0]
+			g.position = Vector2(176, y + (i + 0.5) * passo + 1)
+			g.scale = Vector2(0.75, 0.75)
+			g.modulate.a = 1.0 if Partita.porta(g.tipo) else 0.3
+			add_child(g)
+			_gemme.append(g)
 	_colora()
 
 
 func _colora() -> void:
 	for i in _righe.size():
 		_righe[i].text = ("›  %s  ‹" if i == indice and not voci[i][0] in OPZIONI else "%s") % voci[i][1]
-		_righe[i].add_theme_color_override("font_color", COLORE_SCELTA if i == indice else COLORE)
+		_righe[i].add_theme_color_override("font_color", COLORE_SCELTA if i == indice else (COLORE.darkened(0.35) if voci[i][0] in PREGI and not Partita.porta(voci[i][0]) else COLORE))
+
+
+## Cambia la voce indicata.
+func _indica(i: int) -> void:
+	indice = i
+	_colora()
+	if pagina in ["arsenale", "metti_via"]:
+		_descrivi(i)
 
 
 func _su_mouse(ev: InputEvent, i: int) -> void:
 	if ev is InputEventMouseMotion and i != indice:
-		indice = i
-		_colora()
+		_indica(i)
 	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and _attesa <= 0.0:
 		indice = i
 		_conferma()
@@ -148,9 +230,8 @@ func _process(delta: float) -> void:
 	var passo := int(Input.is_action_just_pressed("menu_giu")) - int(Input.is_action_just_pressed("menu_su"))
 	var lato := int(Input.is_action_just_pressed("menu_destra")) - int(Input.is_action_just_pressed("menu_sinistra"))
 	if passo != 0:
-		indice = posmod(indice + passo, voci.size())
 		Suoni.suona("tintinnio", -14.0, 1.4)
-		_colora()
+		_indica(posmod(indice + passo, voci.size()))
 	elif lato != 0 and voci[indice][0] in OPZIONI:
 		_cambia_opzione(lato)
 	elif Input.is_action_just_pressed("conferma") or Input.is_action_just_pressed("salto"):
@@ -171,13 +252,24 @@ func _conferma() -> void:
 		_cambia_opzione(1)
 		return
 	Suoni.suona("tintinnio", -8.0)
+	if voce in PREGI:
+		_tocca_arma(voce)
+		return
 	match voce:
 		"indietro": _torna()
+		"armi_scelte":
+			if Partita.armi_portate().size() == Partita.ARMI_MAX:
+				Partita.arsenale_da_rifare = false
+				scelto.emit(voce)
+		"via_si":
+			Partita.metti_via(_via)
+			scelto.emit("armi_scelte")
 		"scegli_boss": _entra(voce, _dati["scelto"])
 		"opzioni", "ricomincia", "chiedi_uscita": _entra(voce)
 		_: scelto.emit(voce)
 
 
+## Le schermate delle armi non si saltano: Esc non le chiude.
 ## Esc: dalle pagine interne si torna a quella prima, dalla pausa al gioco, dal titolo si chiede se uscire.
 func _indietro() -> void:
 	if not _pila.is_empty():
@@ -188,3 +280,11 @@ func _indietro() -> void:
 		scelto.emit("riprendi")
 	elif pagina == "fine":
 		scelto.emit("titolo")
+
+
+## La gemma di un'arma accanto al suo nome.
+class Gemma extends Node2D:
+	var tipo := ""
+
+	func _draw() -> void:
+		Premio.gemma(self, tipo)

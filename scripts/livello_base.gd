@@ -478,6 +478,14 @@ func _lanterna_mostri(pos: Vector2, mostri: Array, premio := "energia", appesa :
 	return l
 
 
+## Officina nascosta: un banco dove ricomporre l'arsenale (vedi officina.gd). Mai nel primo livello di un bioma.
+func _officina(pos: Vector2) -> Node2D:
+	var o: Node2D = load("res://scripts/officina.gd").new()
+	o.position = u(pos.x, pos.y)
+	add_child(o)
+	return o
+
+
 func _salvataggio(pos: Vector2) -> Node2D:
 	var s := Salvataggio.new()
 	s.position = u(pos.x, pos.y)

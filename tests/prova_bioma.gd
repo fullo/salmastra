@@ -72,6 +72,12 @@ func _initialize() -> void:
 		_verifica("stage %d: schermata di livello superato" % i, paused and Partita.stato == Partita.Stato.VINTO, Partita.stato)
 		await _premi("salto")
 		await _attendi(10)
+		# dalla grotta in poi le armi trovate sono più di quattro: battuto il boss si ricompone l'arsenale
+		if seq[i - 1].contains("stage_boss_") and Partita.armi_possedute.size() > 4:
+			await _attendi(60)
+			_verifica("stage %d: prima di ripartire si ricompone l'arsenale" % (i + 1), paused and gioco.menu.pagina == "arsenale", gioco.menu.pagina)
+			await _premi("salto")
+			await _attendi(10)
 		_verifica("stage %d → %d: si carica %s" % [i, i + 1, seq[i].get_file()], gioco.livello.scene_file_path == seq[i] and not paused, gioco.livello.scene_file_path)
 		await _attendi(200)
 		_verifica("stage %d: dopo 3 s il livello non è in pausa" % (i + 1), not paused and Partita.stato == Partita.Stato.GIOCO, [paused, Partita.stato])
@@ -94,11 +100,13 @@ func _initialize() -> void:
 			for k in 3:
 				Partita.scopri_segreto("prova_c%d" % k, "rosa")
 			_verifica("tre segreti della grotta ricompongono l'Eco", "eco" in Partita.armi_possedute, Partita.pezzi)
+			await _metti_via_la_nuova(gioco)
 		if seq[i].ends_with("d_livello1.tscn"):
 			_verifica("le Dune Lucide annunciano la Folgore", "folgore" in Partita.armi_da_assemblare, Partita.armi_da_assemblare)
 			for k in 3:
 				Partita.scopri_segreto("prova_d%d" % k, "rosa")
 			_verifica("tre segreti del deserto ricompongono la Folgore", "folgore" in Partita.armi_possedute, Partita.pezzi)
+			await _metti_via_la_nuova(gioco)
 
 	# alla fine del bioma si torna al titolo
 	var col_finale: bool = gioco.livello.get("porta_al_finale") == true and ResourceLoader.exists(gioco.FINALE)
@@ -117,6 +125,17 @@ func _initialize() -> void:
 
 	print("RISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "FALLITO", falliti])
 	quit(1 if falliti else 0)
+
+
+## Alla quinta arma il gioco chiede quale mettere via: si lascia quella appena trovata, già indicata.
+func _metti_via_la_nuova(gioco: Node) -> void:
+	await _attendi(70)
+	_verifica("alla quinta arma si sceglie quale mettere via", paused and gioco.menu.pagina == "metti_via", gioco.menu.pagina)
+	await _premi("salto")
+	await _attendi(10)
+	await _premi("salto")
+	await _attendi(10)
+	_verifica("fatta la scelta si riprende con quattro armi", not paused and Partita.armi_portate().size() == 4, Partita.armi_portate())
 
 
 func _premi(azione: String) -> void:
