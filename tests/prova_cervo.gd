@@ -81,10 +81,14 @@ func _initialize() -> void:
 		await physics_frame
 		n = maxi(n, root.get_tree().get_nodes_in_group("boss_pezzo").size())
 	_verifica("lancia schegge ad arco", n >= 3, n)
-	# vita persa: l'arena torna com'era
+	# finite le vite: l'arena torna com'era
+	Partita.vite = 1
 	Partita.danno(500.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro ricomincia", not liv.combattimento and not is_instance_valid(b), liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro ricomincia", not liv.combattimento and not is_instance_valid(b), liv.combattimento)
 	await _entra()
 	b = liv.boss
 	await _attendi(130)

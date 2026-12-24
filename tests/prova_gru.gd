@@ -113,11 +113,15 @@ func _initialize() -> void:
 			prima = d
 		_lascia()
 		_verifica("il gancio %s" % ("si salta all'andata e al ritorno" if salta else "prende chi resta a terra"), (Partita.energia == 50.0) == salta, Partita.energia)
-	# vita persa: l'arena torna com'era
+	# finite le vite: l'arena torna com'era
 	nives.set("_invulnerabile", 0.0)
+	Partita.vite = 1
 	Partita.danno(500.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro ricomincia", not liv.combattimento and not is_instance_valid(b), liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro ricomincia", not liv.combattimento and not is_instance_valid(b), liv.combattimento)
 	await _entra()
 	b = liv.boss
 	await _attendi(115)

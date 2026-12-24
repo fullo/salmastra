@@ -256,10 +256,11 @@ func _boss() -> void:
 		boss.colpo("cristallo", 1)
 	_verifica("a ogni discesa il cristallo regge al più 30", boss.vita == boss.VITA - 30, boss.vita)
 
-	# dopo una vita persa si ricomincia da capo
+	# finite le vite si ricomincia da capo
 	nives.set_physics_process(true)
 	nives._invulnerabile = 0.0
 	nives.punto_ripartenza = Vector2(398 * U, -4 * U)
+	Partita.vite = 1
 	for i in 8:
 		nives._invulnerabile = 0.0
 		nives.ferisci(200.0, nives.global_position)
@@ -267,7 +268,13 @@ func _boss() -> void:
 		if Partita.vite < 3:
 			break
 	await _attendi(150)
-	_verifica("persa una vita, l'arena torna com'era", not liv.combattimento and is_instance_valid(liv.boss) and liv.boss.vita == boss.VITA if is_instance_valid(boss) else not liv.combattimento, liv.combattimento)
+	while Partita.stato == Partita.Stato.CADUTA:
+		await physics_frame
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	await _attendi(5)
+	_verifica("finite le vite, l'arena torna com'era", not liv.combattimento and is_instance_valid(liv.boss) and liv.boss.vita == boss.VITA if is_instance_valid(boss) else not liv.combattimento, liv.combattimento)
 
 	# il giocatore di prova: corre via dai segni, poi spara in alto sotto il cristallo
 	Partita.nuova_partita()

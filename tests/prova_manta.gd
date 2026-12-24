@@ -95,12 +95,16 @@ func _prove() -> void:
 	m.ferisci(2, "branchie")
 	_verifica("sotto metà vita la Manta si infuria", m.furia, m.furia)
 
-	# vita persa: l'arena si azzera e la Manta ricomincia entrando di nuovo
+	# finite le vite: l'arena si azzera e la Manta ricomincia entrando di nuovo
 	nives._invulnerabile = 0.0
+	Partita.vite = 1
 	Partita.energia = 1.0
 	nives.ferisci(10.0, nives.global_position + Vector2(10, 0))
 	await _attendi(10)
-	_verifica("dopo una vita persa la Manta sparisce", liv.boss == null and not liv.combattimento, liv.boss)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite la Manta sparisce", liv.boss == null and not liv.combattimento, liv.boss)
 	_verifica("e il cancello si riapre", not is_instance_valid(liv._cancello), liv._cancello)
 	await _metti(Vector2(560, 14.1))
 	await _attendi(70)

@@ -114,11 +114,15 @@ func _prove() -> void:
 	b.spore_addosso(b.global_position)
 	await _attendi(3)
 	_verifica("una vescia addosso gli fa alzare il cappello", b.stato == "tosse" and b.aperto, b.stato)
-	# una vita persa azzera lo scontro, e rientrando ricomincia
+	# finite le vite lo scontro si azzera, e rientrando ricomincia
 	nives._invulnerabile = 0.0
+	Partita.vite = 1
 	Partita.danno(999.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro si azzera", not liv.combattimento and liv.boss == null, liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro si azzera", not liv.combattimento and liv.boss == null, liv.combattimento)
 	await _entra()
 	b = liv.boss
 	_verifica("rientrando l'Agarico torna con tutta la vita", liv.combattimento and b.vita == b.vita_max, liv.combattimento)

@@ -90,7 +90,7 @@ colpisce solo quando ha l'anello che pulsa. Nessuna fase richiede un'arma da ass
   quattro gocce e traversata di andata e ritorno.
 - **Finale**: diventa una statua; travolta a sfera va in pezzi contro la duna, che crolla e mostra la
   città riemersa. Al centro della sala Nives vi si incammina.
-- Dopo una vita persa si riprende dalla fase raggiunta.
+- Dopo una vita persa Nives si rialza sul posto e lo scontro continua; finite le vite si riprende dalla fase raggiunta.
 
 Taratura con il giocatore automatico (`tests/video_vipera.gd`): otto vittorie su otto usando i ripari, in
 3-5 minuti, con 1-3 vite perse, di cui una o due nella fase 2 (resa più dura dopo la prova di
