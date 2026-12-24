@@ -12,6 +12,8 @@ var _in_volo := false
 var _quota := 0.0
 var _chiave := ""
 var _potenziata := ""  # l'arma che ha ricevuto il potenziamento (quella in mano, se Nives non ha con sé questa)
+var certo := false  # potenzia la sua arma anche se Nives ne ha in mano un'altra
+var almeno := 0  # porta l'arma almeno a questo livello
 var segue: Node2D  # premio delle lanterne segrete: vola da Nives, ovunque sia
 
 const COLORI := {
@@ -69,7 +71,7 @@ func _su_corpo(corpo: Node) -> void:
 		return
 	match tipo:
 		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
-			_potenziata = Partita.potenzia(tipo)
+			_potenziata = Partita.potenzia(tipo, certo, almeno)
 		"energia":
 			Partita.cura(25.0)
 		"lampo":

@@ -49,6 +49,7 @@ func _su_corpo(corpo: Node) -> void:
 	if esito.get("tipo") == "premio":
 		var p := Premio.new()
 		p.tipo = esito["premio"]
+		p.certo = sempre_premio
 		p.position = position + Vector2(0, -16)
 		get_parent().add_child.call_deferred(p)
 		p.lancia.call_deferred()

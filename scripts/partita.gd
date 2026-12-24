@@ -429,12 +429,13 @@ func scopri_segreto(id: String, premio: String, sempre_premio := false) -> Dicti
 	return {"tipo": "premio", "premio": premio}
 
 
-## Ritorna l'arma che ha ricevuto il potenziamento.
-func potenzia(nome: String) -> String:
+## Ritorna l'arma che ha ricevuto il potenziamento. Di solito cresce solo l'arma in mano, altrimenti la si impugna;
+## `certo`: cresce comunque. `almeno`: arriva come minimo a quel livello.
+func potenzia(nome: String, certo := false, almeno := 0) -> String:
 	if not porta(nome):
 		nome = arma  # cassa di un'arma che Nives non ha con sé: potenzia quella in mano
-	if arma == nome:
-		livelli_armi[nome] = mini(livelli_armi[nome] + 1, livello_massimo(nome))
+	if arma == nome or certo:
+		livelli_armi[nome] = mini(maxi(livelli_armi[nome] + 1, almeno), livello_massimo(nome))
 	arma = nome
 	cambiato.emit()
 	return nome
