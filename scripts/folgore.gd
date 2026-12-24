@@ -1,11 +1,10 @@
 extends Node2D
 ## Folgore (arma del bioma D): un arco elettrico corto. Scatta sul bersaglio più vicino nella direzione di
-## mira, poi salta da un nemico all'altro fino a tre bersagli. Non lo fermano le sfere di vetro degli
+## mira, poi salta da un nemico all'altro: 2 salti al livello I, 3 al II, 4 al III. Non lo fermano le sfere di vetro degli
 ## stercorari (gruppo "scudo"). Riaccende le folgoriti spente (gruppo "folgorite", metodo accendi()) e
 ## incrina le pareti false. Senza bersagli l'arco si perde nell'aria.
 
 const U := 29.0
-const BERSAGLI := 3
 const MEZZO_CONO := 0.62  # radianti ai lati della mira
 const DURATA := 0.17
 
@@ -28,11 +27,16 @@ func portata() -> float:
 	return (5.4 + 0.6 * livello) * U
 
 
+## Il primo bersaglio più un salto per ognuno degli altri.
+func bersagli() -> int:
+	return 2 + livello
+
+
 func scocca(da: Vector2, dir: Vector2) -> void:
 	_punti = PackedVector2Array([da])
 	var qui := da
 	var danno := 3 + livello
-	for i in BERSAGLI:
+	for i in bersagli():
 		var b := _prossimo(qui, dir if i == 0 else Vector2.ZERO, portata() if i == 0 else 4.5 * U)
 		if b == null:
 			break

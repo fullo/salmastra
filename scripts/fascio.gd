@@ -1,8 +1,12 @@
 extends Node2D
 ## Fascio della lanterna: raggio continuo che si orienta a 360 gradi tenendo premuto Sparo.
-## Consuma la carica della lanterna, che si ricarica da sola. Rivela le pareti false.
+## Consuma la carica della lanterna, che si ricarica da sola. Dal livello II rivela le pareti false; al
+## livello III la carica dura il 25% in più e si ricarica più in fretta.
 
 const U := 29.0
+const CONSUMO := [22.0, 22.0, 17.6]  # carica al secondo, per livello: 17,6 = 25% di durata in più
+const RICARICA := [18.0, 18.0, 27.0]
+const LIVELLO_RIVELA := 2  # da qui in poi mostra le pareti false
 var nives: Node2D
 var attivo := false
 var angolo := 0.0  # in radianti, sullo schermo
@@ -20,22 +24,22 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_t += delta
+	var livello: int = Partita.livelli_armi["fascio"]
 	var era_attivo := visible
 	if not attivo:
 		visible = false
-		Partita.lanterna = minf(Partita.lanterna + 18.0 * delta, Partita.lanterna_max)
+		Partita.lanterna = minf(Partita.lanterna + RICARICA[livello - 1] * delta, Partita.lanterna_max)
 		var m: Vector2 = nives.mira
 		angolo = Vector2(m.x, -m.y).angle()
 		return
 	visible = true
-	Partita.lanterna = maxf(Partita.lanterna - 22.0 * delta, 0.0)
+	Partita.lanterna = maxf(Partita.lanterna - CONSUMO[livello - 1] * delta, 0.0)
 	# il raggio ruota verso la direzione premuta, senza scatti: si può girare a 360 gradi
 	var m: Vector2 = nives.mira
 	var meta := Vector2(m.x, -m.y).angle()
 	if not era_attivo:
 		angolo = meta
 	angolo = rotate_toward(angolo, meta, deg_to_rad(260.0) * delta)
-	var livello: int = Partita.livelli_armi["fascio"]
 	var origine: Vector2 = nives.origine_colpo()  # la bocca del fucile
 	var dir := Vector2.RIGHT.rotated(angolo)
 	var q := PhysicsRayQueryParameters2D.create(origine, origine + dir * 15.0 * U, 1 | 4)
@@ -58,7 +62,7 @@ func _physics_process(delta: float) -> void:
 				c.colpisci(int(acc))
 				acc -= int(acc)
 			_danni[c.get_instance_id()] = acc
-		elif c.is_in_group("falsa"):
+		elif livello >= LIVELLO_RIVELA and c.is_in_group("falsa"):
 			c.rivela()
 	global_position = origine
 	lunghezza = origine.distance_to(fine)

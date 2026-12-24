@@ -470,7 +470,7 @@ func _spara() -> void:
 			get_parent().add_child(e)
 			e.global_position = da
 		"folgore":
-			# Folgore: un arco che scatta subito sul bersaglio più vicino nella mira e salta su altri due
+			# Folgore: un arco che scatta subito sul bersaglio più vicino nella mira e salta su altri 2, 3 o 4
 			_ricarica = 0.44 - livello * 0.04
 			var f := Folgore.new()
 			f.livello = livello

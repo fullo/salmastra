@@ -508,7 +508,7 @@ func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro
 	return poli
 
 
-## Parete falsa: si rivela col Fascio.
+## Parete falsa: si rivela col Fascio dal livello II, o cede ai colpi.
 func _falsa(x0: float, y0: float, x1: float, y1: float, tipo := "sale") -> StaticBody2D:
 	var b := _rett(x0, y0, x1, y1, tipo)
 	b.set_script(Falsa)

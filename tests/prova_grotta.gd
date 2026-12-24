@@ -27,6 +27,7 @@ func _initialize() -> void:
 	var falsa = liv._falsa(2, 0, 3, 3)
 	nives.global_position = Vector2(0, -2)
 	nives.mira = Vector2.RIGHT
+	Partita.livelli_armi["eco"] = 2  # la risonanza oltre le pareti arriva al livello II
 	nives._spara()
 	await _attendi(40)
 	_verifica("l'Eco rivela la parete falsa", not is_instance_valid(falsa) or falsa._rivelata, falsa)

@@ -1,11 +1,13 @@
 extends Node2D
 ## Onda dell'Eco (arma del bioma C): un arco corto e largo che cresce mentre avanza. Attraversa i nemici
-## e le pareti sottili, fa risuonare i cristalli (gruppo "risonante", metodo risuona()) e rivela le pareti
-## false (gruppo "falsa"). Si spegne dopo PORTATA, o prima se entra troppo a fondo nella roccia.
+## e le pareti sottili e rivela le pareti false (gruppo "falsa"). I cristalli (gruppo "risonante") al livello I
+## suonano solo se l'onda li tocca allo scoperto, come con ogni altra arma; dal livello II risuonano anche
+## quelli vicini e quelli dietro una parete (metodo risuona()). Si spegne dopo PORTATA, o prima se entra troppo a fondo nella roccia.
 
 const U := 29.0
 const VELOCITA := 15.0 * U
 const PORTATA := 6.0 * U
+const LIVELLO_RISONANZA := 2
 const ROCCIA_MAX := 1.7 * U  # spessore di parete che riesce ad attraversare
 
 var direzione := Vector2.RIGHT
@@ -62,11 +64,15 @@ func _tocca(spazio: PhysicsDirectSpaceState2D) -> void:
 		var c: Object = r["collider"]
 		if _colpiti.has(c.get_instance_id()):
 			continue
+		if c.is_in_group("risonante") and (livello >= LIVELLO_RISONANZA or _nella_roccia > 0.0 or not c.has_method("colpisci")):
+			continue  # dal livello II ci pensa la risonanza, qui sotto
 		_colpiti[c.get_instance_id()] = true
 		if c.is_in_group("falsa"):
 			c.rivela()
-		elif c.has_method("colpisci") and not c.is_in_group("risonante"):
+		elif c.has_method("colpisci"):
 			c.colpisci(2 + livello)
+	if livello < LIVELLO_RISONANZA:
+		return
 	for c in get_tree().get_nodes_in_group("risonante"):
 		if not _colpiti.has(c.get_instance_id()) and c.global_position.distance_to(global_position) < _mezza() + 0.9 * U:
 			_colpiti[c.get_instance_id()] = true

@@ -7,7 +7,10 @@ extends Node2D
 const U := 29.0
 const Proiettile := preload("res://scripts/proiettile.gd")
 const VELOCITA := 13.0 * U
-const VOLO := 0.38
+## Per livello, in unità: quanto vola, da quanto lontano attira, fin dove arrivano le schegge dello scoppio.
+const GITTATA := [3.0, 3.8, 4.9]
+const ATTRAZIONE := [3.0, 4.0, 5.1]
+const SCOPPIO := [3.0, 3.6, 4.2]
 const TIRA := 0.75  # secondi di attrazione
 const FORZA := 11.0 * U  # velocità con cui i colpi vengono attirati
 
@@ -27,7 +30,7 @@ func _ready() -> void:
 
 
 func raggio() -> float:
-	return (3.6 + 0.5 * livello) * U
+	return ATTRAZIONE[livello - 1] * U
 
 
 func _physics_process(delta: float) -> void:
@@ -48,7 +51,7 @@ func _physics_process(delta: float) -> void:
 			global_position += passo
 		elif urto["collider"].has_method("incrina"):
 			urto["collider"].incrina(2 + livello)
-		if not urto.is_empty() or _t >= VOLO:
+		if not urto.is_empty() or _t >= GITTATA[livello - 1] * U / VELOCITA:
 			_ferma = true
 			_t = 0.0
 			Suoni.suona("calamita_tira", -8.0)
@@ -97,7 +100,7 @@ func _scoppia() -> void:
 	for i in n:
 		var p := Proiettile.new()
 		p.direzione = Vector2.RIGHT.rotated(TAU * i / n)
-		p.durata = 0.16
+		p.durata = SCOPPIO[livello - 1] * U / p.velocita
 		get_parent().add_child(p)
 		p.global_position = global_position
 

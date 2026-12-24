@@ -172,6 +172,7 @@ func _prove() -> void:
 	# Zona 3: il casotto del dazio si apre col Fascio
 	await _metti(Vector2(304, 0.1))
 	Partita.arma = "fascio"
+	Partita.livelli_armi["fascio"] = 2  # le pareti false si vedono dal livello II
 	nives.verso = 1
 	await _tieni(["sparo"], 60)
 	Partita.arma = "rosa"
