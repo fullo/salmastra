@@ -4,6 +4,8 @@ Richiesta di Francesco (23 dicembre 2026): lanterne che, colpite dalla luce, fan
 in vista, nascoste nei blocchi da distruggere, o in alto dove Nives non arriva ma può sparare.
 
 - Le accende **solo il Fascio**, tenuto addosso per 0,35 secondi. Gli altri colpi le fanno tintinnare.
+- Se Nives non ha ancora il Fascio, il primo colpo su una lanterna in ogni livello fa comparire in alto l'aiuto «Forse
+  ti serve un fascio di luce per accenderla: torna più tardi.» (richiesta di Francesco, 24 dicembre 2026).
 - Sono **sempre facoltative**: il Fascio si può non avere, quindi nessun passaggio obbligato le richiede.
 - Quelle col premio contano fra i segreti del livello e ne seguono la regola (`Partita.scopri_segreto`): danno il
   pezzo d'arma mancante, altrimenti il loro premio. Il premio vola da Nives, anche da dove non si arriva.
