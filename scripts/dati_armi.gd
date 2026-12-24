@@ -13,13 +13,13 @@ const ARMI := {
 	"rosa": {
 		"cosa_fa": "Schegge dritte e veloci, una in più a ogni livello, che si aprono a ventaglio allontanandosi.",
 		"particolare": "Rende di più da vicino. Debole contro i boss: undici su venti sentono un colpo solo di ogni raffica.",
-		"forza": [[3], [2, 2], [1, 3, 1], [1, 2, 2, 1], [1, 1, 3, 1, 1]],
+		"forza": [[3], [2, 2], [1, 3, 1], [1, 2, 2, 1], [1, 2, 3, 2, 1]],
 		"angoli": [[0], [-2, 2], [-12, 0, 12], [-12, -2, 2, 12], [-20, -10, 0, 10, 20]],
-		"gittata": ["18", "18", "18", "18", "18"], "danno": ["3", "2 + 2", "3 + 2 da 1", "2 + 2 + 2 da 1", "3 + 4 da 1"],
+		"gittata": ["18", "18", "18", "18", "18"], "danno": ["3", "2 + 2", "3 + 2 da 1", "2 + 2 + 2 da 1", "3 + 2 + 2 + 2 da 1"],
 		"area": ["1 scheggia", "2 schegge", "3 schegge", "4 schegge", "5 schegge"],
 		"livelli": ["Una scheggia grossa, dritta", "Due schegge medie affiancate", "Una grossa al centro e due ai lati, a 12 gradi",
-			"Due medie al centro e due ai lati, a 12 gradi", "Una grossa al centro e quattro ai lati, fino a 20 gradi"],
-		"tiri": ["8,6", "8,6", "8,6", "8,6", "8,6"], "mostri": [26, 34, 43, 51, 60], "boss": [9, 9, 9, 9, 9]},
+			"Due medie al centro e due ai lati, a 12 gradi", "Una grossa, due medie e due piccole, fino a 20 gradi"],
+		"tiri": ["8,6", "8,6", "8,6", "8,6", "8,6"], "mostri": [26, 34, 43, 51, 77], "boss": [9, 9, 9, 9, 9]},
 	"dischi": {
 		"cosa_fa": "Dischi che rimbalzano su pareti, soffitti e pavimento, finché non colpiscono qualcuno.",
 		"particolare": "Danno il meglio nei cunicoli e dietro gli angoli, dove un tiro dritto non arriva. Scudi e gusci chiusi li respingono.",
@@ -75,7 +75,7 @@ static func scheda(nome: String) -> Dictionary:
 ##                 Fascio    non fa niente, nemmeno al guscio (scelta di Francesco)
 ##                 Rosa      è parata, e dove il guscio cede ai colpi lo consuma
 ##   migliori    fanno il doppio del danno (contro i boss una volta e mezza)
-##   inefficaci  fanno metà danno
+##   inefficaci  fanno metà danno; il Fascio lo è contro ogni macchina, perché il metallo riflette la luce (Francesco)
 ##   immuni      non fanno niente: solo la luce del Fascio, contro chi vive di luce, la riflette, è cieco
 ##               o ha una scorza di sale (lo Scarabeo, scelta di Francesco)
 ##   ideale      l'unica da consigliare, col doppio del danno anche attraverso il guscio, pure se si trova solo più avanti
@@ -91,12 +91,12 @@ const CONTRO := {
 	"cannoniere": {"bioma": 0, "migliori": ["dischi"], "immuni": ["fascio"]},
 	"verme": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["dischi"]},
 	"rondine": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["valanga"]},
-	"corazza": {"bioma": 0, "guscio": "metallo"},
+	"corazza": {"bioma": 0, "guscio": "metallo", "inefficaci": ["fascio"]},
 	"tessitore": {"bioma": 0, "migliori": ["dischi"], "inefficaci": ["fascio"]},
 	"geode": {"bioma": 0, "guscio": "pietra", "ideale": "eco"},
 	"velaio": {"bioma": 0, "migliori": ["dischi"], "inefficaci": ["fascio"]},
 	"razza": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["dischi"]},
-	"sentinella": {"bioma": 0, "guscio": "metallo"},
+	"sentinella": {"bioma": 0, "guscio": "metallo", "inefficaci": ["fascio"]},
 	"scolopendra": {"bioma": 0, "migliori": ["dischi"]},
 	"manta": {"bioma": 0, "migliori": ["dischi"]},
 	"paguro": {"bioma": 0, "migliori": ["dischi"]},
@@ -105,9 +105,9 @@ const CONTRO := {
 	"riccio": {"bioma": 1, "guscio": "pietra"},
 	"gracchio": {"bioma": 1, "migliori": ["rosa"], "inefficaci": ["valanga"]},
 	"manutentore": {"bioma": 1, "migliori": ["dischi"], "inefficaci": ["fascio"]},
-	"rocchetto": {"bioma": 1, "guscio": "metallo"},
+	"rocchetto": {"bioma": 1, "guscio": "metallo", "inefficaci": ["fascio"]},
 	"slittone": {"bioma": 1, "guscio": "sale"},
-	"mantice": {"bioma": 1, "migliori": ["rosa"], "inefficaci": ["dischi"]},
+	"mantice": {"bioma": 1, "migliori": ["rosa"], "inefficaci": ["dischi", "fascio"]},
 	"pendente": {"bioma": 1, "migliori": ["dischi"], "inefficaci": ["fascio"]},
 	"testuggine": {"bioma": 1, "migliori": ["dischi"], "inefficaci": ["rosa"]},
 	"cabina_madre": {"bioma": 1, "migliori": ["valanga"], "inefficaci": ["fascio"]},
@@ -138,17 +138,17 @@ const CONTRO := {
 	"mantide": {"bioma": 3, "migliori": ["eco"], "inefficaci": ["rosa", "dischi"]},
 	"vipera": {"bioma": 3, "migliori": ["folgore"], "inefficaci": ["fascio"]},
 	# città riemersa
-	"piccione": {"bioma": 4, "migliori": ["calamita"], "inefficaci": ["valanga"]},
-	"topo": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["rosa"]},
-	"ragno": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["valanga"]},
+	"piccione": {"bioma": 4, "migliori": ["calamita"], "inefficaci": ["valanga", "fascio"]},
+	"topo": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["rosa", "fascio"]},
+	"ragno": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["valanga", "fascio"]},
 	"gargolla": {"bioma": 4, "guscio": "pietra"},
 	"anguilla": {"bioma": 4, "migliori": ["valanga"], "inefficaci": ["folgore"]},
-	"patella": {"bioma": 4, "guscio": "metallo"},
-	"cane": {"bioma": 4, "migliori": ["calamita"], "inefficaci": ["rosa"]},
-	"rana": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["dischi"]},
-	"battitore": {"bioma": 4, "migliori": ["eco"], "inefficaci": ["rosa", "dischi"]},
+	"patella": {"bioma": 4, "guscio": "metallo", "inefficaci": ["fascio"]},
+	"cane": {"bioma": 4, "migliori": ["calamita"], "inefficaci": ["rosa", "fascio"]},
+	"rana": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["dischi", "fascio"]},
+	"battitore": {"bioma": 4, "migliori": ["eco"], "inefficaci": ["rosa", "dischi", "fascio"]},
 	"siluro": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["fascio"]},
-	"gru": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["rosa", "dischi"]},
+	"gru": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["rosa", "dischi", "fascio"]},
 	"piovra": {"bioma": 4, "migliori": ["folgore"], "inefficaci": ["fascio"]},
 }
 ## In quale bioma si trova ogni arma.

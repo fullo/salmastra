@@ -20,12 +20,12 @@ Schegge dritte e veloci, una in più a ogni livello, che si aprono a ventaglio a
 | | I | II | III | IV | V |
 |---|---|---|---|---|---|
 | **Gittata** | 18 | 18 | 18 | 18 | 18 |
-| **Danno per colpo** | 3 | 2 + 2 | 3 + 2 da 1 | 2 + 2 + 2 da 1 | 3 + 4 da 1 |
+| **Danno per colpo** | 3 | 2 + 2 | 3 + 2 da 1 | 2 + 2 + 2 da 1 | 3 + 2 + 2 + 2 da 1 |
 | **Area** | 1 scheggia | 2 schegge | 3 schegge | 4 schegge | 5 schegge |
 | **Tiri al secondo** | 8,6 | 8,6 | 8,6 | 8,6 | 8,6 |
-| **Danno al secondo, mostri** | 26 | 34 | 43 | 51 | 60 |
+| **Danno al secondo, mostri** | 26 | 34 | 43 | 51 | 77 |
 | **Danno al secondo, boss** | 9 | 9 | 9 | 9 | 9 |
-| **Effetto** | Una scheggia grossa, dritta | Due schegge medie affiancate | Una grossa al centro e due ai lati, a 12 gradi | Due medie al centro e due ai lati, a 12 gradi | Una grossa al centro e quattro ai lati, fino a 20 gradi |
+| **Effetto** | Una scheggia grossa, dritta | Due schegge medie affiancate | Una grossa al centro e due ai lati, a 12 gradi | Due medie al centro e due ai lati, a 12 gradi | Una grossa, due medie e due piccole, fino a 20 gradi |
 
 ## Dischi rimbalzanti
 
@@ -126,7 +126,7 @@ Una palla di ferro che si ferma, attira i colpi nemici e li spegne, poi scoppia 
 ## Quale arma contro quale mostro
 
 L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella inadatta ne fa metà. Chi è segnato come
-immune al Fascio non sente affatto la luce. Le altre fanno il
+immune al Fascio non sente affatto la luce. Le macchine ne sentono al massimo metà, perché il metallo la riflette. Le altre fanno il
 danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
 che ci rimbalza sopra. Fanno eccezione il Geode e la Chiocciola lucerna: l'Eco li ferisce il doppio anche da chiusi. Il
 Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Nessuna arma è mai obbligatoria.
@@ -155,14 +155,14 @@ si possono già avere, tranne che per il Geode. Col Fascio contro un mostro immu
 | **Cristallo cannoniere** |  | Dischi | Fascio (immune) |
 | **Verme delle dune** |  | Rosa | Dischi |
 | **Rondine di polvere** |  | Rosa |  |
-| **Corazza vuota** | metallo | Rosa | Dischi, Fascio |
+| **Corazza vuota** | metallo | Rosa | Fascio, Dischi |
 | **Tessitore** |  | Dischi | Fascio |
 | **Geode** | pietra | Eco | Dischi, Fascio |
 | **Velaio** |  | Dischi | Fascio |
 | **Razza di sabbia** |  | Rosa | Dischi |
-| **La Sentinella di Sale** (boss) | metallo | Rosa | Dischi, Fascio |
+| **La Sentinella di Sale** (boss) | metallo | Rosa | Fascio, Dischi |
 | **La Scolopendra di Quarzo** (boss) |  | Dischi |  |
-| **La Manta della tempesta** (boss) |  | Dischi | Rosa |
+| **La Manta della tempesta** (boss) |  | Dischi |  |
 | **Il Paguro della Lente** (boss) |  | Dischi |  |
 
 ### La montagna
@@ -173,9 +173,9 @@ si possono già avere, tranne che per il Geode. Col Fascio contro un mostro immu
 | **Riccio di pietra** | pietra | Valanga | Dischi, Fascio |
 | **Gracchio dei sassi** |  | Rosa | Valanga |
 | **Manutentore** |  | Dischi | Fascio |
-| **Rocchetto** | metallo | Valanga | Dischi, Fascio |
+| **Rocchetto** | metallo | Valanga | Fascio, Dischi |
 | **Slittone** | sale | Valanga | Dischi, Fascio |
-| **Mantice** |  | Rosa | Dischi |
+| **Mantice** |  | Rosa | Dischi, Fascio |
 | **Pendente** |  | Dischi | Fascio |
 | **La Testuggine della Frana** (boss) |  | Dischi | Rosa |
 | **La Cabina Madre** (boss) |  | Valanga | Fascio |
@@ -218,17 +218,17 @@ si possono già avere, tranne che per il Geode. Col Fascio contro un mostro immu
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Piccione d'ottone** |  | Calamita | Valanga |
-| **Topo caldaia** |  | Folgore | Rosa |
-| **Ragno rammendatore** |  | Folgore | Valanga |
+| **Piccione d'ottone** |  | Calamita | Valanga, Fascio |
+| **Topo caldaia** |  | Folgore | Rosa, Fascio |
+| **Ragno rammendatore** |  | Folgore | Valanga, Fascio |
 | **Gargolla** | pietra | Valanga, Eco | Dischi, Fascio |
 | **Anguilla di tubo** |  | Valanga | Folgore |
-| **Patella corazzata** | metallo | Valanga, Eco, Calamita, Folgore | Dischi, Fascio |
-| **Cane tenaglia** |  | Calamita | Rosa |
-| **Rana pressa** |  | Folgore | Dischi |
-| **Il Battitore d'Ore** (boss) |  | Eco | Rosa, Dischi |
+| **Patella corazzata** | metallo | Valanga, Eco, Calamita, Folgore | Fascio, Dischi |
+| **Cane tenaglia** |  | Calamita | Rosa, Fascio |
+| **Rana pressa** |  | Folgore | Dischi, Fascio |
+| **Il Battitore d'Ore** (boss) |  | Eco | Rosa, Dischi, Fascio |
 | **Il Siluro delle Condotte** (boss) |  | Folgore | Fascio |
-| **La Gru** (boss) |  | Folgore | Rosa, Dischi |
+| **La Gru** (boss) |  | Folgore | Rosa, Dischi, Fascio |
 | **La Piovra di Ruggine** (boss) |  | Folgore | Fascio |
 
 ---

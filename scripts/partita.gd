@@ -41,8 +41,8 @@ const LIVELLI_ROSA := 5
 const LIVELLI_ALTRE := 3
 const ROMANI := ["", "I", "II", "III", "IV", "V"]
 ## Per ogni livello, quanto vale ciascuna scheggia da un lato all'altro del ventaglio: quelle di mezzo sono più
-## grosse. In tutto 3, 4, 5, 6 e 7: ai livelli dispari la forza su cui sono tarati i boss (prima 3, 5 e 7 schegge).
-const SCHEGGE_ROSA := [[3], [2, 2], [1, 3, 1], [1, 2, 2, 1], [1, 1, 3, 1, 1]]
+## grosse. In tutto 3, 4, 5, 6 e 9 (il V è di Francesco).
+const SCHEGGE_ROSA := [[3], [2, 2], [1, 3, 1], [1, 2, 2, 1], [1, 2, 3, 2, 1]]
 ## Gradi di ciascuna scheggia. Quelle grosse restano strette, per i punti deboli piccoli; quelle ai lati si aprono di
 ## 12 gradi, quanto serve per raggiungere i boss che si muovono in alto (provato col giocatore simulato medio).
 const ANGOLI_ROSA := [[0.0], [-2.0, 2.0], [-12.0, 0.0, 12.0], [-12.0, -2.0, 2.0, 12.0], [-20.0, -10.0, 0.0, 10.0, 20.0]]
