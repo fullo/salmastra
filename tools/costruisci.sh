@@ -45,6 +45,7 @@ rm -f "$uscita/salmastra_${versione}_"{macos,windows,linux}.zip
 mv export/macos/Salmastra.zip "$uscita/salmastra_${versione}_macos.zip"
 (cd export/windows && zip -9 -q "$uscita/salmastra_${versione}_windows.zip" Salmastra.exe)
 (cd export/linux && zip -9 -q "$uscita/salmastra_${versione}_linux.zip" Salmastra.x86_64)
+(cd assets/icona && zip -9 -q "$uscita/salmastra_${versione}_linux.zip" icona.png)
 # le istruzioni per avviarlo, nello zip di ogni sistema (righe che finiscono alla Windows, le legge anche Blocco note)
 for s in macos windows linux; do
 	mkdir -p "$copia/leggimi/$s"

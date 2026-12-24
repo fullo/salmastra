@@ -17,6 +17,13 @@ richiede l'SDK di Apple.
 
 Ogni zip contiene un `readme.txt` con le istruzioni del suo sistema: i testi sono in `tools/leggimi/`.
 
+## Icona
+
+L'elmo di Nives davanti al cielo del primo bioma, ricavato dai disegni originali da `tools/crea_icona.py` (con `raccolta`
+al posto di `elmo` fa la versione con la forma che rotola). Scrive in `assets/icona/`: `icona.png` per la finestra,
+`icona_mac.png` da cui l'esportazione ricava l'icns, `icona.ico` per l'exe, dove a 16 pixel si vede solo il volto (Godot non copia la misura da 24).
+Su Linux l'eseguibile non può contenere un'icona: `icona.png` va nello zip accanto al gioco.
+
 ## Che cosa pesa e che cosa si è tolto
 
 Il grosso è il motore, non il gioco. Interventi, tutti senza perdita di qualità:

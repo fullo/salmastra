@@ -10,6 +10,9 @@ COME AVVIARLO
 3. Avvialo:
      ./Salmastra.x86_64
 
+Il file icona.png è l'icona del gioco: su Linux un eseguibile non può contenerla,
+puoi assegnarla tu dalle proprietà del file o da un collegamento.
+
 COMANDI (si vedono anche nel menu)
   A / D      correre            W / S      mirare
   Spazio     saltare (due volte in aria)
