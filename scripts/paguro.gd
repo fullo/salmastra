@@ -692,6 +692,7 @@ class Ombra extends Node2D:
 
 	func _ready() -> void:
 		z_index = 1
+		add_to_group("boss_pezzo")  # sparisce col paguro: l'ancora piantata inoltra i colpi a lui
 
 	func _physics_process(delta: float) -> void:
 		_t += delta

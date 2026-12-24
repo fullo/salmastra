@@ -296,10 +296,14 @@ func _su_corpo(corpo: Node) -> void:
 	corpo.tocca_nemico(self)
 
 
+func guscio_chiuso() -> bool:
+	return attivo and riflette()
+
+
 func colpisci(danno: int) -> void:
 	if not attivo:
 		return
-	if riflette() and danno < 10:  # la sfera di Nives (danno 10) travolge anche lo specchio
+	if riflette() and danno < 10 and not DatiArmi.trapassa:  # la sfera di Nives (danno 10) travolge anche lo specchio
 		_rimanda()
 		return
 	vita -= danno * (2 if _stato == "rovesciata" else 1)

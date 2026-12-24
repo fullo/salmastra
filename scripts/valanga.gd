@@ -83,7 +83,7 @@ func _physics_process(delta: float) -> void:
 			_colpiti.erase(b)
 	for a in _area.get_overlapping_areas():
 		if a.has_method("colpisci") and not _colpiti.has(a):
-			a.colpisci(livello + 1)
+			DatiArmi.colpisci(a, livello + 1, "valanga")
 			_colpiti[a] = QUANTO_RICOLPO
 	if durata <= 0.0 or global_position.y > 4000.0:
 		_fine()

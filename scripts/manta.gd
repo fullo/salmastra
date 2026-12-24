@@ -107,7 +107,7 @@ func _pezzo(file: String, pos: Vector2, centrato: bool, scarto := Vector2.ZERO) 
 func _area(misura: Vector2, pos: Vector2) -> Area2D:
 	var a := Area2D.new()
 	a.set_script(Bersaglio)
-	a.manta = self
+	a.boss = self
 	a.collision_layer = 4
 	a.collision_mask = 2
 	var f := CollisionShape2D.new()
@@ -434,14 +434,14 @@ func branchie_globali() -> Vector2:
 
 ## Area colpibile della manta: inoltra i colpi alla manta con il nome della parte.
 class Bersaglio extends Area2D:
-	var manta: Node
+	var boss: Node
 	var attivo := true
 
 	func _ready() -> void:
 		add_to_group("bersaglio")
 
 	func colpisci(danno: int) -> void:
-		manta.ferisci(danno, get_meta("parte", "corpo"))
+		boss.ferisci(danno, get_meta("parte", "corpo"))
 
 	func urto(danno: int) -> void:
-		manta.ferisci(danno, get_meta("parte", "corpo"))
+		boss.ferisci(danno, get_meta("parte", "corpo"))

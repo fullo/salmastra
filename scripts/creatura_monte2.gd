@@ -285,11 +285,15 @@ func _su_corpo(corpo: Node) -> void:
 		corpo.tocca_nemico(self)
 
 
+## Il rocchetto che carica para di fronte: il tamburo che gira devia i colpi.
+func guscio_chiuso() -> bool:
+	return attivo and specie == "rocchetto" and stato == "carica" and _nives and signf(_nives.global_position.x - global_position.x) == verso
+
+
 func colpisci(danno: int) -> void:
 	if not attivo:
 		return
-	# il rocchetto che carica para di fronte: il tamburo che gira devia i colpi
-	if specie == "rocchetto" and stato == "carica" and _nives and signf(_nives.global_position.x - global_position.x) == verso:
+	if guscio_chiuso() and not DatiArmi.trapassa:
 		Suoni.suona("parata", -8.0)
 		return
 	_ferisci(danno)

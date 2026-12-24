@@ -5,6 +5,7 @@ const U := 29.0
 var direzione := Vector2.RIGHT
 var velocita := 26.0 * U
 var durata := 0.7
+var arma := "rosa"  # anche le schegge della Calamita sono fatte così
 
 
 func _ready() -> void:
@@ -50,7 +51,7 @@ func _su_area(a: Area2D) -> void:
 	if is_queued_for_deletion():
 		return
 	if a.has_method("colpisci"):
-		a.colpisci(1)
+		DatiArmi.colpisci(a, 1, arma)
 		_fine()
 
 

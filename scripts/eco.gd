@@ -70,7 +70,7 @@ func _tocca(spazio: PhysicsDirectSpaceState2D) -> void:
 		if c.is_in_group("falsa"):
 			c.rivela()
 		elif c.has_method("colpisci"):
-			c.colpisci(2 + livello)
+			DatiArmi.colpisci(c, 2 + livello, "eco")
 	if livello < LIVELLO_RISONANZA:
 		return
 	for c in get_tree().get_nodes_in_group("risonante"):

@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		if c.has_method("colpisci"):
 			var acc: float = _danni.get(c.get_instance_id(), 0.0) + danno_al_secondo(livello) * delta
 			if acc >= 1.0:
-				c.colpisci(int(acc))
+				DatiArmi.colpisci(c, int(acc), "fascio")
 				acc -= int(acc)
 			_danni[c.get_instance_id()] = acc
 		elif livello >= LIVELLO_RIVELA and c.is_in_group("falsa"):

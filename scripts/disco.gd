@@ -6,6 +6,7 @@ var direzione := Vector2.RIGHT
 var livello := 1
 var durata := 1.6
 var rimbalzi := 4
+var _respinto := 0.0  # secondi prima di poter toccare di nuovo un guscio
 var _area: Area2D
 var _t := 0.0
 
@@ -35,6 +36,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_t += delta
 	durata -= delta
+	_respinto -= delta
 	var urto := move_and_collide(velocity * delta)
 	if urto:
 		if urto.get_collider().has_method("incrina"):
@@ -48,11 +50,17 @@ func _physics_process(delta: float) -> void:
 
 
 func _su_area(a: Area2D) -> void:
-	if is_queued_for_deletion():
+	if is_queued_for_deletion() or _respinto > 0.0 or not a.has_method("colpisci"):
 		return
-	if a.has_method("colpisci"):
-		a.colpisci(livello + 1)
+	if DatiArmi.colpisci(a, livello + 1, "dischi"):
 		queue_free()
+		return
+	# scudi e gusci lo rimandano indietro, un po' verso l'alto
+	_respinto = 0.15
+	rimbalzi -= 1
+	var via := Vector2(signf(global_position.x - a.global_position.x), -0.35).normalized()
+	velocity = via * velocity.length()
+	Effetti.scintille(get_parent(), global_position, Color(1.0, 0.8, 0.45))
 
 
 func _draw() -> void:

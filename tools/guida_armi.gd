@@ -16,8 +16,36 @@ ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo 
 - Le distanze sono in unità: Nives è alta 2, lo schermo è largo 22. I disegni sono tutti nella stessa scala.
 - «Boss»: undici boss su venti accettano un colpo alla volta, quindi le raffiche che arrivano insieme contano come un
   colpo solo. Gli altri nove subiscono lo stesso danno dei mostri comuni.
-- Il danno al secondo contro i mostri è misurato da vicino, con un solo nemico.
+- Il danno al secondo contro i mostri è misurato da vicino, con un solo nemico, senza i vantaggi e gli svantaggi della
+  tabella in fondo.
 """
+const RIPARI := """
+## Quale arma contro quale mostro
+
+L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella inadatta ne fa metà. Le altre fanno il
+danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
+che ci rimbalza sopra. Nessuna arma è mai obbligatoria.
+
+Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché sono riparati:
+
+| Arma | Che cosa succede |
+|---|---|
+| **Dischi** | Rimbalzano via senza effetto |
+| **Valanga** | Sfonda il riparo, come una mina |
+| **Eco** | Attraversa il riparo e ferisce chi c'è dentro |
+| **Folgore** | Passa se il riparo è di metallo, altrimenti è parata |
+| **Calamita** | Strappa il riparo se è di metallo, altrimenti è parata |
+| **Rosa, Fascio** | Sono parati; certi ripari cedono dopo molti colpi |
+
+Quando il mostro si scopre, ogni arma torna a ferirlo. Le tabelle consigliano solo armi che a quel punto del viaggio
+si possono già avere.
+"""
+const BIOMI := ["Il mare prosciugato", "La montagna", "La grotta", "Il deserto di vetro", "La città riemersa"]
+const NOMI := {"cabina_madre": "Cabina Madre", "sentinella": "Sentinella di Sale"}
+const BOSS := ["sentinella", "scolopendra", "manta", "paguro", "testuggine", "cabina_madre", "salamandra", "gipeto", "opilione",
+	"agarico", "cervo", "talpa", "formicaleone", "scorpione", "mantide", "vipera", "battitore", "siluro", "gru", "piovra"]
+const CORTI := {"rosa": "Rosa", "dischi": "Dischi", "fascio": "Fascio", "valanga": "Valanga", "eco": "Eco", "folgore": "Folgore",
+	"calamita": "Calamita"}
 
 
 func _initialize() -> void:
@@ -31,12 +59,24 @@ func _initialize() -> void:
 		t += "| | " + " | ".join(ROMANI.slice(0, livelli)) + " |\n|---" + "|---".repeat(livelli) + "|\n"
 		for r in RIGHE:
 			t += "| **%s** | " % r[0] + " | ".join(d[r[1]].map(_testo)) + " |\n"
+	t += RIPARI
+	for b in BIOMI.size():
+		t += "\n### %s\n\n| | Riparo | Adatte | Inadatte |\n|---|---|---|---|\n" % BIOMI[b]
+		for id in Dati.CONTRO:
+			if Dati.CONTRO[id]["bioma"] == b:
+				var c: Dictionary = Dati.contro(id)
+				t += "| **%s**%s | %s | %s | %s |\n" % [NOMI.get(id, id.capitalize()), " (boss)" if id in BOSS else "",
+					Dati.CONTRO[id].get("guscio", ""), _elenco(c["migliori"]), _elenco(c["inefficaci"])]
 	t += "\n---\n\nPagina scritta da `tools/guida_armi.gd` a partire da `scripts/dati_armi.gd`: si corregge lì.\n"
 	_scrivi("res://docs/armi.md", t)
 	var h := FileAccess.get_file_as_string("res://docs/armi/schema.html")
 	var i := h.find("/*DATI*/") + 8
 	_scrivi("res://docs/armi/schema.html", h.left(i) + JSON.stringify(Dati.ARMI, "", false) + h.substr(h.find("/*FINE*/")))
 	quit()
+
+
+func _elenco(armi: Array) -> String:
+	return ", ".join(armi.map(func(a): return CORTI[a]))
 
 
 func _testo(v) -> String:

@@ -500,6 +500,15 @@ func _da_davanti() -> bool:
 	return signf(_nives.global_position.x - global_position.x) == _dir
 
 
+## Riparato dietro lo scudo o nella corazza: vedi DatiArmi.CONTRO.
+func guscio_chiuso() -> bool:
+	if not attivo or not _esposto:
+		return false
+	if specie == "scarabeo":
+		return _stato in ["chiusura", "parata"]
+	return specie == "corazza" and con_scudo and _stato != "scudo_strappato" and _da_davanti()
+
+
 func colpisci(danno: int) -> void:
 	if not attivo or not _esposto:
 		return
@@ -510,7 +519,7 @@ func colpisci(danno: int) -> void:
 		_ultimo_colpo = _t
 	match specie:
 		"scarabeo":
-			if _stato in ["chiusura", "parata"]:
+			if guscio_chiuso() and not DatiArmi.trapassa:
 				# il guscio chiuso para, ma sotto i colpi si incrina e lo scarabeo si ribalta
 				_colpi_parati += 1
 				Suoni.suona("parata", -4.0)
@@ -522,7 +531,7 @@ func colpisci(danno: int) -> void:
 					_anima("parata")
 				return
 		"corazza":
-			if con_scudo and _stato != "scudo_strappato" and _da_davanti():
+			if guscio_chiuso() and not DatiArmi.trapassa:
 				_colpi_parati += 1
 				Suoni.suona("parata", -4.0)
 				if _colpi_parati >= 30 and not sentinella:

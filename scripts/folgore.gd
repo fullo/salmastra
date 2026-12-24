@@ -46,7 +46,7 @@ func scocca(da: Vector2, dir: Vector2) -> void:
 		if b.has_method("accendi"):
 			b.accendi()
 		else:
-			b.colpisci(maxi(danno - i, 1))
+			DatiArmi.colpisci(b, maxi(danno - i, 1), "folgore")
 	if toccati.is_empty():
 		_a_vuoto(da, dir)
 	queue_redraw()

@@ -95,10 +95,11 @@ func _scoppia() -> void:
 	Effetti.scuoti(0.2)
 	for b in get_tree().get_nodes_in_group("bersaglio"):
 		if b.has_method("colpisci") and b.global_position.distance_to(global_position) < 1.9 * U:
-			b.colpisci(2 + livello)
+			DatiArmi.colpisci(b, 2 + livello, "calamita")
 	var n := 8 + 2 * livello
 	for i in n:
 		var p := Proiettile.new()
+		p.arma = "calamita"
 		p.direzione = Vector2.RIGHT.rotated(TAU * i / n)
 		p.durata = SCOPPIO[livello - 1] * U / p.velocita
 		get_parent().add_child(p)

@@ -181,10 +181,14 @@ func _su_corpo(corpo: Node) -> void:
 		corpo.tocca_nemico(self)
 
 
+func guscio_chiuso() -> bool:
+	return attivo and stato in ["chiusa", "trema"]
+
+
 func colpisci(danno: int) -> void:
 	if not attivo or stato == "nel_tubo":
 		return
-	if stato in ["chiusa", "trema"]:
+	if guscio_chiuso() and not DatiArmi.trapassa:
 		Suoni.suona("parata", -14.0)
 		return
 	vita -= danno

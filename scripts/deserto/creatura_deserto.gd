@@ -73,7 +73,13 @@ class Scudo extends Area2D:
 			if b.has_method("tocca_nemico"):
 				b.tocca_nemico(self)
 
+	func guscio_chiuso() -> bool:
+		return true
+
 	func colpisci(d: int) -> void:
+		if DatiArmi.trapassa:
+			padrone.colpisci(d)
+			return
 		crepe += d
 		Suoni.suona("parata", -10.0, 1.5)
 		Effetti.scintille(padrone.get_parent(), global_position, Color(1.0, 0.8, 0.5))

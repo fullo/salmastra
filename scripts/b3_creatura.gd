@@ -331,10 +331,14 @@ func _su_corpo(corpo: Node) -> void:
 	corpo.tocca_nemico(self)
 
 
+func guscio_chiuso() -> bool:
+	return attivo and scivola()
+
+
 func colpisci(danno: int) -> void:
 	if not attivo:
 		return
-	if scivola():
+	if scivola() and not DatiArmi.trapassa:
 		# il guscio para i colpi mentre scivola (la sfera di Nives lo travolge lo stesso: vedi tocca_nemico)
 		if danno < 10:
 			Suoni.suona("parata", -10.0, 1.4)

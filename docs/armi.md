@@ -6,7 +6,8 @@ ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo 
 - Le distanze sono in unità: Nives è alta 2, lo schermo è largo 22. I disegni sono tutti nella stessa scala.
 - «Boss»: undici boss su venti accettano un colpo alla volta, quindi le raffiche che arrivano insieme contano come un
   colpo solo. Gli altri nove subiscono lo stesso danno dei mostri comuni.
-- Il danno al secondo contro i mostri è misurato da vicino, con un solo nemico.
+- Il danno al secondo contro i mostri è misurato da vicino, con un solo nemico, senza i vantaggi e gli svantaggi della
+  tabella in fondo.
 
 ## Rosa di schegge
 
@@ -26,7 +27,7 @@ Un ventaglio di schegge che si apre allontanandosi: più il nemico è vicino, pi
 
 ## Dischi rimbalzanti
 
-Dischi che rimbalzano fino a quattro volte su pareti, soffitti e pavimento, finché non colpiscono qualcuno. Danno il meglio nei cunicoli e dietro gli angoli, dove un tiro dritto non arriva.
+Dischi che rimbalzano fino a quattro volte su pareti, soffitti e pavimento, finché non colpiscono qualcuno. Danno il meglio nei cunicoli e dietro gli angoli, dove un tiro dritto non arriva. Scudi e gusci chiusi li respingono.
 
 ![Dischi rimbalzanti ai diversi livelli](armi/dischi.png)
 
@@ -58,7 +59,7 @@ Un raggio di luce continuo, da girare in ogni direzione tenendo premuto Sparo. C
 
 ## Valanga
 
-Una palla pesante che cade a terra e rotola, travolgendo i nemici senza fermarsi. In discesa accelera e va più lontano, in salita torna indietro. Può ricolpire lo stesso nemico ogni 0,3 secondi.
+Una palla pesante che cade a terra e rotola, travolgendo i nemici senza fermarsi. Sfonda scudi e gusci. In discesa accelera, in salita torna indietro. Può ricolpire lo stesso nemico ogni 0,3 secondi.
 
 ![Valanga ai diversi livelli](armi/valanga.png)
 
@@ -74,7 +75,7 @@ Una palla pesante che cade a terra e rotola, travolgendo i nemici senza fermarsi
 
 ## Eco
 
-Un'onda corta che si allarga e colpisce tutti quelli che attraversa, anche dietro le pareti sottili. Rivela le pareti false. I cristalli della grotta che suonano fanno luce, o diventano piattaforme.
+Un'onda corta che si allarga e colpisce tutti quelli che attraversa, anche dietro le pareti sottili. Attraversa scudi e gusci. Rivela le pareti false. I cristalli della grotta che suonano fanno luce, o diventano piattaforme.
 
 ![Eco ai diversi livelli](armi/eco.png)
 
@@ -90,7 +91,7 @@ Un'onda corta che si allarga e colpisce tutti quelli che attraversa, anche dietr
 
 ## Folgore
 
-Un arco elettrico che si aggancia da solo al nemico più vicino nella mira e salta su quelli accanto. Colpisce all'istante e a ogni salto perde 1 danno. Riaccende le folgoriti spente. Non attraversa i muri.
+Un arco elettrico che si aggancia da solo al nemico più vicino nella mira e salta su quelli accanto. Colpisce all'istante e a ogni salto perde 1 danno. Passa gli scudi di metallo, non i muri. Riaccende le folgoriti spente.
 
 ![Folgore ai diversi livelli](armi/folgore.png)
 
@@ -106,7 +107,7 @@ Un arco elettrico che si aggancia da solo al nemico più vicino nella mira e sal
 
 ## Calamita
 
-Una palla di ferro che si ferma, attira i colpi nemici e li spegne, poi scoppia in schegge tutto intorno. Più difesa che attacco: trascina anche i nemici leggeri e piega le saracinesche di metallo.
+Una palla di ferro che si ferma, attira i colpi nemici e li spegne, poi scoppia in schegge tutto intorno. Più difesa che attacco: trascina i nemici leggeri, strappa gli scudi di metallo e piega le saracinesche.
 
 ![Calamita ai diversi livelli](armi/calamita.png)
 
@@ -119,6 +120,111 @@ Una palla di ferro che si ferma, attira i colpi nemici e li spegne, poi scoppia 
 | **Danno al secondo, mostri** | 8 | 12 | 15 |
 | **Danno al secondo, boss** | 4 | 5 | 8 |
 | **Effetto** | Attira entro 3, scoppia in 10 schegge | Attira entro 4, scoppia in 12 schegge | Attira entro 5,1, scoppia in 14 schegge |
+
+## Quale arma contro quale mostro
+
+L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella inadatta ne fa metà. Le altre fanno il
+danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
+che ci rimbalza sopra. Nessuna arma è mai obbligatoria.
+
+Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché sono riparati:
+
+| Arma | Che cosa succede |
+|---|---|
+| **Dischi** | Rimbalzano via senza effetto |
+| **Valanga** | Sfonda il riparo, come una mina |
+| **Eco** | Attraversa il riparo e ferisce chi c'è dentro |
+| **Folgore** | Passa se il riparo è di metallo, altrimenti è parata |
+| **Calamita** | Strappa il riparo se è di metallo, altrimenti è parata |
+| **Rosa, Fascio** | Sono parati; certi ripari cedono dopo molti colpi |
+
+Quando il mostro si scopre, ogni arma torna a ferirlo. Le tabelle consigliano solo armi che a quel punto del viaggio
+si possono già avere.
+
+### Il mare prosciugato
+
+| | Riparo | Adatte | Inadatte |
+|---|---|---|---|
+| **Scarabeo** | sale | Rosa | Dischi |
+| **Falena** |  | Rosa | Fascio |
+| **Cannoniere** |  | Dischi | Fascio |
+| **Verme** |  | Rosa | Dischi |
+| **Rondine** |  | Rosa |  |
+| **Corazza** | metallo | Rosa | Dischi |
+| **Tessitore** |  | Dischi | Fascio |
+| **Geode** | pietra | Rosa | Dischi |
+| **Velaio** |  | Dischi | Fascio |
+| **Razza** |  | Rosa | Dischi |
+| **Sentinella di Sale** (boss) | metallo | Rosa | Dischi |
+| **Scolopendra** (boss) |  | Dischi |  |
+| **Manta** (boss) |  | Dischi |  |
+| **Paguro** (boss) |  | Dischi |  |
+
+### La montagna
+
+| | Riparo | Adatte | Inadatte |
+|---|---|---|---|
+| **Ariete** |  | Valanga | Dischi |
+| **Riccio** | pietra | Valanga | Dischi |
+| **Gracchio** |  | Rosa | Valanga |
+| **Manutentore** |  | Dischi | Fascio |
+| **Rocchetto** | metallo | Valanga | Dischi |
+| **Slittone** | sale | Valanga | Dischi |
+| **Mantice** |  | Rosa | Dischi |
+| **Pendente** |  | Dischi | Fascio |
+| **Testuggine** (boss) |  | Dischi | Rosa |
+| **Cabina Madre** (boss) |  | Dischi | Valanga |
+| **Salamandra** (boss) |  | Valanga | Rosa |
+| **Gipeto** (boss) |  | Dischi | Fascio |
+
+### La grotta
+
+| | Riparo | Adatte | Inadatte |
+|---|---|---|---|
+| **Nottola** |  | Eco | Dischi |
+| **Grillo** |  | Valanga | Fascio |
+| **Chiocciola** | pietra | Valanga, Eco | Dischi |
+| **Larva** |  | Rosa | Valanga |
+| **Lepisma** | vetro | Valanga, Eco | Dischi |
+| **Campana** |  | Eco | Rosa |
+| **Opilione** (boss) |  | Eco | Rosa, Dischi |
+| **Agarico** (boss) |  | Valanga | Dischi |
+| **Cervo** (boss) |  | Eco | Rosa, Dischi |
+| **Talpa** (boss) |  | Eco | Fascio |
+
+### Il deserto di vetro
+
+| | Riparo | Adatte | Inadatte |
+|---|---|---|---|
+| **Stercorario** | vetro | Folgore, Valanga, Eco | Dischi |
+| **Locusta** |  | Eco | Fascio |
+| **Geco** |  | Folgore | Fascio |
+| **Istrice** |  | Folgore | Rosa |
+| **Lucciola** |  | Rosa | Folgore |
+| **Tarantola** | pietra | Valanga, Eco | Dischi |
+| **Libellula** |  | Folgore | Valanga |
+| **Rotolacampo** |  | Fascio | Folgore |
+| **Formicaleone** (boss) |  | Folgore | Rosa, Dischi |
+| **Scorpione** (boss) |  | Eco | Folgore |
+| **Mantide** (boss) |  | Eco | Rosa, Dischi |
+| **Vipera** (boss) |  | Folgore | Fascio |
+
+### La città riemersa
+
+| | Riparo | Adatte | Inadatte |
+|---|---|---|---|
+| **Piccione** |  | Calamita | Valanga |
+| **Topo** |  | Folgore | Rosa |
+| **Ragno** |  | Folgore | Valanga |
+| **Gargolla** | pietra | Valanga, Eco | Dischi |
+| **Anguilla** |  | Valanga | Folgore |
+| **Patella** | metallo | Valanga, Eco, Calamita, Folgore | Dischi |
+| **Cane** |  | Calamita | Rosa |
+| **Rana** |  | Folgore | Dischi |
+| **Battitore** (boss) |  | Eco | Rosa, Dischi |
+| **Siluro** (boss) |  | Folgore | Fascio |
+| **Gru** (boss) |  | Folgore | Rosa, Dischi |
+| **Piovra** (boss) |  | Folgore | Fascio |
 
 ---
 

@@ -502,10 +502,14 @@ func _su_corpo(corpo: Node) -> void:
 		corpo.tocca_nemico(self)
 
 
+func guscio_chiuso() -> bool:
+	return attivo and _stato == "statua"
+
+
 func colpisci(danno: int) -> void:
 	if not attivo:
 		return
-	if _stato == "statua":
+	if guscio_chiuso() and not DatiArmi.trapassa:
 		Suoni.suona("parata", -12.0, 0.8)
 		Effetti.scintille(get_parent(), global_position + Vector2(0, -24), Color(0.8, 0.78, 0.8))
 		return

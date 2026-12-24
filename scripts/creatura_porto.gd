@@ -221,10 +221,14 @@ func aperto() -> bool:
 	return specie != "geode" or _stato in ["apertura", "aperta", "colpito"]
 
 
+func guscio_chiuso() -> bool:
+	return attivo and not aperto()
+
+
 func colpisci(danno: int) -> void:
 	if not attivo:
 		return
-	if not aperto():
+	if not aperto() and not DatiArmi.trapassa:
 		Suoni.suona("parata", -6.0)
 		if _stato == "chiusa":
 			_anima("parata")
