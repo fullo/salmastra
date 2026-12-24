@@ -36,6 +36,10 @@ alla misura della tavola, li muove con le regole di un passo e solo alla fine ri
   proteso come nella corsa. È ridisegnato a mano pixel per pixel: per ritoccarlo si modifica quel file (la copia `.ase` è
   `nives-busto-su.ase` nella cartella del progetto) e si rilanciano `componi_pose.py` e `rimonta_passi.py`.
   Si posa a pixel interi, così in corsa il disegno non cambia da un fotogramma all'altro.
+- **Corsa di Nives a pixel:** busto, gamba e mantello sono tre disegni in `assets/nives/originali/` (`corsa-busto.png`,
+  `corsa-gambe.png`, `corsa-manto.png`), con una ventina di colori e contorno pieno, ritoccati a mano in LibreSprite
+  (`.ase` nella cartella del progetto). `rimonta_passi.py` li compone soltanto. Se si cambia la falcata,
+  `rimonta_passi.py -oCARTELLA strati_corsa` rifà le basi, da ritoccare di nuovo.
 - Ordine degli strumenti: prima tutti i `ritaglia_*`, `prepara_citta.py` e `componi_pose.py`, poi `rimonta_passi.py`,
   poi `rifinisci_ase.sh` per ogni striscia. Rilanciare un ritaglio rimette le camminate vecchie.
 - Se cambia la falcata, aggiornare la voce in `Passo.STRADA`; se cambia il numero di pose, il ritratto in `bestiario.gd`.
