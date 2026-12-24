@@ -19,6 +19,9 @@ const VITA := 180
 const DANNO_PER_VOLTA := 30
 const ALTO_VOLTA := 2.5 * U  # quanto pende il corpo sotto la volta
 const ALTO_LANCE := 3.3 * U  # altezza del corpo dal suolo con le zampe piantate
+const PUNTATE := 3.2 * U  # quanto pendono sotto il corpo le lance pronte a cadere
+const CADUTA := 0.2  # secondi dalla posa di carico al suolo
+const AFFONDO := 15.0  # quanto entrano nel terreno
 const ALTO_PASSO := 4.5 * U
 const ANCHE := [-20.0, -7.0, 7.0, 20.0]  # attacco delle zampe sul corpo
 const APERTURA := [-92.0, -52.0, 46.0, 90.0]  # dove poggiano, rispetto al corpo
@@ -85,6 +88,7 @@ class Zona extends Area2D:
 
 
 func _ready() -> void:
+	z_index = -1  # dietro al bordo del terreno, così le punte piantate vi spariscono dentro
 	add_to_group("boss")
 	vita_max = Partita.vita_mostro(vita_max)
 	vita = vita_max
@@ -225,19 +229,28 @@ func _su_volta(delta: float) -> void:
 			_cambia("scende")
 
 
-## Preavviso di polvere, poi le quattro zampe chiare scendono una dopo l'altra.
+## Preavviso di polvere: le quattro zampe chiare si staccano dalla volta e restano puntate in basso, ciascuna sopra il
+## suo segno; poi cadono una dopo l'altra e il corpo scende con loro. Senza la posa di carico si vedevano solo appese
+## e già piantate, mai in caduta (Francesco).
 func _mira() -> void:
 	var preavviso := 0.6 if furia else 0.75
 	position.x = move_toward(position.x, _centro, 5.0 * U * get_physics_process_delta_time() * Partita.ritmo)
 	if _t_stato < preavviso:
+		if _t_stato > 0.12 and _fatte == 0:
+			_fatte = 1
+			for k in 4:
+				_passo(_zampe[k], Vector2(lerpf(_centro, _segni[k], 0.9), position.y + PUNTATE), preavviso * 0.5)
 		return
+	if not _zampe[0].lancia:
+		_fatte = 0
+	position.y = lerpf(position.y, y_suolo - ALTO_LANCE * 1.7, get_physics_process_delta_time() * Partita.ritmo * 3.5)
 	# prima le esterne, poi le interne
 	var ordine := [0, 3, 1, 2]
 	if _fatte < 4 and _t_stato > preavviso + _fatte * 0.14:
 		var k: int = ordine[_fatte]
 		var z: Zampa = _zampe[k]
 		z.lancia = true
-		_passo(z, Vector2(_segni[k], y_suolo), 0.16)
+		_passo(z, Vector2(_segni[k], y_suolo), CADUTA)
 		_fatte += 1
 	if _fatte == 4 and _t_stato > preavviso + 0.75:
 		_danno_volta = 0
@@ -453,6 +466,8 @@ func _segmento(nome: String, da: Vector2, a: Vector2, tinta: Color) -> void:
 func _disegna_zampa(z: Zampa) -> void:
 	var anca := Vector2(z.anca, 8.0).rotated(_giro)
 	var punta := z.punta - position
+	if z.lancia:  # le lance si conficcano: la punta entra nel terreno, che la copre
+		punta.y += AFFONDO * clampf((z.punta.y - y_suolo + 30.0) / 30.0, 0.0, 1.0)
 	var lato := signf(z.apertura)
 	var su := -1.0 if punta.y > anca.y else 1.0  # il ginocchio sta dalla parte opposta alla punta
 	var ginocchio := anca + Vector2(lato * 0.62, su * 0.78) * LUNGHE[0]
@@ -483,7 +498,7 @@ func _draw() -> void:
 	for x in _segni:
 		var k := clampf(_t_stato / 0.8, 0.0, 1.0)
 		var p := Vector2(x, y_suolo) - position
-		draw_set_transform(p + Vector2(0, -2), 0.0, Vector2(1.0, 0.3))
+		draw_set_transform(p + Vector2(0, -7), 0.0, Vector2(1.0, 0.3))
 		draw_circle(Vector2.ZERO, 20.0 - 8.0 * k, Color(0.75, 0.15, 0.35, 0.35 + 0.45 * k))
 		draw_set_transform(Vector2.ZERO)
 		for i in 4:

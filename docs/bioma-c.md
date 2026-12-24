@@ -114,7 +114,8 @@ Le 43 tavole sono in `salmastra/bioma-c/<tappa>/originali/`, con i nomi usati in
   cavo, la cornice sotto l'orlo, la camera sotto il pavimento crepato. I primi tre trovati danno l'Eco.
 - **Opilione delle Volte** (`scripts/grotta/opilione.gd`, vita 180): zampe a pezzi con le punte ferme
   dove poggiano. Lance, passeggiata, due scosse di stalattiti, lance; ogni discesa toglie al più 30. Prima
-  delle lance il corpo si scosta di lato e una lancia interna punta Nives: il posto sicuro è sotto il corpo.
+  delle lance il corpo si scosta di lato e una lancia interna punta Nives: il posto sicuro è sotto il corpo. Le lance si puntano in
+  basso sopra il loro segno, cadono insieme al corpo e si conficcano nel terreno (il boss sta dietro al bordo del suolo).
 
 Prove: `tests/prova_grotta.gd` (parti comuni), `tests/prova_c_livello1.gd` (`PARTE=percorso|segreti|boss|nemici`).
 
