@@ -8,6 +8,13 @@ uniform sampler2D davanti : filter_nearest, repeat_enable;
 uniform float velocita = 3.0;  // pixel al secondo, verso sinistra
 uniform bool stelle = false;   // invece di scorrere, le stelle palpitano
 
+// la tinta del nodo si prende qui: in fragment COLOR contiene già anche la texture
+varying vec4 tinta;
+
+void vertex() {
+	tinta = COLOR;
+}
+
 float caso(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
 void fragment() {
@@ -19,5 +26,5 @@ void fragment() {
 		float s = caso(floor(UV * misura / 4.0));  // tutti i pixel di una stella insieme
 		a *= 0.55 + 0.45 * sin(TIME * (1.0 + 2.5 * s) + s * 40.0);
 	}
-	COLOR = vec4(mix(cielo.rgb, n.rgb, a), cielo.a) * COLOR;
+	COLOR = vec4(mix(cielo.rgb, n.rgb, a), cielo.a) * tinta;
 }
