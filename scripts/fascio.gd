@@ -1,11 +1,12 @@
 extends Node2D
 ## Fascio della lanterna: raggio continuo che si orienta a 360 gradi tenendo premuto Sparo.
-## Consuma la carica della lanterna, che si ricarica da sola. Dal livello II rivela le pareti false; al
-## livello III la carica dura il 25% in più e si ricarica più in fretta.
+## Consuma la carica della lanterna, che si ricarica da sola. A ogni livello arriva più lontano. Dal livello II rivela le pareti
+## false; al livello III la carica dura il 25% in più e si ricarica più in fretta.
 
 const U := 29.0
 const CONSUMO := [22.0, 22.0, 17.6]  # carica al secondo, per livello: 17,6 = 25% di durata in più
 const RICARICA := [18.0, 18.0, 27.0]
+const GITTATA := [10.0, 15.0, 18.0]  # unità, per livello (valori di Francesco)
 const LIVELLO_RIVELA := 2  # da qui in poi mostra le pareti false
 var nives: Node2D
 var attivo := false
@@ -47,7 +48,8 @@ func _physics_process(delta: float) -> void:
 	angolo = rotate_toward(angolo, meta, deg_to_rad(260.0) * delta)
 	var origine: Vector2 = nives.origine_colpo()  # la bocca del fucile
 	var dir := Vector2.RIGHT.rotated(angolo)
-	var q := PhysicsRayQueryParameters2D.create(origine, origine + dir * 15.0 * U, 1 | 4)
+	var portata: float = GITTATA[livello - 1] * U
+	var q := PhysicsRayQueryParameters2D.create(origine, origine + dir * portata, 1 | 4)
 	q.collide_with_areas = true
 	q.exclude = [nives.get_rid()]
 	var colpo := get_world_2d().direct_space_state.intersect_ray(q)
@@ -57,7 +59,7 @@ func _physics_process(delta: float) -> void:
 		q.exclude = q.exclude + [colpo["rid"]]
 		colpo = get_world_2d().direct_space_state.intersect_ray(q)
 		giri += 1
-	var fine := origine + dir * 15.0 * U
+	var fine := origine + dir * portata
 	if colpo:
 		fine = colpo["position"]
 		var c: Object = colpo["collider"]

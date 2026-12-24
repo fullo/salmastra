@@ -63,7 +63,7 @@ func _prova_tabella() -> void:
 
 func _prova_riparo(s: String) -> void:
 	var metallo: bool = Dati.CONTRO[s]["guscio"] == "metallo"
-	for a in ["dischi", "rosa", "eco", "folgore", "valanga", "calamita"]:
+	for a in ["dischi", "rosa", "fascio", "eco", "folgore", "valanga", "calamita"]:
 		var m := _mostro(s, RIPARATI[s][0])
 		await process_frame
 		m.set_process(false)
@@ -86,6 +86,8 @@ func _prova_riparo(s: String) -> void:
 		match a:
 			"dischi":
 				_verifica("%s: il Disco rimbalza" % s, not consumato and not ferito and not aperto, [consumato, m.vita])
+			"fascio":
+				_verifica("%s: chiuso, il Fascio non fa niente" % s, not ferito and not aperto, m.vita)
 			"rosa":
 				_verifica("%s: la scheggia è parata" % s, consumato and not ferito, m.vita)
 			"eco":
@@ -111,6 +113,13 @@ func _prova_doppio_e_meta() -> void:
 	_verifica("l'arma inefficace fa metà, senza perdere i resti", m.vita == 41, m.vita)
 	Dati.colpisci(m, 1, "rosa")
 	_verifica("le altre fanno il danno normale", m.vita == 40, m.vita)
+	m.free()
+	m = _mostro("falena", "mostro")
+	await process_frame
+	m.set_physics_process(false)
+	var vita: int = m.vita
+	Dati.colpisci(m, 3, "fascio")
+	_verifica("la falena è immune al Fascio", m.vita == vita, m.vita)
 	m.free()
 
 

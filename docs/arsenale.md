@@ -15,7 +15,8 @@ Regola di Francesco (24 dicembre 2026): Nives porta quattro armi, così ogni par
   non ancora trovate.
 - **Nessuna arma è obbligatoria**: ogni boss si batte con qualunque arsenale. Colpo a terra e mine ci sono sempre.
 - **Fascio della lanterna**: conta fra le quattro e fa metà del danno che faceva fino alla 0.8. Chi lo mette via
-  rinuncia alle lanterne segrete: è voluto. Se ne colpisce una, l'aiuto gli ricorda che l'ha messo via.
+  rinuncia a parte delle lanterne segrete: è voluto. Con l'Eco può accendere solo quelle entro 6 unità (8 al livello III), e in cambio porta
+  un'arma che fa più danno. Se ne colpisce una, l'aiuto glielo ricorda.
 
 ## Nel codice
 

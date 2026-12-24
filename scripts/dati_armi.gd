@@ -21,28 +21,28 @@ const ARMI := {
 			"Due medie al centro e due ai lati, a 12 gradi", "Una grossa al centro e quattro ai lati, fino a 20 gradi"],
 		"tiri": ["8,6", "8,6", "8,6", "8,6", "8,6"], "mostri": [26, 34, 43, 51, 60], "boss": [9, 9, 9, 9, 9]},
 	"dischi": {
-		"cosa_fa": "Dischi che rimbalzano fino a quattro volte su pareti, soffitti e pavimento, finché non colpiscono qualcuno.",
+		"cosa_fa": "Dischi che rimbalzano su pareti, soffitti e pavimento, finché non colpiscono qualcuno.",
 		"particolare": "Danno il meglio nei cunicoli e dietro gli angoli, dove un tiro dritto non arriva. Scudi e gusci chiusi li respingono.",
-		"gittata": ["27", "27", "27"], "danno": ["2", "3", "4"], "area": ["1 disco", "2 dischi", "3 dischi"],
-		"livelli": ["Un disco solo", "Un disco in più, colpi più forti", "Un altro disco, colpi più forti"],
+		"gittata": ["17", "23", "27"], "danno": ["2", "3", "4"], "area": ["1 disco", "2 dischi", "3 dischi"],
+		"livelli": ["Un disco, 2 rimbalzi", "Due dischi più forti, 4 rimbalzi", "Tre dischi ancora più forti, 8 rimbalzi"],
 		"tiri": ["3,5", "3,5", "3,5"], "mostri": [7, 21, 42], "boss": [7, 11, 14]},
 	"fascio": {
 		"cosa_fa": "Un raggio di luce continuo, da girare in ogni direzione tenendo premuto Sparo. Consuma la carica della lanterna.",
-		"particolare": "Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene.",
-		"gittata": ["15", "15", "15"], "danno": ["continuo", "continuo", "continuo"], "area": ["raggio", "raggio", "raggio"],
+		"particolare": "Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene. Alcuni mostri sono immuni alla luce.",
+		"gittata": ["10", "15", "18"], "danno": ["continuo", "continuo", "continuo"], "area": ["raggio", "raggio", "raggio"],
 		"livelli": ["Dura 4,5 secondi, si ricarica in 5,6", "Rivela le pareti false", "Dura 5,7 secondi, si ricarica in 3,7"],
 		"tiri": ["continuo", "continuo", "continuo"], "mostri": [4, 5.5, 7], "boss": [4, 5.5, 7]},
 	"valanga": {
-		"cosa_fa": "Una palla pesante che cade a terra e rotola, travolgendo i nemici senza fermarsi.",
+		"cosa_fa": "Palle pesanti che cadono a terra e rotolano, travolgendo i nemici senza fermarsi.",
 		"particolare": "Sfonda scudi e gusci. In discesa accelera, in salita torna indietro. Può ricolpire lo stesso nemico ogni 0,3 secondi.",
-		"gittata": ["20 in piano", "20 in piano", "20 in piano"], "danno": ["2", "3", "4"], "area": ["1 palla", "1 palla", "2 palle"],
-		"livelli": ["Una palla larga 0,7", "Palla più grande e più forte", "Due palle insieme, ancora più forti"],
-		"tiri": ["2", "2,2", "2,5"], "mostri": [4, 7, 20], "boss": [4, 7, 10]},
+		"gittata": ["15 in piano", "18 in piano", "21 in piano"], "danno": ["2", "3", "4"], "area": ["1 palla", "2 palle", "3 palle"],
+		"livelli": ["Una palla larga 0,7", "Due palle insieme, più grandi e più forti", "Tre palle insieme, ancora più forti"],
+		"tiri": ["2", "2,2", "2,5"], "mostri": [4, 13, 30], "boss": [4, 7, 10]},
 	"eco": {
 		"cosa_fa": "Un'onda corta che si allarga e colpisce tutti quelli che attraversa, anche dietro le pareti sottili.",
 		"particolare": "Attraversa scudi e gusci, rivela le pareti false, accende le lanterne segrete vicine. I cristalli che suonano fanno luce o piattaforme.",
-		"gittata": ["6", "6", "6"], "danno": ["3", "4", "5"], "area": ["larga 2", "larga 2,4", "larga 2,8"],
-		"livelli": ["Fa suonare i cristalli che tocca allo scoperto", "Risonanza: suonano anche i cristalli dietro le pareti", "Onda più larga, più forte e più rapida"],
+		"gittata": ["6", "6", "8"], "danno": ["3", "4", "5"], "area": ["larga 2", "larga 2,4", "larga 2,8"],
+		"livelli": ["Fa suonare i cristalli che tocca allo scoperto", "Risonanza: suonano anche i cristalli dietro le pareti", "Onda più lunga, più larga, più forte e più rapida"],
 		"tiri": ["2,3", "2,6", "2,9"], "mostri": [7, 10, 14], "boss": [7, 10, 14]},
 	"folgore": {
 		"cosa_fa": "Un arco elettrico che si aggancia da solo al nemico più vicino nella mira e salta su quelli accanto.",
@@ -72,9 +72,11 @@ static func scheda(nome: String) -> Dictionary:
 ##                 Eco       lo attraversa e ferisce chi c'è dentro
 ##                 Folgore   passa se è di metallo, altrimenti è parata
 ##                 Calamita  lo strappa se è di metallo, altrimenti è parata
-##                 le altre  sono parate, e dove il guscio cede ai colpi lo consumano
+##                 Fascio    non fa niente, nemmeno al guscio (scelta di Francesco)
+##                 Rosa      è parata, e dove il guscio cede ai colpi lo consuma
 ##   migliori    fanno il doppio del danno (contro i boss una volta e mezza)
 ##   inefficaci  fanno metà danno
+##   immuni      non fanno niente: solo la luce del Fascio, contro chi vive di luce, la riflette o è cieco
 ##   ideale      l'unica da consigliare, col doppio del danno anche attraverso il guscio, pure se si trova solo più avanti
 ##               nel viaggio (scelta di Francesco: l'Eco per Geode e Chiocciola)
 ## Per i boss la scelta segue una misura: quanto danno fa ogni arma in un minuto a ogni fase, tirata dal giocatore
@@ -84,8 +86,8 @@ static func scheda(nome: String) -> Dictionary:
 const CONTRO := {
 	# mare prosciugato
 	"scarabeo": {"bioma": 0, "guscio": "sale"},
-	"falena": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["fascio"]},
-	"cannoniere": {"bioma": 0, "migliori": ["dischi"], "inefficaci": ["fascio"]},
+	"falena": {"bioma": 0, "migliori": ["rosa"], "immuni": ["fascio"]},
+	"cannoniere": {"bioma": 0, "migliori": ["dischi"], "immuni": ["fascio"]},
 	"verme": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["dischi"]},
 	"rondine": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["valanga"]},
 	"corazza": {"bioma": 0, "guscio": "metallo"},
@@ -112,7 +114,7 @@ const CONTRO := {
 	"gipeto": {"bioma": 1, "migliori": ["dischi"], "inefficaci": ["fascio"]},
 	# grotta
 	"nottola": {"bioma": 2, "migliori": ["eco"], "inefficaci": ["dischi"]},
-	"grillo": {"bioma": 2, "migliori": ["valanga"], "inefficaci": ["fascio"]},
+	"grillo": {"bioma": 2, "migliori": ["valanga"], "immuni": ["fascio"]},
 	"chiocciola": {"bioma": 2, "guscio": "pietra", "ideale": "eco"},
 	"larva": {"bioma": 2, "migliori": ["rosa"], "inefficaci": ["valanga"]},
 	"lepisma": {"bioma": 2, "guscio": "vetro"},
@@ -123,8 +125,8 @@ const CONTRO := {
 	"talpa": {"bioma": 2, "migliori": ["eco"], "inefficaci": ["fascio"]},
 	# deserto di vetro
 	"stercorario": {"bioma": 3, "guscio": "vetro", "migliori": ["folgore"]},
-	"locusta": {"bioma": 3, "migliori": ["eco"], "inefficaci": ["fascio"]},
-	"geco": {"bioma": 3, "migliori": ["folgore"], "inefficaci": ["fascio"]},
+	"locusta": {"bioma": 3, "migliori": ["eco"], "immuni": ["fascio"]},
+	"geco": {"bioma": 3, "migliori": ["folgore"], "immuni": ["fascio"]},
 	"istrice": {"bioma": 3, "migliori": ["folgore"], "inefficaci": ["rosa"]},
 	"lucciola": {"bioma": 3, "migliori": ["rosa"], "inefficaci": ["folgore"]},
 	"tarantola": {"bioma": 3, "guscio": "pietra"},
@@ -166,16 +168,18 @@ static func contro(id: String) -> Dictionary:
 	var inefficaci: Array = c.get("inefficaci", []).duplicate()
 	if c.has("guscio"):
 		inefficaci.append("dischi")
+		if not "fascio" in inefficaci:
+			inefficaci.append("fascio")
 		for a in ["valanga", "eco"] + (["calamita", "folgore"] if c["guscio"] == "metallo" else []):
 			if not a in migliori:
 				migliori.append(a)
 	if c.has("ideale"):
-		return {"migliori": [c["ideale"]], "inefficaci": inefficaci}
+		return {"migliori": [c["ideale"]], "inefficaci": inefficaci, "immuni": c.get("immuni", [])}
 	var disponibile := func(a: String) -> bool: return BIOMA_ARMA[a] <= c["bioma"]
 	migliori = migliori.filter(disponibile)
 	if migliori.is_empty() and c.has("guscio"):
 		migliori = ["rosa"]  # nel mare prosciugato i gusci si consumano a schegge
-	return {"migliori": migliori, "inefficaci": inefficaci.filter(disponibile)}
+	return {"migliori": migliori, "inefficaci": inefficaci.filter(disponibile), "immuni": c.get("immuni", [])}
 
 
 ## Il nome con cui un bersaglio compare in CONTRO; "" se non è un mostro (casse, cristalli, lanterne).
@@ -209,6 +213,9 @@ static func colpisci(b: Object, danno: int, arma: String) -> bool:
 		if arma == "dischi":
 			(Engine.get_main_loop() as SceneTree).root.get_node("Suoni").suona("parata", -8.0, 1.3)
 			return false
+		if arma == "fascio":
+			(Engine.get_main_loop() as SceneTree).root.get_node("Suoni").suona("parata", -16.0, 1.6)
+			return true
 		if arma == "valanga" or arma == "calamita" and metallo:
 			b.urto(danno)
 			return true
@@ -218,6 +225,9 @@ static func colpisci(b: Object, danno: int, arma: String) -> bool:
 			trapassa = false
 			return true
 		b.colpisci(danno)
+		return true
+	if arma in CONTRO.get(id, {}).get("immuni", []):
+		(Engine.get_main_loop() as SceneTree).root.get_node("Suoni").suona("parata", -16.0, 1.6)
 		return true
 	var quanto := danno * moltiplicatore(id, arma, b.get("boss") != null and not b.get("specie") is String)
 	if quanto != danno:

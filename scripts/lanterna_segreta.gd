@@ -1,6 +1,6 @@
 extends Area2D
 ## Lanterna segreta: si accende se il Fascio la illumina per un attimo, o se la raggiunge l'onda dell'Eco (che però
-## arriva solo a 6 unità); gli altri colpi la fanno tintinnare e basta. Accesa, libera un premio che vola da Nives (vale come segreto: dà il pezzo d'arma
+## arriva solo a 6 unità, 8 al livello III); gli altri colpi la fanno tintinnare e basta. Accesa, libera un premio che vola da Nives (vale come segreto: dà il pezzo d'arma
 ## mancante, se c'è) oppure fa comparire dei mostri; battuti tutti, il premio arriva lo stesso.
 ## È sempre facoltativa: Fascio ed Eco si possono non avere.
 ## Si crea con LivelloBase._lanterna(), _lanterna_nel_blocco() o _lanterna_mostri().

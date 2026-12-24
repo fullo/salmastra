@@ -1,17 +1,23 @@
 extends CharacterBody2D
-## Disco rimbalzante: rimbalza su pareti e soffitti, utile negli angoli e nei cunicoli.
+## Disco rimbalzante: rimbalza su pareti e soffitti, utile negli angoli e nei cunicoli. A ogni livello va più lontano e
+## fa il doppio dei rimbalzi (valori di Francesco).
 
 const U := 29.0
+const VELOCITA := 17.0  # unità al secondo
+const GITTATA := [17.0, 23.0, 27.0]  # unità, per livello
+const RIMBALZI := [2, 4, 8]
 var direzione := Vector2.RIGHT
 var livello := 1
-var durata := 1.6
-var rimbalzi := 4
+var durata := 0.0
+var rimbalzi := 0
 var _respinto := 0.0  # secondi prima di poter toccare di nuovo un guscio
 var _area: Area2D
 var _t := 0.0
 
 
 func _ready() -> void:
+	durata = GITTATA[livello - 1] / VELOCITA
+	rimbalzi = RIMBALZI[livello - 1]
 	collision_layer = 0
 	collision_mask = 1
 	var f := CollisionShape2D.new()
@@ -30,7 +36,7 @@ func _ready() -> void:
 	add_child(_area)
 	_area.area_entered.connect(_su_area)
 	add_child(preload("res://scripts/proiettile.gd").presa_bassa(self, direzione, _su_area))
-	velocity = direzione * 17.0 * U
+	velocity = direzione * VELOCITA * U
 
 
 func _physics_process(delta: float) -> void:

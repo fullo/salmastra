@@ -3,8 +3,8 @@
 Richiesta di Francesco (23 dicembre 2026): lanterne che, colpite dalla luce, fanno comparire premi o mostri;
 in vista, nascoste nei blocchi da distruggere, o in alto dove Nives non arriva ma può sparare.
 
-- Le accende il **Fascio**, tenuto addosso per 0,35 secondi, fino a 15 unità. Le accende anche l'**Eco**, ma solo entro le
-  sue 6 unità: chi porta l'Eco al posto del Fascio raggiunge meno lanterne, però ha un'arma più forte (Francesco, 24
+- Le accende il **Fascio**, tenuto addosso per 0,35 secondi, fino a 10 unità al livello I, 15 al II e 18 al III. Le accende anche l'**Eco**, ma solo entro le
+  sue 6 unità (8 al livello III): chi porta l'Eco al posto del Fascio raggiunge meno lanterne, però ha un'arma più forte (Francesco, 24
   dicembre 2026). Gli altri colpi le fanno tintinnare.
 - Se Nives non ha ancora il Fascio, il primo colpo su una lanterna in ogni livello fa comparire in alto l'aiuto «Forse
   ti serve un fascio di luce per accenderla: torna più tardi.» (richiesta di Francesco, 24 dicembre 2026).
@@ -34,7 +34,7 @@ _lanterna_mostri(Vector2(80, 5), [[_mostro, "falena", Vector2(84, 3), {}]], "ene
 - Il blocco cede a 6 colpi, a una mina o al colpo a terra; dalle fessure filtra un barlume.
 - Ogni voce dei mostri è `[costruttore, specie, posizione, opzioni]`: vanno bene `_mostro`, `_montanaro`,
   `_cavernicolo`, `_del_deserto` o il costruttore del livello. Non compaiono mai addosso a Nives.
-- Il Fascio arriva a 15 unità, ma l'inquadratura mostra circa 7 unità sopra Nives: oltre, la lanterna non si nota.
+- Il Fascio al livello I arriva a 10 unità, ma l'inquadratura mostra circa 7 unità sopra Nives: oltre, la lanterna non si nota.
 
 ## Dove sono
 

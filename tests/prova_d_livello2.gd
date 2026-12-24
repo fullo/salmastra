@@ -1,6 +1,6 @@
 extends "res://tests/prova_c_livello2.gd"
 ## Prove del livello 2 del deserto di vetro («Il Bosco dei Fulmini»): ogni passaggio obbligato si supera
-## coi comandi giusti, fulmini, alberi, lastre, porta e creature funzionano, i 7 segreti si raggiungono.
+## coi comandi giusti, fulmini, alberi, lastre, porta e creature funzionano, gli 8 segreti si raggiungono.
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_d_livello2.gd
 ## Con PARTE=1, 2 o 3 si prova una zona sola (le parti sono indipendenti e si possono lanciare insieme).
 ## Gli strumenti (muovere Nives, attendere, verificare) sono quelli della prova del livello 2 della grotta.
@@ -14,7 +14,7 @@ func _initialize() -> void:
 	nives = liv.nives
 	_ferma(true)
 	var parte := OS.get_environment("PARTE")
-	_verifica("il livello ha 10 segreti, tre nelle lanterne", Partita.segreti_totali == 10, Partita.segreti_totali)
+	_verifica("il livello ha 11 segreti, tre nelle lanterne", Partita.segreti_totali == 11, Partita.segreti_totali)
 	if parte in ["", "1"]:
 		await _zona1()
 	if parte in ["", "2"]:

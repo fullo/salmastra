@@ -450,7 +450,7 @@ func _scala_d_eco(pos: Vector2, id: String, tipo := "legno", premio := "eco") ->
 ## Lanterna segreta: la accendono il Fascio e, da vicino, l'Eco (vedi lanterna_segreta.gd). `pos` è il centro del vetro.
 ## Conta fra i segreti del livello e segue la loro regola: pezzo d'arma mancante, altrimenti `premio`.
 ## `appesa`: "boa" (sospesa in aria), "catena" (al soffitto, lunga `catena` unità) o "terra" (centro a 0,5
-## unità dal suolo). Deve stare a meno di 15 unità da un punto da cui Nives può mirarla.
+## unità dal suolo). Deve stare a meno di 10 unità (il Fascio al livello I) da un punto da cui Nives può mirarla.
 func _lanterna(pos: Vector2, id: String, premio := "rosa", appesa := "boa", catena := 1.0) -> Node2D:
 	var l := Lanterna.new()
 	l.id = id

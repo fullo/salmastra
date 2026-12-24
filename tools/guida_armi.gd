@@ -24,7 +24,8 @@ ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo 
 const RIPARI := """
 ## Quale arma contro quale mostro
 
-L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella inadatta ne fa metà. Le altre fanno il
+L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella inadatta ne fa metà. Chi è segnato come
+immune al Fascio non sente affatto la luce. Le altre fanno il
 danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
 che ci rimbalza sopra. Fanno eccezione il Geode e la Chiocciola lucerna: l'Eco li ferisce il doppio anche da chiusi. Il
 Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Nessuna arma è mai obbligatoria.
@@ -38,10 +39,11 @@ Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché s
 | **Eco** | Attraversa il riparo e ferisce chi c'è dentro |
 | **Folgore** | Passa se il riparo è di metallo, altrimenti è parata |
 | **Calamita** | Strappa il riparo se è di metallo, altrimenti è parata |
-| **Rosa, Fascio** | Sono parati; certi ripari cedono dopo molti colpi |
+| **Fascio** | Non fa alcun danno, nemmeno al riparo |
+| **Rosa** | È parata; certi ripari cedono dopo molti colpi |
 
 Quando il mostro si scopre, ogni arma torna a ferirlo. Le tabelle consigliano solo armi che a quel punto del viaggio
-si possono già avere, tranne che per il Geode.
+si possono già avere, tranne che per il Geode. Col Fascio contro un mostro immune si sente solo il suono della parata.
 """
 const BIOMI := ["Il mare prosciugato", "La montagna", "La grotta", "Il deserto di vetro", "La città riemersa"]
 const Bestiario := preload("res://scripts/schede/bestiario.gd")
@@ -70,7 +72,7 @@ func _initialize() -> void:
 			if Dati.CONTRO[id]["bioma"] == b:
 				var c: Dictionary = Dati.contro(id)
 				t += "| **%s**%s | %s | %s | %s |\n" % [voci[id]["nome"], " (boss)" if voci[id].has("boss") else "",
-					Dati.CONTRO[id].get("guscio", ""), _elenco(c["migliori"]), _elenco(c["inefficaci"])]
+					Dati.CONTRO[id].get("guscio", ""), _elenco(c["migliori"]), ", ".join(c["inefficaci"].map(func(a): return CORTI[a]) + c["immuni"].map(func(a): return CORTI[a] + " (immune)"))]
 	t += "\n---\n\nPagina scritta da `tools/guida_armi.gd` a partire da `scripts/dati_armi.gd`: si corregge lì.\n"
 	_scrivi("res://docs/armi.md", t)
 	var h := FileAccess.get_file_as_string("res://docs/armi/schema.html")

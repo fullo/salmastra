@@ -157,7 +157,7 @@ func _guida() -> void:
 
 func _segreti() -> void:
 	var tutti := get_nodes_in_group("segreto")
-	_verifica("il livello ha 6 segreti e 3 lanterne col premio", tutti.size() == 6 and Partita.segreti_totali == 9, [tutti.size(), Partita.segreti_totali])
+	_verifica("il livello ha 7 segreti e 3 lanterne col premio", tutti.size() == 7 and Partita.segreti_totali == 10, [tutti.size(), Partita.segreti_totali])
 	_verifica("nel livello si assembla la Calamita", Partita.armi_da_assemblare == ["calamita"], Partita.armi_da_assemblare)
 	for c in get_nodes_in_group("creatura"):
 		c.process_mode = Node.PROCESS_MODE_DISABLED

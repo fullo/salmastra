@@ -4,6 +4,9 @@ extends SceneTree
 
 const U := 29.0
 const Proiettile := preload("res://scripts/proiettile.gd")
+const Disco := preload("res://scripts/disco.gd")
+const Valanga := preload("res://scripts/valanga.gd")
+const Eco := preload("res://scripts/eco.gd")
 var falliti := 0
 var liv: Node2D
 var nives: CharacterBody2D
@@ -24,12 +27,58 @@ func _initialize() -> void:
 	var scheda: Dictionary = load("res://scripts/dati_armi.gd").scheda("rosa")
 	_verifica("la scheda della Rosa dice le schegge vere", str(scheda["forza"]) == str(Partita.SCHEGGE_ROSA)
 		and str(scheda["angoli"]).replace(".0", "") == str(Partita.ANGOLI_ROSA).replace(".0", "") and scheda["livelli"].size() == Partita.LIVELLI_ROSA)
+	await _prova_gittate()
 	await _prova_fascio()
 	await _prova_eco()
 	await _prova_folgore()
 	await _prova_calamita()
 	print("TUTTO BENE" if falliti == 0 else "FALLITI: %d" % falliti)
 	quit(falliti)
+
+
+## Gittate e rimbalzi decisi da Francesco: quanta strada fa davvero ogni colpo, confrontata con la scheda.
+func _prova_gittate() -> void:
+	var dati: Dictionary = load("res://scripts/dati_armi.gd").ARMI
+	for l in [1, 2, 3]:
+		Partita.livelli_armi["fascio"] = l
+		Partita.arma = "fascio"
+		nives._fascio.attivo = true
+		await _attendi(3)
+		var luce: float = nives._fascio.lunghezza / U
+		nives._fascio.attivo = false
+		_verifica("Fascio %d: gittata" % l, absf(luce - float(dati["fascio"]["gittata"][l - 1])) < 0.2, luce)
+		for a in ["dischi", "valanga", "eco"]:
+			var c: Node2D = {"dischi": Disco, "valanga": Valanga, "eco": Eco}[a].new()
+			c.livello = l
+			c.direzione = Vector2.RIGHT
+			c.position = Vector2(0, -(1.3 if a == "valanga" else 4.0) * U)
+			liv.add_child(c)
+			var x := 0.0
+			while is_instance_valid(c) and not c.is_queued_for_deletion():
+				x = c.position.x / U
+				await physics_frame
+			_verifica("%s %d: gittata" % [a, l], absf(x - float(dati[a]["gittata"][l - 1].get_slice(" ", 0))) < 0.6, x)
+		# i rimbalzi: in un corridoio basso, tirando in verticale
+		var d := Disco.new()
+		d.livello = l
+		d.direzione = Vector2.UP
+		d.position = Vector2(0, -1.0 * U)
+		liv.add_child(d)
+		d.durata = 99.0
+		var giri := -1
+		var verso := d.velocity.y
+		while is_instance_valid(d) and not d.is_queued_for_deletion():
+			if signf(d.velocity.y) != signf(verso):
+				giri += 1
+				verso = d.velocity.y
+			await physics_frame
+		_verifica("Dischi %d: %d rimbalzi" % [l, int(pow(2, l))], giri + 1 == int(pow(2, l)), giri + 1)
+		Partita.livelli_armi["valanga"] = l
+		Partita.arma = "valanga"
+		nives._spara()
+		_verifica("Valanga %d: %d palle" % [l, l], get_nodes_in_group("colpo_valanga").filter(func(v): return not v.is_queued_for_deletion()).size() == l)
+		for v in get_nodes_in_group("colpo_valanga"):
+			v.queue_free()
 
 
 func _prova_fascio() -> void:

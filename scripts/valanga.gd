@@ -6,9 +6,10 @@ extends CharacterBody2D
 const U := 29.0
 const GRAVITA := 34.0 * U
 const QUANTO_RICOLPO := 0.3
+const DURATA := [1.77, 2.25, 2.82]  # secondi, per livello: in piano sono 15, 18 e 21 unità (valori di Francesco)
 var direzione := Vector2.RIGHT
 var livello := 1
-var durata := 2.6
+var durata := 0.0
 var _area: Area2D
 var _giro := 0.0
 var _colpiti := {}  # bersaglio -> secondi prima di poterlo colpire di nuovo
@@ -20,6 +21,7 @@ var _sprite: Sprite2D
 func _ready() -> void:
 	add_to_group("colpo_valanga")
 	raggio = 5.0 + livello * 1.5
+	durata = DURATA[livello - 1]
 	collision_layer = 0
 	collision_mask = 1
 	floor_stop_on_slope = false

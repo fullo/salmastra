@@ -457,12 +457,11 @@ func _spara() -> void:
 				get_parent().add_child(d)
 				d.global_position = da
 		"valanga":
-			# Valanga: 1 palla pesante (2 al livello III) che cade e rotola lungo i pendii
+			# Valanga: palle pesanti, una per livello, che cadono e rotolano lungo i pendii
 			_ricarica = 0.55 - livello * 0.05
-			var quante := 2 if livello >= 3 else 1
-			for i in quante:
+			for i in livello:
 				var v := Valanga.new()
-				v.direzione = dir.rotated(deg_to_rad((i - (quante - 1) * 0.5) * 14.0))
+				v.direzione = dir.rotated(deg_to_rad((i - (livello - 1) * 0.5) * 14.0))
 				v.livello = livello
 				get_parent().add_child(v)
 				v.global_position = da

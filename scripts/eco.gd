@@ -2,16 +2,17 @@ extends Node2D
 ## Onda dell'Eco (arma del bioma C): un arco corto e largo che cresce mentre avanza. Attraversa i nemici
 ## e le pareti sottili, rivela le pareti false (gruppo "falsa") e accende le lanterne segrete che raggiunge. I cristalli (gruppo "risonante") al livello I
 ## suonano solo se l'onda li tocca allo scoperto, come con ogni altra arma; dal livello II risuonano anche
-## quelli vicini e quelli dietro una parete (metodo risuona()). Si spegne dopo PORTATA, o prima se entra troppo a fondo nella roccia.
+## quelli vicini e quelli dietro una parete (metodo risuona()). Si spegne dopo la sua portata, o prima se entra troppo a fondo nella roccia.
 
 const U := 29.0
 const VELOCITA := 15.0 * U
-const PORTATA := 6.0 * U
+const PORTATE := [6.0 * U, 6.0 * U, 8.0 * U]  # per livello (valori di Francesco)
 const LIVELLO_RISONANZA := 2
 const ROCCIA_MAX := 1.7 * U  # spessore di parete che riesce ad attraversare
 
 var direzione := Vector2.RIGHT
 var livello := 1
+var _portata := PORTATE[0]
 var _fatti := 0.0
 var _nella_roccia := 0.0
 var _colpiti := {}
@@ -20,6 +21,7 @@ var _onda: Sprite2D
 
 func _ready() -> void:
 	add_to_group("colpo_eco")
+	_portata = PORTATE[livello - 1]
 	rotation = direzione.angle()
 	z_index = 2
 	_onda = Sprite2D.new()
@@ -31,7 +33,7 @@ func _ready() -> void:
 
 ## Mezza larghezza dell'onda, in pixel: raddoppia lungo la corsa.
 func _mezza() -> float:
-	return (13.0 + 14.0 * _fatti / PORTATA) * _onda.scale.x
+	return (13.0 + 14.0 * _fatti / _portata) * _onda.scale.x
 
 
 func _physics_process(delta: float) -> void:
@@ -45,11 +47,11 @@ func _physics_process(delta: float) -> void:
 	if not spazio.intersect_point(q, 1).is_empty():
 		_nella_roccia += passo
 	_tocca(spazio)
-	if _fatti >= PORTATA or _nella_roccia > ROCCIA_MAX:
+	if _fatti >= _portata or _nella_roccia > ROCCIA_MAX:
 		_fine()
 		return
-	_onda.frame = mini(int(4.0 * _fatti / PORTATA), 3)
-	modulate.a = clampf((PORTATA - _fatti) / (1.2 * U), 0.35, 1.0)
+	_onda.frame = mini(int(4.0 * _fatti / _portata), 3)
+	modulate.a = clampf((_portata - _fatti) / (1.2 * U), 0.35, 1.0)
 
 
 func _tocca(spazio: PhysicsDirectSpaceState2D) -> void:

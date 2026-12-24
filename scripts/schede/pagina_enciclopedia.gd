@@ -201,6 +201,8 @@ func _disegna_mostro(v: Dictionary) -> void:
 			righe.append(["Arma preferita" if contro["migliori"].size() == 1 else "Armi preferite", _nomi_armi(contro["migliori"])])
 		if contro.get("inefficaci", []).size() > 0:
 			righe.append(["Arma inutile" if contro["inefficaci"].size() == 1 else "Armi inutili", _nomi_armi(contro["inefficaci"])])
+		if contro.get("immuni", []).size() > 0:
+			righe.append(["Immune a", _nomi_armi(contro["immuni"])])
 	for i in righe.size():
 		var yr := 95.0 + i * 21.5
 		_scritta(Vector2(410, yr), righe[i][0], 9, SOTTO)

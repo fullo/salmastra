@@ -331,7 +331,7 @@ func _controlla_fascio(delta: float) -> void:
 	var dir := Vector2.RIGHT.rotated(f.angolo)
 	var v := testa - f.global_position
 	var lungo := v.dot(dir)
-	if lungo > 0.0 and lungo < f.lunghezza + 20.0 and absf(v.cross(dir)) < 20.0:
+	if lungo > 0.0 and lungo < f.lunghezza + TESTA_APERTA + 5.0 and absf(v.cross(dir)) < 20.0:
 		_abbaglio += delta
 		if _abbaglio > 0.5:
 			_abbaglio = 0.0
