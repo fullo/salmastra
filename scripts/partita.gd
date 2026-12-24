@@ -23,6 +23,9 @@ const DI_ARMI := {"fascio": "del Fascio della lanterna", "valanga": "della Valan
 ## Armi di partenza. Le altre si assemblano con i pezzi trovati nei segreti: ogni livello
 ## dichiara quali armi "si possono trovare" da lì in poi (LivelloBase.armi_da_trovare).
 const ARMI_INIZIALI := ["rosa", "dischi"]
+## Nives porta con sé al massimo quattro armi (Francesco, 2026-12-24). Trovata la quinta, sceglie subito quale mettere
+## via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate. Vedi docs/arsenale.md.
+const ARMI_MAX := 4
 ## Fascio: arma del bioma A (mare prosciugato). Valanga: arma del bioma B (montagna), colpi pesanti che
 ## cadono a terra e rotolano lungo i pendii. Eco: arma del bioma C (grotta), un'onda corta e larga che
 ## attraversa le pareti sottili, fa risuonare i cristalli e rivela le pareti false. Folgore: arma del bioma D
@@ -48,6 +51,9 @@ var lanterna_max := LANTERNA_MAX
 var frammenti_lente := 0
 var segreti_trovati := 0  # in tutta la partita
 var armi_possedute: Array = ARMI_INIZIALI.duplicate()
+var messe_via: Array = []  # armi trovate ma non portate: conservano i potenziamenti
+var arsenale_da_rifare := false  # sconfitto il boss di un bioma: prima di proseguire si ricompone l'arsenale
+var ultimo_bioma := false  # lo imposta gioco.gd: da qui in poi l'arsenale non si ricompone più
 var pezzi := {}  # arma -> pezzi trovati finora
 var armi_da_assemblare: Array = []  # armi annunciate dai livelli raggiunti e non ancora complete
 var livello_corrente := ""
@@ -58,7 +64,7 @@ var _prossima_vita_extra := SOGLIA_VITA_EXTRA
 
 ## Ciò che si conserva su disco. Energia, cariche e lanterna di Nives ripartono piene.
 const DA_CONSERVARE := ["vite", "punteggio", "tempo", "arma", "livelli_armi", "lampi", "lanterna_max", "frammenti_lente",
-	"segreti_trovati", "armi_possedute", "pezzi", "armi_da_assemblare", "livello_corrente", "segreti_livello",
+	"segreti_trovati", "armi_possedute", "messe_via", "arsenale_da_rifare", "pezzi", "armi_da_assemblare", "livello_corrente", "segreti_livello",
 	"presi_livello", "_prossima_vita_extra"]
 
 
@@ -79,6 +85,8 @@ func nuova_partita() -> void:
 	frammenti_lente = 0
 	segreti_trovati = 0
 	armi_possedute = ARMI_INIZIALI.duplicate()
+	messe_via = []
+	arsenale_da_rifare = false
 	pezzi = {}
 	armi_da_assemblare = []
 	livello_corrente = ""
@@ -108,6 +116,8 @@ func ripristina(d: Dictionary) -> void:
 				livelli_armi.merge(d[k], true)
 			else:
 				set(k, d[k])
+	if not d.has("messe_via") and armi_portate().size() > ARMI_MAX:
+		arsenale_da_rifare = true  # partita salvata prima del limite di quattro armi
 	vite = maxi(vite, 1)
 	lanterna = lanterna_max
 	cambiato.emit()
@@ -129,13 +139,17 @@ func prossimo_stage() -> void:
 ## Modalità «solo boss»: le armi che Nives avrebbe raccolto arrivando allo stage del boss del bioma `n` (0 = mare
 ## prosciugato), cercando i segreti e aprendo le casse. Quelle di partenza e quelle dei biomi già passati sono al
 ## massimo; quella del bioma in corso è al livello che i potenziamenti dei suoi tre livelli permettono.
-## Le vite non sono mai meno di quelle iniziali.
+## Se sono più di quattro si può ricomporre l'arsenale prima dello scontro: la proposta è l'arma nuova al posto della
+## più vecchia fra quelle dei biomi passati. Le vite non sono mai meno di quelle iniziali.
 func equipaggia_per_bioma(n: int) -> void:
 	var trovate := PEZZI_ARMI.keys()  # in ordine di bioma
 	for a in ARMI_INIZIALI + trovate.slice(0, n + 1):
 		if not possiede(a):
 			armi_possedute.append(a)
+			if armi_portate().size() > ARMI_MAX:
+				metti_via(armi_possedute.filter(func(x): return porta(x) and not x in ARMI_INIZIALI)[0])
 		livelli_armi[a] = maxi(livelli_armi[a], LIVELLO_APPENA_TROVATA[a] if a == trovate[n] else 3)
+	arsenale_da_rifare = armi_possedute.size() > ARMI_MAX
 	vite = maxi(vite, VITE_INIZIALI)
 	cambiato.emit()
 
@@ -208,13 +222,44 @@ func cura(quanto: float) -> void:
 
 
 func cambia_arma() -> void:
-	var mie := ARMI.filter(func(a): return a in armi_possedute)
+	var mie := armi_portate()
 	arma = mie[(mie.find(arma) + 1) % mie.size()]
 	cambiato.emit()
 
 
+## L'ha trovata? (può averla messa via: per sapere se ce l'ha con sé c'è `porta`)
 func possiede(nome: String) -> bool:
 	return nome in armi_possedute
+
+
+func porta(nome: String) -> bool:
+	return possiede(nome) and not nome in messe_via
+
+
+func armi_portate() -> Array:
+	return ARMI.filter(porta)
+
+
+func metti_via(nome: String) -> void:
+	if not porta(nome) or armi_portate().size() <= 1:
+		return
+	messe_via.append(nome)
+	if arma == nome:
+		arma = armi_portate()[0]
+	cambiato.emit()
+
+
+func riprendi_arma(nome: String) -> void:
+	messe_via.erase(nome)
+	cambiato.emit()
+
+
+## La scelta che Nives deve fare prima di proseguire: "arsenale" (ricomporlo tutto), "metti_via" (ha appena trovato
+## un'arma di troppo) o "" se non deve scegliere. Le schermate sono in menu.gd, le apre gioco.gd.
+func scelta_armi() -> String:
+	if arsenale_da_rifare:
+		return "arsenale"
+	return "metti_via" if armi_portate().size() > ARMI_MAX else ""
 
 
 ## All'inizio di ogni livello: quanti segreti ci sono e quali armi si possono assemblare da qui in poi.
@@ -257,13 +302,15 @@ func scopri_segreto(id: String, premio: String) -> Dictionary:
 	return {"tipo": "premio", "premio": premio}
 
 
-func potenzia(nome: String) -> void:
-	if not possiede(nome):
-		nome = arma  # cassa di un'arma che non si ha ancora: potenzia quella in mano
+## Ritorna l'arma che ha ricevuto il potenziamento.
+func potenzia(nome: String) -> String:
+	if not porta(nome):
+		nome = arma  # cassa di un'arma che Nives non ha con sé: potenzia quella in mano
 	if arma == nome:
 		livelli_armi[nome] = mini(livelli_armi[nome] + 1, 3)
 	arma = nome
 	cambiato.emit()
+	return nome
 
 
 func usa_lampo() -> bool:

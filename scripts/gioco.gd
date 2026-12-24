@@ -108,6 +108,7 @@ func _carica_livello(continua_partita := false) -> void:
 		livello = null
 	# passando allo stage successivo la partita continua (il livello non la azzera)
 	Partita.stato = Partita.Stato.GIOCO if continua_partita else Partita.Stato.TITOLO
+	Partita.ultimo_bioma = scena_livello in ECOSISTEMI[-1]
 	livello = load(scena_livello).instantiate()
 	livello.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(livello)
@@ -183,7 +184,13 @@ func _process(delta: float) -> void:
 		return
 	match Partita.stato:
 		Partita.Stato.GIOCO:
-			if Input.is_action_just_pressed("pausa"):
+			var scelta := Partita.scelta_armi()
+			if scelta != "":
+				Partita.stato = Partita.Stato.PAUSA
+				get_tree().paused = true
+				Suoni.suona("pausa")
+				menu.apri(scelta, {}, 0.8)  # attesa lunga: di solito qui si sta ancora saltando o sparando
+			elif Input.is_action_just_pressed("pausa"):
 				Partita.stato = Partita.Stato.PAUSA
 				get_tree().paused = true
 				Suoni.suona("pausa")
@@ -218,6 +225,9 @@ func _su_scelta(voce: String) -> void:
 		"nuova": _nuova_partita()
 		"continua": _continua_salvata()
 		"riprendi": _riprendi()
+		"armi_scelte":
+			_riprendi()
+			_salva()
 		"lanterna":
 			_riprendi()
 			nives.riparti()
@@ -383,6 +393,10 @@ func _su_livello_superato() -> void:
 	if livello.get("porta_al_finale") and ResourceLoader.exists(FINALE):
 		_vai_al_finale.call_deferred()
 		return
+	# finito un bioma si ricompone l'arsenale: la schermata compare all'inizio dello stage seguente (anche
+	# riprendendo più tardi la partita salvata)
+	if not solo_boss and ECOSISTEMI.any(func(eco): return eco[-1] == scena_livello):
+		Partita.arsenale_da_rifare = Partita.armi_possedute.size() > Partita.ARMI_MAX
 	_salva_stage_seguente()
 	var vinto := livello
 	await get_tree().create_timer(2.5).timeout

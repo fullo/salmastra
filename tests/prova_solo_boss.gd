@@ -31,6 +31,7 @@ func _initialize() -> void:
 	await _premi("salto")
 	await _attendi(10)
 	for i in seq.size():
+		await _arsenale(gioco, i)
 		_verifica("boss %d: si gioca in %s" % [i + 1, ATTESI[i]], gioco.livello.scene_file_path == seq[i] and Partita.in_gioco() and not paused, gioco.livello.scene_file_path)
 		_verifica("boss %d: armi e livelli di quel punto" % (i + 1), Partita.armi_possedute == ARMI.slice(0, i + 3) and Partita.armi_possedute.map(func(a): return Partita.livelli_armi[a]) == LIVELLI[i], [Partita.armi_possedute, Partita.livelli_armi])
 		_verifica("boss %d: almeno tre vite" % (i + 1), Partita.vite >= 3, Partita.vite)
@@ -59,6 +60,7 @@ func _initialize() -> void:
 		await _attendi(10)
 		await _voce("boss_%d" % i)
 		await _attendi(10)
+		await _arsenale(gioco, i)
 		_verifica("scelto il boss %d: si gioca in %s, con le sue armi" % [i + 1, ATTESI[i]], gioco.livello.scene_file_path == seq[i] and Partita.in_gioco() and not paused
 			and gioco.livello.hud.visible and Partita.armi_possedute == ARMI.slice(0, i + 3) and Partita.armi_possedute.map(func(a): return Partita.livelli_armi[a]) == LIVELLI[i], [gioco.livello.scene_file_path, Partita.livelli_armi])
 		await _premi("pausa")
@@ -78,6 +80,17 @@ func _premi(azione: String) -> void:
 	await process_frame
 	Input.action_release(azione)
 	await process_frame
+
+
+## Dalla grotta in poi le armi trovate sono più di quattro: prima dello scontro si sceglie l'arsenale.
+func _arsenale(gioco: Node, i: int) -> void:
+	await _attendi(70)
+	if i < 2:
+		_verifica("boss %d: con al massimo quattro armi non si sceglie" % (i + 1), not gioco.menu.aperto() and Partita.armi_portate().size() == i + 3, Partita.armi_portate())
+		return
+	_verifica("boss %d: si sceglie l'arsenale, con la proposta già pronta" % (i + 1), gioco.menu.pagina == "arsenale" and paused and Partita.armi_portate().size() == 4 and Partita.porta(ARMI[i + 2]), Partita.armi_portate())
+	await _voce("armi_scelte")
+	await _attendi(10)
 
 
 func _voce(nome: String) -> void:

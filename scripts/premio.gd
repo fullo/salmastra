@@ -11,6 +11,7 @@ var _vel := Vector2.ZERO
 var _in_volo := false
 var _quota := 0.0
 var _chiave := ""
+var _potenziata := ""  # l'arma che ha ricevuto il potenziamento (quella in mano, se Nives non ha con sé questa)
 var segue: Node2D  # premio delle lanterne segrete: vola da Nives, ovunque sia
 
 const COLORI := {
@@ -19,6 +20,7 @@ const COLORI := {
 	"energia": Color(0.55, 0.8, 1.0), "lampo": Color(1.0, 0.98, 0.85), "vita": Color(1.0, 0.78, 0.3),
 	"punti": Color(0.8, 0.65, 1.0), "lente": Color(0.7, 0.95, 1.0), "lanterna": Color(1.0, 0.7, 0.3), "mine": Color(1.0, 0.6, 0.4),
 }
+const BORDO := Color(0.16, 0.08, 0.1)
 const PUNTI := {"punti": 500, "lente": 2000, "vita": 1000}
 
 
@@ -67,7 +69,7 @@ func _su_corpo(corpo: Node) -> void:
 		return
 	match tipo:
 		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
-			Partita.potenzia(tipo)
+			_potenziata = Partita.potenzia(tipo)
 		"energia":
 			Partita.cura(25.0)
 		"lampo":
@@ -97,7 +99,7 @@ func _su_corpo(corpo: Node) -> void:
 func _nome() -> String:
 	match tipo:
 		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
-			return Partita.NOMI_ARMI[tipo] + " " + "I".repeat(Partita.livelli_armi[tipo])
+			return Partita.NOMI_ARMI[_potenziata] + " " + "I".repeat(Partita.livelli_armi[_potenziata])
 		"energia": return "Energia"
 		"lampo": return "Lampo +1"
 		"vita": return "Vita +1"
@@ -111,11 +113,38 @@ func _px(x: int, y: int, w: int, h: int, c: Color) -> void:
 	draw_rect(Rect2(x, y, w, h), c)
 
 
+## La gemma di un'arma, centrata nell'origine del disegno di `c` (la usa anche la schermata dell'arsenale).
+static func gemma(c: CanvasItem, tipo: String) -> void:
+	var col: Color = COLORI[tipo]
+	# gemma tagliata con il segno dell'arma
+	var fuori := PackedVector2Array([Vector2(0, -10), Vector2(8, -3), Vector2(8, 3), Vector2(0, 10), Vector2(-8, 3), Vector2(-8, -3)])
+	c.draw_colored_polygon(fuori, BORDO)
+	var dentro := PackedVector2Array([Vector2(0, -8), Vector2(6, -2), Vector2(6, 2), Vector2(0, 8), Vector2(-6, 2), Vector2(-6, -2)])
+	c.draw_colored_polygon(dentro, col)
+	c.draw_colored_polygon(PackedVector2Array([Vector2(0, -8), Vector2(6, -2), Vector2(0, 0), Vector2(-6, -2)]), col.lightened(0.5))
+	if tipo == "rosa":
+		for d in [Vector2(-3, 1), Vector2(0, 3), Vector2(3, 1)]:
+			c.draw_rect(Rect2(int(d.x) - 1, int(d.y) - 1, 2, 2), BORDO)
+	elif tipo == "fascio":
+		c.draw_rect(Rect2(-1, -3, 2, 8), BORDO)
+	elif tipo == "folgore":
+		c.draw_polyline(PackedVector2Array([Vector2(2, -5), Vector2(-2, 0), Vector2(2, 1), Vector2(-1, 6)]), BORDO, 1.5)
+	elif tipo == "calamita":
+		c.draw_arc(Vector2(0, -1), 3.5, PI, TAU, 8, BORDO, 2.0)
+		c.draw_rect(Rect2(-4, -1, 2, 5), BORDO)
+		c.draw_rect(Rect2(3, -1, 2, 5), BORDO)
+	elif tipo == "eco":
+		for k in 2:
+			c.draw_arc(Vector2(-3, 1), 3.0 + k * 3.0, -PI * 0.35, PI * 0.35, 6, BORDO, 1.5)
+	else:
+		c.draw_arc(Vector2(0, 2), 3.0, 0, TAU, 8, BORDO, 1.5)
+
+
 func _draw() -> void:
 	var oy := roundf(sin(_t * 3.0) * 2.0)
 	draw_set_transform(Vector2(0, oy))
 	var c: Color = COLORI.get(tipo, Color.WHITE)
-	var bordo := Color(0.16, 0.08, 0.1)
+	var bordo := BORDO
 	var scuro := c.darkened(0.45)
 	var chiaro := c.lightened(0.5)
 	# alone che pulsa
@@ -123,28 +152,7 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, 13.0, Color(c.r, c.g, c.b, a))
 	match tipo:
 		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
-			# gemma tagliata con il segno dell'arma
-			var gemma := PackedVector2Array([Vector2(0, -10), Vector2(8, -3), Vector2(8, 3), Vector2(0, 10), Vector2(-8, 3), Vector2(-8, -3)])
-			draw_colored_polygon(gemma, bordo)
-			var dentro := PackedVector2Array([Vector2(0, -8), Vector2(6, -2), Vector2(6, 2), Vector2(0, 8), Vector2(-6, 2), Vector2(-6, -2)])
-			draw_colored_polygon(dentro, c)
-			draw_colored_polygon(PackedVector2Array([Vector2(0, -8), Vector2(6, -2), Vector2(0, 0), Vector2(-6, -2)]), chiaro)
-			if tipo == "rosa":
-				for d in [Vector2(-3, 1), Vector2(0, 3), Vector2(3, 1)]:
-					_px(int(d.x) - 1, int(d.y) - 1, 2, 2, bordo)
-			elif tipo == "fascio":
-				_px(-1, -3, 2, 8, bordo)
-			elif tipo == "folgore":
-				draw_polyline(PackedVector2Array([Vector2(2, -5), Vector2(-2, 0), Vector2(2, 1), Vector2(-1, 6)]), bordo, 1.5)
-			elif tipo == "calamita":
-				draw_arc(Vector2(0, -1), 3.5, PI, TAU, 8, bordo, 2.0)
-				_px(-4, -1, 2, 5, bordo)
-				_px(3, -1, 2, 5, bordo)
-			elif tipo == "eco":
-				for k in 2:
-					draw_arc(Vector2(-3, 1), 3.0 + k * 3.0, -PI * 0.35, PI * 0.35, 6, bordo, 1.5)
-			else:
-				draw_arc(Vector2(0, 2), 3.0, 0, TAU, 8, bordo, 1.5)
+			gemma(self, tipo)
 		"energia":
 			# borraccia d'acqua dolce
 			_px(-5, -6, 10, 14, bordo)
