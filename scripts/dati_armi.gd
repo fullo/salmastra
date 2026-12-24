@@ -98,7 +98,7 @@ const CONTRO := {
 	"razza": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["dischi"]},
 	"sentinella": {"bioma": 0, "guscio": "metallo"},
 	"scolopendra": {"bioma": 0, "migliori": ["dischi"]},
-	"manta": {"bioma": 0, "migliori": ["dischi"], "inefficaci": ["rosa"]},
+	"manta": {"bioma": 0, "migliori": ["dischi"]},
 	"paguro": {"bioma": 0, "migliori": ["dischi"]},
 	# montagna
 	"ariete": {"bioma": 1, "migliori": ["valanga"], "inefficaci": ["dischi"]},
