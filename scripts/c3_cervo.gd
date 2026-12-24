@@ -43,6 +43,10 @@ var _da := Vector2.ZERO
 var _a := Vector2.ZERO
 var _lanci := 0
 var _pausa := 2.0
+## Nell'inferno, una volta su tre che stringe Nives contro la parete, il volo torna in mezzo alla sala e le lascia
+## la via d'uscita: ogni ferita è mortale e l'angolo non perdonava (Francesco: «poco più semplice, ma complesso»).
+var _al_centro := false
+var _strette := 0
 var _muso := 94.0  # dal centro alla punta delle mandibole
 var _nives: Node2D
 var _pezzi: Node2D
@@ -213,6 +217,8 @@ func _cammina(delta: float) -> void:
 	_dir = _lato_nives()
 	if m == "carica" and _spazio_davanti() < 5.0 * U:
 		m = "volo"  # troppo vicino alla parete per prendere la rincorsa
+		_strette += 1
+		_al_centro = Partita.modalita == "inferno" and _strette % 3 == 0
 	match m:
 		"carica":
 			_cambia("mira")
@@ -310,10 +316,12 @@ func _volo(delta: float) -> void:
 	var meta_y := suolo - QUOTA_VOLO
 	global_position.y = lerpf(global_position.y, meta_y, clampf(delta * 4.0, 0.0, 1.0)) + sin(_t * 9.0) * 0.6
 	if _tempo > 0.6:
-		var x := clampf(_nives.global_position.x, x_sinistra + 4.0 * U, x_destra - 4.0 * U)
+		var meta_x := (x_sinistra + x_destra) * 0.5 if _al_centro else _nives.global_position.x
+		var x := clampf(meta_x, x_sinistra + 4.0 * U, x_destra - 4.0 * U)
 		global_position.x = move_toward(global_position.x, x, (7.5 if furia else 6.0) * U * delta)
 	if _tempo > (1.9 if furia else 2.3):
 		_cambia("tuffo")
+		_al_centro = false
 		_da = global_position
 		Suoni.suona("manta_tuffo", 0.0, 1.1)
 

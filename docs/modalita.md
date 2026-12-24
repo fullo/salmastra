@@ -56,7 +56,8 @@ in normale):
 | Vipera | 1 | 5-6 | 53-55 |
 | Piovra | 0 | 3 | 25-26 |
 
-Con le regole nuove (Rosa a cinque livelli, Nives che si rialza sul posto; Rosa V in mano, due partite per modalità):
+Con le regole nuove (Rosa a cinque livelli, Nives che si rialza sul posto; Rosa V in mano, due partite per modalità). Tranne
+il Cervo, sono misure di prima dei ritocchi ai boss di fine livello; quelle attuali sono in `docs/boss-di-fine-livello.md`:
 
 | | Difficile, vite | Difficile, durata | Inferno, vite | Inferno, durata |
 |---|---|---|---|---|
@@ -64,7 +65,7 @@ Con le regole nuove (Rosa a cinque livelli, Nives che si rialza sul posto; Rosa 
 | Cabina Madre | 0 | 2:30 | 6-7 | 3:50 |
 | Salamandra | 3 | 1:40 | 20-23 | 2:10 |
 | Opilione | 0 | 0:52 | 1 | 1:14 |
-| Cervo Volante | 2 | 1:30 | 96-97 | 9:50 |
+| Cervo Volante | 3-5 | 1:42 | 10-11 | 2:52 |
 | Formicaleone | 0-1 | 1:07 | 7 | 1:28 |
 | Mantide | 0 | 1:30 | 4-9 | 2:20 |
 | Battitore | 0 | 0:55 | 0 | 1:21 |

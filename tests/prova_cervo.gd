@@ -258,7 +258,10 @@ func _gioca(v: Dictionary, b: Node2D, salto: int) -> int:
 			for a in ["destra", "sinistra", "sparo"]:
 				Input.action_release(a)
 			Input.action_press("destra" if _verso_salto > 0.0 else "sinistra")
-		return 0 if salto > 10 and nives.is_on_floor() else salto + 1
+		if salto > 10 and nives.is_on_floor():
+			Input.action_release("salto")  # tenuto premuto, il salto dopo non partirebbe mai
+			return 0
+		return salto + 1
 	if salta and nives.is_on_floor():
 		Input.action_press("salto")
 		_oltre = v["stato"] in ["carica", "mira", "cammina", "schegge", "posato"] and dist < 9.0 * U and v["onde"].is_empty()
