@@ -107,6 +107,7 @@ func _initialize() -> void:
 	await _attendi(3)
 	Partita.armi_possedute = ["rosa", "dischi", "calamita"]
 	Partita.arma = "calamita"
+	Partita.livelli_armi["calamita"] = 3  # al livello I gittata e attrazione non bastano per questa distanza
 	await _porta(104.8, 4)
 	var volatile = liv._della_citta("piccione", Vector2(112.6, 5))
 	volatile.set_physics_process(false)
