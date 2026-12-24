@@ -103,12 +103,12 @@ func _caduta() -> void:
 	_verifica("la vita si perde subito e il gioco si ferma", Partita.vite == 2 and Partita.stato == Partita.Stato.CADUTA and paused and Partita.energia == 0.0, [Partita.vite, Partita.stato, paused])
 	_verifica("durante la caduta non si perdono altre vite", not Partita.danno(500.0) and not Partita.precipita() and Partita.vite == 2, Partita.vite)
 	var pose := {}
-	for i in 96:
+	for i in 130:
 		await physics_frame
 		pose[nives._sprite.frame] = true
-		if i in [4, 24, 45, 80]:
+		if i in [4, 24, 45, 60, 75, 90, 125]:
 			await _foto("posa_%d" % i)
-	_verifica("Nives si accascia fino a restare in ginocchio", nives._sprite.animation == "caduta" and nives._sprite.frame == 8 and pose.size() == 9, [nives._sprite.animation, pose.keys()])
+	_verifica("Nives si accascia fino a restare distesa", nives._sprite.animation == "caduta" and nives._sprite.frame == 17 and pose.size() == 18, [nives._sprite.animation, pose.keys()])
 	_verifica("resta dov'è caduta, a terra", nives.global_position.x < 5 * U and nives.global_position.x > 1 * U and absf(nives.global_position.y) < 4.0, nives.global_position / U)
 	await _attendi(40)
 	_verifica("compare la schermata", gioco._strato.visible and gioco._titolo.text == "NIVES È CADUTA" and gioco._quadro.visible, gioco._titolo.text)
@@ -128,8 +128,8 @@ func _caduta() -> void:
 	Partita.danno(500.0)
 	Input.action_release("rotola")
 	await _attendi(80)
-	_verifica("anche dalla forma raccolta finisce a terra", nives._sprite.animation == "caduta" and nives._sprite.frame == 8, nives._sprite.frame)
-	await _attendi(70)
+	_verifica("anche dalla forma raccolta finisce a terra", nives._sprite.animation == "caduta" and nives._sprite.frame == 17, nives._sprite.frame)
+	await _attendi(100)
 	await _tasto("sparo")
 	await _attendi(6)
 	_verifica("e si rialza in piedi", not nives.raccolta and Partita.in_gioco() and not paused, nives.raccolta)
@@ -219,7 +219,7 @@ func _ultima_vita() -> void:
 	Partita.vite = 1
 	Partita.danno(500.0)
 	_verifica("anche all'ultima vita prima si accascia", Partita.stato == Partita.Stato.CADUTA and gioco.menu.pagina == "", Partita.stato)
-	await _attendi(110)
+	await _attendi(160)
 	_verifica("poi la partita è finita", Partita.stato == Partita.Stato.FINE and gioco.menu.pagina == "fine", gioco.menu.pagina)
 	await _foto("fine")
 	await _attendi(30)

@@ -150,7 +150,7 @@ si possono già avere, tranne che per il Geode. Col Fascio contro un mostro immu
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Scarabeo di sale** | sale | Rosa | Dischi, Fascio |
+| **Scarabeo di sale** | sale | Rosa | Fascio (immune), Dischi |
 | **Falena lanterna** |  | Rosa | Fascio (immune) |
 | **Cristallo cannoniere** |  | Dischi | Fascio (immune) |
 | **Verme delle dune** |  | Rosa | Dischi |

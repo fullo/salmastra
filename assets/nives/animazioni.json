@@ -328,10 +328,11 @@
   ]
  },
  "caduta": {
-  "fotogrammi": 9,
-  "larghezza": 64,
-  "altezza": 61,
-  "fps": 8,
+  "fotogrammi": 18,
+  "larghezza": 86,
+  "altezza": 70,
+  "sotto": 9,
+  "fps": 12,
   "ciclo": false,
   "sfera": false
  }

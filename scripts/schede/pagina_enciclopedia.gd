@@ -196,17 +196,12 @@ func _disegna_mostro(v: Dictionary) -> void:
 		righe.append(["Stormi colpiti" if v["id"] == "rondine" else "Uccisi", "%d su %d" % [Schede.diversi(v), Bestiario.da_uccidere(v)]])
 	if completa:
 		righe.append(["Punti ferita", " + ".join(Bestiario.energia(v).map(func(n): return str(int(n))))])
-		var contro := _armi_contro(v["id"])
-		if contro.get("migliori", []).size() > 0:
-			righe.append(["Arma preferita" if contro["migliori"].size() == 1 else "Armi preferite", _nomi_armi(contro["migliori"])])
-		if contro.get("inefficaci", []).size() > 0:
-			righe.append(["Arma inutile" if contro["inefficaci"].size() == 1 else "Armi inutili", _nomi_armi(contro["inefficaci"])])
-		if contro.get("immuni", []).size() > 0:
-			righe.append(["Immune a", _nomi_armi(contro["immuni"])])
 	for i in righe.size():
 		var yr := 95.0 + i * 21.5
 		_scritta(Vector2(410, yr), righe[i][0], 9, SOTTO)
 		_scritta(Vector2(410, yr + 11.0), righe[i][1], 11, CHIARO)
+	if completa:
+		_disegna_armi_contro(_armi_contro(v["id"]), 95.0 + righe.size() * 21.5)
 	var y := _paragrafo(198, "Storia", v["storia"])
 	if completa:
 		_paragrafo(y + 6.0, "Tattica", v["fa"] + " " + v["batte"])
@@ -222,6 +217,19 @@ func _dove_mancano(v: Dictionary) -> String:
 		posti.append("%s (%d)" % [_nome_stage(stage), dove[stage]])
 	var che := "Si scopre colpendo almeno una rondine di ogni stormo." if v["id"] == "rondine" else "Si scopre uccidendo tutti quelli del gioco."
 	return "%s Mancano: %s." % [che, ", ".join(posti)]
+
+
+## La voce «Arma» della scheda completa: quali convengono e quali no.
+func _disegna_armi_contro(contro: Dictionary, y: float) -> void:
+	var righe := []
+	for r in [["Ideali: ", "migliori"], ["Non utili: ", "inefficaci"]]:
+		if not contro.get(r[1], []).is_empty():
+			righe.append(r[0] + _nomi_armi(contro[r[1]]))
+	if righe.is_empty():
+		return
+	_scritta(Vector2(410, y), "Arma", 9, SOTTO)
+	for i in righe.size():
+		_scritta(Vector2(410, y + 11.0 + i * 11.0), righe[i], 10, CHIARO)
 
 
 ## Le armi adatte e quelle inutili contro un mostro, se i dati delle armi lo dicono.

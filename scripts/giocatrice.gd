@@ -748,13 +748,16 @@ func _accasciati(delta: float) -> void:
 		if raccolta and _caduta < POSA_IN_GINOCCHIO / FPS_CADUTA:
 			_caduta = POSA_IN_GINOCCHIO / FPS_CADUTA
 		if prima < POSA_IN_GINOCCHIO and _posa_caduta() >= POSA_IN_GINOCCHIO:
+			Suoni.suona("colpo_a_terra", -12.0, 1.1)
+		elif prima < POSA_DISTESA and _posa_caduta() >= POSA_DISTESA:
 			Suoni.suona("colpo_a_terra", -8.0, 0.8)
 	_mostra("caduta", _posa_caduta())
 
 
-const FPS_CADUTA := 8.0
-const POSE_CADUTA := 9
-const POSA_IN_GINOCCHIO := 3
+const FPS_CADUTA := 12.0
+const POSE_CADUTA := 18
+const POSA_IN_GINOCCHIO := 7
+const POSA_DISTESA := 14
 
 func _posa_caduta() -> int:
 	return clampi(int(_caduta * FPS_CADUTA), 0, POSE_CADUTA - 1)
@@ -798,7 +801,7 @@ func _mostra(nome: String, fotogramma := -1) -> void:
 	elif not _sprite.is_playing():
 		_sprite.play(nome)
 	var d: Dictionary = _misure[nome]
-	_sprite.position = Vector2(0, -CENTRO_SFERA) if d["sfera"] else Vector2(0, -d["altezza"] * 0.5 * _sprite.scale.y + roundf(_gradino))
+	_sprite.position = Vector2(0, -CENTRO_SFERA) if d["sfera"] else Vector2(0, (d.get("sotto", 0) - d["altezza"] * 0.5) * _sprite.scale.y + roundf(_gradino))
 
 
 func _scegli_animazione() -> void:
