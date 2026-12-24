@@ -26,7 +26,7 @@ La Salamandra non dichiara nulla: costava già una o due vite.
 ## Misure
 
 Vite perse per scontro, tutti vinti. Medio: cinque scontri con la sola Rosa, da due a cinque con l'arma adatta.
-Principiante: due o tre. Esperto: due o tre. Difficile e inferno: uno scontro dell'esperto.
+Principiante: due o tre. Esperto: due o tre. Difficile e inferno: da uno a cinque scontri dell'esperto.
 
 | Boss | Durezza | Medio, Rosa | Medio, arma adatta | Principiante | Esperto | Difficile | Inferno |
 |---|---|---|---|---|---|---|---|
@@ -34,15 +34,19 @@ Principiante: due o tre. Esperto: due o tre. Difficile e inferno: uno scontro de
 | Cabina Madre | 0,95 | 1 | 1-2 | 3-5 | 1-2 | 1 | 5 |
 | Opilione delle Volte | 1,2 | 1-2 | 1-2 | 2-3 | 0 | 1 | 5 |
 | Agarico Vecchio | 0,75 | 1 | 1 | 2-3 | 0 | 1 | 13 |
-| Cervo Volante di Quarzo | 0,85 | 1 | 2 | 2-3 | 0-1 | 4 | - |
+| Cervo Volante di Quarzo | 0,85 | 1-2 | 2-3 | 2 | 0-1 | 3-5 | 10-11 |
 | Formicaleone | 1,25 | 1-2 | 0-1 | 4-5 | 0 | 3 | 10 |
 | Scorpione Parafulmine | 0,95 | 1 | 1 | 2 | 0 | 1 | 6 |
-| Mantide di Vetro | 1,1 | 1 | 1-2 | 2-4 | 0 | 1 | 9 |
+| Mantide di Vetro | 1,15 | 1-2 | 1-2 | 2-3 | 0 | 0-2 | 6-10 |
 | Battitore d'Ore | 1,0 | 1-2 | 1 | 3-5 | 0 | 0 | 1 |
 | Siluro | 1,0 | 1-2 | 0-1 | 1-3 | 0 | 1 | 5 |
-| Gru | 1,15 | 1-2 | 1-2 | 3-7 | 1 | 2 | 8 |
+| Gru | 1,15 | 1-2 | 1-2 | 3-7 | 1 | 2 | 8-10 |
 
 Con l'arma adatta il medio a volte se la cava senza perdere vite contro Formicaleone e Siluro: è il premio per averla
 scelta. Con la sola Rosa la Testuggine una volta su cinque gliene costa tre, cioè la partita: è la più severa. Il principiante spesso esaurisce le tre vite e ricomincia lo scontro: il gioco è pensato dal medio in su.
-Il Cervo in inferno non è stato rimisurato: era già fuori scala (oltre novanta vite).
+
+**Cervo in inferno** (Francesco: «poco più semplice di ora, ma comunque complesso»): una volta su tre che stringe Nives contro
+la parete, il volo torna in mezzo alla sala invece di piombarle addosso. All'esperto costa 10-11 vite, prima 15-16. Le 96-97
+misurate in origine erano un errore del giocatore simulato, che teneva premuto il salto e poi non saltava più.
+
 Comandi per ripetere le misure: `docs/modalita.md`.

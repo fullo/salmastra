@@ -276,7 +276,10 @@ func _gioca(v: Dictionary, b: Node2D, salto: int) -> int:
 	if salto > 0:
 		if salto == 14:
 			Input.action_release("salto")
-		return 0 if salto > 10 and nives.is_on_floor() else salto + 1
+		if salto > 10 and nives.is_on_floor():
+			Input.action_release("salto")  # tenuto premuto, il salto dopo non partirebbe mai
+			return 0
+		return salto + 1
 	Input.action_release("salto")
 	if salta and nives.is_on_floor():
 		Input.action_press("salto")
