@@ -13,6 +13,11 @@ extends LivelloBase
 const Scolopendra := preload("res://scripts/scolopendra.gd")
 const CreaturaPorto := preload("res://scripts/creatura_porto.gd")
 
+## Con la Rosa sotto il III la Scolopendra è fuori portata del giocatore medio (Francesco, 2026-12-24: «che sia almeno
+## al terzo livello»). Prima di lei tre segreti la potenziano sempre: parete_di_partenza nel livello 1, cumulo_di_sale
+## e stiva_dello_scafo qui. A chi li salta quello che manca lo dà la lanterna del bacino.
+const ROSA_PER_IL_BOSS := 3
+const LANTERNA_BACINO := 394.0
 const ARENA_X0 := 402.0
 const ARENA_X1 := 428.0
 const ARENA_Y := -6.0
@@ -35,6 +40,7 @@ var lanterna_molo: PortoOggetti.LanternaMolo
 var fermo: PortoOggetti.Fermo
 var _cancello: StaticBody2D
 var _riarmo := 0.0
+var _dono: Premio  # vedi _rosa_per_il_boss
 
 
 func _costruisci() -> void:
@@ -332,7 +338,7 @@ func _zona1() -> void:
 	_rett(130, 1, 131, 3.2, "sale")
 	_rett(126, 1, 127, 3.2, "fragile")
 	_fondo(127, 1, 130, 3.2, "sale", 0.35)
-	_segreto(Vector2(128.5, 1), "cumulo_di_sale", "rosa")
+	_segreto(Vector2(128.5, 1), "cumulo_di_sale", "rosa").sempre_premio = true  # vedi ROSA_PER_IL_BOSS
 	_stormo(124, 1, 8)
 	_mostro("falena", Vector2(132, 6))
 	_creatura("geode", Vector2(136, 1))
@@ -524,7 +530,7 @@ func _zona3() -> void:
 	_segreto(Vector2(352.2, 8.2), "coffa_dello_scafo", "vita")
 	_premio(Vector2(345, 0.9), "lente")
 	_premio(Vector2(347, 0.9), "punti")
-	_segreto(Vector2(349, 0), "stiva_dello_scafo", "rosa")
+	_segreto(Vector2(349, 0), "stiva_dello_scafo", "rosa").sempre_premio = true
 	_passaggio(Vector2(351.5, 0), Vector2(356, 0))
 	_cartello(340, "Ponte marcio: colpo a terra per entrare nello scafo, poi esci a sfera dal portello.")
 	# la lanterna del molo abbassa il ponte levatoio
@@ -551,9 +557,23 @@ func _zona3() -> void:
 	_mostro("falena", Vector2(372, 4))
 	_cassa(Vector2(375, 3.2), "energia")
 	_mostro("corazza", Vector2(386, 0), {"premio": "energia"})
-	_salvataggio(Vector2(394, 0))
+	_salvataggio(Vector2(LANTERNA_BACINO, 0))
 	_cartello(390, "Il bacino di carenaggio. Sotto la crosta qualcosa scava.")
 	cartelli[-1][2] = (ARENA_X0 + 1.0) * U
+
+
+## Il potenziamento vola dalla lanterna a Nives, quindi non si può saltare.
+func _rosa_per_il_boss() -> void:
+	if Partita.livelli_armi["rosa"] >= ROSA_PER_IL_BOSS or not Partita.in_gioco() or is_instance_valid(_dono):
+		return
+	_dono = Premio.new()
+	_dono.tipo = "rosa"
+	_dono.certo = true
+	_dono.almeno = ROSA_PER_IL_BOSS
+	_dono.segue = nives
+	_dono.position = u(LANTERNA_BACINO, 2.5)
+	add_child(_dono)
+	hud.avviso("La lanterna del bacino rafforza la Rosa di schegge", 3.0)
 
 
 # --- Il bacino di carenaggio e il boss -------------------------------------------------------
@@ -636,6 +656,8 @@ func _physics_process(delta: float) -> void:
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
 		if Partita.in_gioco() and not combattimento:
 			Suoni.musica("porto")
+	if x >= LANTERNA_BACINO:
+		_rosa_per_il_boss()
 	# scendendo nel bacino di carenaggio compare il suo quadro
 	sfondo.interno(clampf((x - 394.0) / 5.0, 0.0, 1.0))
 	_riarmo -= delta
