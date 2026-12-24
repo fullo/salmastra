@@ -114,13 +114,14 @@ func _prova_doppio_e_meta() -> void:
 	Dati.colpisci(m, 1, "rosa")
 	_verifica("le altre fanno il danno normale", m.vita == 40, m.vita)
 	m.free()
-	m = _mostro("falena", "mostro")
-	await process_frame
-	m.set_physics_process(false)
-	var vita: int = m.vita
-	Dati.colpisci(m, 3, "fascio")
-	_verifica("la falena è immune al Fascio", m.vita == vita, m.vita)
-	m.free()
+	for s in ["falena", "scarabeo"]:
+		m = _mostro(s, "mostro")
+		await process_frame
+		m.set_physics_process(false)
+		var vita: int = m.vita
+		Dati.colpisci(m, 3, "fascio")
+		_verifica("%s: allo scoperto, immune al Fascio" % s, not m.guscio_chiuso() and m.vita == vita, m.vita)
+		m.free()
 
 
 ## Un Disco vero contro la Corazza: torna indietro e non consuma lo scudo; alle spalle ferisce.

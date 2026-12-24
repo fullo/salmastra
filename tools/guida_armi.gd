@@ -72,7 +72,7 @@ func _initialize() -> void:
 			if Dati.CONTRO[id]["bioma"] == b:
 				var c: Dictionary = Dati.contro(id)
 				t += "| **%s**%s | %s | %s | %s |\n" % [voci[id]["nome"], " (boss)" if voci[id].has("boss") else "",
-					Dati.CONTRO[id].get("guscio", ""), _elenco(c["migliori"]), ", ".join(c["inefficaci"].map(func(a): return CORTI[a]) + c["immuni"].map(func(a): return CORTI[a] + " (immune)"))]
+					Dati.CONTRO[id].get("guscio", ""), _elenco(c["migliori"]), ", ".join(c["inefficaci"].map(func(a): return CORTI[a] + (" (immune)" if a in c["immuni"] else "")))]
 	t += "\n---\n\nPagina scritta da `tools/guida_armi.gd` a partire da `scripts/dati_armi.gd`: si corregge lì.\n"
 	_scrivi("res://docs/armi.md", t)
 	var h := FileAccess.get_file_as_string("res://docs/armi/schema.html")

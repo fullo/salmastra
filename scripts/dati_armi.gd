@@ -76,7 +76,8 @@ static func scheda(nome: String) -> Dictionary:
 ##                 Rosa      è parata, e dove il guscio cede ai colpi lo consuma
 ##   migliori    fanno il doppio del danno (contro i boss una volta e mezza)
 ##   inefficaci  fanno metà danno
-##   immuni      non fanno niente: solo la luce del Fascio, contro chi vive di luce, la riflette o è cieco
+##   immuni      non fanno niente: solo la luce del Fascio, contro chi vive di luce, la riflette, è cieco
+##               o ha una scorza di sale (lo Scarabeo, scelta di Francesco)
 ##   ideale      l'unica da consigliare, col doppio del danno anche attraverso il guscio, pure se si trova solo più avanti
 ##               nel viaggio (scelta di Francesco: l'Eco per Geode e Chiocciola)
 ## Per i boss la scelta segue una misura: quanto danno fa ogni arma in un minuto a ogni fase, tirata dal giocatore
@@ -85,7 +86,7 @@ static func scheda(nome: String) -> Dictionary:
 ## Nessuna arma è mai obbligatoria: chi è riparato si batte anche con mine, colpo a terra o aspettando che si apra.
 const CONTRO := {
 	# mare prosciugato
-	"scarabeo": {"bioma": 0, "guscio": "sale"},
+	"scarabeo": {"bioma": 0, "guscio": "sale", "immuni": ["fascio"]},
 	"falena": {"bioma": 0, "migliori": ["rosa"], "immuni": ["fascio"]},
 	"cannoniere": {"bioma": 0, "migliori": ["dischi"], "immuni": ["fascio"]},
 	"verme": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["dischi"]},
@@ -166,6 +167,8 @@ static func contro(id: String) -> Dictionary:
 	var c: Dictionary = CONTRO[id]
 	var migliori: Array = c.get("migliori", []).duplicate()
 	var inefficaci: Array = c.get("inefficaci", []).duplicate()
+	for a in c.get("immuni", []):
+		inefficaci.append(a)
 	if c.has("guscio"):
 		inefficaci.append("dischi")
 		if not "fascio" in inefficaci:
