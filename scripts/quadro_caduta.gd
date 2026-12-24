@@ -1,16 +1,40 @@
 extends Node2D
-## Il piccolo quadro della schermata "Nives è caduta": lei a terra accanto all'ultima lanterna accesa,
-## e sotto le vite che restano. Lo mostra gioco.gd.
+## La schermata "Nives è caduta": lei di spalle, seduta a terra accanto alla lanterna, davanti al paesaggio del bioma in
+## cui è caduta, di notte. Figura e paesaggi sono quelli della scena finale. La mostra gioco.gd.
 
-const INGRANDIMENTO := 2.0
+const PAESAGGI := {"b": "montagna_prima", "c": "grotta_prima", "d": "deserto_prima", "e": "citta_prima"}
+const NOTTE := Color(0.3, 0.24, 0.36)
+const TERRA := 318.0
+const X_NIVES := 292.0
+const X_LANTERNA := 384.0
+const SEDUTA := [2, 3, 4, 5, 4, 3]  # il mantello si muove piano
 var _t := 0.0
-var _nives: Texture2D
-var _cella := Vector2.ZERO
+var _paesaggio: Texture2D
+var _nives: Texture2D = preload("res://assets/finale/figure/spalle_seduta.png")
+var _lanterna: Texture2D = preload("res://assets/nives/lanterna_grande.png")
+var _luce := GradientTexture2D.new()
 
 
 func _ready() -> void:
-	_nives = load("res://assets/nives/caduta.png")
-	_cella = Vector2(_nives.get_width() / 6.0, _nives.get_height())
+	var g := Gradient.new()
+	g.set_color(0, Color(1.0, 0.62, 0.28, 0.5))
+	g.set_color(1, Color(1.0, 0.5, 0.2, 0.0))
+	_luce.gradient = g
+	_luce.fill = GradientTexture2D.FILL_RADIAL
+	_luce.fill_from = Vector2(0.5, 0.5)
+	_luce.fill_to = Vector2(1.0, 0.5)
+	_luce.width = 256
+	_luce.height = 256
+
+
+func mostra(livello: String) -> void:
+	var scena := livello.get_file()
+	var bioma := scena.trim_prefix("stage_boss_").left(1) if scena.begins_with("stage_boss_") else scena.left(1)
+	_paesaggio = load("res://assets/finale/quadri/%s.png" % PAESAGGI.get(bioma, "salina_asciutta"))
+	_t = 0.0
+	visible = true
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, 0.5)
 
 
 func _process(delta: float) -> void:
@@ -20,16 +44,25 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * INGRANDIMENTO)
-	var f := 0.85 + 0.15 * sin(_t * 9.0)
-	for i in 3:
-		draw_circle(Vector2(44, -34), (22.0 + 16.0 * i) * f, Color(1.0, 0.65, 0.3, 0.07))
-	draw_rect(Rect2(-90, 0, 180, 1), Color(0.95, 0.6, 0.35, 0.5))
-	draw_texture_rect_region(_nives, Rect2(Vector2(-_cella.x * 0.5 - 16, -_cella.y), _cella), Rect2(Vector2(_cella.x * 5.0, 0), _cella))
-	Scenario.disegna(self, "lanterna", 2 + int(_t * 6.0) % 2, Vector2(38, 1))
-	# le vite che restano, come nella barra in alto
-	var n := mini(Partita.vite, 9)
-	for i in n:
-		var x := -n * 5.5 + i * 11.0
-		draw_colored_polygon(PackedVector2Array([Vector2(x + 1, 11), Vector2(x + 9, 11), Vector2(x + 8, 16), Vector2(x + 5, 19), Vector2(x + 2, 16)]), Color(1.0, 0.78, 0.35))
-		draw_rect(Rect2(x + 2, 12, 2, 3), Color(1.0, 0.95, 0.7))
+	if _paesaggio == null:
+		return
+	draw_texture(_paesaggio, Vector2((640 - _paesaggio.get_width()) * 0.5, 360 - _paesaggio.get_height()).round(), NOTTE)
+	_sfuma(0.0, 130.0, 0.6)
+	_sfuma(360.0, 316.0, 0.85)
+	var lan := Vector2(_lanterna.get_width() / 2.0, _lanterna.get_height())
+	var raggio := 150.0 + 5.0 * sin(_t * 7.0) + 3.0 * sin(_t * 17.0)
+	draw_texture_rect(_luce, Rect2(Vector2(X_LANTERNA, TERRA - lan.y * 0.6) - Vector2.ONE * raggio, Vector2.ONE * raggio * 2.0), false)
+	for x in [X_NIVES, X_LANTERNA]:
+		draw_set_transform(Vector2(x, TERRA - 2), 0.0, Vector2(1.0, 0.16))
+		draw_circle(Vector2.ZERO, 46.0 if x == X_NIVES else 20.0, Color(0.08, 0.03, 0.09, 0.45))
+	draw_set_transform(Vector2.ZERO)
+	draw_texture_rect_region(_lanterna, Rect2((Vector2(X_LANTERNA, TERRA) - Vector2(lan.x * 0.5, lan.y)).round(), lan), Rect2(Vector2(lan.x * (int(_t * 6.0) % 2), 0), lan))
+	var n := Vector2(_nives.get_width() / 6.0, _nives.get_height())
+	draw_texture_rect_region(_nives, Rect2((Vector2(X_NIVES, TERRA + 2) - Vector2(n.x * 0.5, n.y)).round(), n), Rect2(Vector2(n.x * SEDUTA[int(_t * 4.0) % SEDUTA.size()], 0), n))
+
+
+## Ombra che va dal bordo dello schermo verso l'interno, sotto le scritte.
+func _sfuma(bordo: float, dentro: float, quanto: float) -> void:
+	var scuro := Color(0.08, 0.03, 0.09, quanto)
+	var niente := Color(scuro, 0.0)
+	draw_polygon(PackedVector2Array([Vector2(0, bordo), Vector2(640, bordo), Vector2(640, dentro), Vector2(0, dentro)]), PackedColorArray([scuro, scuro, niente, niente]))
