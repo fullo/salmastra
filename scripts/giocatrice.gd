@@ -135,6 +135,7 @@ func _ready() -> void:
 	add_child(_fascio)
 	Partita.caduta.connect(_su_caduta)
 	Partita.vita_persa.connect(_su_vita_persa)
+	Partita.rialzata_sul_posto.connect(_su_rialzata)
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _carica_animazioni()
 	add_child(_sprite)
@@ -191,6 +192,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_fisica_in_piedi(delta, ix, iy)
 
+	_annota_posto(delta)
 	if global_position.y > limite_caduta:
 		# caduta nel vuoto: si perde una vita e si torna all'ultima lanterna
 		if not Partita.precipita():
@@ -735,6 +737,10 @@ func _su_caduta() -> void:
 func _accasciati(delta: float) -> void:
 	_sprite.visible = true
 	_sprite.flip_h = verso < 0
+	var su := Partita.quanto_si_e_rialzata()
+	if su > 0.0:
+		_rimettiti_in_piedi(su)
+		return
 	if Partita.causa == "vuoto":
 		global_position.y += caduta_max * delta  # sparisce nel buio
 		_mostra("caduta", 0)
@@ -745,7 +751,7 @@ func _accasciati(delta: float) -> void:
 	# in volo resta nella posa del colpo; dove non c'è spazio per stare in piedi è già in ginocchio
 	if is_on_floor() or _caduta > 0.0:
 		var prima := _posa_caduta()
-		_caduta += delta
+		_caduta += delta * (1.0 if Partita.vite <= 0 else SVELTA)
 		if raccolta and _caduta < POSA_IN_GINOCCHIO / FPS_CADUTA:
 			_caduta = POSA_IN_GINOCCHIO / FPS_CADUTA
 		if prima < POSA_IN_GINOCCHIO and _posa_caduta() >= POSA_IN_GINOCCHIO:
@@ -756,12 +762,85 @@ func _accasciati(delta: float) -> void:
 
 
 const FPS_CADUTA := 12.0
+const SVELTA := 1.4  # quando restano altre vite la caduta è più rapida e si ferma in ginocchio
 const POSE_CADUTA := 18
 const POSA_IN_GINOCCHIO := 7
+const POSA_BREVE := 11  # in ginocchio, la testa china e la visiera spenta
 const POSA_DISTESA := 14
 
 func _posa_caduta() -> int:
-	return clampi(int(_caduta * FPS_CADUTA), 0, POSE_CADUTA - 1)
+	return clampi(int(_caduta * FPS_CADUTA), 0, POSA_BREVE if Partita.vite > 0 else POSE_CADUTA - 1)
+
+
+# --- Rialzarsi contro un boss -----------------------------------------------------
+# Richiesta di Francesco: persa una vita contro un boss, Nives si rialza dov'è e continua; il boss non ricomincia.
+
+const INVULNERABILE_RIALZATA := 2.5
+var _posti_sicuri: Array[Vector2] = []  # gli ultimi punti in cui poggiava bene i piedi, dal più vecchio
+var _t_posto := 0.0
+var _alzata := false
+
+
+## Durante lo scontro, ogni quarto di secondo annota dove sta, se ha terreno sotto entrambi i piedi.
+func _annota_posto(delta: float) -> void:
+	if not contro_un_boss():
+		_posti_sicuri.clear()  # fuori dall'arena non valgono: il cancello la chiude
+		return
+	_t_posto -= delta
+	if _t_posto > 0.0 or raccolta or not is_on_floor() or not _terra_sotto(global_position):
+		return
+	_t_posto = 0.25
+	_posti_sicuri.append(global_position)
+	if _posti_sicuri.size() > 40:
+		_posti_sicuri.pop_front()
+
+
+## Terreno a contatto coi piedi, da un lato all'altro del corpo (anche su un pendio o accanto a una parete).
+func _terra_sotto(p: Vector2) -> bool:
+	for dx in [-0.6, 0.0, 0.6]:
+		if not _raggio_terra(p + Vector2(dx * U, -U), 2.0 * U):
+			return false
+	return true
+
+
+func _raggio_terra(da: Vector2, quanto: float) -> bool:
+	var raggio := PhysicsRayQueryParameters2D.create(da, da + Vector2(0, quanto), 1, [get_rid()])
+	raggio.hit_from_inside = true
+	return not get_world_2d().direct_space_state.intersect_ray(raggio).is_empty()
+
+
+## L'ultimo punto annotato che ha ancora il terreno sotto (piattaforme e ponti possono essersene andati).
+func _posto_sicuro() -> Vector2:
+	for i in range(_posti_sicuri.size() - 1, -1, -1):
+		if _terra_sotto(_posti_sicuri[i]):
+			return _posti_sicuri[i]
+	return Vector2.INF
+
+
+func puo_rialzarsi_qui() -> bool:
+	if not contro_un_boss():
+		return false
+	# colpita appena entrata, prima di aver annotato un punto: basta che sotto ci sia il terreno
+	return _posto_sicuro() != Vector2.INF or (Partita.causa != "vuoto" and _raggio_terra(global_position + Vector2(0, -0.4 * U), 8.0 * U))
+
+
+func _rimettiti_in_piedi(quanto: float) -> void:
+	if not _alzata:
+		_alzata = true
+		velocity = Vector2.ZERO
+		# caduta nel vuoto, o spinta dal colpo oltre un bordo
+		if Partita.causa == "vuoto" or not _raggio_terra(global_position + Vector2(0, -0.4 * U), 2.0 * U):
+			var p := _posto_sicuro()
+			if p != Vector2.INF:
+				global_position = p
+		Suoni.suona("lanterna", -10.0, 1.2)
+	_mostra("caduta", clampi(roundi(lerpf(POSA_BREVE, 3.0, quanto)), 3, POSA_BREVE))
+
+
+func _su_rialzata() -> void:
+	_fine_caduta()
+	_invulnerabile = INVULNERABILE_RIALZATA
+	get_parent().hud.avviso("Nives si rialza. " + ("Resta una vita." if Partita.vite == 1 else "Restano %d vite." % Partita.vite), 1.6)
 
 
 func _su_vita_persa() -> void:
@@ -770,13 +849,18 @@ func _su_vita_persa() -> void:
 	_invulnerabile = 2.0
 
 
-func riparti() -> void:
+func _fine_caduta() -> void:
 	_caduta = -1.0
+	_alzata = false
 	process_mode = Node.PROCESS_MODE_INHERIT
 	_t_colpita = 0.0
 	_blocco_input = 0.0
-	if raccolta:
+	if raccolta and (not Partita.sul_posto or puo_alzarsi()):
 		_alzati()
+
+
+func riparti() -> void:
+	_fine_caduta()
 	Effetti.scossa = 0.0
 	global_position = punto_ripartenza
 	velocity = Vector2.ZERO

@@ -119,11 +119,15 @@ func _prove() -> void:
 		if b.stato == "bloccato":
 			break
 	_verifica("un fulmine attirato dall'albero gli blocca il pungiglione più a lungo", b.stato == "bloccato" and b._durata > 3.0, [b.stato, b._durata])
-	# una vita persa azzera lo scontro, e rientrando ricomincia
+	# finite le vite lo scontro si azzera, e rientrando ricomincia
 	nives._invulnerabile = 0.0
+	Partita.vite = 1
 	Partita.danno(999.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro si azzera", not liv.combattimento and liv.boss.stato == "dorme", liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro si azzera", not liv.combattimento and liv.boss.stato == "dorme", liv.combattimento)
 	await _entra()
 	b = liv.boss
 	_verifica("rientrando lo Scorpione torna con tutta la vita", liv.combattimento and b.vita == b.vita_max, liv.combattimento)

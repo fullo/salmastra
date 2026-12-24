@@ -115,10 +115,14 @@ func _prove() -> void:
 		b._nucleo.colpisci(2)
 		_verifica("abbagliata subisce il doppio", b.vita == v0 - 4, b.vita)
 	nives.set("_invulnerabile", 0.0)
-	# una vita persa azzera lo scontro, e rientrando ricomincia
+	# finite le vite lo scontro si azzera, e rientrando ricomincia
+	Partita.vite = 1
 	Partita.danno(999.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro si azzera", not liv.combattimento and liv.boss == null, liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro si azzera", not liv.combattimento and liv.boss == null, liv.combattimento)
 	await _entra()
 	b = liv.boss
 	_verifica("rientrando la Cabina Madre torna", liv.combattimento and is_instance_valid(b), liv.combattimento)

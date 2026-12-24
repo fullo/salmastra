@@ -114,11 +114,15 @@ func _initialize() -> void:
 	_verifica("si alza in volo", b.global_position.y < b.suolo - 2.0 * U, b.stato)
 	await _attendi(75)
 	_verifica("e atterra dall'altra parte", b.global_position.x < 512.0 * U and absf(b.global_position.y - b.suolo) < 2.0, b.global_position / U)
-	# vita persa: l'arena torna com'era
+	# finite le vite: l'arena torna com'era
 	nives.set("_invulnerabile", 0.0)
+	Partita.vite = 1
 	Partita.danno(500.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro ricomincia", not liv.combattimento and not is_instance_valid(b) and liv.raffiche.comando == 0.0, liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro ricomincia", not liv.combattimento and not is_instance_valid(b) and liv.raffiche.comando == 0.0, liv.combattimento)
 	await _entra()
 	b = liv.boss
 	await _attendi(110)

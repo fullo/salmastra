@@ -5,6 +5,7 @@ extends Node
 signal cambiato
 signal caduta  # Nives ha perso una vita e si accascia: il gioco è fermo finché non si rialza
 signal chiedi_continua  # si è accasciata: gioco.gd mostra la schermata e poi chiama rialzati()
+signal rialzata_sul_posto  # contro un boss: Nives si rialza dov'è e lo scontro continua com'era
 signal vita_persa  # Nives si rialza alla lanterna: qui i livelli rimettono a posto arene e boss
 signal fine_partita
 signal livello_superato
@@ -16,7 +17,9 @@ const VITE_INIZIALI := 3
 const ENERGIA_MAX := 50.0  # dimezzata su richiesta di Francesco (prima 100): tre o quattro colpi
 const CASELLE := 5  # caselle della barra dell'energia
 const CASELLA := ENERGIA_MAX / CASELLE  # quanto toglie il contatto con un mostro comune (Francesco)
-const DURATA_CADUTA := 2.4  # secondi: Nives si accascia e resta a terra un momento
+const DURATA_CADUTA := 2.4  # secondi: l'ultima vita, Nives si accascia fino a restare distesa
+const DURATA_BREVE := 1.2  # quando restano altre vite cade solo in ginocchio
+const DURATA_RIALZARSI := 0.45  # contro un boss: il tempo di rimettersi in piedi
 const DURATA_NEL_VUOTO := 0.8
 const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare
 const SOGLIA_VITA_EXTRA := 50000
@@ -81,6 +84,7 @@ var presi_livello := {}  # premi raccolti e casse aperte nel livello in corso: r
 var _prossima_vita_extra := SOGLIA_VITA_EXTRA
 var rosa_a_cinque := true  # manca nelle partite salvate prima della 0.8.3, quando la Rosa aveva tre livelli
 var causa := ""  # dell'ultima caduta: "energia", "vuoto" o "tempo"
+var sul_posto := false  # l'ultima caduta è contro un boss e restano vite: non si torna alla lanterna
 var _t_caduta := -1.0  # secondi che restano prima della schermata (-1: nessuna caduta in corso)
 
 ## Ciò che si conserva su disco. Energia, cariche e lanterna di Nives ripartono piene.
@@ -230,7 +234,14 @@ func danno(quanto: float, perche := "energia") -> bool:
 	energia = 0.0
 	causa = perche
 	stato = Stato.CADUTA
-	_t_caduta = DURATA_NEL_VUOTO if perche == "vuoto" else DURATA_CADUTA
+	var nives := get_tree().get_first_node_in_group("giocatrice")
+	sul_posto = vite > 0 and nives != null and nives.has_method("puo_rialzarsi_qui") and nives.puo_rialzarsi_qui()
+	if perche == "vuoto":
+		_t_caduta = DURATA_NEL_VUOTO
+	else:
+		_t_caduta = DURATA_BREVE if vite > 0 else DURATA_CADUTA
+	if sul_posto:
+		_t_caduta += DURATA_RIALZARSI
 	get_tree().paused = true
 	cambiato.emit()
 	caduta.emit()
@@ -245,6 +256,11 @@ func _caduta_finita() -> void:
 		stato = Stato.FINE
 		fine_partita.emit()
 		cambiato.emit()
+	elif sul_posto:
+		_torna_in_piedi()
+		rialzata_sul_posto.emit()
+		cambiato.emit()
+		get_tree().paused = false
 	elif chiedi_continua.get_connections().is_empty():
 		get_tree().paused = false  # un livello aperto da solo, senza le schermate di gioco.gd
 		rialzati()
@@ -254,14 +270,24 @@ func _caduta_finita() -> void:
 
 ## Si riparte dall'ultima lanterna. Il gioco lo fa ripartire chi chiama.
 func rialzati() -> void:
-	energia = ENERGIA_MAX
-	lampi = CARICHE_LAMPO
-	stato = Stato.GIOCO
+	_torna_in_piedi()
 	vita_persa.emit()
 	cambiato.emit()
 
 
-## Caduta in un baratro o fuori dallo schermo: si perde una vita intera (e si riparte dall'ultima lanterna).
+func _torna_in_piedi() -> void:
+	energia = ENERGIA_MAX
+	lampi = CARICHE_LAMPO
+	stato = Stato.GIOCO
+
+
+## Durante la caduta contro un boss: da 0 (ancora in ginocchio) a 1 (in piedi).
+func quanto_si_e_rialzata() -> float:
+	return clampf(1.0 - _t_caduta / DURATA_RIALZARSI, 0.0, 1.0) if sul_posto else 0.0
+
+
+## Caduta in un baratro o fuori dallo schermo: si perde una vita intera (e si riparte dall'ultima lanterna;
+## contro un boss, dall'ultimo punto sicuro).
 func precipita() -> bool:
 	return danno(energia + 1.0, "vuoto")
 
