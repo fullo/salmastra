@@ -103,9 +103,10 @@ func _zona1() -> void:
 	_suolo(50, 60, 4)
 	_rampa(Vector2(60, 4), Vector2(76, -2))
 	_suolo(76, 100, -2)
-	_creatura("velaio", Vector2(84, -2))
+	# la Corazza nella piana, lontana dal bordo del baratro (x 100); la Medusa le può scoppiare addosso
+	_mostro("corazza", Vector2(88, -2), {"premio": "energia"})
 	_creatura("medusa", Vector2(90, 2))
-	_creatura("velaio", Vector2(95, -2))
+	_cartello(72, "La Corazza para i colpi davanti: il colpo a terra o una mina le strappano lo scudo.")
 	_baratro(100, 104.5, -14)
 	_suolo(104.5, 150, -2)
 	_salvataggio(Vector2(112, -2))
@@ -202,13 +203,14 @@ func _zona2() -> void:
 	_oggetto("secchio", Vector2(239, -2))
 	_oggetto("campana", Vector2(247, 8))
 	_oggetto("scala_corda", Vector2(212.6, 7.1), -2)
-	_cartello(244, "La Corazza para i colpi davanti: il colpo a terra o una mina le strappano lo scudo.")
 	# dopo le navi: campo di meduse
 	_salvataggio(Vector2(264, -2))
 	_creatura("medusa", Vector2(272, 3))
 	_mostro("scarabeo", Vector2(277, -2))
 	_creatura("medusa", Vector2(282, 1))
 	_cassa(Vector2(288, -0.2), "dischi")
+	# terza Corazza, allo scoperto tra le Meduse
+	_mostro("corazza", Vector2(289, -2), {"premio": "energia"})
 	_creatura("medusa", Vector2(294, 4))
 	_creatura("razza", Vector2(298, 5))
 	# lo scafo sepolto: sopra si passa, alla base una parete falsa nasconde una stanza

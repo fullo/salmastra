@@ -386,8 +386,8 @@ func _zona2() -> void:
 	_premio(Vector2(257, -4.4), "punti")
 	_premio(Vector2(260, -4.4), "punti")
 	_suolo(263, 280, -5)
-	_mostro("scarabeo", Vector2(270, -5))
-	_creatura("geode", Vector2(276, -5))
+	# una Corazza sola nello spiazzo tra il cunicolo e la risalita: c'è posto per girarle attorno
+	_mostro("corazza", Vector2(275, -5), {"premio": "energia"})
 	# risalita verso il porto
 	_suolo(280, 286, -3, "sale")
 	_suolo(286, 292, -1, "sale")

@@ -18,10 +18,11 @@ boss stage, che non fa parte di questo livello.
 ## Zone (unità U = 29 px, Y in alto)
 
 1. **Il margine della tempesta** (x -14..140): dune aperte, prime bufere, primo fanale,
-   Velai e Razze di sabbia. Si impara che rotolando si resiste al vento.
+   Velai e Razze di sabbia, una Corazza vuota nella piana prima del crepaccio. Si impara che
+   rotolando si resiste al vento.
 2. **La flotta arenata** (x 140..330): ponti di navi una dopo l'altra, ponti marci da
    sfondare, stive al riparo dal vento, Meduse di polvere che vanno alla deriva col vento.
-   Corazza vuota nella stiva della seconda nave.
+   Corazza vuota nella stiva della seconda nave e un'altra allo scoperto, tra le Meduse.
 3. **Il ponte di catene** (x 330..470): crepacci attraversati da pennoni e catene tese; con
    la bufera il vento butta giù: si passa nella calma o rotolando. Stormi di rondini.
 4. **L'ammiraglia** (x 470..566): si sale lungo la fiancata e il sartiame fino al ponte di
@@ -55,7 +56,7 @@ qualsiasi arma, e il Fascio serve solo a vedere meglio nel velo.
 - **Medusa di polvere**: sfera gonfia che va alla deriva col vento e sale e scende piano;
   se tocca Nives o viene colpita scoppia e ferisce chi è vicino (anche le altre creature).
 
-Tornano scarabei, cannonieri, rondini e una Corazza vuota.
+Tornano scarabei, cannonieri, rondini e tre Corazze vuote (x 88, 228 e 289).
 
 ## Boss intermedio: la Manta della tempesta (scripts/manta.gd)
 
