@@ -74,6 +74,10 @@ func _recupera(dati: Dictionary) -> void:
 		for a in possedute:
 			if a in Partita.ARMI:
 				armi[a] = int(livelli.get(a, 1))
+		if armi.has("rosa"):
+			# prima della 0.8.3 la Rosa aveva tre livelli; il V si scopre continuando la partita, se il bioma lo permette
+			var l: int = armi["rosa"] if dati["partita"].has("rosa_a_cinque") else armi["rosa"] * 2 - 1
+			armi["rosa"] = mini(l, Partita.LIVELLI_ROSA - 1)
 	var tappe := []
 	for bioma in load("res://scripts/gioco.gd").ECOSISTEMI:
 		tappe += bioma
@@ -120,9 +124,12 @@ func _solo_boss() -> bool:
 func _guarda_armi() -> void:
 	if Partita.stato != Partita.Stato.GIOCO or _solo_boss():
 		return
+	if Partita.livello_corrente == "":
+		return  # senza sapere dove si è, il livello della Rosa non è certo
 	for a in Partita.armi_possedute:
-		if Partita.livelli_armi[a] > livello_arma(a):
-			armi[a] = Partita.livelli_armi[a]
+		var l: int = Partita.livello_arma(a)
+		if l > livello_arma(a):
+			armi[a] = l
 			_da_scrivere = true
 
 

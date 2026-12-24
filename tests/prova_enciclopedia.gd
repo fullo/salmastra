@@ -33,6 +33,13 @@ func _initialize() -> void:
 	Partita.arma = "dischi"
 	Partita.potenzia("dischi")
 	_verifica("il potenziamento scopre il livello II", Schede.livello_arma("dischi") == 2 and Schede.livello_arma("rosa") == 1, Schede.armi)
+	Partita.livelli_armi["rosa"] = 5
+	Partita.cambiato.emit()
+	_verifica("nel primo bioma la Rosa non scopre il V", Schede.livello_arma("rosa") == 4, Schede.armi)
+	var qui: String = Partita.livello_corrente
+	Partita.inizia_livello("res://scenes/b_livello1.tscn", 0, [])
+	_verifica("entrando nella montagna sì", Schede.livello_arma("rosa") == 5, Schede.armi)
+	Partita.inizia_livello(qui, 0, [])
 	_verifica("un'arma non trovata resta ignota", Schede.livello_arma("eco") == 0, Schede.armi)
 
 	# un mostro ancora vivo, o tolto di scena vivo, non conta
@@ -153,6 +160,14 @@ func _initialize() -> void:
 	Progressi.scrivi({"scena": "res://scenes/b_livello1.tscn", "nome": "x", "partita": Partita.istantanea()})
 	Schede.carica()
 	_verifica("dalla partita vecchia: armi, e mostri degli stage superati", Schede.livello_arma("fascio") == 2 and Schede.quanti("paguro") == 1 and Schede.quanti("ariete") == 0 and not Schede.completa(sca), Schede.uccisi)
+
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE))
+	var vecchia: Dictionary = Partita.istantanea()
+	vecchia.erase("rosa_a_cinque")
+	vecchia["livelli_armi"] = {"rosa": 2}
+	Progressi.scrivi({"scena": "res://scenes/b_livello1.tscn", "nome": "x", "partita": vecchia})
+	Schede.carica()
+	_verifica("Rosa II di prima vale III", Schede.livello_arma("rosa") == 3, Schede.armi)
 
 	_pulisci()
 	print("RISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "FALLITO", falliti])

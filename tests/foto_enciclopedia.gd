@@ -20,7 +20,7 @@ func _initialize():
 	var Schede: Node = root.get_node("Schede")
 	var gioco = load("res://scenes/main.tscn").instantiate()
 	root.add_child(gioco)
-	Schede.armi = {"rosa": 2, "dischi": 1, "fascio": 3}
+	Schede.armi = {"rosa": 5, "dischi": 1, "fascio": 3}
 	Schede.uccisi = {"scarabeo": 12, "falena": 4, "manta": 1}
 	gioco.menu.apri("titolo", {"salvata": "La Gola Buia"})
 	await _scatta("titolo")

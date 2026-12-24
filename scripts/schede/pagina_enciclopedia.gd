@@ -242,7 +242,7 @@ func _disegna_arma(nome: String) -> void:
 	for i in 4:
 		_scritta(Vector2(colonne[i], y), ["Livello", "Gittata", "Danno", "Area"][i], 10, SOTTO)
 	var quanti: int = d["livelli"].size()
-	var alta := minf(29.0, (SCHEDA.end.y - y - 4.0) / quanti)
+	var alta := minf(29.0, (SCHEDA.end.y - y - 9.0) / quanti)
 	for l in quanti:
 		var yl := y + 15.0 + l * alta
 		_scritta(Vector2(colonne[0], yl), ["I", "II", "III", "IV", "V"][l], 11, CHIARO if l < raggiunto else SPENTO)
