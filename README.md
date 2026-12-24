@@ -58,7 +58,7 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 - **Continue** illimitati: si riparte dall'ultima lanterna con le vite piene e il punteggio azzerato.
 - **Tempo** di 15 minuti; quello avanzato diventa un bonus alla fine.
 - **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti; dalla grotta in poi può farlo anche in certe officine nascoste. Nessuna è obbligatoria, ma solo il Fascio e, da vicino, l'Eco accendono le lanterne segrete (docs/arsenale.md).
-  Che cosa fa ogni arma, livello per livello: [guida alle armi](docs/armi.md).
+  Che cosa fa ogni arma, livello per livello: [guida alle armi](docs/armi.md). Tutti i mostri e i boss: [guida ai mostri](docs/mostri.md).
 - **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Fascio della lanterna, Dischi rimbalzanti (la Rosa fino al livello 5, le altre fino al 3), energia, Lampi, vite, punti.
 - **Difficile e inferno**: due modalità che si aprono finendo il gioco (docs/modalita.md).
 - **Cinque frammenti di lente** nascosti nel livello: raccolti tutti, la lanterna di Nives dura di più.
