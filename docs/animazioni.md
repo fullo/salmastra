@@ -33,13 +33,11 @@ alla misura della tavola, li muove con le regole di un passo e solo alla fine ri
   una marcia a ginocchia alte; la gamba d'appoggio è quasi distesa, altrimenti sembra che corra seduta. Per questo le
   corse sono alte 60 pixel, come Nives in piedi. I valori sono in `CORSA` e `CORSA_BUSTO`.
 - **Mira in su-avanti:** corsa, salto e posa da ferma usano lo stesso busto, `assets/nives/originali/busto-su.png`,
-  proteso come nella corsa. È ridisegnato a mano pixel per pixel: per ritoccarlo si modifica quel file (la copia `.ase` è
-  `nives-busto-su.ase` nella cartella del progetto) e si rilanciano `componi_pose.py` e `rimonta_passi.py`.
-  Si posa a pixel interi, così in corsa il disegno non cambia da un fotogramma all'altro.
-- **Corsa di Nives a pixel:** busto, gamba e mantello sono tre disegni in `assets/nives/originali/` (`corsa-busto.png`,
-  `corsa-gambe.png`, `corsa-manto.png`), con una ventina di colori e contorno pieno, ritoccati a mano in LibreSprite
-  (`.ase` nella cartella del progetto). `rimonta_passi.py` li compone soltanto. Se si cambia la falcata,
-  `rimonta_passi.py -oCARTELLA strati_corsa` rifà le basi, da ritoccare di nuovo.
+  proteso come nella corsa. Viene dalla tavola del salto, ridotta con le sfumature; a mano sono ritoccati solo visiera,
+  sciarpa e giunture. Se cambia, rilanciare `componi_pose.py` e `rimonta_passi.py`.
+- **Aspetto sfumato (scelta di Francesco):** nella 0.8.11 la corsa era ridisegnata con pochi colori e contorni netti;
+  la sua risposta è stata «troppo pixxelato, prima era più smooth». Le pose di Nives conservano le sfumature delle
+  tavole: i ritocchi a mano servono per giunture e piccoli difetti, senza ridurre i colori né indurire i contorni.
 - Ordine degli strumenti: prima tutti i `ritaglia_*`, `prepara_citta.py` e `componi_pose.py`, poi `rimonta_passi.py`,
   poi `rifinisci_ase.sh` per ogni striscia. Rilanciare un ritaglio rimette le camminate vecchie.
 - Se cambia la falcata, aggiornare la voce in `Passo.STRADA`; se cambia il numero di pose, il ritratto in `bestiario.gd`.

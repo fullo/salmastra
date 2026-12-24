@@ -43,16 +43,16 @@ def busto(mira, k):
 
 
 # Il busto proteso che mira in su-avanti, uno solo per la corsa, il salto e la posa da ferma: la prima posa del salto,
-# ridotta alla misura del gioco e ridisegnata a mano, pixel per pixel, in LibreSprite. Si ritocca nel file, non qui.
+# ridotta alla misura del gioco e ritoccata solo su visiera, sciarpa e giunture. Si ritocca nel file, non qui.
 BUSTO_SU = f"{OUT}/originali/busto-su.png"
 CINTURA_BUSTO, PUNTA_BUSTO = (28, 31), (56, 5)  # pixel del disegno: fibbia della cintura e bocca del fucile
-COLORE_MANTELLO = (0x5E, 0x46, 0x34)  # l'attacco del mantello, che va dietro a quello della posa
+COLORE_MANTELLO = (0x73, 0x57, 0x40)  # l'attacco del mantello, che va dietro a quello della posa
 CINTURA_SPARA = (62, 69)  # la terza posa di "spara", senza vampata
-NIENTE = (np.zeros((4, 4, 4), np.uint8), (2, 2), (2, 2))  # un busto vuoto, dove poi va quello ridisegnato
+NIENTE = (np.zeros((4, 4, 4), np.uint8), (2, 2), (2, 2))  # un busto vuoto, dove poi va quello pronto
 
 
 def posa_busto(im, x, y):
-    """Posa il busto ridisegnato con la cintura nel punto (x, y) dell'immagine. Ritorna la bocca del fucile."""
+    """Posa il busto pronto con la cintura nel punto (x, y) dell'immagine. Ritorna la bocca del fucile."""
     b = np.array(Image.open(BUSTO_SU).convert("RGBA"))
     ox, oy = int(np.floor(x)) - CINTURA_BUSTO[0], int(np.floor(y)) - CINTURA_BUSTO[1]
     a = np.array(im)

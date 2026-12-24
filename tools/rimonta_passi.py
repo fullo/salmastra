@@ -365,66 +365,75 @@ CORSA += [(15.6 * math.sin(math.radians(c)) + 19.9 * math.sin(math.radians(s)),
 BOCCHE = {}  # animazione -> bocca del fucile in ogni posa, in pixel dal punto fra i piedi
 
 
-# I disegni della corsa, a pixel, ritoccati a mano in LibreSprite: busto (1 posa), gamba vicina (12), mantello (6).
-# Le basi le fa strati_corsa(); i ritocchi stanno solo in questi file.
-DISEGNI = A / "nives/originali"
-# la gamba lontana è la stessa, un tono più scura per ogni colore della tavolozza dei ritocchi
-PIU_SCURO = {0xdfae64: 0xbf8241, 0xbf8241: 0x9c6030, 0x9c6030: 0x7a4426, 0x7a4426: 0x4a2a1e, 0x4a2a1e: 0x35231c,
-             0x61545f: 0x3f3642, 0x4a404c: 0x332b38, 0x332b38: 0x2a2229}
-W_CORSA, H_CORSA = 66, 60
-
-
-def giu(i):
-    """Di quanti pixel interi scende il busto nella posa i."""
-    return round((CORSA_BUSTO[i % 6] + 1) * NIVES_SCALA)
-
-
-def disegni(nome):
-    a = np.asarray(Image.open(DISEGNI / f"{nome}.png").convert("RGBA"))
-    return [a[:, x:x + W_CORSA].copy() for x in range(0, a.shape[1], W_CORSA)]
-
-
-def sopra(tela, d, y=0, dx=0):
-    """Posa un disegno, spostato a pixel interi. Il colore del mantello dietro la schiena riempie solo i vuoti."""
-    import componi_pose as cp
-    for v, u in zip(*np.nonzero(d[..., 3])):
-        if 0 <= v + y < H_CORSA and 0 <= u + dx < W_CORSA and (
-                tela[v + y, u + dx, 3] == 0 or tuple(int(c) for c in d[v, u, :3]) != cp.COLORE_MANTELLO):
-            tela[v + y, u + dx] = d[v, u]
-
-
 def corsa_nives(nome):
-    """Il busto è un disegno solo, posato a pixel interi, così non cambia da una posa all'altra; le due gambe sono lo
-    stesso disegno a mezzo ciclo di distanza: se differiscono anche di poco sembra che zoppichi."""
-    import componi_pose as cp
-    busto, gambe, manto = disegni("corsa-busto")[0], disegni("corsa-gambe"), disegni("corsa-manto")
-    lontane = []
-    for g in gambe:
-        c = (g[..., 0].astype(int) << 16) | (g[..., 1].astype(int) << 8) | g[..., 2]
-        s = g.copy()
-        for da, a in PIU_SCURO.items():
-            s[c == da, :3] = (a >> 16, (a >> 8) & 255, a & 255)
-        lontane.append(s)
+    """Il busto è uno solo, col fucile fermo; si muovono le gambe, di cui quella lontana è più scura, e il mantello.
+    I due passi sono identici, sfasati di mezzo ciclo: se differiscono anche di poco sembra che zoppichi."""
+    c = cella(A / "nives/originali/nives-pose-intermedie.png", 265, 18, 120, 115, bordo=True)
+    pezzi = [stacca(c, q) for q in (
+        [(48, 66), (62, 64), (66, 76), (66, 84), (60, 86), (52, 80), (45, 76)],
+        [(59, 81), (66, 76), (71, 80), (71, 88), (75, 100), (69, 104), (62, 92), (58, 87)],
+        [(68, 98), (74, 99), (82, 95), (86, 98), (83, 103), (72, 110), (66, 104)])]
+    lontani = [scurisci(p, (0.62, 0.56, 0.66)) for p in pezzi]
+    anca, gin, cav = np.array((56.0, 69.0)), np.array((66.0, 81.0)), np.array((72.0, 100.0))
+    l1, l2 = np.hypot(*(gin - (55, 70))), np.hypot(*(cav - gin))
+    manto = [(0, 42), (39, 36), (40, 73), (30, 73), (0, 68)]
+    pezzo_manto = stacca(c, manto)
+    corpo = c.copy()
+    for q in ([(0, 75), (38, 74), (48, 74), (54, 69), (57, 63), (64, 62), (68, 72), (90, 90), (90, 115), (0, 115)],
+              [(0, 42), (33, 36), (33, 73), (0, 73)]):
+        corpo[maschera(c.shape, q)] = 0
+    senza_resti(corpo, 150)
+    punta = np.array((111.0, 42.0))
     if nome == "corsa_su":
-        busto[:33] = 0  # resta la falda; il busto che mira in alto è busto-su.png
+        corpo[:60] = 0  # il busto è quello di busto-su.png: lo posa busto_su, a fotogrammi già ridotti
     fr, BOCCHE[nome] = [], []
     for i in range(12):
-        t = np.zeros((H_CORSA, W_CORSA, 4), np.uint8)
-        sopra(t, lontane[(i + 6) % 12], 0, 1)
-        sopra(t, manto[i % 6], giu(i))
-        sopra(t, gambe[i])
-        sopra(t, busto, giu(i))
-        x, y = 61.5, 24.5 + giu(i)
-        if nome == "corsa_su":
-            im = Image.fromarray(t)
-            x, y = cp.posa_busto(im, 32, 33 + giu(i))
-            t = np.asarray(im).copy()
-        BOCCHE[nome].append([round(x - W_CORSA / 2, 1), round(H_CORSA - y, 1)])
-        fr.append(chiudi_fessure(t))
-    if nome == "corsa_spara":
-        lato = (98 - W_CORSA) // 2
-        fr = con_vampata([np.pad(f, ((0, 0), (lato, lato), (0, 0))) for f in fr], 98, H_CORSA)
-    return fr, A / f"nives/{nome}.png", fr[0].shape[1], H_CORSA
+        su = np.array([0.0, CORSA_BUSTO[i % 6]])
+        tela = Image.new("RGBA", (c.shape[1] * K, c.shape[0] * K))
+        onda = math.radians(5) * math.sin(2 * math.pi * (i / 6 + 0.1))
+        largo = 1 + 0.05 * math.cos(2 * math.pi * i / 6)
+        perno = np.array((40.0, 46.0))
+        e = np.array([-math.cos(onda), math.sin(onda)]) * 36 * largo
+
+        def gamba(k, p, dx):
+            x, y, g = CORSA[k % 12]
+            if nome == "corsa_salita" and k % 12 > 5:
+                y -= 2 * math.sin(math.pi * (k % 12 - 5) / 7)  # in salita il ginocchio va più su
+            h = anca + su + (dx, 0)
+            a = h + (x, y)
+            r = ginocchio(h, a, l1, l2, -1)
+            g = math.radians(g)
+            posa(tela, p[2], (cav, cav + (10, 0)), (a, a + np.array([math.cos(g), math.sin(g)]) * 10))
+            posa(tela, p[1], (gin, cav), (r, a))
+            posa(tela, p[0], ((55, 70), gin), (h, r))
+
+        gamba(i + 6, lontani, 2)
+        posa(tela, pezzo_manto, (perno, perno - (36, 0)), (perno + su, perno + su + e))
+        gamba(i, pezzi, 0)
+        sposta(tela, corpo, *su)
+        fr.append(tela)
+    W, H = {"corsa_spara": 98, "corsa_su": 66}.get(nome, 66), 60
+    s = NIVES_SCALA
+    asse, y1 = 79 - 11.5 / s, 69 + 31 + 7.5
+    x0 = asse - W / 2 / s
+    for i in range(12):
+        BOCCHE[nome].append([round((punta[0] - asse) * s, 1), round((y1 - punta[1] - CORSA_BUSTO[i % 6]) * s, 1)])
+    q = (x0 * K, (y1 - H / s) * K, (x0 + W / s) * K, y1 * K)
+    fr = [t.transform((round(W / s * K), round(H / s * K)), Image.EXTENT, q, Image.NEAREST) for t in fr]
+    return fr, A / f"nives/{nome}.png", W, H
+
+
+def busto_su(fr, W, H):
+    """Il busto che mira in alto, sempre lo stesso disegno e a pixel interi: in corsa non cambia e non trema."""
+    import componi_pose as cp
+    s = NIVES_SCALA
+    for i, f in enumerate(fr):
+        t = Image.fromarray(f)
+        giu = round((CORSA_BUSTO[i % 6] + 1) * s)
+        x, y = cp.posa_busto(t, W / 2 + (57 - 79) * s + 11.5, H - (69 + 31 + 7.5 - 59) * s + giu)
+        BOCCHE["corsa_su"][i] = [round(x - W / 2, 1), round(H - y, 1)]
+        fr[i] = np.asarray(t).copy()
+    return fr
 
 
 def chiudi_fessure(f):
@@ -436,62 +445,6 @@ def chiudi_fessure(f):
             vicini = f[nd.binary_dilation(buco) & (f[..., 3] > 0)]
             f[buco] = vicini[np.argmin(vicini[:, :3].astype(int).sum(1))]
     return f
-
-
-def strati_corsa(cartella):
-    """Le basi dei disegni della corsa, staccate dalla tavola, mosse e ridotte: da qui è partito il ritocco a mano.
-    Serve solo se si cambia la falcata: riscrive i disegni non ritoccati nella cartella indicata."""
-    s, W, H = NIVES_SCALA, W_CORSA, H_CORSA
-    c = cella(DISEGNI / "nives-pose-intermedie.png", 265, 18, 120, 115, bordo=True)
-    pezzi = [stacca(c, q) for q in (
-        [(48, 66), (62, 64), (66, 76), (66, 84), (60, 86), (52, 80), (45, 76)],
-        [(59, 81), (66, 76), (71, 80), (71, 88), (75, 100), (69, 104), (62, 92), (58, 87)],
-        [(68, 98), (74, 99), (82, 95), (86, 98), (83, 103), (72, 110), (66, 104)])]
-    anca, gin, cav = np.array((56.0, 69.0)), np.array((66.0, 81.0)), np.array((72.0, 100.0))
-    l1, l2 = np.hypot(*(gin - (55, 70))), np.hypot(*(cav - gin))
-    pezzo_manto = stacca(c, [(0, 42), (39, 36), (40, 73), (30, 73), (0, 68)])
-    corpo = c.copy()
-    for q in ([(0, 75), (38, 74), (48, 74), (54, 69), (57, 63), (64, 62), (68, 72), (90, 90), (90, 115), (0, 115)],
-              [(0, 42), (33, 36), (33, 73), (0, 73)]):
-        corpo[maschera(c.shape, q)] = 0
-    senza_resti(corpo, 150)
-    y1 = 69 + 31 + 7.5
-    x0 = 79 - 11.5 / s - W / 2 / s
-
-    def tela():
-        return Image.new("RGBA", (c.shape[1] * K, c.shape[0] * K))
-
-    def ridotto(t):
-        q = (x0 * K, (y1 - H / s) * K, (x0 + W / s) * K, y1 * K)
-        t = t.transform((round(W / s * K), round(H / s * K)), Image.EXTENT, q, Image.NEAREST)
-        a = np.asarray(t.convert("RGBa").resize((W, H), Image.BOX).convert("RGBA")).copy()
-        a[a[..., 3] < 115] = 0
-        a[a[..., 3] > 0, 3] = 255
-        return a
-
-    t = tela()
-    sposta(t, corpo, 0, -1)
-    fogli = {"corsa-busto": [ridotto(t)], "corsa-gambe": [], "corsa-manto": []}
-    for i in range(12):
-        t = tela()
-        x, y, g = CORSA[i]
-        h = anca + (0, giu(i) / s - 1)
-        a = anca + (x, y + CORSA_BUSTO[i % 6])
-        r, g = ginocchio(h, a, l1, l2, -1), math.radians(g)
-        posa(t, pezzi[2], (cav, cav + (10, 0)), (a, a + np.array([math.cos(g), math.sin(g)]) * 10))
-        posa(t, pezzi[1], (gin, cav), (r, a))
-        posa(t, pezzi[0], ((55, 70), gin), (h, r))
-        fogli["corsa-gambe"].append(ridotto(t))
-    for i in range(6):
-        t = tela()
-        onda = math.radians(5) * math.sin(2 * math.pi * (i / 6 + 0.1))
-        largo = 1 + 0.05 * math.cos(2 * math.pi * i / 6)
-        perno = np.array((40.0, 46.0))
-        e = np.array([-math.cos(onda), math.sin(onda)]) * 36 * largo
-        posa(t, pezzo_manto, (perno, perno - (36, 0)), (perno - (0, 1), perno - (0, 1) + e))
-        fogli["corsa-manto"].append(ridotto(t))
-    for n, f in fogli.items():
-        Image.fromarray(np.concatenate(f, 1)).save(Path(cartella) / f"{n}.png")
 
 
 def vampate():
@@ -552,7 +505,13 @@ def main(nomi, uscita=None):
         tav = tavolozza_di(file)
         if nome == "gargolla":  # pietra grigia: i pochi beige della striscia macchierebbero il corpo
             tav = tav[tav[:, 0].astype(int) - tav[:, 2] < 25]
-        fr = tele if nome in FPS_NIVES else [riduci(t, W, H, tav) for t in tele]
+        fr = [riduci(t, W, H, tav) for t in tele]
+        if nome == "corsa_su":
+            fr = busto_su(fr, W, H)
+        if nome in FPS_NIVES:
+            fr = [chiudi_fessure(np.array(f)) for f in fr]
+        if nome == "corsa_spara":
+            fr = con_vampata(fr, W, H)
         dove = Path(uscita) / f"{nome}.png" if uscita else file
         Image.fromarray(np.concatenate(fr, 1)).save(dove)
         if not uscita:
@@ -563,7 +522,4 @@ def main(nomi, uscita=None):
 if __name__ == "__main__":
     arg = sys.argv[1:]
     fuori = arg.pop(0)[2:] if arg and arg[0].startswith("-o") else None
-    if arg == ["strati_corsa"]:
-        strati_corsa(fuori or ".")
-    else:
-        main(arg, fuori)
+    main(arg, fuori)
