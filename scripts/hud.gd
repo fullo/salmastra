@@ -34,6 +34,7 @@ func _ready() -> void:
 	_pannello.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_pannello.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pannello.draw.connect(_disegna)
+	Partita.caduta.connect(_pannello.queue_redraw)  # a gioco fermo: energia a zero e una vita in meno
 	add_child(_pannello)
 	_punteggio = _etichetta(11)
 	_punteggio.position = Vector2(250, 1)
@@ -101,7 +102,7 @@ func _process(delta: float) -> void:
 	var s := int(ceil(Partita.tempo))
 	_tempo.text = "TEMPO %d:%02d" % [s / 60, s % 60]
 	_tempo.add_theme_color_override("font_color", Color(1.0, 0.4, 0.3) if s < 60 and s % 2 == 0 else Color(1.0, 0.85, 0.6))
-	_arma.text = "%s %s" % [Partita.NOMI_ARMI[Partita.arma], "I".repeat(Partita.livelli_armi[Partita.arma])]
+	_arma.text = "%s %s" % [Partita.NOMI_ARMI[Partita.arma], Partita.ROMANI[Partita.livello_arma(Partita.arma)]]
 	for a in Partita.armi_da_assemblare:
 		if Partita.pezzi.get(a, 0) > 0:
 			_arma.text = "Pezzi %s %d/%d   %s" % [Partita.NOMI_ARMI[a].split(" ")[0], Partita.pezzi[a], Partita.PEZZI_ARMI[a], _arma.text]
@@ -129,7 +130,7 @@ func _disegna() -> void:
 	# energia
 	var e := Partita.energia / Partita.ENERGIA_MAX
 	var col_e := Color(0.95, 0.75, 0.35) if e > 0.3 else Color(1.0, 0.35, 0.25)
-	_barra(Rect2(8, 5, 48, 7), e, col_e, Color(0.3, 0.12, 0.14), 5)
+	_barra(Rect2(8, 5, 48, 7), e, col_e, Color(0.3, 0.12, 0.14), Partita.CASELLE)
 	# vite: scaglie
 	for i in mini(Partita.vite, 9):
 		var x := 8 + i * 11
@@ -144,9 +145,11 @@ func _disegna() -> void:
 		var p := Vector2(130 + i * 9, 20)
 		c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -4), p + Vector2(3, 0), p + Vector2(0, 4), p + Vector2(-3, 0)]), Color(0.7, 0.95, 1.0) if preso else Color(0.3, 0.25, 0.32))
 	# livello dell'arma
-	var liv: int = Partita.livelli_armi[Partita.arma]
-	for i in 3:
-		var r := Rect2(604 + i * 10, 15, 8, 4)
+	var liv: int = Partita.livello_arma(Partita.arma)
+	var tacche: int = Partita.livello_massimo(Partita.arma)
+	var passo := 30 / tacche
+	for i in tacche:
+		var r := Rect2(604 + i * passo, 15, passo - 2, 4)
 		c.draw_rect(r.grow(1), Color(0.13, 0.05, 0.09))
 		c.draw_rect(r, Color(1.0, 0.6, 0.35) if i < liv else Color(0.3, 0.2, 0.22))
 	# lanterna (il Fascio e le miniere buie la consumano)

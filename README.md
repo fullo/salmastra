@@ -53,12 +53,13 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
 ## Regole
 
-- **Vite** (3, una in più ogni 50.000 punti) ed **energia**; contro i boss i colpi tolgono metà; a energia finita si perde una vita e si riparte dall'ultima **lanterna** accesa.
+- **Vite** (3, una in più ogni 50.000 punti) ed **energia**; contro i boss i colpi tolgono metà; il contatto con un mostro comune toglie sempre una delle cinque caselle di energia. A energia finita, o cadendo in un baratro, si perde una vita: Nives si accascia, compare la schermata «Nives è caduta» e si continua dall'ultima **lanterna** accesa.
+- **Rosa di schegge**: cinque livelli, da un colpo a cinque; il quinto si apre solo dal secondo bioma (`SCHEGGE_ROSA` in `scripts/partita.gd`). Le altre armi hanno tre livelli.
 - **Continue** illimitati: si riparte dall'ultima lanterna con le vite piene e il punteggio azzerato.
 - **Tempo** di 15 minuti; quello avanzato diventa un bonus alla fine.
 - **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti; dalla grotta in poi può farlo anche in certe officine nascoste. Nessuna è obbligatoria, ma solo il Fascio accende le lanterne segrete (docs/arsenale.md).
   Che cosa fa ogni arma, livello per livello: [guida alle armi](docs/armi.md).
-- **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Fascio della lanterna, Dischi rimbalzanti (ognuna fino al livello 3), energia, Lampi, vite, punti.
+- **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Fascio della lanterna, Dischi rimbalzanti (la Rosa fino al livello 5, le altre fino al 3), energia, Lampi, vite, punti.
 - **Cinque frammenti di lente** nascosti nel livello: raccolti tutti, la lanterna di Nives dura di più.
 
 ## Il livello: la Salina dei Relitti

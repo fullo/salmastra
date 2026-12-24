@@ -15,6 +15,8 @@ lo stesso, pesa solo di più. Per il Mac si usa sempre il modello
 ufficiale, ridotto ad Apple Silicon da `tools/motore/mac_arm64.py`: compilarne uno
 richiede l'SDK di Apple.
 
+Ogni zip contiene un `readme.txt` con le istruzioni del suo sistema: i testi sono in `tools/leggimi/`.
+
 ## Che cosa pesa e che cosa si è tolto
 
 Il grosso è il motore, non il gioco. Interventi, tutti senza perdita di qualità:

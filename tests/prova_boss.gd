@@ -69,7 +69,7 @@ func _prove() -> void:
 	var bx: float = b.global_position.x / U
 	await _metti(Vector2(bx + (6.0 if bx < 726.0 else -6.0), 23.1))
 	Partita.arma = "rosa"
-	Partita.livelli_armi["rosa"] = 3
+	Partita.livelli_armi["rosa"] = 5
 	var lato := "destra" if b.global_position.x > nives.global_position.x else "sinistra"
 	v0 = b.vita
 	Input.action_press(lato); await _attendi(2); Input.action_release(lato)

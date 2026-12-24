@@ -178,6 +178,8 @@ func _physics_process(delta: float) -> void:
 	_corpo.position = Vector2(0, -60 * _scala)
 	_corpo.scale = Vector2(_scala, _scala)
 	_lente.scale = Vector2(_scala, _scala)
+	# con la lente scoperta i colpi passano sul guscio e arrivano alla lente: chi mira giusto con poche schegge la prende
+	_corpo.collision_layer = 0 if lente_aperta and not corpo_vulnerabile else 4
 	match fase:
 		1: _fase1(delta)
 		2: _fase2(delta)
@@ -673,9 +675,12 @@ class Parte extends Area2D:
 		collision_mask = 0
 
 	func colpisci(danno: int) -> void:
-		boss.ferisci(danno, parte)
+		if is_instance_valid(boss):
+			boss.ferisci(danno, parte)
 
 	func urto(danno: int) -> void:
+		if not is_instance_valid(boss):
+			return
 		if parte == "lente":
 			boss.urto_lente()
 		boss.ferisci(danno, parte)
@@ -691,6 +696,7 @@ class Ombra extends Node2D:
 	var _ancora: Area2D
 
 	func _ready() -> void:
+		add_to_group("boss_pezzo")  # se Nives cade mentre l'ancora è piantata, sparisce col boss
 		z_index = 1
 
 	func _physics_process(delta: float) -> void:

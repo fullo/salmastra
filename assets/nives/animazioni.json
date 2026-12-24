@@ -326,5 +326,13 @@
     26.4
    ]
   ]
+ },
+ "caduta": {
+  "fotogrammi": 6,
+  "larghezza": 86,
+  "altezza": 55,
+  "fps": 8,
+  "ciclo": false,
+  "sfera": false
  }
 }

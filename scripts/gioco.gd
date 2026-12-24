@@ -19,6 +19,8 @@ const ECOSISTEMI := [
 ## radice emette `finito` quando i titoli sono scorsi o saltati, e si torna al titolo.
 const FINALE := "res://scenes/finale.tscn"
 const Menu := preload("res://scripts/menu.gd")
+const QuadroCaduta := preload("res://scripts/quadro_caduta.gd")
+const CAUSE := {"energia": "L'energia è finita.", "vuoto": "È precipitata nel vuoto.", "tempo": "Il tempo è scaduto."}
 const Progressi := preload("res://scripts/progressi.gd")
 @export var scena_livello := "res://scenes/livello1.tscn"
 ## Modalità «solo boss», accesa avviando il gioco con --boss: in sequenza restano i cinque stage dei mega boss
@@ -41,6 +43,8 @@ var _fascia: ColorRect
 var _titolo: Label
 var _testo: Label
 var _sotto: Label
+var _quadro: QuadroCaduta
+var _da_continuare := false  # la schermata «Nives è caduta» aspetta un tasto
 var _t := 0.0
 var _attesa := 0.0  # evita che il tasto che apre una schermata la chiuda subito
 var _vittoria_pronta := false  # la schermata di fine livello è comparsa: solo allora Spazio fa proseguire
@@ -63,7 +67,9 @@ func _ready() -> void:
 	menu.scelto.connect(_su_scelta)
 	add_child(menu)
 	Partita.da_salvare.connect(_salva)
+	Partita.caduta.connect(_salva)  # la vita persa resta persa anche chiudendo il gioco qui
 	Partita.vita_persa.connect(_salva)
+	Partita.chiedi_continua.connect(_mostra_caduta)
 	Partita.fine_partita.connect(_su_fine_partita)
 	Partita.livello_superato.connect(_su_livello_superato)
 	_carica_livello()
@@ -137,6 +143,10 @@ func _crea_schermate() -> void:
 	_testo.offset_top = 136
 	_sotto = _etichetta(10, Color(1.0, 0.75, 0.45))
 	_sotto.offset_top = 290
+	_quadro = QuadroCaduta.new()
+	_quadro.position = Vector2(320, 262)
+	_quadro.visible = false
+	_strato.add_child(_quadro)
 
 
 func _etichetta(dim: int, colore: Color) -> Label:
@@ -153,8 +163,12 @@ func _etichetta(dim: int, colore: Color) -> Label:
 
 func _schermata(titolo: String, testo: String, sotto: String, velo := 0.6) -> void:
 	_strato.visible = true
+	_quadro.visible = false
+	_fascia.visible = true
+	_testo.offset_top = 136
 	_titolo.text = titolo
 	_testo.text = testo
+	_sotto.offset_top = 290
 	_sotto.text = sotto
 	_velo.color.a = velo
 	_attesa = 0.4
@@ -195,6 +209,9 @@ func _process(delta: float) -> void:
 				get_tree().paused = true
 				Suoni.suona("pausa")
 				menu.apri("pausa", {"testo": "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali], "solo_boss": solo_boss}, 0.15)
+		Partita.Stato.CADUTA:
+			if _da_continuare and ["salto", "sparo", "conferma", "pausa"].any(func(a): return Input.is_action_just_pressed(a)):
+				_continua_dalla_lanterna()
 		Partita.Stato.VINTO:
 			# nei 2,5 s prima della schermata il tasto non conta: altrimenti il livello dopo partirebbe
 			# e la schermata, arrivando in ritardo, lo lascerebbe in pausa
@@ -288,10 +305,10 @@ func _continua_salvata() -> void:
 ## Salva su disco lo stage in corso e l'ultima lanterna. A partita finita salva ciò che si avrebbe
 ## scegliendo di continuare: vite piene e punteggio azzerato.
 func _salva() -> void:
-	if not salva_su_disco or livello == null or not Partita.stato in [Partita.Stato.GIOCO, Partita.Stato.PAUSA, Partita.Stato.FINE]:
+	if not salva_su_disco or livello == null or not Partita.stato in [Partita.Stato.GIOCO, Partita.Stato.PAUSA, Partita.Stato.FINE, Partita.Stato.CADUTA]:
 		return
 	var p := Partita.istantanea()
-	if Partita.stato == Partita.Stato.FINE:
+	if Partita.vite <= 0:
 		p.merge(Partita.valori_continua(), true)
 	Progressi.scrivi({"scena": scena_livello, "nome": _nome_livello(), "punto": nives.punto_ripartenza, "partita": p})
 
@@ -365,6 +382,29 @@ func _togli_pausa() -> void:
 	await get_tree().physics_frame
 	if livello == di_questo and Partita.stato == Partita.Stato.GIOCO:
 		get_tree().paused = false
+
+
+## Nives si è accasciata: stacco, le vite che restano, e si riparte solo quando chi gioca lo decide.
+func _mostra_caduta() -> void:
+	menu.chiudi()
+	_schermata("NIVES È CADUTA", CAUSE[Partita.causa] + ("  Resta una vita." if Partita.vite == 1 else "  Restano %d vite." % Partita.vite),
+		"Spazio: continua dalla precedente lanterna", 0.2)
+	_quadro.visible = true
+	_testo.offset_top = 114
+	_fascia.visible = false
+	_da_continuare = true
+	_sotto.offset_top = 314
+	create_tween().tween_property(_velo, "color:a", 1.0, 0.3)
+
+
+func _continua_dalla_lanterna() -> void:
+	_da_continuare = false
+	Suoni.suona("lanterna", -6.0)
+	Partita.rialzati()
+	await get_tree().process_frame  # Nives torna alla lanterna a fine fotogramma
+	livello.camera.global_position = nives.global_position + Vector2(0, -46)
+	livello.camera.reset_smoothing()
+	_togli_pausa()
 
 
 func _su_fine_partita() -> void:

@@ -3,15 +3,21 @@ extends Node
 ## È un nodo globale (autoload "Partita"), così il livello, Nives e l'interfaccia lo condividono.
 
 signal cambiato
-signal vita_persa
+signal caduta  # Nives ha perso una vita e si accascia: il gioco è fermo finché non si rialza
+signal chiedi_continua  # si è accasciata: gioco.gd mostra la schermata e poi chiama rialzati()
+signal vita_persa  # Nives si rialza alla lanterna: qui i livelli rimettono a posto arene e boss
 signal fine_partita
 signal livello_superato
 signal da_salvare  # una lanterna toccata o un segreto scoperto: gioco.gd salva su disco
 
-enum Stato { TITOLO, GIOCO, PAUSA, FINE, VINTO }
+enum Stato { TITOLO, GIOCO, PAUSA, FINE, VINTO, CADUTA }
 
 const VITE_INIZIALI := 3
 const ENERGIA_MAX := 50.0  # dimezzata su richiesta di Francesco (prima 100): tre o quattro colpi
+const CASELLE := 5  # caselle della barra dell'energia
+const CASELLA := ENERGIA_MAX / CASELLE  # quanto toglie il contatto con un mostro comune (Francesco)
+const DURATA_CADUTA := 1.7  # secondi: Nives si accascia e resta a terra un momento
+const DURATA_NEL_VUOTO := 0.8
 const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare
 const SOGLIA_VITA_EXTRA := 50000
 const CARICHE_LAMPO := 2
@@ -26,6 +32,18 @@ const ARMI_INIZIALI := ["rosa", "dischi"]
 ## Nives porta con sé al massimo quattro armi (Francesco, 2026-12-24). Trovata la quinta, sceglie subito quale mettere
 ## via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate. Vedi docs/arsenale.md.
 const ARMI_MAX := 4
+## La Rosa di schegge ha cinque livelli, uno per colpo; le altre armi tre (Francesco). Nel primo bioma si ferma al
+## IV: il V, coi cinque colpi, si apre dalla montagna in poi, dove la Rosa vale sempre almeno il III.
+const LIVELLI_ROSA := 5
+const LIVELLI_ALTRE := 3
+const ROMANI := ["", "I", "II", "III", "IV", "V"]
+## Per ogni livello, quanto vale ciascuna scheggia da un lato all'altro del ventaglio: quelle di mezzo sono più
+## grosse. In tutto 3, 4, 5, 6 e 7: ai livelli dispari la forza su cui sono tarati i boss (prima 3, 5 e 7 schegge).
+const SCHEGGE_ROSA := [[3], [2, 2], [1, 3, 1], [1, 2, 2, 1], [1, 1, 3, 1, 1]]
+## Gradi di ciascuna scheggia. Quelle grosse restano strette, per i punti deboli piccoli; quelle ai lati si aprono di
+## 12 gradi, quanto serve per raggiungere i boss che si muovono in alto (provato col giocatore simulato medio).
+const ANGOLI_ROSA := [[0.0], [-2.0, 2.0], [-12.0, 0.0, 12.0], [-12.0, -2.0, 2.0, 12.0], [-20.0, -10.0, 0.0, 10.0, 20.0]]
+const PRIMO_BIOMA := ["livello1.tscn", "livello2.tscn", "livello3.tscn", "stage_boss_a.tscn"]
 ## Fascio: arma del bioma A (mare prosciugato). Valanga: arma del bioma B (montagna), colpi pesanti che
 ## cadono a terra e rotolano lungo i pendii. Eco: arma del bioma C (grotta), un'onda corta e larga che
 ## attraversa le pareti sottili, fa risuonare i cristalli e rivela le pareti false. Folgore: arma del bioma D
@@ -61,11 +79,14 @@ var segreti_livello := {}  # id del segreto -> true, nel livello in corso
 var segreti_totali := 0  # segreti presenti nel livello in corso
 var presi_livello := {}  # premi raccolti e casse aperte nel livello in corso: ricaricandolo non ci sono più
 var _prossima_vita_extra := SOGLIA_VITA_EXTRA
+var rosa_a_cinque := true  # manca nelle partite salvate prima della 0.8.3, quando la Rosa aveva tre livelli
+var causa := ""  # dell'ultima caduta: "energia", "vuoto" o "tempo"
+var _t_caduta := -1.0  # secondi che restano prima della schermata (-1: nessuna caduta in corso)
 
 ## Ciò che si conserva su disco. Energia, cariche e lanterna di Nives ripartono piene.
 const DA_CONSERVARE := ["vite", "punteggio", "tempo", "arma", "livelli_armi", "lampi", "lanterna_max", "frammenti_lente",
 	"segreti_trovati", "armi_possedute", "messe_via", "arsenale_da_rifare", "pezzi", "armi_da_assemblare", "livello_corrente", "segreti_livello",
-	"presi_livello", "_prossima_vita_extra"]
+	"presi_livello", "_prossima_vita_extra", "rosa_a_cinque"]
 
 
 func _ready() -> void:
@@ -73,6 +94,7 @@ func _ready() -> void:
 
 
 func nuova_partita() -> void:
+	_t_caduta = -1.0
 	vite = VITE_INIZIALI
 	energia = ENERGIA_MAX
 	punteggio = 0
@@ -118,6 +140,8 @@ func ripristina(d: Dictionary) -> void:
 				set(k, d[k])
 	if not d.has("messe_via") and armi_portate().size() > ARMI_MAX:
 		arsenale_da_rifare = true  # partita salvata prima del limite di quattro armi
+	if not d.has("rosa_a_cinque"):
+		livelli_armi["rosa"] = livelli_armi["rosa"] * 2 - 1  # I, II e III di allora valgono I, III e V
 	vite = maxi(vite, 1)
 	lanterna = lanterna_max
 	cambiato.emit()
@@ -148,7 +172,7 @@ func equipaggia_per_bioma(n: int) -> void:
 			armi_possedute.append(a)
 			if armi_portate().size() > ARMI_MAX:
 				metti_via(armi_possedute.filter(func(x): return porta(x) and not x in ARMI_INIZIALI)[0])
-		livelli_armi[a] = maxi(livelli_armi[a], LIVELLO_APPENA_TROVATA[a] if a == trovate[n] else 3)
+		livelli_armi[a] = maxi(livelli_armi[a], LIVELLO_APPENA_TROVATA[a] if a == trovate[n] else livello_massimo(a))
 	arsenale_da_rifare = armi_possedute.size() > ARMI_MAX
 	vite = maxi(vite, VITE_INIZIALI)
 	cambiato.emit()
@@ -173,12 +197,16 @@ func in_gioco() -> bool:
 
 
 func _process(delta: float) -> void:
+	if stato == Stato.CADUTA and _t_caduta >= 0.0:
+		_t_caduta -= delta
+		if _t_caduta < 0.0:
+			_caduta_finita()
 	if stato != Stato.GIOCO:
 		return
 	tempo -= delta
 	if tempo <= 0.0:
 		tempo = 0.0
-		danno(ENERGIA_MAX * 2.0)
+		danno(ENERGIA_MAX * 2.0, "tempo")
 		tempo = 120.0
 
 
@@ -191,29 +219,51 @@ func punti(n: int) -> void:
 
 
 ## Ritorna true se il colpo ha fatto perdere una vita.
-func danno(quanto: float) -> bool:
+func danno(quanto: float, perche := "energia") -> bool:
 	if stato != Stato.GIOCO:
 		return false
 	energia -= quanto
 	if energia > 0.0:
 		cambiato.emit()
 		return false
-	vite -= 1
-	energia = ENERGIA_MAX
-	lampi = CARICHE_LAMPO
+	vite = maxi(vite - 1, 0)
+	energia = 0.0
+	causa = perche
+	stato = Stato.CADUTA
+	_t_caduta = DURATA_NEL_VUOTO if perche == "vuoto" else DURATA_CADUTA
+	get_tree().paused = true
+	cambiato.emit()
+	caduta.emit()
+	return true
+
+
+## Nives è a terra: con altre vite si continua dalla lanterna, altrimenti la partita è finita.
+func _caduta_finita() -> void:
 	if vite <= 0:
-		vite = 0
+		energia = ENERGIA_MAX
+		lampi = CARICHE_LAMPO
 		stato = Stato.FINE
 		fine_partita.emit()
+		cambiato.emit()
+	elif chiedi_continua.get_connections().is_empty():
+		get_tree().paused = false  # un livello aperto da solo, senza le schermate di gioco.gd
+		rialzati()
 	else:
-		vita_persa.emit()
+		chiedi_continua.emit()
+
+
+## Si riparte dall'ultima lanterna. Il gioco lo fa ripartire chi chiama.
+func rialzati() -> void:
+	energia = ENERGIA_MAX
+	lampi = CARICHE_LAMPO
+	stato = Stato.GIOCO
+	vita_persa.emit()
 	cambiato.emit()
-	return true
 
 
 ## Caduta in un baratro o fuori dallo schermo: si perde una vita intera (e si riparte dall'ultima lanterna).
 func precipita() -> bool:
-	return danno(energia + 1.0)
+	return danno(energia + 1.0, "vuoto")
 
 
 func cura(quanto: float) -> void:
@@ -280,13 +330,14 @@ func inizia_livello(id: String, totali: int, armi_nuove: Array) -> void:
 ## Un segreto scoperto: se manca ancora un pezzo di un'arma da assemblare, il segreto dà quel pezzo
 ## (così chi li ha persi li recupera nei livelli dopo, rinunciando ai potenziamenti);
 ## altrimenti dà il premio suo. Ritorna {} se il segreto era già stato contato.
-func scopri_segreto(id: String, premio: String) -> Dictionary:
+## `sempre_premio`: questo segreto non dà pezzi d'arma.
+func scopri_segreto(id: String, premio: String, sempre_premio := false) -> Dictionary:
 	if segreti_livello.has(id):
 		return {}
 	segreti_livello[id] = true
 	segreti_trovati += 1
 	punti(1500)
-	for a in armi_da_assemblare:
+	for a in ([] if sempre_premio else armi_da_assemblare):
 		pezzi[a] = pezzi.get(a, 0) + 1
 		var tot: int = PEZZI_ARMI[a]
 		var completa: bool = pezzi[a] >= tot
@@ -307,10 +358,26 @@ func potenzia(nome: String) -> String:
 	if not porta(nome):
 		nome = arma  # cassa di un'arma che Nives non ha con sé: potenzia quella in mano
 	if arma == nome:
-		livelli_armi[nome] = mini(livelli_armi[nome] + 1, 3)
+		livelli_armi[nome] = mini(livelli_armi[nome] + 1, livello_massimo(nome))
 	arma = nome
 	cambiato.emit()
 	return nome
+
+
+## Il livello che un'arma ha davvero qui: vale quello raggiunto, tranne la Rosa (vedi LIVELLI_ROSA).
+func livello_arma(nome: String) -> int:
+	var l: int = livelli_armi[nome]
+	if nome == "rosa":
+		return mini(l, LIVELLI_ROSA - 1) if nel_primo_bioma() else maxi(l, 3)
+	return l
+
+
+static func livello_massimo(nome: String) -> int:
+	return LIVELLI_ROSA if nome == "rosa" else LIVELLI_ALTRE
+
+
+func nel_primo_bioma() -> bool:
+	return livello_corrente.get_file() in PRIMO_BIOMA
 
 
 func usa_lampo() -> bool:

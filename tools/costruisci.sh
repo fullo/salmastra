@@ -45,4 +45,11 @@ rm -f "$uscita/salmastra_${versione}_"{macos,windows,linux}.zip
 mv export/macos/Salmastra.zip "$uscita/salmastra_${versione}_macos.zip"
 (cd export/windows && zip -9 -q "$uscita/salmastra_${versione}_windows.zip" Salmastra.exe)
 (cd export/linux && zip -9 -q "$uscita/salmastra_${versione}_linux.zip" Salmastra.x86_64)
+# le istruzioni per avviarlo, nello zip di ogni sistema (righe che finiscono alla Windows, le legge anche Blocco note)
+for s in macos windows linux; do
+	mkdir -p "$copia/leggimi/$s"
+	sed "s/VERSIONE/$versione/g" "$progetto/tools/leggimi/$s.txt" > "$copia/leggimi/$s/readme.txt"
+	[ $s = windows ] && sed -i 's/$/\r/' "$copia/leggimi/$s/readme.txt"
+	(cd "$copia/leggimi/$s" && zip -9 -q "$uscita/salmastra_${versione}_$s.zip" readme.txt)
+done
 ls -l "$uscita/salmastra_${versione}_"*.zip export/windows export/linux
