@@ -221,7 +221,7 @@
    },
    "camminata": {
     "file": "corazza/camminata.png",
-    "frames": 6,
+    "frames": 8,
     "fps": 8,
     "loop": true
    },
@@ -702,7 +702,7 @@
    },
    "camminata": {
     "file": "corazza_senza_scudo/camminata.png",
-    "frames": 6,
+    "frames": 8,
     "fps": 10,
     "loop": true
    },
@@ -745,7 +745,7 @@
    },
    "camminata": {
     "file": "sentinella/camminata.png",
-    "frames": 6,
+    "frames": 8,
     "fps": 8,
     "loop": true
    },
@@ -782,7 +782,7 @@
    },
    "camminata": {
     "file": "sentinella_senza_scudo/camminata.png",
-    "frames": 6,
+    "frames": 8,
     "fps": 9,
     "loop": true
    },

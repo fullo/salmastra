@@ -452,9 +452,7 @@ func _gargolla(delta: float) -> void:
 			if absf(d.x) > 0.8 * U and _ricarica < 1.0:
 				_verso_nives()
 				if not ferma and absf(global_position.x - _origine.x + verso * 4.0) < raggio_pascolo * U:
-					_passo(verso * 1.5 * U * delta)
-				else:
-					_sprite.pause()
+					_passo(verso * 1.5 * U * delta)  # le zampe si fermano con lei: ci pensa Passo
 			if _ricarica <= 0.0 and absf(d.x) < 7.0 * U and absf(d.y) < 4.0 * U:
 				_verso_nives()
 				if _volte % 3 == 2 and not ferma:

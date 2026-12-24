@@ -5,16 +5,16 @@ extends Node
 ## chi si ferma le tiene ferme, e nelle modalità dure la cadenza segue da sola la velocità.
 ##   Passo.lega(_sprite, "velaio")
 ## Serve solo per le animazioni in STRADA; nelle altre comanda la creatura. Non va usato con chi avanza a scatti
-## pesati sul fotogramma (ariete, riccio, slittone, pendente, grillo, chiocciola, rocchetto, stercorario, gargolla):
+## pesati sul fotogramma (ariete, riccio, slittone, pendente, grillo, chiocciola, rocchetto, stercorario):
 ## lì è la strada che segue le zampe.
 
 ## Pixel percorsi in un ciclo dell'animazione, misurati sulle tavole: quanto arretra una zampa mentre poggia,
 ## diviso per la parte di ciclo in cui poggia.
 const STRADA := {
-	"corazza/camminata": 60.0,
-	"corazza_senza_scudo/camminata": 60.0,
-	"sentinella/camminata": 50.0,
-	"sentinella_senza_scudo/camminata": 52.0,
+	"corazza/camminata": 28.0,
+	"corazza_senza_scudo/camminata": 20.0,
+	"sentinella/camminata": 47.0,
+	"sentinella_senza_scudo/camminata": 47.0,
 	"velaio/camminata": 18.0,
 	"istrice/cammina": 18.0,
 	"vescia/cammina": 20.0,
@@ -25,6 +25,9 @@ const STRADA := {
 	"gru/cammina": 90.0,
 	"agarico/cammina": 44.0,
 	"talpa/f3_carica": 150.0,
+	"mantide/cammina": 37.0,
+	"scorpione/cammina": 33.0,
+	"gargolla/cammina": 17.0,
 }
 ## Fuori da questi limiti l'occhio non legge più un passo: troppo lento va a scatti, troppo svelto sfarfalla.
 const FPS_MIN := 4.0

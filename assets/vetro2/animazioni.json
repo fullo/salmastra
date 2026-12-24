@@ -127,7 +127,7 @@
   "animations": {
    "cammina": {
     "file": "scorpione/cammina.png",
-    "frames": 4,
+    "frames": 8,
     "fps": 7,
     "loop": true,
     "frame_w": 240,

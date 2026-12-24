@@ -89,6 +89,7 @@ func _ready() -> void:
 	_sprite.centered = false
 	_sprite.offset = -piedi
 	_pezzi.add_child(_sprite)
+	Passo.lega(_sprite, "mantide")
 	_sprite.play("cammina")
 	_area_corpo = _area(Rect2(-34, -56, 82, 48), "corpo")
 	# il cuore, più generoso del disegno: lo prendono i salti, la mira in diagonale e il ventaglio da lontano

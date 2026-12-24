@@ -20,14 +20,28 @@ Richiesta di Francesco (24 dicembre 2026): cercare pattinamenti, ritagli sporchi
   (pixel percorsi in un ciclo). Chi avanza a scatti pesati sul fotogramma (`PESI_PASSO`) non deve averlo.
 - Prova: `tests/prova_fluidita.gd`. Ripresa a camera ferma: `tests/clip_passo.gd`.
 
-## Cosa manca: servono disegni nuovi
+## Pose nuove montate dalle tavole
 
-Corazza e Sentinella hanno poche pose intermedie e scivolano ancora (circa il doppio della strada nella Corazza);
-Mantide e Scorpione camminano quasi senza muovere le zampe; la Gargolla ha tre pose; le due gambe di Nives in corsa
-si confondono. I prompt per le tavole sono in `docs/prompt-camminate.md`.
+Corazza e Sentinella (con e senza scudo), Mantide, Scorpione e Gargolla hanno adesso camminate a 8 pose; le quattro corse
+di Nives ne hanno 12. Non sono tavole nuove: `tools/rimonta_passi.py` stacca coscia, stinco e piede dai disegni originali,
+alla misura della tavola, li muove con le regole di un passo e solo alla fine riduce tutto alla misura del gioco.
+
+- **I due passi devono essere uguali.** La corsa della 0.8.7 usava pose disegnate a mano libera, con un passo più lungo
+  dell'altro: Nives sembrava zoppicare. Adesso le gambe fanno lo stesso movimento a mezzo ciclo di distanza
+  (lo controlla `tests/prova_fluidita.gd`), e la gamba lontana è più scura.
+- Ordine degli strumenti: prima tutti i `ritaglia_*`, `prepara_citta.py` e `componi_pose.py`, poi `rimonta_passi.py`,
+  poi `rifinisci_ase.sh` per ogni striscia. Rilanciare un ritaglio rimette le camminate vecchie.
+- Se cambia la falcata, aggiornare la voce in `Passo.STRADA`; se cambia il numero di pose, il ritratto in `bestiario.gd`.
+- Le tavole di Mantide e Corazza sono lette da `/mnt/project-files/salmastra/` (cartella del progetto, non nel repository).
+
+I prompt di `docs/prompt-camminate.md` restano come alternativa, se un giorno si volessero pose disegnate da capo.
 
 ## Strumenti
 
 LibreSprite 1.1 funziona senza schermo (`libresprite -b`): converte le strisce in `.ase` con i fotogrammi separati,
 GIF e fogli, ed esegue script. Le correzioni di misura (allineamenti, ordine, ritagli) restano negli script Python di `tools/`,
 che si possono rilanciare.
+
+`tools/rifinisci_ase.sh striscia.png pose uscita.ase` apre la striscia in LibreSprite, toglie i pixel isolati, chiude i
+buchi di un pixel, salva l'`.ase` e riscrive la striscia. Dopo un ritocco a mano dell'`.ase`, `SOLO_ESPORTA=1` riporta
+solo il risultato nel gioco. `LIBRESPRITE` indica l'eseguibile.

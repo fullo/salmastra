@@ -61,6 +61,7 @@ func _ready() -> void:
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = Folgoriti.sprite(self, "scorpione", "cammina")
 	_sprite.speed_scale = Partita.ritmo
+	Passo.lega(_sprite, "scorpione")
 	_corpo = _parte(false, Vector2(110, 70), Vector2(0, -38))
 	_bulbo = _parte(true, Vector2(40, 46), Vector2.ZERO)
 	_segnale = Segnale.new()

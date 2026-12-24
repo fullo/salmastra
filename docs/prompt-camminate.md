@@ -1,5 +1,7 @@
 # Salmastra: walk and run cycles that need more drawings
 
+Optional since 0.8.8: these cycles are now built from the existing sheets (see `docs/animazioni.md`).
+
 How to use this file: one image per prompt, in numeric order, one image per reply. Before each prompt attach the file named under "Attach".
 Do not merge prompts and do not skip any. After each image check the rule: cover everything but the legs, and every pose must still look different from the one before it.
 Every image is original artwork: do not imitate characters or creatures of existing games.

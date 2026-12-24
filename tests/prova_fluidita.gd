@@ -14,6 +14,7 @@ func _vai() -> void:
 	passo = load("res://scripts/passo.gd")
 	_cadenze()
 	_scarabeo()
+	_due_passi_uguali()
 	await _legame()
 	await _telecamera()
 	print("RISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "FALLITO", falliti])
@@ -46,6 +47,26 @@ func _su_nero(c: Color) -> float:
 	return c.get_luminance() * c.a
 
 
+## Nives non zoppica: nelle corse la sagoma del secondo passo è quella del primo (cambia solo quale gamba è più scura).
+func _due_passi_uguali() -> void:
+	for nome in ["corsa", "corsa_salita", "corsa_su"]:
+		var im: Image = (load("res://assets/nives/%s.png" % nome) as Texture2D).get_image()
+		im.decompress()
+		var w := im.get_width() / 12
+		var peggio := 0.0
+		for i in 6:
+			var diversi := 0
+			var pieni := 0
+			for y in im.get_height():
+				for x in w:
+					var a := im.get_pixel(i * w + x, y).a > 0.5
+					var b := im.get_pixel((i + 6) * w + x, y).a > 0.5
+					pieni += int(a)
+					diversi += int(a != b)
+			peggio = maxf(peggio, float(diversi) / pieni)
+		_verifica("Nives, %s: i due passi sono uguali" % nome, peggio < 0.12, peggio)
+
+
 ## Una creatura spostata a velocità nota: la velocità dello sprite deve corrispondere alla strada.
 func _legame() -> void:
 	var sf := SpriteFrames.new()
@@ -60,7 +81,7 @@ func _legame() -> void:
 	root.add_child(corpo)
 	passo.lega(spr, "corazza")
 	spr.play("camminata")
-	for v in [40.0, 80.0]:
+	for v in [20.0, 40.0]:
 		for i in 60:
 			corpo.position.x += v / 60.0
 			await physics_frame
