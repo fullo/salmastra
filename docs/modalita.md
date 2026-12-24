@@ -43,5 +43,22 @@ Durata degli scontri coi mega boss, col giocatore simulato che non viene mai col
 | Vipera | 3:36 | 8:07 | 11:00 |
 | Piovra | 3:08 | 6:32 | 10:28 |
 
+Colpi compresi, vite che il giocatore simulato «esperto» lascia nello stesso scontro (due partite per modalità dura, una
+in normale):
+
+| | Normale | Difficile | Inferno |
+|---|---|---|---|
+| Agarico | 0 | 1 | 15-17 |
+| Scorpione | 0 | 0 | 4 |
+| Siluro | 0 | 0 | 2-4 |
+| Gipeto | 1 | 5 | 40-43 |
+| Talpa | 1 | 1-2 | 16-17 |
+| Vipera | 1 | 5-6 | 53-55 |
+| Piovra | 0 | 3 | 25-26 |
+
+Il giocatore simulato ha riflessi buoni ma non impara: è una misura per confrontare le modalità, non per dire che un
+boss sia impossibile. Il Battitore non costa vite nemmeno in difficile; in inferno la sua prova si ferma alla prima vita
+persa. Gli altri boss non sono stati misurati.
+
 Si rifanno con `LIMITE=3000 MODALITA=difficile`, mettendo `nives._invulnerabile = 9999.0` in `_salvagente`, e `tests/video_gipeto.gd`, `video_talpa.gd`, `video_vipera.gd`,
 `video_piovra.gd`; per i boss di livello, `SFIDA=n PROFILO=esperto` con `prova_c_boss2.gd` e simili.

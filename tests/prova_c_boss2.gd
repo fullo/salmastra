@@ -155,7 +155,7 @@ func _sfida() -> void:
 		await physics_frame
 		_orologio += 1.0 / 60.0
 		if Partita.stato == Partita.Stato.VINTO or liv.vinto:
-			print("SFIDA %s seme %s: vinto al tentativo %d, ultimo scontro %.0f s, in tutto %.0f s, energia %.0f, colpi da %s" % [nome, OS.get_environment("SFIDA"), tentativi, _orologio - inizio, _orologio, Partita.energia, fonti])
+			print("SFIDA %s seme %s: vinto al tentativo %d, ultimo scontro %.0f s, in tutto %.0f s, vite perse %d, energia %.0f, colpi da %s" % [nome, OS.get_environment("SFIDA"), tentativi, _orologio - inizio, _orologio, 99 - Partita.vite, Partita.energia, fonti])
 			return
 		if not liv.combattimento:
 			tentativi += 1

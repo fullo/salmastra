@@ -43,6 +43,7 @@ func _initialize() -> void:
 	await _attendi(5)
 	nives = liv.nives
 	Partita.vita_persa.connect(func(): vite_perse += 1)
+	Partita.rialzata_sul_posto.connect(func(): vite_perse += 1)
 	physics_frame.connect(_salvagente)
 	await _attendi(30)
 	Input.action_press("destra")
