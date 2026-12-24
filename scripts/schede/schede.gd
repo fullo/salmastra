@@ -1,20 +1,23 @@
 extends CanvasLayer
 ## Ciò che l'Enciclopedia del menu sa già (autoload "Schede"). Regole di Francesco (2026-12-24):
 ##   armi    ogni livello raggiunto scopre la sua riga della scheda
-##   mostri  la prima uccisione apre la scheda (nome e storia); arrivando a Bestiario.da_uccidere si completa
-##           e mostra le informazioni tattiche. Un boss si completa sconfiggendolo una volta.
+##   mostri  la prima uccisione apre la scheda (nome e storia); le informazioni tattiche arrivano quando si sono
+##           uccisi tutti quelli del gioco, anche in partite diverse. Un boss si completa sconfiggendolo una volta.
+## Ogni mostro collocato in uno stage ha un numero (vedi numera): ucciderlo di nuovo dopo un caricamento non conta.
 ## Sta in un file suo (user://enciclopedia.cfg), separato dalla partita: a gioco finito o ricominciando da capo la
 ## partita si cancella, l'Enciclopedia resta. Con --boss e nelle prove automatiche non si scrive niente su disco.
 
 const Bestiario := preload("res://scripts/schede/bestiario.gd")
 const Progressi := preload("res://scripts/progressi.gd")
 const OGNI := 0.1  # secondi fra un controllo e l'altro
+const PASSO_STAGE := 1000  # numero di un esemplare: stage * PASSO_STAGE + posto fra quelli della sua specie
 const DURATA_AVVISO := 2.6
 
 var percorso := "user://enciclopedia.cfg"
 var su_disco := false
 var armi := {}  # nome -> livello più alto raggiunto
-var uccisi := {}  # id del mostro -> quanti
+var uccisi := {}  # id del mostro -> quante uccisioni, ripetute comprese
+var esemplari := {}  # id del mostro -> numeri degli esemplari uccisi almeno una volta
 var _t := 0.0
 var _da_scrivere := false
 var _seguiti := {}  # id delle istanze già agganciate -> true
@@ -45,10 +48,12 @@ func _ready() -> void:
 func carica() -> void:
 	armi = {}
 	uccisi = {}
+	esemplari = {}
 	var f := ConfigFile.new()
 	if FileAccess.file_exists(percorso) and f.load(percorso) == OK:
 		armi = _numeri(f.get_value("enciclopedia", "armi", {}), func(a): return a in Partita.ARMI)
 		uccisi = _numeri(f.get_value("enciclopedia", "uccisi", {}), func(m): return not Bestiario.voce(m).is_empty())
+		_leggi_esemplari(f.get_value("enciclopedia", "esemplari", {}))
 	else:
 		_recupera(Progressi.leggi())
 
@@ -61,6 +66,27 @@ func _numeri(v: Variant, conosciuto: Callable) -> Dictionary:
 			if k is String and v[k] is int and v[k] > 0 and conosciuto.call(k):
 				d[k] = v[k]
 	return d
+
+
+## Solo i numeri che esistono ancora: se uno stage ha perso un mostro, il suo non conta più.
+func _leggi_esemplari(v: Variant) -> void:
+	if not v is Dictionary:
+		return
+	for id in v:
+		if Bestiario.ESEMPLARI.has(id) and v[id] is Array:
+			for n in v[id]:
+				if n is int and n >= 0 and n % PASSO_STAGE < Bestiario.ESEMPLARI[id].get(n / PASSO_STAGE, 0):
+					_segna(id, n)
+
+
+## Vero se quell'esemplare non era ancora stato ucciso.
+func _segna(id: String, numero: int) -> bool:
+	if not esemplari.has(id):
+		esemplari[id] = []
+	if numero in esemplari[id]:
+		return false
+	esemplari[id].append(numero)
+	return true
 
 
 ## Chi aveva una partita salvata prima che esistesse l'Enciclopedia ritrova le armi che ha, i boss già sconfitti e
@@ -95,6 +121,7 @@ func salva() -> void:
 	var f := ConfigFile.new()
 	f.set_value("enciclopedia", "armi", armi)
 	f.set_value("enciclopedia", "uccisi", uccisi)
+	f.set_value("enciclopedia", "esemplari", esemplari)
 	var errore := f.save(percorso)
 	if errore != OK:
 		push_warning("Enciclopedia non salvata: %s" % error_string(errore))
@@ -108,8 +135,51 @@ func quanti(id: String) -> int:
 	return uccisi.get(id, 0)
 
 
+## Quanti esemplari diversi sono stati uccisi.
+func diversi(v: Dictionary) -> int:
+	return mini(quanti(v["id"]), 1) if v.has("boss") else esemplari.get(v["id"], []).size()
+
+
 func completa(v: Dictionary) -> bool:
-	return quanti(v["id"]) >= Bestiario.da_uccidere(v)
+	return diversi(v) >= Bestiario.da_uccidere(v)
+
+
+## Dove sono gli esemplari ancora da uccidere: stage -> quanti.
+func mancanti(v: Dictionary) -> Dictionary:
+	var d: Dictionary = Bestiario.ESEMPLARI[v["id"]].duplicate()
+	for n in esemplari.get(v["id"], []):
+		d[n / PASSO_STAGE] -= 1
+	for stage in d.keys():
+		if d[stage] <= 0:
+			d.erase(stage)
+	return d
+
+
+## Dà un numero a ogni mostro dello stage appena caricato: prima quelli già in scena, poi quelli che le lanterne
+## segrete sveglieranno e gli stormi. L'ordine è sempre lo stesso, perché gli stage si costruiscono sempre uguali.
+## Ritorna {specie: quanti}.
+func numera(livello: Node) -> Dictionary:
+	var tappe := []
+	for bioma in load("res://scripts/gioco.gd").ECOSISTEMI:
+		tappe += bioma
+	var stage := tappe.find(livello.scene_file_path)
+	if stage < 0:
+		return {}  # zona di prova
+	var posti := {}
+	var nuovo := func(id: String) -> int:
+		posti[id] = posti.get(id, 0) + 1
+		return stage * PASSO_STAGE + posti[id] - 1
+	for c in get_tree().get_nodes_in_group("creatura"):
+		var v := Bestiario.riconosci(c)
+		if livello.is_ancestor_of(c) and not v.is_empty() and not v.has("boss"):
+			c.set_meta("esemplare", nuovo.call(v["id"]))
+	for l in get_tree().get_nodes_in_group("lanterna_segreta"):
+		if livello.is_ancestor_of(l):
+			l.set_meta("esemplari", l.mostri.map(func(m): return nuovo.call(m[1])))
+	for s in get_tree().get_nodes_in_group("stormo"):
+		if livello.is_ancestor_of(s):
+			s.set_meta("esemplare", nuovo.call("rondine"))
+	return posti
 
 
 ## Niente da leggere oltre alle armi di partenza: nel menu iniziale la voce non compare ancora.
@@ -164,16 +234,17 @@ func _segui_mostri() -> void:
 func _su_uscita(c: Node) -> void:
 	_seguiti.erase(c.get_instance_id())
 	if Bestiario.abbattuto(c):
-		conta(Bestiario.riconosci(c))
+		conta(Bestiario.riconosci(c), c.get_meta("esemplare", -1))
 
 
-## Un mostro ucciso in più.
-func conta(v: Dictionary) -> void:
+## Un mostro ucciso in più. Senza numero (generato da un boss) apre la scheda ma non la completa.
+func conta(v: Dictionary, numero := -1) -> void:
 	if v.is_empty() or _solo_boss():
 		return
 	var n := quanti(v["id"]) + 1
 	uccisi[v["id"]] = n
-	if n == Bestiario.da_uccidere(v):
+	var nuovo: bool = n == 1 if v.has("boss") else numero >= 0 and _segna(v["id"], numero)
+	if nuovo and completa(v):
 		_coda.append("Enciclopedia: scheda completa, %s" % v["nome"])
 	elif n == 1:
 		_coda.append("Enciclopedia: %s" % v["nome"])

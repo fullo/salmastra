@@ -169,7 +169,10 @@ func _evoca(delta: float) -> void:
 				continue  # mai addosso a Nives: aspetta che si sposti
 			_da_creare.erase(m)
 			Effetti.esplosione(get_parent(), pos + Vector2(0, -12), Color(0.75, 0.4, 0.75), 0.6)
-			_creati.append(m[0].call(m[1], m[2], m[3]))
+			var c: Node = m[0].call(m[1], m[2], m[3])
+			if has_meta("esemplari"):  # il suo numero per l'Enciclopedia
+				c.set_meta("esemplare", get_meta("esemplari")[mostri.find(m)])
+			_creati.append(c)
 		return
 	if _creati.is_empty():
 		return

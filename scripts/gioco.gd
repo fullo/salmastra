@@ -118,6 +118,7 @@ func _carica_livello(continua_partita := false) -> void:
 	livello = load(scena_livello).instantiate()
 	livello.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(livello)
+	Schede.numera(livello)
 
 
 func _crea_schermate() -> void:
