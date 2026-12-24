@@ -30,6 +30,9 @@ const ARMI_INIZIALI := ["rosa", "dischi"]
 ## Calamita: arma del bioma E (città riemersa), una palla di ferro che attira a sé colpi e nemici leggeri, poi
 ## scoppia in schegge; piega le saracinesche di metallo.
 const PEZZI_ARMI := {"fascio": 3, "valanga": 3, "eco": 3, "folgore": 3, "calamita": 3}
+## A che livello è, di solito, l'arma di un bioma quando si arriva al suo mega boss (modalità «solo boss»): Valanga e
+## Calamita trovano pochi potenziamenti, o nessuno, dopo essere state ricomposte.
+const LIVELLO_APPENA_TROVATA := {"fascio": 2, "valanga": 1, "eco": 2, "folgore": 2, "calamita": 1}
 
 var stato := Stato.TITOLO
 var salta_titolo := false  # le prove automatiche partono direttamente in gioco
@@ -120,6 +123,20 @@ func prossimo_stage() -> void:
 	tempo = TEMPO_LIMITE
 	lanterna = lanterna_max
 	stato = Stato.GIOCO
+	cambiato.emit()
+
+
+## Modalità «solo boss»: le armi che Nives avrebbe raccolto arrivando allo stage del boss del bioma `n` (0 = mare
+## prosciugato), cercando i segreti e aprendo le casse. Quelle di partenza e quelle dei biomi già passati sono al
+## massimo; quella del bioma in corso è al livello che i potenziamenti dei suoi tre livelli permettono.
+## Le vite non sono mai meno di quelle iniziali.
+func equipaggia_per_bioma(n: int) -> void:
+	var trovate := PEZZI_ARMI.keys()  # in ordine di bioma
+	for a in ARMI_INIZIALI + trovate.slice(0, n + 1):
+		if not possiede(a):
+			armi_possedute.append(a)
+		livelli_armi[a] = maxi(livelli_armi[a], LIVELLO_APPENA_TROVATA[a] if a == trovate[n] else 3)
+	vite = maxi(vite, VITE_INIZIALI)
 	cambiato.emit()
 
 

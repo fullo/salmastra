@@ -21,6 +21,9 @@ const FINALE := "res://scenes/finale.tscn"
 const Menu := preload("res://scripts/menu.gd")
 const Progressi := preload("res://scripts/progressi.gd")
 @export var scena_livello := "res://scenes/livello1.tscn"
+## Modalità «solo boss», accesa avviando il gioco con --boss: in sequenza restano i cinque stage dei mega boss
+## e il finale. Non legge e non scrive la partita salvata. Vedi docs/solo-boss.md.
+static var solo_boss := false
 var _stage := 0
 var livello: Node
 var finale: Node
@@ -42,11 +45,13 @@ var _vittoria_pronta := false  # la schermata di fine livello è comparsa: solo 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if "--boss" in OS.get_cmdline_args() or "--boss" in OS.get_cmdline_user_args():
+		solo_boss = true
 	if sequenza().is_empty():
 		scena_livello = "res://scenes/palestra.tscn"
 	else:
 		scena_livello = sequenza()[0]
-	salva_su_disco = get_tree().get_script() == null
+	salva_su_disco = get_tree().get_script() == null and not solo_boss
 	_crea_schermate()
 	menu = Menu.new()
 	menu.scrivi = _schermata
@@ -60,11 +65,11 @@ func _ready() -> void:
 	_mostra_titolo()
 
 
-## Gli stage presenti, in ordine.
+## Gli stage presenti, in ordine (con --boss, solo l'ultimo di ogni bioma).
 static func sequenza() -> Array:
 	var tutti := []
 	for eco in ECOSISTEMI:
-		for scena in eco:
+		for scena in (eco.slice(-1) if solo_boss else eco):
 			if ResourceLoader.exists(scena):
 				tutti.append(scena)
 	return tutti
@@ -152,7 +157,7 @@ func _mostra_titolo() -> void:
 	livello.camera.global_position = nives.global_position + Vector2(0, -260)
 	livello.camera.reset_smoothing()
 	Suoni.musica("titolo")
-	menu.apri("titolo", {"salvata": _nome_salvata()})
+	menu.apri("titolo", {"salvata": _nome_salvata(), "solo_boss": solo_boss})
 
 
 func _process(delta: float) -> void:
@@ -167,7 +172,7 @@ func _process(delta: float) -> void:
 				Partita.stato = Partita.Stato.PAUSA
 				get_tree().paused = true
 				Suoni.suona("pausa")
-				menu.apri("pausa", {"testo": "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali]}, 0.15)
+				menu.apri("pausa", {"testo": "Punteggio %07d\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali], "solo_boss": solo_boss}, 0.15)
 		Partita.Stato.VINTO:
 			# nei 2,5 s prima della schermata il tasto non conta: altrimenti il livello dopo partirebbe
 			# e la schermata, arrivando in ritardo, lo lascerebbe in pausa
@@ -210,6 +215,8 @@ func _su_scelta(voce: String) -> void:
 
 func _nuova_partita() -> void:
 	Partita.nuova_partita()
+	if solo_boss:
+		Partita.equipaggia_per_bioma(0)
 	if livello.has_method("registra_in_partita"):
 		livello.registra_in_partita()
 	livello.hud.visible = true
@@ -297,6 +304,8 @@ func _vai_allo_stage(i: int) -> void:
 	scena_livello = sequenza()[i]
 	_carica_livello(true)
 	Partita.prossimo_stage()
+	if solo_boss:
+		Partita.equipaggia_per_bioma(i)
 	_avvia_stage()
 	_salva()
 

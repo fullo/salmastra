@@ -65,11 +65,11 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			var salvata: String = dati.get("salvata", "")
 			voci = [["continua", "Continua  ·  " + salvata], ["ricomincia", "Ricomincia da capo"]] if salvata != "" else [["nuova", "Nuova partita"]]
 			voci += [["opzioni", "Opzioni"], ["chiedi_uscita", "Esci"]]
-			scrivi.call("SALMASTRA", "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
+			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if dati.get("solo_boss", false) else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
 		"pausa":
 			voci = [["riprendi", "Riprendi"], ["lanterna", "Torna all'ultima lanterna"], ["opzioni", "Opzioni"],
 				["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
-			scrivi.call("PAUSA", dati["testo"], "Uscendo, la partita si riprende poi dall'ultima lanterna.", 0.6)
+			scrivi.call("PAUSA", dati["testo"], "Solo boss: uscendo, si ricomincia dal primo." if dati.get("solo_boss", false) else "Uscendo, la partita si riprende poi dall'ultima lanterna.", 0.6)
 		"fine":
 			voci = [["riprova", "Continua dall'ultima lanterna"], ["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
 			scrivi.call("PARTITA FINITA", dati["testo"], "", 0.7)

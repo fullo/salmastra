@@ -1,0 +1,24 @@
+# Solo boss: l'avvio segreto `--boss`
+
+Avviando il gioco con `--boss` si affrontano solo i cinque stage dei mega boss, uno dopo l'altro, e poi la scena finale:
+Paguro della Lente, Gipeto delle Frane, Talpa della Stella, Vipera Cornuta, Piovra di Ruggine.
+
+È un comando segreto: sta solo qui, non nel README né nel `readme.txt` degli zip.
+
+```sh
+open -n Salmastra.app --args --boss      # macOS, dal Terminale, nella cartella dell'app
+Salmastra.exe --boss                     # Windows
+./Salmastra.x86_64 --boss                # Linux
+godot --path . --boss                    # dal progetto
+```
+
+Su macOS il gioco dev'essere chiuso: `-n` ne apre comunque uno nuovo, che riceve il comando.
+
+- **Partita salvata**: non viene letta, scritta né cancellata. Uscendo si ricomincia dal primo boss; le opzioni invece
+  restano quelle di sempre.
+- **Armi**: a ogni boss Nives ha quelle che avrebbe raccolto a quel punto (`Partita.equipaggia_per_bioma`): Rosa,
+  Dischi e armi dei biomi già passati al livello 3; l'arma del bioma in corso già ricomposta, al livello 2 (Fascio, Eco,
+  Folgore) o 1 (Valanga, Calamita), secondo i potenziamenti che i suoi livelli offrono.
+- **Vite**: quelle rimaste passano al boss dopo, mai meno di 3.
+
+La sequenza è in `scripts/gioco.gd` (`solo_boss`, `sequenza()`). Prova: `tests/prova_solo_boss.gd`.
