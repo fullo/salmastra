@@ -118,7 +118,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			_descrivi(clampi(da, 0, voci.size() - 1))
 		"conferma_via":
 			voci = [["via_si", "Sì, mettila via"], ["indietro", "No, scegli un'altra"]]
-			scrivi.call("METTERLA VIA?", "%s\n%s" % [Partita.NOMI_ARMI[_via], "Questo è l'ultimo bioma: non potrai più riprenderla." if Partita.ultimo_bioma else "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma."], "", 0.75)
+			scrivi.call("METTERLA VIA?", "%s\n%s" % [Partita.NOMI_ARMI[_via], "Potrai riprenderla, coi suoi potenziamenti, solo in un'officina nascosta." if Partita.ultimo_bioma else "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina nascosta."], "", 0.75)
 		"chiedi_uscita":
 			voci = [["indietro", "No, resta"], ["esci", "Sì, esci"]]
 			scrivi.call("USCIRE DAL GIOCO?", "", "", 0.7)
@@ -139,7 +139,7 @@ func _riga_conferma() -> String:
 
 ## Testi delle due schermate delle armi: in basso, i pregi di quella indicata.
 func _descrivi(i: int) -> void:
-	var pregio: String = PREGI.get(voci[i][0], "È l'ultima scelta: più avanti l'arsenale non si ricompone." if Partita.ultimo_bioma else "Quelle messe via conservano i potenziamenti: si riprendono dopo il prossimo boss di bioma.")
+	var pregio: String = PREGI.get(voci[i][0], "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta." if Partita.ultimo_bioma else "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina nascosta.")
 	if pagina == "arsenale":
 		scrivi.call("ARSENALE", "Nives porta quattro armi. Quali, da qui in poi?", pregio, 0.8)
 	else:

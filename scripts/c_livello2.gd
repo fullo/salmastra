@@ -260,6 +260,7 @@ func _tana_delle_radici() -> void:
 	_scena("tronchetto", 426, 0)
 	_cristalli_luce(Vector2(424.6, 0), 0.7)
 	_segreto(Vector2(436, 0), "tana_delle_radici", "rosa")
+	_officina(Vector2(421.8, 0))
 
 
 # --- La radura e il boss ---------------------------------------------------------------------------

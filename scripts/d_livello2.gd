@@ -160,6 +160,7 @@ func _zona2() -> void:
 	_fondo(176, 9, 183, 11.8, "sabbia", 0.42)
 	_falsa(183, 9, 184, 11.8, "sabbia")
 	_segreto(Vector2(178, 9), "parete_falsa", "eco")
+	_officina(Vector2(180.6, 9))
 	_salvataggio(Vector2(170, 19.6))
 	_cartello(170, "Il temporale ti ha vista. Muoviti, o riparati sotto un tronco.")
 	temporale.tratti.append(Vector2(171.5, 184) * U)

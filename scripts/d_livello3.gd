@@ -231,6 +231,7 @@ func _zona5() -> void:
 	_rett(428, 2, 432, 4.6, "vetro_d3")
 	_fondo(421.2, 2, 428, 4.6)
 	_segreto(Vector2(426, 2), "d3_parete_falsa", "dischi")
+	_officina(Vector2(423.6, 2))
 	_copertura(421.2, 2, 428, 4.6)
 	_salvataggio(Vector2(422, 24))
 	_sabbia(432, 440, 24, 40)

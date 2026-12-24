@@ -179,6 +179,7 @@ func _zona4() -> void:
 	_rett(358, 4.8, 366, 6, "banchina_e3")
 	_fondo(352, 1.4, 366, 4.8)
 	_segreto(Vector2(364, 1.4), "e3_stiva", "valanga")
+	_officina(Vector2(361, 1.4))
 	_copertura(351.6, 1.4, 366.4, 4.8)
 	_cartello(346, "Le lastre incrinate cedono a una mina o a un colpo a terra.")
 	# lo squarcio nel fondo: le catene non reggono a lungo

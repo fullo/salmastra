@@ -56,7 +56,7 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 - **Vite** (3, una in più ogni 50.000 punti) ed **energia**; contro i boss i colpi tolgono metà; a energia finita si perde una vita e si riparte dall'ultima **lanterna** accesa.
 - **Continue** illimitati: si riparte dall'ultima lanterna con le vite piene e il punteggio azzerato.
 - **Tempo** di 15 minuti; quello avanzato diventa un bonus alla fine.
-- **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti. Nessuna è obbligatoria, ma solo il Fascio accende le lanterne segrete (docs/arsenale.md).
+- **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti; dalla grotta in poi può farlo anche in certe officine nascoste. Nessuna è obbligatoria, ma solo il Fascio accende le lanterne segrete (docs/arsenale.md).
 - **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Fascio della lanterna, Dischi rimbalzanti (ognuna fino al livello 3), energia, Lampi, vite, punti.
 - **Cinque frammenti di lente** nascosti nel livello: raccolti tutti, la lanterna di Nives dura di più.
 

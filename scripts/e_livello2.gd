@@ -219,6 +219,7 @@ func _vasca() -> void:
 	_della_citta("ragno", Vector2(412.5, 7))
 	_premio(Vector2(422, 1.0), "punti")
 	_segreto(Vector2(427.6, 0), "fontana_asciutta", "valanga")
+	_officina(Vector2(424.6, 0))
 
 
 # --- La vasca di raccolta e il boss ------------------------------------------------------------------
