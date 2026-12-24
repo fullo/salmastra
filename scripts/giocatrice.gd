@@ -53,6 +53,7 @@ const ALTEZZA := 56.0
 const ALTEZZA_BASSA := 34.0  # da accovacciata
 ## Contro i boss i colpi tolgono metà: con l'energia dimezzata (Partita.ENERGIA_MAX) resta così lo stesso
 ## margine su cui gli scontri sono stati tarati, per avere il tempo di impararne le mosse (Francesco).
+## Vale per i grandi boss e per il bioma A; quelli di fine livello dei biomi B-E hanno la loro `durezza`.
 const DANNO_COI_BOSS := 0.5
 const TOCCO_MINA := 0.16  # Giù + Sparo: un tocco posa la mina, tenendo premuto si spara da accovacciata
 const SPINTA_ALTA := 0.8  # quota di velocita_balzo verso l'alto quando si preme solo avanti
@@ -707,13 +708,19 @@ func ferisci(quanto: float, da: Vector2, intero := false) -> void:
 	velocity = Vector2(lato * 8.0 * U, -8.0 * U)
 	_blocco_input = 0.25
 	Suoni.suona("ferita", -4.0)
-	Partita.danno(Partita.danno_mostro(quanto * (DANNO_COI_BOSS if contro_un_boss() and not intero else 1.0)))
+	Partita.danno(Partita.danno_mostro(quanto * (_quota_boss() if contro_un_boss() and not intero else 1.0)))
 
 
 ## C'è uno scontro col boss in corso? (è quando in basso compare la sua barra)
 func contro_un_boss() -> bool:
 	var hud: Variant = get_parent().get("hud")
 	return hud != null and hud.get("boss") != null and is_instance_valid(hud.boss)
+
+
+## Quota di danno dei colpi del boss in corso: la sua `durezza` se ne dichiara una, altrimenti metà.
+func _quota_boss() -> float:
+	var sua: Variant = get_parent().hud.boss.get("durezza")
+	return sua if sua != null else DANNO_COI_BOSS
 
 
 func _alzati_se_puoi() -> void:

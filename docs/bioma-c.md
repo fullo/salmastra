@@ -112,9 +112,9 @@ Le 43 tavole sono in `salmastra/bioma-c/<tappa>/originali/`, con i nomi usati in
 - **Soffitti** a non più di 6,5-7 unità dal percorso: le stalattiti che cadono si devono vedere prima.
 - **Sei segreti**: il fronte falso del gradino, il camino, il cunicolo sotto il lastrone, il pilastro
   cavo, la cornice sotto l'orlo, la camera sotto il pavimento crepato. I primi tre trovati danno l'Eco.
-- **Opilione delle Volte** (`scripts/grotta/opilione.gd`, vita 110): zampe a pezzi con le punte ferme
-  dove poggiano. Lance, stalattiti, lance, passeggiata; ogni discesa toglie al più 30. Durante le
-  lance il posto sicuro è fra le due interne, proprio sotto il corpo.
+- **Opilione delle Volte** (`scripts/grotta/opilione.gd`, vita 180): zampe a pezzi con le punte ferme
+  dove poggiano. Lance, passeggiata, due scosse di stalattiti, lance; ogni discesa toglie al più 30. Prima
+  delle lance il corpo si scosta di lato e una lancia interna punta Nives: il posto sicuro è sotto il corpo.
 
 Prove: `tests/prova_grotta.gd` (parti comuni), `tests/prova_c_livello1.gd` (`PARTE=percorso|segreti|boss|nemici`).
 

@@ -13,7 +13,7 @@ signal sconfitta
 const U := 29.0
 const CARTELLA := "res://assets/citta/battitore/"
 const Proiettile := preload("res://scripts/proiettile_nemico.gd")
-const VITA := 110
+const VITA := 140
 const DANNO_PER_VOLTA := 30
 const TIRO := 96.0  # quanto davanti a sé cade il martello, in pixel
 const TESTA := Vector2(62, -140)  # testa del martello alzato: dietro la spalla
@@ -26,6 +26,7 @@ var x_destra := 0.0
 var vita := VITA
 var vita_max := VITA
 var stato := "dorme"
+var durezza := 1.0  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var furia := false
 
 var _sprite: AnimatedSprite2D

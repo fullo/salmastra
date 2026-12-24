@@ -11,7 +11,7 @@ signal sconfitta
 
 const U := 29.0
 const CARTELLA := "res://assets/deserto/formicaleone/"
-const VITA := 110
+const VITA := 150
 const DANNO_PER_VOLTA := 30
 const TRAZIONE := 8.5 * U  # accelerazione verso il centro
 const VELOCITA_SCATTO := 15.0 * U
@@ -25,6 +25,7 @@ var raffiche: Node
 var vita := VITA
 var vita_max := VITA
 var stato := "dorme"
+var durezza := 1.25  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var furia := false
 
 var _sprite: AnimatedSprite2D

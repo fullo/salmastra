@@ -17,7 +17,7 @@ signal sconfitta
 
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
-const VITA := 240
+const VITA := 270
 const TETTO := 44  # danno massimo per ogni apertura: poi richiude le ali, e lo scontro mostra tutte le mosse
 const MOSSE := ["lame", "raffica", "fendente", "raffica", "salto"]
 const PERCORSO := "res://assets/d3/mantide/"
@@ -37,6 +37,7 @@ var suolo := 0.0
 var vita := VITA
 var vita_max := VITA
 var stato := ""
+var durezza := 1.1  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var cuore_scoperto := false
 var furia := false
 var _soffia := false  # la raffica è in corso: il vento lo fanno le raffiche comuni del bioma
@@ -178,7 +179,7 @@ func _riprendi(pausa := -1.0) -> void:
 	if livello:
 		livello.correnti_arena(false)
 	_cambia("cammina")
-	_pausa = pausa if pausa > 0.0 else (0.8 if furia else 1.2)
+	_pausa = pausa if pausa > 0.0 else (0.6 if furia else 0.9)
 
 
 func _distanza() -> float:

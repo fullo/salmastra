@@ -78,7 +78,7 @@ func _initialize() -> void:
 	_verifica("ribaltata, il cuore prende danno", boss.vita == v0 - 1, [v0, boss.vita])
 	for i in 40:
 		boss.colpo("cuore", 1)
-	_verifica("a ogni ribaltata il cuore regge al più 30", boss.vita == v0 - 30, [v0, boss.vita])
+	_verifica("a ogni ribaltata il cuore regge al più 20", boss.vita == v0 - 20, [v0, boss.vita])
 	v0 = boss.vita
 	boss.colpo("guscio", 5)
 	_verifica("il guscio para", boss.vita == v0, boss.vita)

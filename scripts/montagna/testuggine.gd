@@ -17,7 +17,8 @@ const Masso := preload("res://scripts/montagna/masso.gd")
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const VITA := 110
 const RAGGIO_MACINA := 1.9 * U
-const DANNO_PER_VOLTA := 30
+const DANNO_PER_VOLTA := 20
+const RAFFICA := 1.0  # fra una manciata di ghiaia e la successiva: la prima è già ricaduta
 
 var nome_boss := "La Testuggine della Frana"
 var livello: Node
@@ -29,6 +30,7 @@ var x_casa := 0.0  # dove sta in attesa, in alto a destra
 var vita := VITA
 var vita_max := VITA
 var stato := "dorme"
+var durezza := 1.1  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var furia := false
 
 var _sprite: AnimatedSprite2D
@@ -160,7 +162,7 @@ func _physics_process(delta: float) -> void:
 				_anima("attesa")
 		"attesa":
 			_guarda_nives()
-			if _t_stato > (0.9 if furia else 1.3):
+			if _t_stato > (0.7 if furia else 1.0):
 				_prossima_mossa()
 		"scuote":
 			if _sprite.frame >= 4 and _colpi_fatti == 0:
@@ -170,20 +172,20 @@ func _physics_process(delta: float) -> void:
 				_cambia("attesa")
 				_anima("attesa")
 		"ghiaia":
-			if _t_stato > 0.45 and _colpi_fatti < (3 if furia else 2) and _t_stato > 0.45 + _colpi_fatti * 0.55:
+			if _t_stato > 0.45 and _colpi_fatti < (3 if furia else 2) and _t_stato > 0.45 + _colpi_fatti * RAFFICA:
 				_colpi_fatti += 1
 				_ghiaia()
-			if _t_stato > 0.6 + (3 if furia else 2) * 0.55:
+			if _t_stato > 0.6 + (3 if furia else 2) * RAFFICA:
 				_cambia("attesa")
 				_anima("attesa")
 		"chiusura":
-			if _t_stato > 0.55:
+			if _t_stato > 0.5:
 				_cambia("rotola")
 				_anima("rotola")
 				_vx = -3.0 * U
 				Suoni.suona("carica", -2.0, 0.6)
 		"rotola":
-			_vx = maxf(_vx - 9.0 * U * delta, -13.0 * U)
+			_vx = maxf(_vx - 11.0 * U * delta, -14.0 * U)
 			position.x += _vx * delta
 			_sprite.speed_scale = Partita.ritmo * clampf(absf(_vx) / (6.0 * U), 0.6, 2.0)
 			if position.x <= x_sinistra + RAGGIO_MACINA + 4.0:
@@ -281,16 +283,17 @@ func _ghiaia() -> void:
 	if _nives == null:
 		return
 	var bocca := global_position + Vector2(56.0 * (1.0 if _sprite.flip_h else -1.0), -58)
-	var d := (_nives.global_position + Vector2(0, -1.0 * U) - bocca)
-	var dir := d.normalized()
-	dir = (dir + Vector2(0, -0.45)).normalized()
+	# a parabola: il sasso di mezzo ricade dov'è Nives, gli altri a passi regolari ai lati, e fra due sassi ci si sta
+	var volo := 0.95
+	var g := 14.0 * U
+	var d := _nives.global_position + Vector2(0, -0.8 * U) - bocca
 	var n := 5
 	for i in n:
 		var p := ProiettileNemico.new()
 		p.aspetto = "sasso"
-		p.velocita = dir.rotated(deg_to_rad((i - (n - 1) * 0.5) * 9.0)) * clampf(d.length() * 1.15, 7.0 * U, 13.0 * U)
-		p.gravita = 14.0 * U
-		p.danno = 10.0
+		p.velocita = Vector2((d.x + (i - (n - 1) * 0.5) * 2.4 * U) / volo, d.y / volo - g * volo * 0.5)
+		p.gravita = g
+		p.danno = 5.0
 		p.position = bocca - get_parent().global_position
 		get_parent().add_child(p)
 	Suoni.suona("sputo" if ResourceLoader.exists("res://assets/suoni/sputo.wav") else "sparo_nemico", -4.0, 0.7)
@@ -312,7 +315,7 @@ func _tocca(b: Node) -> void:
 	if stato in ["dorme", "sconfitta"] or not b.is_in_group("giocatrice"):
 		return
 	if stato == "rotola":
-		b.ferisci(25.0, global_position + Vector2(0, -RAGGIO_MACINA))  # la macina travolge anche a sfera
+		b.ferisci(32.0, global_position + Vector2(0, -RAGGIO_MACINA))  # la macina travolge anche a sfera
 	elif stato != "ribaltata":
 		if b.get("raccolta"):
 			b.ferisci(14.0, global_position + Vector2(0, -1.5 * U))

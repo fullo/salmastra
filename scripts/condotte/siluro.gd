@@ -31,9 +31,10 @@ var livello: Node
 var x_sinistra := 0.0  # bordi dell'arena (pixel)
 var x_destra := 0.0
 var suolo := 0.0
-var vita := 100
-var vita_max := 100
+var vita := 120
+var vita_max := 120
 var stato := ""
+var durezza := 1.0  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var mossa := ""
 var aperto := false  # gonfio: la sacca si ferisce
 var verso := -1.0

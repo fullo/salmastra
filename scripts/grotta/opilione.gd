@@ -15,7 +15,7 @@ signal sconfitta
 const U := 29.0
 const Stalattite := preload("res://scripts/grotta/stalattite.gd")
 const CARTELLA := "res://assets/grotta/opilione/"
-const VITA := 110
+const VITA := 180
 const DANNO_PER_VOLTA := 30
 const ALTO_VOLTA := 2.5 * U  # quanto pende il corpo sotto la volta
 const ALTO_LANCE := 3.3 * U  # altezza del corpo dal suolo con le zampe piantate
@@ -32,6 +32,7 @@ var y_volta := 0.0
 var vita := VITA
 var vita_max := VITA
 var stato := "dorme"
+var durezza := 1.2  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var furia := false
 
 var _info := {}
@@ -50,6 +51,7 @@ var _fatte := 0
 var _danno_volta := 0
 var _scorta := 0.0
 var _lampo := 0.0
+var _centro := 0.0  # dove si ferma il corpo quando conficca le lance
 var _meta_x := 0.0
 var _vinta := false
 var _polveri: Array = []  # [posizione, tempo, grandezza]
@@ -200,7 +202,7 @@ func _su_volta(delta: float) -> void:
 	position.y = lerpf(position.y, y_volta + ALTO_VOLTA + sin(_t * 5.0) * 3.0, delta * 5.0)
 	if _t_stato < (0.9 if furia else 1.4):
 		return
-	var seq := ["lance", "stalattiti", "lance", "passeggiata"]
+	var seq := ["lance", "passeggiata", "stalattiti", "lance"]
 	var m: String = seq[_mossa % seq.size()]
 	if m == "lance" and absf(meta - position.x) > 1.2 * U and _t_stato < 3.0:
 		return  # prima arriva sopra Nives
@@ -208,9 +210,11 @@ func _su_volta(delta: float) -> void:
 	match m:
 		"lance":
 			_segni.clear()
-			# due per lato: resta libero lo spazio sotto il corpo e fra una lancia e l'altra
+			# si scosta di lato, così una lancia interna cade dove sta Nives: libero è lo spazio sotto il corpo
+			var dentro: int = 1 if _nives.global_position.x < position.x + 8.0 * _verso else 2
+			_centro = _limita(position.x + clampf(_nives.global_position.x - position.x - APERTURA[dentro] * 1.12, -60.0, 60.0))
 			for k in [0, 1, 2, 3]:
-				_segni.append(clampf(position.x + APERTURA[k] * 1.12, x_sinistra + 10.0, x_destra - 10.0))
+				_segni.append(clampf(_centro + APERTURA[k] * 1.12, x_sinistra + 10.0, x_destra - 10.0))
 			_cambia("mira")
 			Suoni.suona("sgretola", -10.0, 1.3)
 		"stalattiti":
@@ -223,7 +227,8 @@ func _su_volta(delta: float) -> void:
 
 ## Preavviso di polvere, poi le quattro zampe chiare scendono una dopo l'altra.
 func _mira() -> void:
-	var preavviso := 0.75 if furia else 0.95
+	var preavviso := 0.6 if furia else 0.75
+	position.x = move_toward(position.x, _centro, 5.0 * U * get_physics_process_delta_time() * Partita.ritmo)
 	if _t_stato < preavviso:
 		return
 	# prima le esterne, poi le interne
@@ -269,8 +274,9 @@ func _risale(delta: float) -> void:
 func _scuote() -> void:
 	position.x += sin(_t * 55.0) * 1.2
 	var quante := 5 if furia else 4
-	if _t_stato > 0.45 and _fatte == 0:
-		_fatte = 1
+	# due scosse: chi ha schivato la prima deve guardare di nuovo in alto
+	if _fatte < 2 and _t_stato > 0.45 + _fatte * 1.3:
+		_fatte += 1
 		Effetti.scuoti(0.6)
 		# una vicino a Nives, le altre sparse a distanza: fra due ombre c'è sempre posto
 		var largo := (x_destra - x_sinistra - 2.0 * U) / quante
@@ -278,10 +284,10 @@ func _scuote() -> void:
 		for i in quante:
 			var s := Stalattite.new()
 			s.subito = true
-			s.preavviso = 0.85 + 0.12 * ((i * 2) % quante)
+			s.preavviso = (0.6 if furia else 0.7) + 0.12 * ((i * 2) % quante)
 			s.position = Vector2(x_sinistra + U + scarto + i * largo, y_volta - 3.0)
 			get_parent().add_child(s)
-	if _t_stato > 2.1:
+	if _t_stato > 3.2:
 		_cambia("volta")
 
 
@@ -300,7 +306,7 @@ func _scende(delta: float) -> void:
 
 func _passeggia(delta: float) -> void:
 	_verso = signf(_meta_x - position.x) if absf(_meta_x - position.x) > 4.0 else _verso
-	position.x = move_toward(position.x, _meta_x, (4.2 if furia else 3.4) * U * delta)
+	position.x = move_toward(position.x, _meta_x, (5.6 if furia else 4.6) * U * delta)
 	position.y = lerpf(position.y, y_suolo - ALTO_PASSO + sin(_t * 6.0) * 4.0, delta * 6.0)
 	if absf(position.x - _meta_x) < 3.0:
 		_fatte += 1
@@ -367,7 +373,7 @@ func _ferisce(prima: Vector2, z: Zampa) -> void:
 	var n := _nives.global_position
 	var alta := 32.0 if _nives.get("raccolta") or _nives.get("accovacciata") else 56.0
 	if absf(z.punta.x - n.x) < 14.0 and z.punta.y > n.y - alta and prima.y < n.y:
-		_nives.ferisci(18.0 if z.lancia else 12.0, z.punta)
+		_nives.ferisci(24.0 if z.lancia else 16.0, z.punta)
 
 
 # --- Danni -------------------------------------------------------------------------------------------

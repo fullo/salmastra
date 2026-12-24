@@ -161,7 +161,7 @@ esempio minimo di livello: `tests/campo_deserto.gd`.
 
 - `scripts/d_livello1.gd`: quattro zone (Fuori dalla grotta, Le onde ferme, I crinali, Verso la conca) e l'arena x 398-420,6, un imbuto di sabbia. Il vento soffia contro nella zona 2, cambia verso nella 3, spinge verso i baratri nella 4; le onde riparano.
 - Sei segreti: i primi tre danno i pezzi della Folgore (gradino dal fronte falso, lastra sotto l'orlo, salto lungo col vento alle spalle, insegnato dall'ombra guida `vento`); poi la camera sotto il vetro incrinato, la porta di folgorite (chiede la Folgore, non è mai obbligata) e il cunicolo a sfera.
-- `scripts/deserto/formicaleone.gd`: vita 110, al più 30 a ogni uscita. Lancio di zolle con segno a terra, poi mandibole che tremano (1 s; 0,8 sotto metà vita) e scatto da saltare; disteso, la corazza copre solo la testa e la sacca si colpisce da dietro mirando in diagonale o dall'alto. Il giocatore automatico lo batte in 35 s con la sola Rosa al primo livello, perdendo metà dell'energia.
+- `scripts/deserto/formicaleone.gd`: vita 150, al più 30 a ogni uscita. Lancio di zolle con segno a terra, poi mandibole che tremano (1 s; 0,8 sotto metà vita) e scatto da saltare; disteso, la corazza copre solo la testa e la sacca si colpisce da dietro mirando in diagonale o dall'alto. Misure coi giocatori simulati: `docs/boss-di-fine-livello.md`.
 - Prova: `tests/prova_d_livello1.gd` con `PARTE=percorso|segreti|boss|nemici`; foto con `tests/foto_d_livello1.gd`.
 
 ## Livello 2 nel codice: «Il Bosco dei Fulmini»
@@ -178,7 +178,7 @@ Scena `scenes/d_livello2.tscn`, script `scripts/d_livello2.gd`, oggetti in `scri
 - **Sette segreti**: `tana_delle_radici`, `porta_di_folgorite`, `ramo_alto`, `sotto_le_colonne`,
   `parete_falsa`, `roccia_incrinata`, `ramo_dello_spiazzo`. Danno il pezzo di Folgore mancante, se c'è.
 - **Nemici propri**: istrice, lucciole in coppia (unite da una scarica), tarantola. In più stercorario e locusta.
-- **Scorpione Parafulmine**: vita 90, una fase. Dopo il colpo di pungiglione il bulbo resta piantato a terra
+- **Scorpione Parafulmine**: vita 110, una fase. Dopo il colpo di pungiglione il bulbo resta piantato a terra
   ed è il momento di sparare; mentre si carica, un colpo alla cima di un albero gli toglie il fulmine.
 - **Taratura coi giocatori simulati**: il medio vince 12 volte su 12, 9 al primo tentativo, in circa 45 s;
   l'esperto 4 su 4 al primo; chi non schiva mai non vince. Nessuna persona l'ha ancora provato.

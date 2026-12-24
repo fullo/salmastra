@@ -15,7 +15,7 @@ signal sconfitta
 
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
-const VITA := 240
+const VITA := 280
 const TETTO := 44
 const MOSSE := ["penne", "becco", "gancio", "becco"]
 const PERCORSO := "res://assets/e3/gru/"
@@ -35,6 +35,7 @@ var suolo := 0.0
 var vita := VITA
 var vita_max := VITA
 var stato := ""
+var durezza := 1.15  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var forno_aperto := false
 var furia := false
 
@@ -195,7 +196,7 @@ func _riprendi(pausa := -1.0) -> void:
 	_apri(false)
 	_gancio_fuori = false
 	_cambia("cammina")
-	_pausa = pausa if pausa > 0.0 else (0.75 if furia else 1.15)
+	_pausa = pausa if pausa > 0.0 else (0.6 if furia else 0.9)
 
 
 func _distanza() -> float:
@@ -233,7 +234,7 @@ func _cammina(delta: float) -> void:
 			_picchi = 1 if furia else 0
 			_cambia("mira")
 		"penne":
-			_salve = 3 if furia else 2
+			_salve = 4 if furia else 3
 			_cambia("penne")
 			_segna_penne()
 			Suoni.suona("vela", -2.0, 0.8)
@@ -270,7 +271,7 @@ func _mira(delta: float) -> void:
 
 func _piega() -> void:
 	_anima("piega")
-	var quanto := 0.54 if furia else 0.7
+	var quanto := 0.5 if furia else 0.62
 	_pezzi.position.x = sin(_tempo * 55.0) * 1.3 if _tempo > quanto * 0.5 else 0.0
 	if _tempo > quanto:
 		_pezzi.position.x = 0.0
@@ -367,7 +368,7 @@ func _penne() -> void:
 
 func _lancia_gancio() -> void:
 	_anima("cala")
-	var cala := 0.65 if furia else 0.85
+	var cala := 0.58 if furia else 0.75
 	var fuori := BRACCIO / ((12.0 if furia else 9.5) * U)
 	var basso := Vector2(PETTO.x, -13.0)
 	if _tempo < cala:

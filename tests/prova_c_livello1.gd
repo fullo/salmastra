@@ -242,7 +242,7 @@ func _boss() -> void:
 				scivola = maxf(scivola, z.punta.distance_to(prima[z][0]))
 			tese = maxf(tese, z.punta.distance_to(boss.position))
 			prima[z] = [z.punta, z.t]
-		if visti.has("passeggia") and boss.stato == "volta":
+		if visti.has("passeggia") and visti.has("scuote") and boss.stato == "volta":
 			break
 	_verifica("alterna lance, stalattiti e passeggiata", visti.has("piantato") and visti.has("scuote") and visti.has("passeggia"), visti.keys())
 	_verifica("le zampe poggiate non strisciano mai", scivola < 0.01, scivola)

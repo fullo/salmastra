@@ -487,7 +487,7 @@ Cammina sulla volta a testa in giù, pianta le zampe come lance, fa cadere stala
 |---|---|
 | **Tipo** | Boss di fine livello |
 | **Dove** | La Gola Buia |
-| **Punti ferita** | 110 |
+| **Punti ferita** | 180 |
 | **Armi adatte** | Eco |
 | **Armi inadatte** | Rosa, Dischi |
 
@@ -658,7 +658,7 @@ Ti trascina verso il centro del suo imbuto, lancia zolle di sabbia e scatta fuor
 |---|---|
 | **Tipo** | Boss di fine livello |
 | **Dove** | Le Dune Lucide |
-| **Punti ferita** | 110 |
+| **Punti ferita** | 150 |
 | **Armi adatte** | Folgore |
 | **Armi inadatte** | Rosa, Dischi |
 
@@ -720,7 +720,7 @@ Pianta il pungiglione, richiama i fulmini con la coda, manda scintille a terra e
 |---|---|
 | **Tipo** | Boss di fine livello |
 | **Dove** | Il Bosco dei Fulmini |
-| **Punti ferita** | 90 |
+| **Punti ferita** | 110 |
 | **Armi adatte** | Eco |
 | **Armi inadatte** | Folgore |
 
@@ -766,7 +766,7 @@ Fendenti da vicino, lame di vento da lontano, raffiche che ti spingono via. Il c
 |---|---|
 | **Tipo** | Boss di fine livello |
 | **Dove** | La Cattedrale del Vento |
-| **Punti ferita** | 240 |
+| **Punti ferita** | 270 |
 | **Armi adatte** | Eco |
 | **Armi inadatte** | Rosa, Dischi |
 
@@ -861,7 +861,7 @@ Abbatte il martello, batte la campana e attraversa la sala sulla rotaia. Quando 
 |---|---|
 | **Tipo** | Boss di fine livello |
 | **Dove** | I Tetti Sepolti |
-| **Punti ferita** | 110 |
+| **Punti ferita** | 140 |
 | **Armi adatte** | Eco |
 | **Armi inadatte** | Rosa, Dischi, Fascio |
 
@@ -908,7 +908,7 @@ Esce dalle bocche dei tubi, risucchia l'aria, si butta di pancia e sputa. La sac
 |---|---|
 | **Tipo** | Boss di fine livello |
 | **Dove** | Le Condotte |
-| **Punti ferita** | 100 |
+| **Punti ferita** | 120 |
 | **Armi adatte** | Folgore |
 | **Armi inadatte** | Fascio |
 
@@ -954,7 +954,7 @@ Picchia col becco, lancia penne di ferro che ricadono dritte e manda il gancio r
 |---|---|
 | **Tipo** | Boss di fine livello |
 | **Dove** | Il Cantiere |
-| **Punti ferita** | 240 |
+| **Punti ferita** | 280 |
 | **Armi adatte** | Folgore |
 | **Armi inadatte** | Rosa, Dischi, Fascio |
 

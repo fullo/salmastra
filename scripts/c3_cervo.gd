@@ -31,6 +31,7 @@ var suolo := 0.0
 var vita := VITA
 var vita_max := VITA
 var stato := ""
+var durezza := 0.85  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var geode_scoperto := false
 var furia := false
 

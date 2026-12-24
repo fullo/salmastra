@@ -382,12 +382,12 @@ minimo di livello: `tests/campo_citta.gd`.
   `sotto_la_grata`, `fontana_asciutta`, `pavimento_incrinato`. Tre lanterne: `lanterna_della_volta` (in vista),
   `lanterna_murata` (in un blocco), `lanterna_lontana` (in alto, fuori portata). Una quarta lanterna sveglia un topo e un
   piccione e non conta fra i segreti.
-- **Il Siluro** (vita 100, una fase, circa un minuto): la corazza para tutto, la sacca sul fianco si ferisce solo quando è
+- **Il Siluro** (vita 120, una fase, circa un minuto): la corazza para tutto, la sacca sul fianco si ferisce solo quando è
   gonfio. Risucchio: si corre via o gli si passa dietro, e si saltano i rottami. Panciata: il segno insegue Nives e si
   ferma 0,45 s prima del salto; poi due onde da saltare. Sputo: tre palle su tre segni. Una mina lasciata a terra durante
   il risucchio viene inghiottita: gli fa male e lo tiene gonfio più a lungo, ma non è necessaria.
 - **Taratura** coi giocatori simulati: il medio vince 12 scontri su 12, 10 al primo tentativo; l'esperto 4 su 4;
-  l'inesperto nessuno su 4 in sette minuti. Rottami e onde tremano sul posto prima di partire e in aria il risucchio tira
+  l'inesperto nessuno su 4 in sette minuti (misura del primo giorno; quella attuale è in `docs/boss-di-fine-livello.md`). Rottami e onde tremano sul posto prima di partire e in aria il risucchio tira
   meno: senza queste due cose nascevano addosso a Nives e il salto non li scavalcava.
 - **Prove**: `tests/prova_e_livello2.gd` (PARTE=1|2|3|4), `tests/prova_e_boss2.gd` (SFIDA=n, PROFILO=...); foto:
   `tests/foto_e_livello2.gd` (con `boss` fotografa lo scontro).
@@ -404,7 +404,7 @@ minimo di livello: `tests/campo_citta.gd`.
   2,4 s oltre il necessario), stanza dietro la saracinesca (Calamita). I primi tre trovati danno la Calamita.
 - **Lanterne segrete (4)**: in vista sotto la loggia, murata in un blocco, in alto sopra l'ultima traversata, coi
   mostri sotto la seconda loggia. Tutte facoltative; le tre col premio contano fra i segreti (con la scala dell'Eco, 10 in tutto).
-- **Battitore d'Ore**: vita 110, al più 30 a ogni apertura. Le pietre partono 0,25 s dopo il colpo di martello: senza
+- **Battitore d'Ore**: vita 140, al più 30 a ogni apertura. Le pietre partono 0,25 s dopo il colpo di martello: senza
   quel ritardo la schivata non era alla portata di chi ha riflessi normali. Sotto metà vita carica attraverso la sala.
 - **Taratura con giocatori simulati** (`SFIDA=n PROFILO=...`): esperto 32 s senza perdere vite; medio 71-177 s con
-  0-1 vite perse, 4 vittorie su 4; il principiante perde. Non ancora provato da una persona.
+  0-1 vite perse, 4 vittorie su 4; il principiante perde (misura attuale: `docs/boss-di-fine-livello.md`).

@@ -34,6 +34,7 @@ var suolo := 0.0  # quota del pavimento (pixel)
 var vita := 76
 var vita_max := 76
 var stato := ""
+var durezza := 0.95  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var aperta := false  # porte aperte: il nucleo si può ferire
 var calo := 0.0  # quanto è scesa sotto la sua quota normale (pixel)
 var inclina := 0.0

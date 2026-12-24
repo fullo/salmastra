@@ -31,6 +31,7 @@ var suolo := 0.0
 var vita := 90
 var vita_max := 90
 var stato := ""
+var durezza := 0.75  # quota di danno dei suoi colpi (vedi giocatrice.gd): deve costare una vita al giocatore medio
 var aperto := false  # cappello sollevato: le lamelle si feriscono
 var verso := -1.0
 

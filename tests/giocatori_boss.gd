@@ -212,13 +212,25 @@ func _testuggine(b: Node2D) -> void:
 			if _verso(b.global_position.x + 2.6 * U, 14.0):
 				_mira(b.global_position + Vector2(0, -30))
 		_:
-			var ghiaia := INF
+			# i sassi ricadono a passi regolari: ci si mette nel varco più vicino
+			var cadute := []
 			for p in get_nodes_in_group("proiettile_nemico"):
-				var via: Vector2 = p.global_position - nives.global_position
-				if via.length() < 5.0 * U and not _sbaglia(b._mossa * 10 + 3):
-					ghiaia = p.global_position.x
-			if ghiaia != INF:
-				_tasti["sinistra"] = true  # il ventaglio cade corto o lungo: si arretra
+				if "gravita" in p and p.gravita > 0.0 and not _sbaglia(b._mossa * 10 + 3):
+					var alto: float = maxf(nives.global_position.y - 0.8 * U - p.global_position.y, 0.0)
+					var manca: float = (-p.velocita.y + sqrt(p.velocita.y * p.velocita.y + 2.0 * p.gravita * alto)) / p.gravita
+					cadute.append(p.global_position.x + p.velocita.x * manca)
+			if not cadute.is_empty():
+				var varco := x
+				var meglio := -INF
+				for k in range(-8, 9):
+					var c: float = x + k * 8.0
+					var d := 40.0
+					for q in cadute:
+						d = minf(d, absf(q - c))
+					if d - absf(k) * 0.5 > meglio:
+						meglio = d - absf(k) * 0.5
+						varco = c
+				_verso(varco, 5.0)
 			elif _verso((liv.ARENA_X0 + 5.0) * U, 24.0):
 				_tasti["destra"] = true
 				_tasti["mira_ferma"] = true
