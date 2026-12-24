@@ -65,7 +65,7 @@ func _initialize() -> void:
 	_verifica("Q gira solo fra le quattro", giro == ["dischi", "eco", "rosa", "valanga"], giro)
 	Partita.arma = "rosa"
 	var livello_rosa: int = Partita.livelli_armi["rosa"]
-	_verifica("la cassa di un'arma messa via potenzia quella in mano", Partita.potenzia("fascio") == "rosa" and Partita.livelli_armi["rosa"] == mini(livello_rosa + 1, 3) and Partita.livelli_armi["fascio"] == 3, Partita.livelli_armi)
+	_verifica("la cassa di un'arma messa via potenzia quella in mano", Partita.potenzia("fascio") == "rosa" and Partita.livelli_armi["rosa"] == mini(livello_rosa + 1, 5) and Partita.livelli_armi["fascio"] == 3, Partita.livelli_armi)
 	Partita.inizia_livello("prova", 5, ["fascio"])
 	_verifica("un'arma messa via non torna da assemblare", not "fascio" in Partita.armi_da_assemblare, Partita.armi_da_assemblare)
 

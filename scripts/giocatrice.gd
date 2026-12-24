@@ -107,6 +107,7 @@ var _forma_sfera: CollisionShape2D
 var _sprite: AnimatedSprite2D
 var _misure := {}
 var _fascio: Node2D
+var _caduta := -1.0  # secondi da quando si accascia (-1: è in piedi)
 
 
 func _ready() -> void:
@@ -132,6 +133,7 @@ func _ready() -> void:
 	_fascio = Fascio.new()
 	_fascio.nives = self
 	add_child(_fascio)
+	Partita.caduta.connect(_su_caduta)
 	Partita.vita_persa.connect(_su_vita_persa)
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _carica_animazioni()
@@ -159,6 +161,9 @@ func _carica_animazioni() -> SpriteFrames:
 
 
 func _physics_process(delta: float) -> void:
+	if _caduta >= 0.0:
+		_accasciati(delta)
+		return
 	var ix := Input.get_axis("sinistra", "destra")
 	var iy := Input.get_axis("giu", "su")
 	if _blocco_input > 0.0:
@@ -424,7 +429,7 @@ func origine_colpo() -> Vector2:
 
 func _spara() -> void:
 	var dir := Vector2(mira.x, -mira.y)
-	var livello: int = Partita.livelli_armi[Partita.arma]
+	var livello: int = Partita.livello_arma(Partita.arma)
 	var da := origine_colpo()
 	Rumori.fai(global_position)
 	if not _posa_di_tiro()[0] in ["spara", "corsa_spara"]:  # queste due hanno già la vampata disegnata
@@ -433,13 +438,13 @@ func _spara() -> void:
 		Suoni.suona({"rosa": "sparo", "dischi": "disco", "eco": "eco", "folgore": "folgore", "calamita": "calamita"}.get(Partita.arma, "colpo_a_terra"), -12.0)
 	match Partita.arma:
 		"rosa":
-			# Rosa di schegge: ventaglio di 3, 5 o 7 colpi secondo il livello
+			# Rosa di schegge: da uno a cinque colpi, uno per livello
 			_ricarica = cadenza
-			var n := 1 + livello * 2
-			for i in n:
-				var gradi := (i - (n - 1) * 0.5) * 8.0
+			var schegge: Array = Partita.SCHEGGE_ROSA[livello - 1]
+			for i in schegge.size():
 				var p := Proiettile.new()
-				p.direzione = dir.rotated(deg_to_rad(gradi))
+				p.direzione = dir.rotated(deg_to_rad(Partita.ANGOLI_ROSA[livello - 1][i]))
+				p.forza = schegge[i]
 				get_parent().add_child(p)
 				p.global_position = da
 		"dischi":
@@ -673,11 +678,20 @@ func tocca_nemico(nemico: Node2D) -> void:
 	if raccolta:
 		nemico.colpisci(10)  # immunità al contatto: in forma raccolta il danno lo subisce il nemico
 		return
+	if e_comune(nemico):
+		ferisci(Partita.CASELLA, nemico.global_position, true)
+		return
 	ferisci(nemico.get("danno_contatto") if nemico.get("danno_contatto") != null else 15.0, nemico.global_position)
 
 
+## I mostri comuni al contatto tolgono una casella intera di energia, sempre; i boss hanno la loro taratura.
+func e_comune(nemico: Node2D) -> bool:
+	return nemico.is_in_group("scudo") or (nemico.is_in_group("creatura") and nemico.get("sentinella") != true)
+
+
 ## Colpo subito da un nemico o da un proiettile: energia, spinta indietro, un attimo di invulnerabilità.
-func ferisci(quanto: float, da: Vector2) -> void:
+## `intero`: il danno non si dimezza nemmeno durante lo scontro con un boss.
+func ferisci(quanto: float, da: Vector2, intero := false) -> void:
 	if _invulnerabile > 0.0:
 		return
 	_invulnerabile = 1.0
@@ -691,7 +705,7 @@ func ferisci(quanto: float, da: Vector2) -> void:
 	velocity = Vector2(lato * 8.0 * U, -8.0 * U)
 	_blocco_input = 0.25
 	Suoni.suona("ferita", -4.0)
-	Partita.danno(quanto * (DANNO_COI_BOSS if contro_un_boss() else 1.0))
+	Partita.danno(quanto * (DANNO_COI_BOSS if contro_un_boss() and not intero else 1.0))
 
 
 ## C'è uno scontro col boss in corso? (è quando in basso compare la sua barra)
@@ -705,6 +719,46 @@ func _alzati_se_puoi() -> void:
 		_alzati()
 
 
+## Vita persa: il mondo si ferma (lo fa Partita) e si muove solo Nives, che si accascia.
+func _su_caduta() -> void:
+	_caduta = 0.0
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_fascio.attivo = false
+	_schiaccia = Vector2.ONE
+	_sprite.scale = Vector2.ONE
+	_sprite.speed_scale = 1.0
+	if Partita.causa == "vuoto":
+		return
+	Suoni.suona("caduta", -8.0, 0.7)
+
+
+func _accasciati(delta: float) -> void:
+	_sprite.visible = true
+	_sprite.flip_h = verso < 0
+	if Partita.causa == "vuoto":
+		global_position.y += caduta_max * delta  # sparisce nel buio
+		_mostra("caduta", 0)
+		return
+	velocity.y = minf(velocity.y + gravita * delta, caduta_max)
+	velocity.x = move_toward(velocity.x, 0.0, 20.0 * U * delta)
+	move_and_slide()
+	# in volo resta nella posa del colpo; dove non c'è spazio per stare in piedi è già distesa
+	if is_on_floor() or _caduta > 0.0:
+		var prima := _posa_caduta()
+		_caduta += delta
+		if raccolta and _caduta < 4.0 / FPS_CADUTA:
+			_caduta = 4.0 / FPS_CADUTA
+		if prima < 4 and _posa_caduta() >= 4:
+			Suoni.suona("colpo_a_terra", -8.0, 0.8)
+	_mostra("caduta", _posa_caduta())
+
+
+const FPS_CADUTA := 8.0
+
+func _posa_caduta() -> int:
+	return clampi(int(_caduta * FPS_CADUTA), 0, 5)
+
+
 func _su_vita_persa() -> void:
 	# differito: la vita si perde spesso dentro un segnale di collisione
 	riparti.call_deferred()
@@ -712,6 +766,10 @@ func _su_vita_persa() -> void:
 
 
 func riparti() -> void:
+	_caduta = -1.0
+	process_mode = Node.PROCESS_MODE_INHERIT
+	_t_colpita = 0.0
+	_blocco_input = 0.0
 	if raccolta:
 		_alzati()
 	Effetti.scossa = 0.0

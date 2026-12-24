@@ -11,11 +11,15 @@ extends RefCounted
 
 const ARMI := {
 	"rosa": {
-		"cosa_fa": "Un ventaglio di schegge che si apre allontanandosi: più il nemico è vicino, più ne prende.",
-		"particolare": "Ottima da vicino contro i mostri comuni. Debole contro i boss, che di una raffica sentono quasi sempre una scheggia sola.",
-		"passo": [8, 8, 8], "gittata": ["18", "18", "18"], "danno": ["1", "1", "1"], "area": ["3 schegge", "5 schegge", "7 schegge"],
-		"livelli": ["Ventaglio di 16 gradi", "Due schegge in più, ventaglio di 32 gradi", "Due schegge in più, ventaglio di 48 gradi"],
-		"tiri": ["8,6", "8,6", "8,6"], "mostri": [26, 43, 60], "boss": [9, 9, 9]},
+		"cosa_fa": "Schegge dritte e veloci, una in più a ogni livello, che si aprono a ventaglio allontanandosi.",
+		"particolare": "Rende di più da vicino. Debole contro i boss: undici su venti sentono un colpo solo di ogni raffica.",
+		"forza": [[3], [2, 2], [1, 3, 1], [1, 2, 2, 1], [1, 1, 3, 1, 1]],
+		"angoli": [[0], [-2, 2], [-12, 0, 12], [-12, -2, 2, 12], [-20, -10, 0, 10, 20]],
+		"gittata": ["18", "18", "18", "18", "18"], "danno": ["3", "2 + 2", "3 + 2 da 1", "2 + 2 + 2 da 1", "3 + 4 da 1"],
+		"area": ["1 scheggia", "2 schegge", "3 schegge", "4 schegge", "5 schegge"],
+		"livelli": ["Una scheggia grossa, dritta", "Due schegge medie affiancate", "Una grossa al centro e due ai lati, a 12 gradi",
+			"Due medie al centro e due ai lati, a 12 gradi", "Una grossa al centro e quattro ai lati, fino a 20 gradi"],
+		"tiri": ["8,6", "8,6", "8,6", "8,6", "8,6"], "mostri": [26, 34, 43, 51, 60], "boss": [9, 9, 9, 9, 9]},
 	"dischi": {
 		"cosa_fa": "Dischi che rimbalzano fino a quattro volte su pareti, soffitti e pavimento, finché non colpiscono qualcuno.",
 		"particolare": "Danno il meglio nei cunicoli e dietro gli angoli, dove un tiro dritto non arriva. Scudi e gusci chiusi li respingono.",

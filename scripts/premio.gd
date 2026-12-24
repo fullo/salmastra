@@ -99,7 +99,8 @@ func _su_corpo(corpo: Node) -> void:
 func _nome() -> String:
 	match tipo:
 		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
-			return Partita.NOMI_ARMI[_potenziata] + " " + "I".repeat(Partita.livelli_armi[_potenziata])
+			var vale: int = Partita.livello_arma(_potenziata)
+			return Partita.NOMI_ARMI[_potenziata] + " " + Partita.ROMANI[vale] + (": il V si apre in montagna" if vale < Partita.livelli_armi[_potenziata] else "")
 		"energia": return "Energia"
 		"lampo": return "Lampo +1"
 		"vita": return "Vita +1"

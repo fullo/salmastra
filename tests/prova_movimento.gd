@@ -262,8 +262,11 @@ func _prove_regole() -> void:
 	await _attendi(80)
 	Partita.vite = 1
 	Partita.danno(500.0)
+	await _attendi(2)
 	_verifica("senza vite la partita finisce", Partita.stato == Partita.Stato.FINE, Partita.stato)
 	Partita.continua()
+	paused = false
+	nives.riparti()
 	_verifica("Continua riparte con le vite piene", Partita.in_gioco() and Partita.vite == Partita.VITE_INIZIALI, Partita.vite)
 
 	# Vita extra ogni 50000 punti
@@ -323,6 +326,8 @@ func _salto_misura(frame_premuto: int) -> float:
 
 func _attendi(n: int) -> void:
 	for i in n:
+		await physics_frame
+	while root.get_node("Partita").stato == 5:  # CADUTA: Nives si accascia, poi riparte dalla lanterna
 		await physics_frame
 
 

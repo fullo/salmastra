@@ -8,6 +8,7 @@ const Premio := preload("res://scripts/premio.gd")
 
 @export var id := ""
 @export var premio := "rosa"  # premio dello scrigno quando non mancano pezzi di armi
+@export var sempre_premio := false  # dà il suo premio anche se mancano pezzi d'arma
 var aperto := false
 var _t := 0.0
 var _t_aperto := 0.0
@@ -41,7 +42,7 @@ func _su_corpo(corpo: Node) -> void:
 	if aperto or not corpo.is_in_group("giocatrice"):
 		return
 	aperto = true
-	var esito: Dictionary = Partita.scopri_segreto(id, premio)
+	var esito: Dictionary = Partita.scopri_segreto(id, premio, sempre_premio)
 	Suoni.suona("segreto")
 	Effetti.scintille(get_parent(), global_position + Vector2(0, -14), Color(1.0, 0.9, 0.55))
 	var testo := annuncio(esito)

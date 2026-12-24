@@ -12,6 +12,8 @@ const AIUTO_TASTIERA := "A/D corri   W/S mira   Spazio salta (due volte in aria)
 const AIUTO_JOYPAD := "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   Y Lampo del faro   Start pausa"
 const OPZIONI := {"comandi": "Comandi", "musica": "Musica", "effetti": "Effetti sonori", "tutto_schermo": "Schermo"}
 
+const PaginaEnciclopedia := preload("res://scripts/schede/pagina_enciclopedia.gd")
+const ENCICLOPEDIA := ["enciclopedia", "Enciclopedia"]
 const Premio := preload("res://scripts/premio.gd")
 const PREGI := {
 	"rosa": "Schegge veloci, buone a ogni distanza.",
@@ -33,12 +35,16 @@ var _dati := {}
 var _attesa := 0.0
 var _gemme: Array[Gemma] = []
 var _via := ""  # arma scelta da mettere via, in attesa di conferma
+var _enciclopedia: PaginaEnciclopedia  # si disegna da sé; qui la si apre e la si comanda
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 11
 	visible = false
+	_enciclopedia = PaginaEnciclopedia.new()
+	_enciclopedia.indietro.connect(_torna)
+	add_child(_enciclopedia)
 
 
 ## Apre una pagina come radice: "titolo", "pausa" o "fine". `dati` sono i testi che la riguardano.
@@ -50,6 +56,7 @@ func apri(nome: String, dati := {}, attesa := 0.4) -> void:
 func chiudi() -> void:
 	pagina = ""
 	_pila.clear()
+	_enciclopedia.chiudi()
 	visible = false
 
 
@@ -72,6 +79,12 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 	_dati = dati
 	_attesa = attesa
 	visible = true
+	if nome == "enciclopedia":
+		voci = []
+		_disegna(0.0)
+		_enciclopedia.apri()
+		return
+	_enciclopedia.chiudi()
 	var y := 190.0
 	match nome:
 		"titolo":
@@ -80,6 +93,8 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			var boss: Array = dati.get("boss", [])
 			if not boss.is_empty():
 				voci = [["nuova", "Comincia  ·  " + boss[dati["scelto"]]], ["scegli_boss", "Scegli il boss"]]
+			if not Schede.vuote():  # al primo avvio non c'è niente da leggere
+				voci.append(ENCICLOPEDIA)
 			voci += [["opzioni", "Opzioni"], ["chiedi_uscita", "Esci"]]
 			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if not boss.is_empty() else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
 		"scegli_boss":
@@ -88,8 +103,9 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			voci.append(["indietro", "Indietro"])
 			scrivi.call("SCEGLI IL BOSS", "", "Dopo quello scelto vengono i successivi, fino al finale.", 0.7)
 		"pausa":
-			voci = [["riprendi", "Riprendi"], ["lanterna", "Torna all'ultima lanterna"], ["opzioni", "Opzioni"],
+			voci = [["riprendi", "Riprendi"], ["lanterna", "Torna all'ultima lanterna"], ENCICLOPEDIA, ["opzioni", "Opzioni"],
 				["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
+			y = 180.0
 			scrivi.call("PAUSA", dati["testo"], "Solo boss: dal menu iniziale se ne può scegliere un altro." if dati.get("solo_boss", false) else "Uscendo, la partita si riprende poi dall'ultima lanterna.", 0.6)
 		"fine":
 			voci = [["riprova", "Continua dall'ultima lanterna"], ["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
@@ -127,7 +143,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 
 
 func _riga_arma(a: String) -> String:
-	return "%s  %s%s" % [Partita.NOMI_ARMI[a], "I".repeat(Partita.livelli_armi[a]), "" if Partita.porta(a) else "   (messa via)"]
+	return "%s  %s%s" % [Partita.NOMI_ARMI[a], Partita.ROMANI[Partita.livello_arma(a)], "" if Partita.porta(a) else "   (messa via)"]
 
 
 func _riga_conferma() -> String:
@@ -229,7 +245,9 @@ func _process(delta: float) -> void:
 		return
 	var passo := int(Input.is_action_just_pressed("menu_giu")) - int(Input.is_action_just_pressed("menu_su"))
 	var lato := int(Input.is_action_just_pressed("menu_destra")) - int(Input.is_action_just_pressed("menu_sinistra"))
-	if passo != 0:
+	if _enciclopedia.visible:
+		_comanda_enciclopedia(passo, lato)
+	elif passo != 0:
 		Suoni.suona("tintinnio", -14.0, 1.4)
 		_indica(posmod(indice + passo, voci.size()))
 	elif lato != 0 and voci[indice][0] in OPZIONI:
@@ -238,6 +256,19 @@ func _process(delta: float) -> void:
 		_conferma()
 	elif Input.is_action_just_pressed("indietro") or Input.is_action_just_pressed("pausa"):
 		_indietro()
+
+
+func _comanda_enciclopedia(passo: int, lato: int) -> void:
+	if passo != 0:
+		_enciclopedia.muovi(passo)
+		Suoni.suona("tintinnio", -14.0, 1.4)
+	elif lato != 0:
+		_enciclopedia.cambia_sezione(lato)
+		Suoni.suona("tintinnio", -10.0, 1.2)
+	elif Input.is_action_just_pressed("indietro") or Input.is_action_just_pressed("pausa") \
+			or (_enciclopedia.su_indietro() and (Input.is_action_just_pressed("conferma") or Input.is_action_just_pressed("salto"))):
+		Suoni.suona("tintinnio", -8.0)
+		_torna()
 
 
 func _cambia_opzione(verso: int) -> void:
@@ -265,7 +296,7 @@ func _conferma() -> void:
 			Partita.metti_via(_via)
 			scelto.emit("armi_scelte")
 		"scegli_boss": _entra(voce, _dati["scelto"])
-		"opzioni", "ricomincia", "chiedi_uscita": _entra(voce)
+		"enciclopedia", "opzioni", "ricomincia", "chiedi_uscita": _entra(voce)
 		_: scelto.emit(voce)
 
 

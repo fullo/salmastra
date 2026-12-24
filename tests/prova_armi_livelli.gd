@@ -21,6 +21,9 @@ func _initialize() -> void:
 	nives.global_position = Vector2(0, -2)
 	nives.mira = Vector2.RIGHT
 	Partita.armi_possedute = Partita.ARMI.duplicate()
+	var scheda: Dictionary = load("res://scripts/dati_armi.gd").scheda("rosa")
+	_verifica("la scheda della Rosa dice le schegge vere", str(scheda["forza"]) == str(Partita.SCHEGGE_ROSA)
+		and str(scheda["angoli"]).replace(".0", "") == str(Partita.ANGOLI_ROSA).replace(".0", "") and scheda["livelli"].size() == Partita.LIVELLI_ROSA)
 	await _prova_fascio()
 	await _prova_eco()
 	await _prova_folgore()

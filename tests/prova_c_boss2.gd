@@ -291,6 +291,8 @@ func _rilascia() -> void:
 func _attendi(n: int) -> void:
 	for i in n:
 		await physics_frame
+	while root.get_node("Partita").stato == 5:  # CADUTA: Nives si accascia, poi riparte dalla lanterna
+		await physics_frame
 
 
 func _verifica(nome: String, ok: bool, valore) -> void:

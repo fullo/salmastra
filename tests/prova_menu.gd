@@ -54,7 +54,7 @@ func _initialize() -> void:
 	_verifica("la partita parte, senza saltare per il tasto di conferma", Partita.in_gioco() and not paused and gioco.nives.velocity.y >= 0.0, gioco.nives.velocity)
 	_verifica("la partita nuova è già salvata", Progressi.leggi().get("scena") == gioco.sequenza()[0], Progressi.leggi().get("scena"))
 	await _premi("pausa")
-	_verifica("Esc in gioco apre la pausa", paused and _nomi() == ["riprendi", "lanterna", "opzioni", "titolo", "esci"], _nomi())
+	_verifica("Esc in gioco apre la pausa", paused and _nomi() == ["riprendi", "lanterna", "enciclopedia", "opzioni", "titolo", "esci"], _nomi())
 	await _attendi(15)
 	await _premi("indietro")
 	await _attendi(5)
@@ -83,7 +83,7 @@ func _initialize() -> void:
 	await _premi("pausa")
 	await _attendi(15)
 	await _scegli("titolo")
-	_verifica("dalla pausa al menu iniziale: ora c'è «Continua»", gioco.menu.pagina == "titolo" and _nomi() == ["continua", "ricomincia", "opzioni", "chiedi_uscita"], _nomi())
+	_verifica("dalla pausa al menu iniziale: ora c'è «Continua»", gioco.menu.pagina == "titolo" and _nomi() == ["continua", "ricomincia", "enciclopedia", "opzioni", "chiedi_uscita"], _nomi())
 
 	# come riaprire il gioco: tutto da capo, resta solo il file
 	gioco.queue_free()
@@ -104,6 +104,8 @@ func _initialize() -> void:
 	# partita finita: si salva ciò che si avrebbe continuando
 	Partita.vite = 1
 	Partita.danno(1000.0)
+	_verifica("la vita persa è già salvata mentre Nives si accascia", Progressi.leggi()["partita"]["vite"] == Partita.VITE_INIZIALI and gioco.menu.pagina == "", gioco.menu.pagina)
+	await _attendi(110)
 	_verifica("partita finita", gioco.menu.pagina == "fine" and Partita.stato == Partita.Stato.FINE, gioco.menu.pagina)
 	_verifica("salvata con vite piene e punteggio azzerato", Progressi.leggi()["partita"]["vite"] == Partita.VITE_INIZIALI and Progressi.leggi()["partita"]["punteggio"] == 0, Progressi.leggi()["partita"])
 	await _attendi(30)

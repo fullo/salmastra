@@ -16,6 +16,8 @@ ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo 
 - Le distanze sono in unità: Nives è alta 2, lo schermo è largo 22. I disegni sono tutti nella stessa scala.
 - «Boss»: undici boss su venti accettano un colpo alla volta, quindi le raffiche che arrivano insieme contano come un
   colpo solo. Gli altri nove subiscono lo stesso danno dei mostri comuni.
+- La Rosa ha cinque livelli, le altre armi tre. Nel mare prosciugato la Rosa arriva al quarto; dalla montagna in poi
+  vale sempre almeno il terzo.
 - Il danno al secondo contro i mostri è misurato da vicino, con un solo nemico, senza i vantaggi e gli svantaggi della
   tabella in fondo.
 """
@@ -41,9 +43,7 @@ Quando il mostro si scopre, ogni arma torna a ferirlo. Le tabelle consigliano so
 si possono già avere.
 """
 const BIOMI := ["Il mare prosciugato", "La montagna", "La grotta", "Il deserto di vetro", "La città riemersa"]
-const NOMI := {"cabina_madre": "Cabina Madre", "sentinella": "Sentinella di Sale"}
-const BOSS := ["sentinella", "scolopendra", "manta", "paguro", "testuggine", "cabina_madre", "salamandra", "gipeto", "opilione",
-	"agarico", "cervo", "talpa", "formicaleone", "scorpione", "mantide", "vipera", "battitore", "siluro", "gru", "piovra"]
+const Bestiario := preload("res://scripts/schede/bestiario.gd")
 const CORTI := {"rosa": "Rosa", "dischi": "Dischi", "fascio": "Fascio", "valanga": "Valanga", "eco": "Eco", "folgore": "Folgore",
 	"calamita": "Calamita"}
 
@@ -60,12 +60,15 @@ func _initialize() -> void:
 		for r in RIGHE:
 			t += "| **%s** | " % r[0] + " | ".join(d[r[1]].map(_testo)) + " |\n"
 	t += RIPARI
+	var voci := {}
+	for v in Bestiario.VOCI:
+		voci[v["id"]] = v
 	for b in BIOMI.size():
 		t += "\n### %s\n\n| | Riparo | Adatte | Inadatte |\n|---|---|---|---|\n" % BIOMI[b]
 		for id in Dati.CONTRO:
 			if Dati.CONTRO[id]["bioma"] == b:
 				var c: Dictionary = Dati.contro(id)
-				t += "| **%s**%s | %s | %s | %s |\n" % [NOMI.get(id, id.capitalize()), " (boss)" if id in BOSS else "",
+				t += "| **%s**%s | %s | %s | %s |\n" % [voci[id]["nome"], " (boss)" if voci[id].has("boss") else "",
 					Dati.CONTRO[id].get("guscio", ""), _elenco(c["migliori"]), _elenco(c["inefficaci"])]
 	t += "\n---\n\nPagina scritta da `tools/guida_armi.gd` a partire da `scripts/dati_armi.gd`: si corregge lì.\n"
 	_scrivi("res://docs/armi.md", t)

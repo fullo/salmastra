@@ -1,0 +1,20 @@
+SALMASTRA per Windows
+
+Serve Windows 10 o successivo a 64 bit, con una scheda video che supporti OpenGL 3.3.
+
+COME AVVIARLO
+1. Fai clic destro sullo zip e scegli "Estrai tutto": non avviare il gioco da dentro lo zip.
+2. Apri Salmastra.exe con un doppio clic.
+3. Se compare "PC protetto da Windows", fai clic su "Ulteriori informazioni" e poi su
+   "Esegui comunque". Succede perché il gioco non ha una firma digitale.
+
+COMANDI (si vedono anche nel menu)
+  A / D      correre            W / S      mirare
+  Spazio     saltare (due volte in aria)
+  J          sparare            K          rotolare
+  S          accovacciarsi      S + J      mina
+  L          mira ferma         Q          cambiare arma
+  E          Lampo del faro     Esc        pausa
+Funziona anche con un joypad.
+
+La partita si salva da sola a ogni lanterna.

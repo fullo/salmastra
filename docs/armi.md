@@ -6,24 +6,26 @@ ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo 
 - Le distanze sono in unità: Nives è alta 2, lo schermo è largo 22. I disegni sono tutti nella stessa scala.
 - «Boss»: undici boss su venti accettano un colpo alla volta, quindi le raffiche che arrivano insieme contano come un
   colpo solo. Gli altri nove subiscono lo stesso danno dei mostri comuni.
+- La Rosa ha cinque livelli, le altre armi tre. Nel mare prosciugato la Rosa arriva al quarto; dalla montagna in poi
+  vale sempre almeno il terzo.
 - Il danno al secondo contro i mostri è misurato da vicino, con un solo nemico, senza i vantaggi e gli svantaggi della
   tabella in fondo.
 
 ## Rosa di schegge
 
-Un ventaglio di schegge che si apre allontanandosi: più il nemico è vicino, più ne prende. Ottima da vicino contro i mostri comuni. Debole contro i boss, che di una raffica sentono quasi sempre una scheggia sola.
+Schegge dritte e veloci, una in più a ogni livello, che si aprono a ventaglio allontanandosi. Rende di più da vicino. Debole contro i boss: undici su venti sentono un colpo solo di ogni raffica.
 
 ![Rosa di schegge ai diversi livelli](armi/rosa.png)
 
-| | I | II | III |
-|---|---|---|---|
-| **Gittata** | 18 | 18 | 18 |
-| **Danno per colpo** | 1 | 1 | 1 |
-| **Area** | 3 schegge | 5 schegge | 7 schegge |
-| **Tiri al secondo** | 8,6 | 8,6 | 8,6 |
-| **Danno al secondo, mostri** | 26 | 43 | 60 |
-| **Danno al secondo, boss** | 9 | 9 | 9 |
-| **Effetto** | Ventaglio di 16 gradi | Due schegge in più, ventaglio di 32 gradi | Due schegge in più, ventaglio di 48 gradi |
+| | I | II | III | IV | V |
+|---|---|---|---|---|---|
+| **Gittata** | 18 | 18 | 18 | 18 | 18 |
+| **Danno per colpo** | 3 | 2 + 2 | 3 + 2 da 1 | 2 + 2 + 2 da 1 | 3 + 4 da 1 |
+| **Area** | 1 scheggia | 2 schegge | 3 schegge | 4 schegge | 5 schegge |
+| **Tiri al secondo** | 8,6 | 8,6 | 8,6 | 8,6 | 8,6 |
+| **Danno al secondo, mostri** | 26 | 34 | 43 | 51 | 60 |
+| **Danno al secondo, boss** | 9 | 9 | 9 | 9 | 9 |
+| **Effetto** | Una scheggia grossa, dritta | Due schegge medie affiancate | Una grossa al centro e due ai lati, a 12 gradi | Due medie al centro e due ai lati, a 12 gradi | Una grossa al centro e quattro ai lati, fino a 20 gradi |
 
 ## Dischi rimbalzanti
 
@@ -145,86 +147,86 @@ si possono già avere.
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Scarabeo** | sale | Rosa | Dischi |
-| **Falena** |  | Rosa | Fascio |
-| **Cannoniere** |  | Dischi | Fascio |
-| **Verme** |  | Rosa | Dischi |
-| **Rondine** |  | Rosa |  |
-| **Corazza** | metallo | Rosa | Dischi |
+| **Scarabeo di sale** | sale | Rosa | Dischi |
+| **Falena lanterna** |  | Rosa | Fascio |
+| **Cristallo cannoniere** |  | Dischi | Fascio |
+| **Verme delle dune** |  | Rosa | Dischi |
+| **Rondine di polvere** |  | Rosa |  |
+| **Corazza vuota** | metallo | Rosa | Dischi |
 | **Tessitore** |  | Dischi | Fascio |
 | **Geode** | pietra | Rosa | Dischi |
 | **Velaio** |  | Dischi | Fascio |
-| **Razza** |  | Rosa | Dischi |
-| **Sentinella di Sale** (boss) | metallo | Rosa | Dischi |
-| **Scolopendra** (boss) |  | Dischi |  |
-| **Manta** (boss) |  | Dischi |  |
-| **Paguro** (boss) |  | Dischi |  |
+| **Razza di sabbia** |  | Rosa | Dischi |
+| **La Sentinella di Sale** (boss) | metallo | Rosa | Dischi |
+| **La Scolopendra di Quarzo** (boss) |  | Dischi |  |
+| **La Manta della tempesta** (boss) |  | Dischi |  |
+| **Il Paguro della Lente** (boss) |  | Dischi |  |
 
 ### La montagna
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Ariete** |  | Valanga | Dischi |
-| **Riccio** | pietra | Valanga | Dischi |
-| **Gracchio** |  | Rosa | Valanga |
+| **Ariete di sale** |  | Valanga | Dischi |
+| **Riccio di pietra** | pietra | Valanga | Dischi |
+| **Gracchio dei sassi** |  | Rosa | Valanga |
 | **Manutentore** |  | Dischi | Fascio |
 | **Rocchetto** | metallo | Valanga | Dischi |
 | **Slittone** | sale | Valanga | Dischi |
 | **Mantice** |  | Rosa | Dischi |
 | **Pendente** |  | Dischi | Fascio |
-| **Testuggine** (boss) |  | Dischi | Rosa |
-| **Cabina Madre** (boss) |  | Dischi | Valanga |
-| **Salamandra** (boss) |  | Valanga | Rosa |
-| **Gipeto** (boss) |  | Dischi | Fascio |
+| **La Testuggine della Frana** (boss) |  | Dischi | Rosa |
+| **La Cabina Madre** (boss) |  | Dischi | Valanga |
+| **La Salamandra di Brina** (boss) |  | Valanga | Rosa |
+| **Il Gipeto delle Frane** (boss) |  | Dischi | Fascio |
 
 ### La grotta
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Nottola** |  | Eco | Dischi |
-| **Grillo** |  | Valanga | Fascio |
-| **Chiocciola** | pietra | Valanga, Eco | Dischi |
-| **Larva** |  | Rosa | Valanga |
+| **Nottola di quarzo** |  | Eco | Dischi |
+| **Grillo cieco** |  | Valanga | Fascio |
+| **Chiocciola lucerna** | pietra | Valanga, Eco | Dischi |
+| **Larva dei fili** |  | Rosa | Valanga |
 | **Lepisma** | vetro | Valanga, Eco | Dischi |
 | **Campana** |  | Eco | Rosa |
-| **Opilione** (boss) |  | Eco | Rosa, Dischi |
-| **Agarico** (boss) |  | Valanga | Dischi |
-| **Cervo** (boss) |  | Eco | Rosa, Dischi |
-| **Talpa** (boss) |  | Eco | Fascio |
+| **L'Opilione delle Volte** (boss) |  | Eco | Rosa, Dischi |
+| **L'Agarico Vecchio** (boss) |  | Valanga | Dischi |
+| **Il Cervo Volante di Quarzo** (boss) |  | Eco | Rosa, Dischi |
+| **La Talpa della Stella** (boss) |  | Eco | Fascio |
 
 ### Il deserto di vetro
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
 | **Stercorario** | vetro | Folgore, Valanga, Eco | Dischi |
-| **Locusta** |  | Eco | Fascio |
-| **Geco** |  | Folgore | Fascio |
+| **Locusta di vetro** |  | Eco | Fascio |
+| **Geco specchio** |  | Folgore | Fascio |
 | **Istrice** |  | Folgore | Rosa |
 | **Lucciola** |  | Rosa | Folgore |
 | **Tarantola** | pietra | Valanga, Eco | Dischi |
 | **Libellula** |  | Folgore | Valanga |
 | **Rotolacampo** |  | Fascio | Folgore |
-| **Formicaleone** (boss) |  | Folgore | Rosa, Dischi |
-| **Scorpione** (boss) |  | Eco | Folgore |
-| **Mantide** (boss) |  | Eco | Rosa, Dischi |
-| **Vipera** (boss) |  | Folgore | Fascio |
+| **Il Formicaleone** (boss) |  | Folgore | Rosa, Dischi |
+| **Lo Scorpione Parafulmine** (boss) |  | Eco | Folgore |
+| **La Mantide di Vetro** (boss) |  | Eco | Rosa, Dischi |
+| **La Vipera Cornuta** (boss) |  | Folgore | Fascio |
 
 ### La città riemersa
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Piccione** |  | Calamita | Valanga |
-| **Topo** |  | Folgore | Rosa |
-| **Ragno** |  | Folgore | Valanga |
+| **Piccione d'ottone** |  | Calamita | Valanga |
+| **Topo caldaia** |  | Folgore | Rosa |
+| **Ragno rammendatore** |  | Folgore | Valanga |
 | **Gargolla** | pietra | Valanga, Eco | Dischi |
-| **Anguilla** |  | Valanga | Folgore |
-| **Patella** | metallo | Valanga, Eco, Calamita, Folgore | Dischi |
-| **Cane** |  | Calamita | Rosa |
-| **Rana** |  | Folgore | Dischi |
-| **Battitore** (boss) |  | Eco | Rosa, Dischi |
-| **Siluro** (boss) |  | Folgore | Fascio |
-| **Gru** (boss) |  | Folgore | Rosa, Dischi |
-| **Piovra** (boss) |  | Folgore | Fascio |
+| **Anguilla di tubo** |  | Valanga | Folgore |
+| **Patella corazzata** | metallo | Valanga, Eco, Calamita, Folgore | Dischi |
+| **Cane tenaglia** |  | Calamita | Rosa |
+| **Rana pressa** |  | Folgore | Dischi |
+| **Il Battitore d'Ore** (boss) |  | Eco | Rosa, Dischi |
+| **Il Siluro delle Condotte** (boss) |  | Folgore | Fascio |
+| **La Gru** (boss) |  | Folgore | Rosa, Dischi |
+| **La Piovra di Ruggine** (boss) |  | Folgore | Fascio |
 
 ---
 

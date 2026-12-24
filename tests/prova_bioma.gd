@@ -39,6 +39,8 @@ func _initialize() -> void:
 	nives.global_position = Vector2(516 * 29.0, 10 * 29.0)
 	nives.velocity = Vector2.ZERO
 	await _attendi(150)
+	await _premi("salto")  # la schermata «Nives è caduta»
+	await _attendi(10)
 	_verifica("caduta nel baratro: una vita in meno e si riparte dalla lanterna", Partita.vite == vite - 1 and nives.global_position.distance_to(nives.punto_ripartenza) < 60.0,
 		[vite, Partita.vite, nives.global_position / 29.0])
 

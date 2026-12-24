@@ -52,11 +52,10 @@ func _prova_tabella() -> void:
 		if "rosa" in Dati.CONTRO[id].get("inefficaci", []) and "dischi" in Dati.CONTRO[id].get("inefficaci", []) and Dati.CONTRO[id]["bioma"] == 0:
 			senza.append(id)
 	var forti := []
-	for id in ["scolopendra", "manta", "paguro", "testuggine", "cabina_madre", "salamandra", "gipeto", "opilione", "agarico", "cervo",
-			"talpa", "formicaleone", "scorpione", "mantide", "vipera", "battitore", "siluro", "gru", "piovra"]:
-		if not Dati.CONTRO.has(id) or "rosa" in Dati.CONTRO[id].get("migliori", []):
-			forti.append(id)
-	_verifica("ogni boss è in tabella e la Rosa non è la migliore contro nessuno", forti.is_empty(), forti)
+	for v in load("res://scripts/schede/bestiario.gd").VOCI:
+		if not Dati.CONTRO.has(v["id"]) and not v["id"] in ["medusa", "vescia"] or v.has("boss") and "rosa" in Dati.CONTRO[v["id"]].get("migliori", []):
+			forti.append(v["id"])
+	_verifica("ogni mostro dell'enciclopedia è in tabella e la Rosa non è la migliore contro nessun boss", forti.is_empty(), forti)
 	_verifica("nel mare prosciugato una delle due armi di partenza basta sempre", senza.is_empty(), senza)
 
 
