@@ -90,6 +90,7 @@ func _zona1() -> void:
 	_banchina(82, 106, 3)
 	_salvataggio(Vector2(85, 3))
 	_creatura("rana", Vector2(96, 3))
+	_scala_d_eco(Vector2(89.6, 3), "e3_scala_d_eco", "solaio")
 	_cartello(87, "La Rana pressa cade dove vede il segno, poi sfiata e resta ferma.")
 
 

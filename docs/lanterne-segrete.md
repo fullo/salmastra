@@ -3,14 +3,22 @@
 Richiesta di Francesco (23 dicembre 2026): lanterne che, colpite dalla luce, fanno comparire premi o mostri;
 in vista, nascoste nei blocchi da distruggere, o in alto dove Nives non arriva ma può sparare.
 
-- Le accende **solo il Fascio**, tenuto addosso per 0,35 secondi. Gli altri colpi le fanno tintinnare.
+- Le accende il **Fascio**, tenuto addosso per 0,35 secondi, fino a 15 unità. Le accende anche l'**Eco**, ma solo entro le
+  sue 6 unità: chi porta l'Eco al posto del Fascio raggiunge meno lanterne, però ha un'arma più forte (Francesco, 24
+  dicembre 2026). Gli altri colpi le fanno tintinnare.
 - Se Nives non ha ancora il Fascio, il primo colpo su una lanterna in ogni livello fa comparire in alto l'aiuto «Forse
   ti serve un fascio di luce per accenderla: torna più tardi.» (richiesta di Francesco, 24 dicembre 2026).
-- Se invece l'ha trovato ma messo via (docs/arsenale.md), l'aiuto gli ricorda proprio questo.
+- Se porta l'Eco, l'aiuto dice di avvicinarsi. Se invece il Fascio l'ha trovato ma messo via (docs/arsenale.md), l'aiuto gli ricorda proprio questo.
 - Sono **sempre facoltative**: il Fascio si può non avere, quindi nessun passaggio obbligato le richiede.
 - Quelle col premio contano fra i segreti del livello e ne seguono la regola (`Partita.scopri_segreto`): danno il
   pezzo d'arma mancante, altrimenti il loro premio. Il premio vola da Nives, anche da dove non si arriva.
 - Quelle coi mostri non contano fra i segreti; battuti tutti i mostri, arriva comunque un premio.
+
+## Segreti dell'Eco
+
+Nel deserto (Le Dune Lucide, Il Bosco dei Fulmini) e nella città (I Tetti Sepolti, Il Cantiere) c'è un segreto in alto
+per livello, sopra una scala di piattaforme di cristallo: diventano solide solo quando le fa suonare l'Eco, dal livello II
+(`LivelloBase._scala_d_eco`).
 
 ## Uso nei livelli (funzioni di `LivelloBase`, posizioni in unità, `pos` = centro del vetro)
 

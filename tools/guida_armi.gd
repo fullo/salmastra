@@ -26,7 +26,8 @@ const RIPARI := """
 
 L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella inadatta ne fa metà. Le altre fanno il
 danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
-che ci rimbalza sopra. Nessuna arma è mai obbligatoria.
+che ci rimbalza sopra. Fanno eccezione il Geode e la Chiocciola lucerna: l'Eco li ferisce il doppio anche da chiusi. Il
+Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Nessuna arma è mai obbligatoria.
 
 Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché sono riparati:
 
@@ -40,7 +41,7 @@ Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché s
 | **Rosa, Fascio** | Sono parati; certi ripari cedono dopo molti colpi |
 
 Quando il mostro si scopre, ogni arma torna a ferirlo. Le tabelle consigliano solo armi che a quel punto del viaggio
-si possono già avere.
+si possono già avere, tranne che per il Geode.
 """
 const BIOMI := ["Il mare prosciugato", "La montagna", "La grotta", "Il deserto di vetro", "La città riemersa"]
 const Bestiario := preload("res://scripts/schede/bestiario.gd")

@@ -28,7 +28,7 @@ const ARMI := {
 		"tiri": ["3,5", "3,5", "3,5"], "mostri": [7, 21, 42], "boss": [7, 11, 14]},
 	"fascio": {
 		"cosa_fa": "Un raggio di luce continuo, da girare in ogni direzione tenendo premuto Sparo. Consuma la carica della lanterna.",
-		"particolare": "Fa poco danno, ma è la sola arma che accende le lanterne segrete. Attira le falene.",
+		"particolare": "Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene.",
 		"gittata": ["15", "15", "15"], "danno": ["continuo", "continuo", "continuo"], "area": ["raggio", "raggio", "raggio"],
 		"livelli": ["Dura 4,5 secondi, si ricarica in 5,6", "Rivela le pareti false", "Dura 5,7 secondi, si ricarica in 3,7"],
 		"tiri": ["continuo", "continuo", "continuo"], "mostri": [4, 5.5, 7], "boss": [4, 5.5, 7]},
@@ -40,7 +40,7 @@ const ARMI := {
 		"tiri": ["2", "2,2", "2,5"], "mostri": [4, 7, 20], "boss": [4, 7, 10]},
 	"eco": {
 		"cosa_fa": "Un'onda corta che si allarga e colpisce tutti quelli che attraversa, anche dietro le pareti sottili.",
-		"particolare": "Attraversa scudi e gusci. Rivela le pareti false. I cristalli della grotta che suonano fanno luce, o diventano piattaforme.",
+		"particolare": "Attraversa scudi e gusci, rivela le pareti false, accende le lanterne segrete vicine. I cristalli che suonano fanno luce o piattaforme.",
 		"gittata": ["6", "6", "6"], "danno": ["3", "4", "5"], "area": ["larga 2", "larga 2,4", "larga 2,8"],
 		"livelli": ["Fa suonare i cristalli che tocca allo scoperto", "Risonanza: suonano anche i cristalli dietro le pareti", "Onda più larga, più forte e più rapida"],
 		"tiri": ["2,3", "2,6", "2,9"], "mostri": [7, 10, 14], "boss": [7, 10, 14]},
@@ -75,6 +75,10 @@ static func scheda(nome: String) -> Dictionary:
 ##                 le altre  sono parate, e dove il guscio cede ai colpi lo consumano
 ##   migliori    fanno il doppio del danno (contro i boss una volta e mezza)
 ##   inefficaci  fanno metà danno
+##   ideale      l'unica da consigliare, col doppio del danno anche attraverso il guscio, pure se si trova solo più avanti
+##               nel viaggio (scelta di Francesco: l'Eco per Geode e Chiocciola)
+## Per i boss la scelta segue una misura: quanto danno fa ogni arma in un minuto a ogni fase, tirata dal giocatore
+## automatico di tests/prova_armi_boss.gd. La Salamandra non ha un'arma migliore: il suo sacco si prende meglio con la Rosa.
 ## La Rosa non è mai fra le migliori contro un boss: è l'arma che c'è sempre, non quella che risolve.
 ## Nessuna arma è mai obbligatoria: chi è riparato si batte anche con mine, colpo a terra o aspettando che si apra.
 const CONTRO := {
@@ -86,12 +90,12 @@ const CONTRO := {
 	"rondine": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["valanga"]},
 	"corazza": {"bioma": 0, "guscio": "metallo"},
 	"tessitore": {"bioma": 0, "migliori": ["dischi"], "inefficaci": ["fascio"]},
-	"geode": {"bioma": 0, "guscio": "pietra"},
+	"geode": {"bioma": 0, "guscio": "pietra", "ideale": "eco"},
 	"velaio": {"bioma": 0, "migliori": ["dischi"], "inefficaci": ["fascio"]},
 	"razza": {"bioma": 0, "migliori": ["rosa"], "inefficaci": ["dischi"]},
 	"sentinella": {"bioma": 0, "guscio": "metallo"},
 	"scolopendra": {"bioma": 0, "migliori": ["dischi"]},
-	"manta": {"bioma": 0, "migliori": ["dischi"]},
+	"manta": {"bioma": 0, "migliori": ["dischi"], "inefficaci": ["rosa"]},
 	"paguro": {"bioma": 0, "migliori": ["dischi"]},
 	# montagna
 	"ariete": {"bioma": 1, "migliori": ["valanga"], "inefficaci": ["dischi"]},
@@ -103,18 +107,18 @@ const CONTRO := {
 	"mantice": {"bioma": 1, "migliori": ["rosa"], "inefficaci": ["dischi"]},
 	"pendente": {"bioma": 1, "migliori": ["dischi"], "inefficaci": ["fascio"]},
 	"testuggine": {"bioma": 1, "migliori": ["dischi"], "inefficaci": ["rosa"]},
-	"cabina_madre": {"bioma": 1, "migliori": ["dischi"], "inefficaci": ["valanga"]},
-	"salamandra": {"bioma": 1, "migliori": ["valanga"], "inefficaci": ["rosa"]},
+	"cabina_madre": {"bioma": 1, "migliori": ["valanga"], "inefficaci": ["fascio"]},
+	"salamandra": {"bioma": 1, "inefficaci": ["fascio"]},
 	"gipeto": {"bioma": 1, "migliori": ["dischi"], "inefficaci": ["fascio"]},
 	# grotta
 	"nottola": {"bioma": 2, "migliori": ["eco"], "inefficaci": ["dischi"]},
 	"grillo": {"bioma": 2, "migliori": ["valanga"], "inefficaci": ["fascio"]},
-	"chiocciola": {"bioma": 2, "guscio": "pietra"},
+	"chiocciola": {"bioma": 2, "guscio": "pietra", "ideale": "eco"},
 	"larva": {"bioma": 2, "migliori": ["rosa"], "inefficaci": ["valanga"]},
 	"lepisma": {"bioma": 2, "guscio": "vetro"},
 	"campana": {"bioma": 2, "migliori": ["eco"], "inefficaci": ["rosa"]},
 	"opilione": {"bioma": 2, "migliori": ["eco"], "inefficaci": ["rosa", "dischi"]},
-	"agarico": {"bioma": 2, "migliori": ["valanga"], "inefficaci": ["dischi"]},
+	"agarico": {"bioma": 2, "migliori": ["eco"], "inefficaci": ["valanga"]},
 	"cervo": {"bioma": 2, "migliori": ["eco"], "inefficaci": ["rosa", "dischi"]},
 	"talpa": {"bioma": 2, "migliori": ["eco"], "inefficaci": ["fascio"]},
 	# deserto di vetro
@@ -165,9 +169,11 @@ static func contro(id: String) -> Dictionary:
 		for a in ["valanga", "eco"] + (["calamita", "folgore"] if c["guscio"] == "metallo" else []):
 			if not a in migliori:
 				migliori.append(a)
+	if c.has("ideale"):
+		return {"migliori": [c["ideale"]], "inefficaci": inefficaci}
 	var disponibile := func(a: String) -> bool: return BIOMA_ARMA[a] <= c["bioma"]
 	migliori = migliori.filter(disponibile)
-	if migliori.is_empty():
+	if migliori.is_empty() and c.has("guscio"):
 		migliori = ["rosa"]  # nel mare prosciugato i gusci si consumano a schegge
 	return {"migliori": migliori, "inefficaci": inefficaci.filter(disponibile)}
 
@@ -188,7 +194,7 @@ static func id_di(b: Object) -> String:
 
 static func moltiplicatore(id: String, arma: String, boss := false) -> float:
 	var c: Dictionary = CONTRO.get(id, {})
-	if arma in c.get("migliori", []):
+	if arma in c.get("migliori", []) or arma == c.get("ideale", ""):
 		return DOPPIO_BOSS if boss else DOPPIO
 	return META if arma in c.get("inefficaci", []) else 1.0
 
@@ -208,7 +214,7 @@ static func colpisci(b: Object, danno: int, arma: String) -> bool:
 			return true
 		if arma == "eco" or arma == "folgore" and metallo:
 			trapassa = true
-			b.colpisci(danno)
+			b.colpisci(int(danno * maxf(moltiplicatore(id, arma), 1.0)))
 			trapassa = false
 			return true
 		b.colpisci(danno)

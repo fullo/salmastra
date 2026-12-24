@@ -434,7 +434,20 @@ func _segreto(pos: Vector2, id: String, premio := "rosa") -> Node2D:
 	return s
 
 
-## Lanterna segreta: la accende solo il Fascio (vedi lanterna_segreta.gd). `pos` è il centro del vetro.
+## Segreto dell'Eco: tre piattaforme di cristallo a scala sopra un punto piano, e in cima una mensola col premio. Sono
+## solide solo finché suonano, e qui non c'è un diapason: le fa suonare l'onda dell'Eco, dal livello II. La mensola sta
+## più in alto di un doppio salto. Sempre facoltativo. `pos` è il punto a terra, al centro della scala.
+func _scala_d_eco(pos: Vector2, id: String, tipo := "legno", premio := "eco") -> Node2D:
+	for i in 3:
+		var p: Node2D = load("res://scripts/c3_piattaforma.gd").new()
+		p.misura = "piccola"
+		p.position = u(pos.x + (1.3 if i % 2 == 0 else -1.3), pos.y + 2.3 * (i + 1))
+		add_child(p)
+	_piattaforma(pos.x - 0.2, pos.x + 3.0, pos.y + 9.1, tipo)
+	return _segreto(Vector2(pos.x + 2.0, pos.y + 9.1), id, premio)
+
+
+## Lanterna segreta: la accendono il Fascio e, da vicino, l'Eco (vedi lanterna_segreta.gd). `pos` è il centro del vetro.
 ## Conta fra i segreti del livello e segue la loro regola: pezzo d'arma mancante, altrimenti `premio`.
 ## `appesa`: "boa" (sospesa in aria), "catena" (al soffitto, lunga `catena` unità) o "terra" (centro a 0,5
 ## unità dal suolo). Deve stare a meno di 15 unità da un punto da cui Nives può mirarla.

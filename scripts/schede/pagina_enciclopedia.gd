@@ -217,9 +217,14 @@ func _armi_contro(id: String) -> Dictionary:
 	return dati.call("contro", id) if dati.has_method("contro") else {}
 
 
-## I nomi brevi delle armi: la prima parola, come nell'interfaccia di gioco.
+## I nomi brevi delle armi: la prima parola, come nell'interfaccia di gioco. Le armi non ancora trovate restano senza nome.
 func _nomi_armi(armi: Array) -> String:
-	return ", ".join(armi.map(func(a): return Partita.NOMI_ARMI[a].split(" ")[0]))
+	var nomi := []
+	for a in armi:
+		var n: String = Partita.NOMI_ARMI[a].split(" ")[0] if Schede.livello_arma(a) > 0 else "una ancora da trovare"
+		if not n in nomi:
+			nomi.append(n)
+	return ", ".join(nomi)
 
 
 func _nome_stage(n: int) -> String:

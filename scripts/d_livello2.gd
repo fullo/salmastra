@@ -181,6 +181,7 @@ func _zona2() -> void:
 	_suolo(212, 226, 11.5, "sabbia", 40.0)
 	_salvataggio(Vector2(214.5, 11.5))
 	_tarantola(220, 11.5, 215, 225.5)
+	_scala_d_eco(Vector2(216.6, 11.5), "scala_d_eco", "lastra")
 
 
 # --- Zona 3: il cuore del temporale -------------------------------------------------------------

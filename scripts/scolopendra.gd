@@ -15,6 +15,8 @@ signal sconfitto
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const CreaturaPorto := preload("res://scripts/creatura_porto.gd")
+const TESTA_CHIUSA := 15.0  # raggi del bersaglio (pixel)
+const TESTA_APERTA := 28.0
 const SEGMENTI := 10  # nove placche e la coda
 const PASSO := 25.0  # distanza fra un segmento e l'altro (pixel)
 const SOTTO := 70.0  # profondità a cui nuota sotto la crosta (pixel)
@@ -24,10 +26,16 @@ var livello: Node
 var x_sinistra := 0.0  # bordi del bacino (pixel)
 var x_destra := 0.0
 var suolo := 0.0  # quota del fondo del bacino (pixel)
-var vita := 70
-var vita_max := 70
+var vita := 40
+var vita_max := 40
 var stato := ""
-var aperta := false  # mandibole aperte: la testa si può ferire
+## Mandibole aperte: la testa si può ferire. Il bersaglio allora si allarga: si mira in otto direzioni, e con una o due
+## schegge sole una testa piccola non si prende quasi mai.
+var aperta := false:
+	set(v):
+		aperta = v
+		if _testa:
+			((_testa.get_child(1) as CollisionShape2D).shape as CircleShape2D).radius = TESTA_APERTA if v else TESTA_CHIUSA
 var testa := Vector2.ZERO  # posizione della testa (pixel, globale)
 
 var _t := 0.0
@@ -82,7 +90,7 @@ func _parte(sf: SpriteFrames, anim: String, indice: int) -> Parte:
 	p.add_child(p.sprite)
 	var f := CollisionShape2D.new()
 	var c := CircleShape2D.new()
-	c.radius = 15.0 if indice == 0 else 12.0
+	c.radius = TESTA_CHIUSA if indice == 0 else 12.0
 	f.shape = c
 	p.add_child(f)
 	p.z_index = 2 if indice == 0 else 1
@@ -249,7 +257,7 @@ func _corsa(delta: float) -> void:
 		Effetti.scintille(get_parent(), testa + Vector2(signf(_a.x - _da.x) * 14.0, 0), Color(0.9, 0.8, 1.0))
 		_cambia("stordita")
 		aperta = true
-		_attesa = 2.4
+		_attesa = 3.2
 
 
 func _stordita() -> void:

@@ -88,6 +88,7 @@ func _zona2() -> void:
 	_suolo(97, 126, 3.4)
 	_salvataggio(Vector2(100, 3.4))
 	_lampione(105, 3.4)
+	_scala_d_eco(Vector2(108.6, 3.4), "e1_scala_d_eco", "solaio")
 	# la ruota si impara qui, senza nemici accanto
 	ruota_ponte = _ruota(Vector2(114, 3.4), {"fissa": true})
 	_oggetto("contrappeso", Vector2(121, 3.4))

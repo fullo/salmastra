@@ -1,6 +1,6 @@
 extends Node2D
 ## Onda dell'Eco (arma del bioma C): un arco corto e largo che cresce mentre avanza. Attraversa i nemici
-## e le pareti sottili e rivela le pareti false (gruppo "falsa"). I cristalli (gruppo "risonante") al livello I
+## e le pareti sottili, rivela le pareti false (gruppo "falsa") e accende le lanterne segrete che raggiunge. I cristalli (gruppo "risonante") al livello I
 ## suonano solo se l'onda li tocca allo scoperto, come con ogni altra arma; dal livello II risuonano anche
 ## quelli vicini e quelli dietro una parete (metodo risuona()). Si spegne dopo PORTATA, o prima se entra troppo a fondo nella roccia.
 
@@ -67,7 +67,9 @@ func _tocca(spazio: PhysicsDirectSpaceState2D) -> void:
 		if c.is_in_group("risonante") and (livello >= LIVELLO_RISONANZA or _nella_roccia > 0.0 or not c.has_method("colpisci")):
 			continue  # dal livello II ci pensa la risonanza, qui sotto
 		_colpiti[c.get_instance_id()] = true
-		if c.is_in_group("falsa"):
+		if c.is_in_group("lanterna_segreta"):
+			c.accendi()  # come il Fascio, ma solo fin dove arriva l'onda
+		elif c.is_in_group("falsa"):
 			c.rivela()
 		elif c.has_method("colpisci"):
 			DatiArmi.colpisci(c, 2 + livello, "eco")

@@ -117,6 +117,7 @@ func _zona2() -> void:
 	_suolo(185, 206, 1, "sabbia")
 	_oggetto("ossa", Vector2(189, 1), true)
 	_del_deserto("geco", Vector2(193, 1))
+	_scala_d_eco(Vector2(188.6, 1), "d1_scala_d_eco", "lastra")
 	_cartello(184, "Quella chiazza di vetro ha gli occhi: il geco colpisce da lontano. A sfera gli respingi la lingua.")
 
 

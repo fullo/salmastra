@@ -44,9 +44,11 @@ func _prova_tabella() -> void:
 	for id in Dati.CONTRO:
 		var c: Dictionary = Dati.contro(id)
 		for a in c["migliori"] + c["inefficaci"]:
-			if not Dati.ARMI.has(a) or Dati.BIOMA_ARMA[a] > Dati.CONTRO[id]["bioma"] or a in c["migliori"] and a in c["inefficaci"]:
+			if not Dati.ARMI.has(a) or Dati.BIOMA_ARMA[a] > Dati.CONTRO[id]["bioma"] and a != Dati.CONTRO[id].get("ideale") or a in c["migliori"] and a in c["inefficaci"]:
 				strane.append([id, a])
 	_verifica("ogni consiglio parla di armi vere, già trovabili e senza contraddirsi", strane.is_empty(), strane)
+	for id in ["geode", "chiocciola"]:
+		_verifica("%s: l'arma ideale è l'Eco" % id, Dati.contro(id)["migliori"] == ["eco"], Dati.contro(id))
 	var senza := []
 	for id in Dati.CONTRO:
 		if "rosa" in Dati.CONTRO[id].get("inefficaci", []) and "dischi" in Dati.CONTRO[id].get("inefficaci", []) and Dati.CONTRO[id]["bioma"] == 0:
@@ -87,7 +89,7 @@ func _prova_riparo(s: String) -> void:
 			"rosa":
 				_verifica("%s: la scheggia è parata" % s, consumato and not ferito, m.vita)
 			"eco":
-				_verifica("%s: l'Eco attraversa il riparo" % s, ferito, m.vita)
+				_verifica("%s: l'Eco attraversa il riparo" % s, m.vita == (44 if s in ["geode", "chiocciola"] else 47) or s == "lepisma" and ferito, m.vita)
 			"folgore":
 				_verifica("%s: la Folgore %s" % [s, "passa nel metallo" if metallo else "è parata"], ferito == metallo, m.vita)
 			"valanga":

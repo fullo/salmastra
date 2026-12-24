@@ -1,8 +1,8 @@
 extends Area2D
-## Lanterna segreta: si accende solo se il Fascio la illumina per un attimo; gli altri colpi la fanno
-## tintinnare e basta. Accesa, libera un premio che vola da Nives (vale come segreto: dà il pezzo d'arma
+## Lanterna segreta: si accende se il Fascio la illumina per un attimo, o se la raggiunge l'onda dell'Eco (che però
+## arriva solo a 6 unità); gli altri colpi la fanno tintinnare e basta. Accesa, libera un premio che vola da Nives (vale come segreto: dà il pezzo d'arma
 ## mancante, se c'è) oppure fa comparire dei mostri; battuti tutti, il premio arriva lo stesso.
-## È sempre facoltativa: il Fascio si può non avere.
+## È sempre facoltativa: Fascio ed Eco si possono non avere.
 ## Si crea con LivelloBase._lanterna(), _lanterna_nel_blocco() o _lanterna_mostri().
 
 const U := 29.0
@@ -14,6 +14,7 @@ const TEMPO_LUCE := 0.35  # secondi nel Fascio per accenderla
 const TOLLERANZA := 16.0  # pixel fra il centro del raggio e il vetro
 const PREAVVISO := 0.9  # secondi fra le braci e la comparsa dei mostri
 const AIUTO := "Forse ti serve un fascio di luce per accenderla: torna più tardi."
+const AIUTO_ECO := "L'onda dell'Eco può accenderla, se le arrivi vicino."
 const AIUTO_MESSO_VIA := "Ci vorrebbe il Fascio, ma l'hai messo via."
 
 var id := ""
@@ -76,7 +77,7 @@ func _aiuta() -> void:
 	if hud == null:
 		return
 	livello.set_meta("aiuto_lanterna", true)
-	hud.suggerisci(AIUTO_MESSO_VIA if Partita.possiede("fascio") else AIUTO)
+	hud.suggerisci(AIUTO_ECO if Partita.porta("eco") else AIUTO_MESSO_VIA if Partita.possiede("fascio") else AIUTO)
 
 
 func _nel_fascio() -> bool:
@@ -115,6 +116,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _illumina() -> void:
+	if not is_instance_valid(_nives):
+		_nives = get_tree().get_first_node_in_group("giocatrice")
 	accesa = true
 	collision_layer = 0
 	set_meta("raggio", 80.0)
