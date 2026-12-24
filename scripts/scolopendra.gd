@@ -26,8 +26,8 @@ var livello: Node
 var x_sinistra := 0.0  # bordi del bacino (pixel)
 var x_destra := 0.0
 var suolo := 0.0  # quota del fondo del bacino (pixel)
-var vita := 40
-var vita_max := 40
+var vita := 55
+var vita_max := 55
 var stato := ""
 ## Mandibole aperte: la testa si può ferire. Il bersaglio allora si allarga: si mira in otto direzioni, e con una o due
 ## schegge sole una testa piccola non si prende quasi mai.
