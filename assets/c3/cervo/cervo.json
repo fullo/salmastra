@@ -1,12 +1,12 @@
 {
- "frame_w": 245,
+ "frame_w": 268,
  "frame_h": 163,
  "piedi": 157,
  "geode": [
-  131,
+  140,
   24,
-  205,
+  214,
   94
  ],
- "mandibole": 28
+ "mandibole": 38
 }

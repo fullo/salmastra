@@ -69,6 +69,7 @@ func _ready() -> void:
 	_sprite.sprite_frames = fotogrammi(specie)
 	_sprite.offset.y = -float(_carica()[specie]["frame_h"]) * 0.5 + 1.0  # ruota sui piedi
 	add_child(_sprite)
+	Passo.lega(_sprite, specie)
 	_forma = CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	r.size = FORMA[specie]

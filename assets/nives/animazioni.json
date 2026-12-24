@@ -17,7 +17,7 @@
  },
  "corsa": {
   "fotogrammi": 12,
-  "larghezza": 66,
+  "larghezza": 64,
   "altezza": 57,
   "fps": 18,
   "ciclo": true,
@@ -42,7 +42,7 @@
  "muro": {
   "fotogrammi": 2,
   "larghezza": 68,
-  "altezza": 63,
+  "altezza": 51,
   "fps": 6,
   "ciclo": true,
   "sfera": false
@@ -111,13 +111,13 @@
   "fotogrammi": 8,
   "larghezza": 80,
   "altezza": 55,
-  "fps": 14,
+  "fps": 12,
   "ciclo": true,
   "sfera": false,
   "bocche": [
    [
-    27.0,
-    31.0
+    26.0,
+    34.5
    ],
    [
     25.0,
@@ -125,7 +125,11 @@
    ],
    [
     26.0,
-    34.5
+    34.0
+   ],
+   [
+    27.0,
+    31.0
    ],
    [
     26.0,
@@ -133,19 +137,15 @@
    ],
    [
     26.0,
-    34.0
+    32.0
    ],
    [
     26.0,
-    35.0
+    34.0
    ],
    [
     29.0,
     36.0
-   ],
-   [
-    26.0,
-    32.0
    ]
   ]
  },
@@ -191,7 +191,7 @@
  },
  "corsa_salita": {
   "fotogrammi": 12,
-  "larghezza": 66,
+  "larghezza": 63,
   "altezza": 57,
   "fps": 16,
   "ciclo": true,
@@ -225,21 +225,25 @@
   "fotogrammi": 8,
   "larghezza": 57,
   "altezza": 59,
-  "fps": 14,
+  "fps": 12,
   "ciclo": true,
   "sfera": false,
   "bocche": [
+   [
+    24.5,
+    47.7
+   ],
+   [
+    24.5,
+    47.7
+   ],
    [
     24.5,
     48.2
    ],
    [
     24.5,
-    47.7
-   ],
-   [
-    24.5,
-    47.7
+    48.2
    ],
    [
     24.5,
@@ -247,7 +251,7 @@
    ],
    [
     24.5,
-    48.2
+    47.3
    ],
    [
     24.5,
@@ -256,10 +260,6 @@
    [
     24.5,
     48.6
-   ],
-   [
-    24.5,
-    47.3
    ]
   ]
  },

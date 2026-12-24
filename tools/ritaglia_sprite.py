@@ -27,7 +27,7 @@ TAVOLE = {
     "tavola-mira-sparo": [
         (5, [("mira", 0, 4, 1, False)]),
         (3, [("spara", 0, 2, 18, True)]),
-        (8, [("corsa_spara", 0, 7, 14, True)]),
+        (8, [("corsa_spara", 0, 7, 12, True)]),
         (2, [("colpita", 0, 1, 8, False)]),
     ],
     "tavola-raccolta": [
@@ -38,6 +38,8 @@ TAVOLE = {
     ],
 }
 SFERA = {"rotola", "colpo"}
+# La corsa che spara, in ordine di passo: appoggio, passaggio, spinta, volo, due volte (la posa 5 ripete il passaggio).
+ORDINE_CORSA_SPARA = (2, 1, 4, 0, 3, 7, 4, 6)
 
 
 def maschera(a):
@@ -154,6 +156,18 @@ def centro_x(im, sfera):
     return float(np.median(xs)) if len(xs) else im.width / 2
 
 
+def senza_pezzi_in_cima(im):
+    """Toglie i frammenti della fila di sopra rimasti sul bordo alto, staccati dalla figura."""
+    a = np.array(im)
+    et, n = ndimage.label(a[..., 3] > 0, np.ones((3, 3)))
+    grande = 1 + int(np.argmax(ndimage.sum(et > 0, et, range(1, n + 1))))
+    for i in range(1, n + 1):
+        if i != grande and np.nonzero(et == i)[0].min() < a.shape[0] * 0.08:
+            a[et == i] = 0
+    im = Image.fromarray(a)
+    return im.crop(im.getbbox())
+
+
 def leggi_tavole():
     """Tutti i fotogrammi delle tavole, alla misura originale: nome -> (fotogrammi, fps, ciclo)."""
     fotogrammi = {}
@@ -173,6 +187,10 @@ def leggi_tavole():
             ritagli = [ritaglia(img, m, max(0, c0 - 2), c1 + 2, y0, y1) for c0, c1 in col]
             for anim, i0, i1, fps, ciclo in anims:
                 fotogrammi[anim] = (ritagli[i0:i1 + 1], fps, ciclo)
+    f, fps, ciclo = fotogrammi["corsa_spara"]
+    fotogrammi["corsa_spara"] = ([f[k] for k in ORDINE_CORSA_SPARA], fps, ciclo)
+    f, fps, ciclo = fotogrammi["muro"]
+    fotogrammi["muro"] = ([senza_pezzi_in_cima(k) for k in f], fps, ciclo)
     return fotogrammi
 
 

@@ -53,6 +53,7 @@ func _ready() -> void:
 	match specie:
 		"istrice":
 			_sprite = Folgoriti.sprite(self, "istrice", "cammina", 2.0)
+			Passo.lega(_sprite, "istrice")
 			_sprite.speed_scale = Partita.ritmo
 			_forma = Folgoriti.forma(self, Vector2(50, 36), Vector2(0, -18))
 			_stato("cammina")
@@ -69,6 +70,7 @@ func _ready() -> void:
 			_tubo.position = position
 			_tubo.z_index = -1
 			_sprite = Folgoriti.sprite(self, "tarantola", "corre", 2.0)
+			Passo.lega(_sprite, "tarantola")
 			_sprite.speed_scale = Partita.ritmo
 			_sprite.visible = false
 			_forma = Folgoriti.forma(self, Vector2(36, 40), Vector2(0, -20))

@@ -16,6 +16,7 @@ import importlib.util
 import json
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 RADICE = Path(__file__).resolve().parent.parent
 ORIG = RADICE / "assets/deserto/originali"
@@ -62,19 +63,38 @@ NEMICI = {
         ((224, 377), 0, [("vola", 5, 16, True), ("plana", 1, 6, True)]),
         ((402, 544), 0, [("salta", 4, 8, False), ("colpito", 2, 12, False)]),
         ((580, 712), 0, [("distruzione", 6, 13, False)])]),
-    "geco": dict(file="geco-tavola.jpg", k=1.0, x0=170, passo=201, lato=198, s=0.36, righe=[
+    "geco": dict(file="geco-tavola.jpg", k=1.0, x0=170, passo=201, lato=240, s=0.36, taglio=0.5, righe=[
         ((78, 186), 0, [("nascosto", 3, 2, True), ("rivelato", 3, 9, False)]),
         ((248, 354), 0, [("cammina", 6, 10, True)]),
         ((415, 522), 0, [("lingua", 6, 10, False)]),
         ((582, 692), 0, [("colpito", 2, 12, False), ("distruzione", 4, 10, False)])]),
 }
 BOSS = {
-    "formicaleone": dict(file="formicaleone-momenti.jpg", k=B, x0=215, passo=321, lato=332, s=0.52, righe=[
+    "formicaleone": dict(file="formicaleone-momenti.jpg", k=B, x0=215, passo=321, lato=384, s=0.52, taglio=0.62, righe=[
         ((55, 277), 0, [("emerge", 6, 9, False)]),
         ((330, 549), 5, [("lancia", 5, 9, False), ("scatta", 1, 9, False)]),
         ((636, 808), -22, [("disteso", 6, 8, True)]),
         ((910, 1082), -18, [("sconfitta", 6, 6, False)])]),
 }
+
+
+def di_chi(fascia, centri, taglio):
+    """Per ogni disegno staccato della fila, la colonna a cui appartiene: conta il suo centro, non dove arriva. Così la
+    lingua del geco o la sabbia lanciata non finiscono tagliate sul bordo della posa accanto.
+    taglio: quanta parte del passo sta a sinistra del centro della colonna."""
+    et, n = ndimage.label(fascia[..., 3] > 0, np.ones((3, 3)))
+    if not n:
+        return et
+    cx = np.array([c[1] for c in ndimage.center_of_mass(et > 0, et, range(1, n + 1))])
+    passo = centri[1] - centri[0]
+    col = np.floor((cx - centri[0]) / passo + taglio).astype(int)
+    return np.concatenate([[-1], col])[et]
+
+
+def senza_briciole(m, minimo):
+    """I pixel dei frammenti staccati più piccoli di `minimo`: polvere rimasta dalle pose vicine."""
+    et, n = ndimage.label(m, np.ones((3, 3)))
+    return np.isin(et, [i + 1 for i, q in enumerate(ndimage.sum(m, et, range(1, n + 1))) if q < minimo])
 
 
 def creature(quali, cart, colori=30):
@@ -90,17 +110,25 @@ def creature(quali, cart, colori=30):
             fascia = t[int(a * k):int(b * k)]
             base = np.nonzero(fascia[..., 3].sum(1) > 255 * 8)[0].max() + 1
             i = 0
+            chi_e = None
+            if "taglio" in c:
+                chi_e = di_chi(fascia, [(c["x0"] + dx + c["passo"] * j) * k for j in range(2)], c["taglio"])
             for nome_a, n, fps, ciclo in anim:
                 for _ in range(n):
                     cx = int((c["x0"] + dx + c["passo"] * i) * k)
                     cella = np.zeros((int(alto * k), 2 * m, 4), np.uint8)
                     x0, x1 = max(0, cx - m), min(t.shape[1], cx + m)
                     pezzo = fascia[:base, x0:x1]
+                    if chi_e is not None:
+                        pezzo = np.where((chi_e[:base, x0:x1] == i)[..., None], pezzo, 0)
                     oy = (cella.shape[0] - pezzo.shape[0]) // (2 if c.get("centro") else 1)
                     cella[oy:oy + pezzo.shape[0], x0 - (cx - m):x1 - (cx - m)] = pezzo
                     pose.append(rimpicciolisci(cella, (W, H)))
                     chi.append((nome_a, n, fps, ciclo))
                     i += 1
+        if "briciole" in c:
+            for p in pose:
+                p[senza_briciole(p[..., 3] > 0, c["briciole"])] = 0
         pose = tavolozza(pose, colori)
         voce = {"frame_w": W, "frame_h": H, "animations": {}}
         for anim, n, fps, ciclo in dict.fromkeys(chi):

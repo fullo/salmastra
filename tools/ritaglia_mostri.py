@@ -15,7 +15,7 @@ from scipy import ndimage as nd
 # c0 = centro della prima colonna, p = passo tra colonne (pixel della tavola)
 # h = altezza nel gioco della posa di riferimento (prima fila), align = base o centro
 SHEETS = {
- 'scarabeo':   dict(file='scarabeo-tavola.jpg', c0=150, p=149, h=24, align='bottom', rows=[
+ 'scarabeo':   dict(file='scarabeo-tavola.jpg', c0=150, p=149, h=24, align='bottom', specchia=[('camminata', i) for i in range(1, 6)], rows=[
      [('attesa',4,6,True)], [('camminata',6,10,True)],
      [('chiusura',3,12,False),('parata',2,12,False)],
      [('colpito',2,12,False),('ribaltato',4,8,True)], [('distruzione',6,12,False)]]),
@@ -97,6 +97,8 @@ def run(src, dst):
                     oy = max(0, oy); h = min(h, bh - oy)
                     canvas[oy:oy + h, sx0 - x0:sx0 - x0 + piece.shape[1], :3] = piece[:h]
                     canvas[oy:oy + h, sx0 - x0:sx0 - x0 + piece.shape[1], 3] = alpha[:h]
+                    if (anim, i) in cfg.get('specchia', ()):  # disegnata rivolta a destra: il gioco vuole tutto a sinistra
+                        canvas = canvas[:, ::-1].copy()
                     frames.append((anim, fps, loop, canvas))
         # riquadro comune a tutti i fotogrammi, così l'allineamento resta
         al = np.stack([f[3][..., 3] for f in frames]).max(0) > 0

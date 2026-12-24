@@ -109,14 +109,16 @@ def fila(celle):
 def main():
     man = {}
     quarti = [(0, 382), (382, 765), (765, 1147), (1147, 1530)]
-    passo = 2720 / 6
+    # Le tavole non hanno le colonne larghe un sesto esatto: nella fase 1 e nella 3 i disegni sono più fitti. Col passo
+    # teorico la Talpa scivolava di 30-40 pixel a ogni giro dell'animazione e poi scattava indietro.
+    passi = {"talpa-fase1": 440.0, "talpa-fase2": 2720 / 6, "talpa-fase3": 438.7}
     for tavola, nomi in {
         "talpa-fase1": [("f1_cumulo", 8, True), ("f1_emerge", 12, False), ("f1_annusa", 6, True), ("f1_scava", 9, False)],
         "talpa-fase2": [("f2_parete", 6, True), ("f2_balzo", 9, False), ("f2_colpo", 9, False), ("f2_confusa", 7, True)],
         "talpa-fase3": [("f3_carica", 12, True), ("f3_schianto", 7, False), ("f3_abbagliata", 6, True), ("f3_sconfitta", 4, False)],
     }.items():
         img = senza_verde(Image.open(os.path.join(ORIG, tavola + ".jpg")))
-        for (nome, fps, loop), celle in zip(nomi, in_celle(img, 0, passo, 6, quarti)):
+        for (nome, fps, loop), celle in zip(nomi, in_celle(img, 1360 - 3 * passi[tavola], passi[tavola], 6, quarti)):
             striscia(nome, fila(celle), 0.5, fps, loop, man, "talpa", True)
     # proiettili ed effetti: 8 colonne, 5 file
     img = senza_verde(Image.open(os.path.join(ORIG, "effetti.jpg")))

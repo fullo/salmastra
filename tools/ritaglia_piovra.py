@@ -26,6 +26,8 @@ SCALA_APPESA = 0.8  # nella tavola della fase 3 è disegnata più piccola
 SCALA_ATTREZZI = 0.29
 K = 2720 / 1400
 PASSO = 1400 / 6
+# Nella fase 2 le colonne sono più fitte di un sesto di tavola: col passo teorico la cabina scivolava di 50 pixel a giro.
+PASSI = {"piovra-fase2": 224.7}
 BUIO = (34, 21, 27, 255)  # l'interno della cabina
 
 # tavola -> (bordi delle file, animazioni). Ogni animazione: nome, fps, ciclo, fotogrammi della tavola
@@ -120,8 +122,10 @@ def piovra(man):
         if tavola == "piovra-fase2":
             # le righe di movimento e i frammenti in volo li fa il gioco
             cancella(img, [(293, 230, 312, 275), (410, 230, 446, 305), (38, 485, 62, 512)])
+        passo = PASSI.get(tavola, PASSO)
+        x0 = 700 - 3 * passo
         file = [(round(a * K), round(b * K)) for a, b in zip(bordi, bordi[1:])]
-        for riga, (voce, celle, (y0, _)) in enumerate(zip(anim, t.in_celle(img, 0, PASSO * K, 6, file), file)):
+        for riga, (voce, celle, (y0, _)) in enumerate(zip(anim, t.in_celle(img, x0 * K, passo * K, 6, file), file)):
             if voce is None:
                 continue
             nome, fps, loop, quali, cuore = voce
@@ -133,7 +137,7 @@ def piovra(man):
             t.striscia(nome, [fot[i] for i in quali], sc, fps, loop, man, "piovra")
             if cuore:
                 man[nome]["cuore"] = [None if g is None else [
-                    round((g[0] - PASSO * (i + 0.5)) * K * sc, 1), round((g[1] * K - base) * sc, 1)]
+                    round((g[0] - x0 - passo * (i + 0.5)) * K * sc, 1), round((g[1] * K - base) * sc, 1)]
                     for i, g in zip(quali, cuore)]
     for nome in ("f3_dondola", "f3_sputo", "f3_schiaffo", "f3_stanca"):
         allunga(nome, man)

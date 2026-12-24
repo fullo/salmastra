@@ -48,6 +48,7 @@ func _ready() -> void:
 	if specie == "vescia":
 		_sprite = Bosco.sprite(self, "vescia", "cammina")
 		_sprite.speed_scale = Partita.ritmo
+		Passo.lega(_sprite, "vescia")
 		_sprite.centered = false
 		_sprite.offset = Vector2(-32, -49)
 		_forma = Bosco.forma(self, Vector2(28, 30), Vector2(0, -15))

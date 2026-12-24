@@ -868,17 +868,17 @@ func riparti() -> void:
 
 # --- Animazioni ----------------------------------------------------------------
 
-const CORSE := ["corsa", "corsa_salita"]  # 12 pose ciascuna
+const CORSE := ["corsa", "corsa_salita", "corsa_spara", "corsa_su"]  # due passi per ciclo, dall'appoggio al volo
 
 func _mostra(nome: String, fotogramma := -1) -> void:
 	if _sprite.animation != nome:
-		# tra due corse con lo stesso numero di pose il passo continua da dove era
-		var passo := (_sprite.animation in CORSE and nome in CORSE) or (_sprite.animation in PASSI_TIRO and nome in PASSI_TIRO)
-		var f := _sprite.frame
-		var p := _sprite.frame_progress
+		# tra due corse il passo continua da dove era, anche quando le pose sono in numero diverso
+		var passo: bool = _sprite.animation in CORSE and nome in CORSE
+		var fase := (_sprite.frame + _sprite.frame_progress) / _sprite.sprite_frames.get_frame_count(_sprite.animation)
 		_sprite.play(nome)
 		if passo:
-			_sprite.set_frame_and_progress(f, p)
+			var f := fase * _sprite.sprite_frames.get_frame_count(nome)
+			_sprite.set_frame_and_progress(int(f), fmod(f, 1.0))
 	if fotogramma >= 0:
 		_sprite.pause()
 		_sprite.frame = fotogramma

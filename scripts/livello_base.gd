@@ -32,6 +32,8 @@ var massi := true  # massi di sale sugli spigoli del terreno (nel deserto di vet
 var massi_viola := false  # nella grotta i massi sugli spigoli sono grigio-viola come la roccia
 var _materiali := {}
 var _anticipo := 0.0
+var _camera_vera := Vector2.ZERO  # posizione non arrotondata
+var _camera_scritta := Vector2.INF
 
 
 static func u(x: float, y: float) -> Vector2:
@@ -60,6 +62,7 @@ func _ready() -> void:
 	camera.limit_right = int(limiti.end.x)
 	camera.limit_top = int(limiti.position.y)
 	camera.limit_bottom = int(limiti.end.y)
+	add_child(Operatore.new())
 	sfondo.camera = camera
 	_vento()
 	hud = Hud.new()
@@ -90,15 +93,35 @@ func _crea_sfondo() -> Node:
 	return Sfondo.new()
 
 
-func _physics_process(delta: float) -> void:
-	# Telecamera: segue Nives con un po' di anticipo nella direzione di corsa.
+func _physics_process(_delta: float) -> void:
+	pass  # la telecamera si muove dopo Nives: vedi _segui
+
+
+## Telecamera: segue Nives con un po' di anticipo nella direzione di corsa. Viene chiamata quando Nives si è già
+## mossa e resta a un numero intero di pixel da lei: se le due posizioni si arrotondano ognuna per conto suo,
+## in corsa Nives trema di un pixel avanti e indietro.
+func _segui(delta: float) -> void:
+	if camera.global_position != _camera_scritta:
+		_camera_vera = camera.global_position  # qualcuno l'ha spostata: si riparte da lì
 	_anticipo = lerpf(_anticipo, nives.verso * 2.0 * U + nives.velocity.x * 0.15, delta * 2.0)
 	var meta := nives.global_position + Vector2(_anticipo, -1.6 * U)
-	camera.global_position = camera.global_position.lerp(meta, clampf(delta * 6.0, 0.0, 1.0))
+	_camera_vera = _camera_vera.lerp(meta, clampf(delta * 6.0, 0.0, 1.0))
+	var intera := (nives.global_position + Vector2(0.5, 0.5)).floor()
+	camera.global_position = intera + (_camera_vera - nives.global_position).round()
+	_camera_scritta = camera.global_position
 	camera.offset = Vector2.ZERO
 	if Effetti.scossa > 0.0:
 		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Effetti.scossa * 8.0
 		Effetti.scossa = maxf(Effetti.scossa - delta * 2.0, 0.0)
+
+
+class Operatore extends Node:
+	## Muove la telecamera dopo tutti gli altri nodi.
+	func _init() -> void:
+		process_physics_priority = 100
+
+	func _physics_process(delta: float) -> void:
+		get_parent()._segui(delta)
 
 
 # --- Costruttori --------------------------------------------------------------

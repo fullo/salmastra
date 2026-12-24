@@ -28,6 +28,10 @@ from ritaglia_b3 import pulisci, riquadro_di, striscia, salva_png, ripetibile_al
 RADICE = Path(__file__).resolve().parent.parent
 C3 = RADICE / "assets/c3"
 FONTE = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/salmastra/bioma-c/livello3")
+# I disegni delle due tavole sono più fitti di un sesto di tavola: a ogni colonna si trovano più a sinistra di tanti
+# pixel (misura originale). Senza correzione l'animale scivola a ogni giro dell'animazione e poi scatta indietro.
+DERIVA_LEPISMA = -2.8 / 0.165
+DERIVA_CERVO = -6.8 / 0.54
 V = 1400  # i riquadri qui sotto sono misurati sulle tavole ridotte a 1400 pixel di larghezza
 
 
@@ -105,9 +109,10 @@ def mostri():
     for i, riga in enumerate(r):
         ys = [np.nonzero(p[..., 3].any(1))[0].max() for p in riga[:4 if i == 3 else 6]]
         base = int(np.median(ys)) + 1
-        for p in riga:
-            m = p[..., 3] > 0
-            cx = p.shape[1] // 2
+        for j, p in enumerate(riga):
+            if i in (0, 2):  # corsa e rovesciata: via le punte delle antenne della posa accanto
+                p[..., 3] = np.where(pulisci(p[..., 3] > 0, 0.05), 255, 0)
+            cx = p.shape[1] // 2 + round((j - 2.5) * DERIVA_LEPISMA)
             pose.append(p)
             ancore.append((cx, base))
             nomi.append(i)
@@ -171,7 +176,7 @@ def cervo():
                 p[..., 3] = np.where(m, 255, 0)
             m = p[..., 3] > 0
             pose.append(p)
-            ancore.append((p.shape[1] // 2, 0))
+            ancore.append((p.shape[1] // 2 + round((j - 2.5) * DERIVA_CERVO), 0))
             nomi.append((i, j))
     # linea dei piedi per riga (mediana delle pose: la zampa sollevata non conta)
     for i in range(4):
@@ -179,8 +184,9 @@ def cervo():
         base = int(np.median([np.nonzero(pose[k][..., 3].any(1))[0].max() for k in idx])) + 1
         for k in idx:
             ancore[k] = (ancore[k][0], base)
-    pose = allinea(pose, ancore)
+    pose = [np.pad(p, ((0, 0), (round(18 / S_CER), 0), (0, 0))) for p in allinea(pose, ancore)]
     y0, y1, x0, x1 = riquadro_di(pose)
+    x0 -= round(18 / S_CER)  # il corpo resta dov'era rispetto ai bersagli (9 pixel più a destra del centro della tela)
     base = max(a[1] for a in ancore) - y0
     ridotte = {n: riduci(p[y0:y1, x0:x1], S_CER, colori=40) for p, n in zip(pose, nomi)}
     gruppi = {"cammina": [(0, j) for j in range(6)], "carica": [(1, j) for j in range(6)],
@@ -195,7 +201,7 @@ def cervo():
     g = (p[..., 3] > 0) & (p[..., 2] > 170) & (p[..., 2] > p[..., 1] + 40)
     g[:, :fw // 2] = False
     ys, xs = np.nonzero(g)
-    m = ridotte[(1, 0)][..., 3] > 0
+    m = ridotte[(2, 0)][..., 3] > 0  # la posa conficcata nella parete
     info = {"frame_w": fw, "frame_h": fh, "piedi": round(base * S_CER),
             "geode": [int(np.percentile(xs, 3)), int(np.percentile(ys, 3)), int(np.percentile(xs, 97)), int(np.percentile(ys, 97))],
             "mandibole": int(np.nonzero(m.any(0))[0].min())}

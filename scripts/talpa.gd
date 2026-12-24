@@ -88,6 +88,7 @@ func _ready() -> void:
 	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = Grafica.strisce(ANIMAZIONI)
 	add_child(_sprite)
+	Passo.lega(_sprite, "talpa")
 	_cristallo = _area(Vector2(54, 54), true, "cristallo")
 	_cristallo.add_to_group("luce")  # nella fase 2 la stella fa luce
 	_corpo = _area(Vector2(100, 74), false, "corpo")

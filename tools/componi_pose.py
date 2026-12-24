@@ -20,7 +20,8 @@ import ritaglia_sprite as rs
 OUT = rs.OUT
 # cintura (x, y) nei fotogrammi alla misura originale
 CINTURA_MIRA = [(42, 69), (45, 69), (47, 97), (47, 69)]
-CINTURA_CORSA = [(60, 63), (64, 63), (63, 63), (64, 63), (63, 62), (68, 63), (65, 62), (62, 63)]
+CINTURA_CORSA = [  # nell'ordine della tavola
+    (60, 63), (64, 63), (63, 63), (64, 63), (63, 62), (68, 63), (65, 62), (62, 63)]
 CINTURA_SALTO = {1: (58, 67), 2: (60, 63)}
 CINTURA_GINOCCHIO = (52, 62)
 # punta del fucile nelle mire, alla misura originale
@@ -146,7 +147,7 @@ def main():
     alti = [(busto(mire[k], k), CINTURA_MIRA[k], PUNTA_MIRA[k]) for k in range(4)]
     alti.append(busto_giu(mire[3]))
     corsa = F["corsa_spara"][0]
-    striscia("corsa_su", [unisci(corsa[i], CINTURA_CORSA[i], *alti[1]) for i in range(8)], s, man, 14, True)
+    striscia("corsa_su", [unisci(corsa[i], CINTURA_CORSA[k], *alti[1]) for i, k in enumerate(rs.ORDINE_CORSA_SPARA)], s, man, 12, True)
     salto = F["salto"][0]
     striscia("aria", [unisci(salto[g], CINTURA_SALTO[g], *alti[k]) for g in (1, 2) for k in range(5)], s, man, 1, False)
     ginocchio = np.array(F["raccolta"][0][0]).copy()

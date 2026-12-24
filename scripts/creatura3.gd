@@ -57,6 +57,7 @@ func _ready() -> void:
 	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
+	Passo.lega(_sprite, specie)
 	var a_terra: bool = d["pivot"] == "bottom-center"
 	_sprite.position.y = -float(d["frame_h"]) * 0.5 if a_terra else 0.0
 	if specie == "medusa":

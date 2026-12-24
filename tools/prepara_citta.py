@@ -39,7 +39,7 @@ NEMICI = {
         ((212, 368), 212, [("vola", 4, 14, True)]),
         ((396, 536), 850, [("colpito", 2, 12, False)]),
         ((576, 730), 0, [("distruzione", 6, 13, False)])]),
-    "topo": dict(file="topo-tavola.jpg", k=F, x0=178, passo=203.4, lato=196, s=0.33, righe=[
+    "topo": dict(file="topo-tavola.jpg", k=F, x0=178, passo=203.4, lato=196, s=0.33, taglio=0.5, briciole=12, righe=[
         ((60, 170), 0, [("corre", 6, 12, True)]),
         ((196, 310), 0, [("gonfia", 6, 7, False)]),
         ((338, 446), 0, [("soffia", 6, 10, True)]),

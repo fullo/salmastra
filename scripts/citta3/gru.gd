@@ -95,6 +95,7 @@ func _ready() -> void:
 	_sprite.centered = false
 	_sprite.offset = -piedi
 	_pezzi.add_child(_sprite)
+	Passo.lega(_sprite, "gru")
 	_sprite.play("cammina")
 	_area_zampe = _area(Rect2(-46, -44, 96, 42), "corpo")
 	_area_zampe.collision_layer = 0  # i colpi passano tra le zampe

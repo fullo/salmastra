@@ -11,6 +11,13 @@ import numpy as np
 from PIL import Image
 import ritaglia_sprite as rs
 
+# Le dodici pose della tavola non sono in ordine di passo: in fila, il fucile salta su e giù a ogni fotogramma e le gambe
+# tornano indietro. Qui l'ordine giusto: appoggio, carico, passaggio, spinta, volo, due volte (un passo per gamba). Le pose
+# col braccio alto (0, 5, 6 della corsa; 3-7 e 11 della salita) restano fuori.
+ORDINE = {
+    "corsa": (9, 1, 4, 7, 11, 8, 3, 1, 10, 7, 11, 2),
+    "corsa_salita": (10, 8, 9, 1, 2, 0, 10, 8, 9, 1, 2, 0),
+}
 TAVOLA = "assets/nives/originali/nives-pose-intermedie.png"
 OUT = rs.OUT
 RIGHE = [
@@ -25,6 +32,13 @@ RIGHE = [
 def maschera(a):
     r, g, b = [a[..., i].astype(int) for i in range(3)]
     return ~((g > 140) & (g - np.maximum(r, b) > 60))
+
+
+def visiera_x(im):
+    """Bordo davanti del casco: nella corsa è il punto più fermo della figura, il fucile e il mantello si muovono."""
+    pieno = np.array(im)[..., 3] > 0
+    cima = np.nonzero(pieno.any(1))[0][0]
+    return float(np.median([np.nonzero(riga)[0][-1] for riga in pieno[cima + 6:cima + 14]]))
 
 
 def main():
@@ -42,7 +56,7 @@ def main():
         assert len(col) == attese, (y0, col)
         ritagli = [rs.ritaglia(img, m, max(0, c0 - 2), c1 + 2, y0, y1) for c0, c1 in col]
         for anim, i0, i1, fps, ciclo in anims:
-            pose[anim] = (ritagli[i0:i1 + 1], fps, ciclo)
+            pose[anim] = ([ritagli[i0 + k] for k in ORDINE.get(anim, range(i1 + 1 - i0))], fps, ciclo)
     # respiro: avanti e indietro, così il ciclo non scatta
     f, fps, ciclo = pose["ferma"]
     pose["ferma"] = (f + f[-2:0:-1], fps, ciclo)
@@ -51,7 +65,7 @@ def main():
     man = json.load(open(man_path))
     for anim, (frames, fps, ciclo) in pose.items():
         scalati = [rs.scala(fr, s) for fr in frames]
-        cx = [rs.centro_x(fr, False) for fr in scalati]
+        cx = [visiera_x(fr) - 11.5 if anim in ORDINE else rs.centro_x(fr, False) for fr in scalati]
         sx = max(max(c, fr.width - c) for c, fr in zip(cx, scalati))
         w = int(np.ceil(sx * 2)) + 2
         h = max(fr.height for fr in scalati)

@@ -61,6 +61,7 @@ func _ready() -> void:
 	_sprite.sprite_frames = fotogrammi(specie)
 	_sprite.position.y = float(d["frame_h"]) * -0.5 + 2.0
 	add_child(_sprite)
+	Passo.lega(_sprite, specie)
 	var f := CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	r.size = MISURA[specie]

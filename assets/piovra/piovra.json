@@ -83,7 +83,7 @@
  "f2_passo": {
   "file": "piovra/f2_passo.png",
   "frames": 5,
-  "frame_w": 266,
+  "frame_w": 234,
   "frame_h": 190,
   "fps": 9,
   "loop": true
@@ -91,7 +91,7 @@
  "f2_carica": {
   "file": "piovra/f2_carica.png",
   "frames": 5,
-  "frame_w": 282,
+  "frame_w": 239,
   "frame_h": 189,
   "fps": 12,
   "loop": false
@@ -99,7 +99,7 @@
  "f2_urto": {
   "file": "piovra/f2_urto.png",
   "frames": 6,
-  "frame_w": 286,
+  "frame_w": 247,
   "frame_h": 188,
   "fps": 8,
   "loop": false,
@@ -108,15 +108,15 @@
    null,
    null,
    [
-    -20.1,
+    -14.9,
     -110.7
    ],
    [
-    -26.5,
+    -10.9,
     -105.8
    ],
    [
-    -37.7,
+    -11.7,
     -104.6
    ]
   ]
@@ -124,7 +124,7 @@
  "f2_esce": {
   "file": "piovra/f2_esce.png",
   "frames": 6,
-  "frame_w": 296,
+  "frame_w": 265,
   "frame_h": 190,
   "fps": 6,
   "loop": false

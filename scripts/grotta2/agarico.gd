@@ -56,6 +56,7 @@ func _ready() -> void:
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = Bosco.sprite(self, "agarico", "cammina")
 	_sprite.speed_scale = Partita.ritmo
+	Passo.lega(_sprite, "agarico")
 	_sprite.centered = false
 	_corpo = _parte(false, Vector2(54, 74), Vector2(0, -37))
 	_lamelle = _parte(true, Vector2(112, 58), Vector2(0, -LAMELLE_Y))

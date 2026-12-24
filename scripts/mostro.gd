@@ -37,6 +37,7 @@ var _ultimo_contatto := -1.0
 var boss: Node = null  # falene evocate dal Paguro: senza il Fascio tornano alla sua lente
 
 var _sprite: AnimatedSprite2D
+var _passo: Passo
 var _forma: CollisionShape2D
 var _dati: Dictionary
 var _origine := Vector2.ZERO
@@ -76,6 +77,7 @@ func _ready() -> void:
 	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
+	_passo = Passo.lega(_sprite, specie)
 	var w: float = _dati["frame_w"]
 	var h: float = _dati["frame_h"]
 	var a_terra: bool = _dati["pivot"] == "bottom-center"
@@ -138,6 +140,7 @@ func _usa_tavola(tavola: String) -> void:
 	if _sprite.sprite_frames == _fotogrammi(tavola):
 		return
 	_sprite.sprite_frames = _fotogrammi(tavola)
+	_passo.chiave = tavola
 	var meta := 0.5 if sentinella else 1.0
 	_sprite.scale = Vector2(meta, meta)
 	_sprite.position.y = -float(_carica()[tavola]["frame_h"]) * 0.5 * meta

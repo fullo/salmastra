@@ -108,7 +108,7 @@
   }
  },
  "geco": {
-  "frame_w": 70,
+  "frame_w": 86,
   "frame_h": 40,
   "animations": {
    "nascosto": {
