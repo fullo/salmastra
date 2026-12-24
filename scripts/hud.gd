@@ -13,6 +13,8 @@ var _tempo: Label
 var _arma: Label
 var _avviso: Label
 var _t_avviso := 0.0
+var _suggerimento := ""
+var _t_suggerimento := 0.0
 var _aiuto: Label
 var _boss_nome := ""
 var boss: Node = null  # se presente, in basso compare la sua barra dell'energia
@@ -76,11 +78,20 @@ func avviso(testo: String, durata := 3.0) -> void:
 	_t_avviso = durata
 
 
+## Consiglio in alto per qualche secondo, al posto del cartello del momento.
+func suggerisci(testo: String, durata := 6.0) -> void:
+	_suggerimento = testo
+	_t_suggerimento = durata
+
+
 func _process(delta: float) -> void:
 	_aiuto.visible = mostra_aiuto
 	_t_avviso -= delta
 	_avviso.modulate.a = clampf(_t_avviso, 0.0, 1.0)
-	if nives != null:
+	_t_suggerimento -= delta
+	if _t_suggerimento > 0.0:
+		_consiglio.text = _suggerimento
+	elif nives != null:
 		var testo := ""
 		for c in cartelli:
 			if nives.global_position.x >= c[0]:

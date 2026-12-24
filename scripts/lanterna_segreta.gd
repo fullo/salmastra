@@ -13,6 +13,7 @@ const ACCESA := preload("res://assets/mostri3/fanale/acceso.png")
 const TEMPO_LUCE := 0.35  # secondi nel Fascio per accenderla
 const TOLLERANZA := 16.0  # pixel fra il centro del raggio e il vetro
 const PREAVVISO := 0.9  # secondi fra le braci e la comparsa dei mostri
+const AIUTO := "Forse ti serve un fascio di luce per accenderla: torna più tardi."
 
 var id := ""
 var premio := "rosa"
@@ -62,6 +63,19 @@ func colpisci(_danno: int) -> void:
 		return
 	_tinta = 0.12
 	Suoni.suona("tintinnio", -4.0, 1.3)
+	_aiuta()
+
+
+## Chi non ha ancora il Fascio non può sapere che cosa manca: glielo dice il primo colpo in ogni livello.
+func _aiuta() -> void:
+	var livello := get_parent()
+	if Partita.possiede("fascio") or livello.has_meta("aiuto_lanterna"):
+		return
+	var hud: Variant = livello.get("hud")
+	if hud == null:
+		return
+	livello.set_meta("aiuto_lanterna", true)
+	hud.suggerisci(AIUTO)
 
 
 func _nel_fascio() -> bool:
