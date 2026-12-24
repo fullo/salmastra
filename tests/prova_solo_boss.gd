@@ -26,7 +26,7 @@ func _initialize() -> void:
 	_verifica("--boss accende la modalità", gioco.solo_boss, OS.get_cmdline_args())
 	var seq: Array = gioco.sequenza()
 	_verifica("la sequenza ha solo i cinque mega boss", seq.map(func(x): return x.get_file()) == ATTESI, seq)
-	_verifica("il titolo non propone la partita salvata", gioco.menu.voci[0][0] == "nuova", gioco.menu.voci)
+	_verifica("il titolo non propone la partita salvata", gioco.menu.voci[0][0] == "nuova" and gioco.menu.voci[1][0] == "scegli_boss", gioco.menu.voci)
 	_verifica("il salvataggio è spento", not gioco.salva_su_disco, gioco.salva_su_disco)
 	await _premi("salto")
 	await _attendi(10)
@@ -48,6 +48,23 @@ func _initialize() -> void:
 		gioco.finale.emit_signal("finito")
 	await _attendi(10)
 	_verifica("finito tutto si torna al titolo, sul primo boss", gioco.menu.pagina == "titolo" and gioco.livello.scene_file_path == seq[0], gioco.menu.pagina)
+
+	# la scelta: dal comando...
+	for caso in [[[], 0], [["--boss"], 1], [["--boss=1"], 1], [["-x", "--boss=4"], 4], [["--boss=9"], 5], [["--boss=0"], 1], [["--boss=ciao"], 1], [["--bossa"], 0]]:
+		_verifica("comando %s: boss %d" % [caso[0], caso[1]], gioco.boss_richiesto(PackedStringArray(caso[0])) == caso[1], gioco.boss_richiesto(PackedStringArray(caso[0])))
+	# ...e dal menu, per ognuno dei cinque
+	for i in seq.size():
+		await _attendi(30)
+		await _voce("scegli_boss")
+		await _attendi(10)
+		await _voce("boss_%d" % i)
+		await _attendi(10)
+		_verifica("scelto il boss %d: si gioca in %s, con le sue armi" % [i + 1, ATTESI[i]], gioco.livello.scene_file_path == seq[i] and Partita.in_gioco() and not paused
+			and gioco.livello.hud.visible and Partita.armi_possedute == ARMI.slice(0, i + 3) and Partita.armi_possedute.map(func(a): return Partita.livelli_armi[a]) == LIVELLI[i], [gioco.livello.scene_file_path, Partita.livelli_armi])
+		await _premi("pausa")
+		await _attendi(15)
+		await _voce("titolo")
+		_verifica("tornando al menu si resta sul boss %d" % (i + 1), gioco.menu.voci[0][1].ends_with(gioco.NOMI_BOSS[i]) and gioco.livello.scene_file_path == seq[i], gioco.menu.voci[0])
 	_verifica("la partita salvata è identica", FileAccess.get_file_as_string(FILE) == salvata, FILE)
 
 	Progressi.cancella()
@@ -61,6 +78,12 @@ func _premi(azione: String) -> void:
 	await process_frame
 	Input.action_release(azione)
 	await process_frame
+
+
+func _voce(nome: String) -> void:
+	var menu = root.get_children().filter(func(n): return n.get("menu") != null)[0].menu
+	menu.indice = menu.voci.map(func(v): return v[0]).find(nome)
+	await _premi("conferma")
 
 
 func _attendi(n: int) -> void:

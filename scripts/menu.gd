@@ -64,12 +64,20 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 		"titolo":
 			var salvata: String = dati.get("salvata", "")
 			voci = [["continua", "Continua  ·  " + salvata], ["ricomincia", "Ricomincia da capo"]] if salvata != "" else [["nuova", "Nuova partita"]]
+			var boss: Array = dati.get("boss", [])
+			if not boss.is_empty():
+				voci = [["nuova", "Comincia  ·  " + boss[dati["scelto"]]], ["scegli_boss", "Scegli il boss"]]
 			voci += [["opzioni", "Opzioni"], ["chiedi_uscita", "Esci"]]
-			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if dati.get("solo_boss", false) else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
+			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if not boss.is_empty() else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
+		"scegli_boss":
+			y = 142.0
+			voci = range(dati["boss"].size()).map(func(i): return ["boss_%d" % i, "%d  ·  %s" % [i + 1, dati["boss"][i]]])
+			voci.append(["indietro", "Indietro"])
+			scrivi.call("SCEGLI IL BOSS", "", "Dopo quello scelto vengono i successivi, fino al finale.", 0.7)
 		"pausa":
 			voci = [["riprendi", "Riprendi"], ["lanterna", "Torna all'ultima lanterna"], ["opzioni", "Opzioni"],
 				["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
-			scrivi.call("PAUSA", dati["testo"], "Solo boss: uscendo, si ricomincia dal primo." if dati.get("solo_boss", false) else "Uscendo, la partita si riprende poi dall'ultima lanterna.", 0.6)
+			scrivi.call("PAUSA", dati["testo"], "Solo boss: dal menu iniziale se ne può scegliere un altro." if dati.get("solo_boss", false) else "Uscendo, la partita si riprende poi dall'ultima lanterna.", 0.6)
 		"fine":
 			voci = [["riprova", "Continua dall'ultima lanterna"], ["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
 			scrivi.call("PARTITA FINITA", dati["testo"], "", 0.7)
@@ -165,6 +173,7 @@ func _conferma() -> void:
 	Suoni.suona("tintinnio", -8.0)
 	match voce:
 		"indietro": _torna()
+		"scegli_boss": _entra(voce, _dati["scelto"])
 		"opzioni", "ricomincia", "chiedi_uscita": _entra(voce)
 		_: scelto.emit(voce)
 

@@ -22,8 +22,11 @@ const Menu := preload("res://scripts/menu.gd")
 const Progressi := preload("res://scripts/progressi.gd")
 @export var scena_livello := "res://scenes/livello1.tscn"
 ## Modalità «solo boss», accesa avviando il gioco con --boss: in sequenza restano i cinque stage dei mega boss
-## e il finale. Non legge e non scrive la partita salvata. Vedi docs/solo-boss.md.
+## e il finale. Non legge e non scrive la partita salvata. Con --boss=N (da 1 a 5) si parte dal boss N; nel menu si
+## può comunque sceglierne un altro. Vedi docs/solo-boss.md.
 static var solo_boss := false
+const MUSICHE_BIOMI := ["salina", "montagna", "grotta", "deserto", "citta"]
+const NOMI_BOSS := ["Paguro della Lente", "Gipeto delle Frane", "Talpa della Stella", "Vipera Cornuta", "Piovra di Ruggine"]
 var _stage := 0
 var livello: Node
 var finale: Node
@@ -45,12 +48,14 @@ var _vittoria_pronta := false  # la schermata di fine livello è comparsa: solo 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if "--boss" in OS.get_cmdline_args() or "--boss" in OS.get_cmdline_user_args():
+	var primo := boss_richiesto(OS.get_cmdline_args() + OS.get_cmdline_user_args())
+	if primo > 0:
 		solo_boss = true
+		_stage = primo - 1
 	if sequenza().is_empty():
 		scena_livello = "res://scenes/palestra.tscn"
 	else:
-		scena_livello = sequenza()[0]
+		scena_livello = sequenza()[_stage]
 	salva_su_disco = get_tree().get_script() == null and not solo_boss
 	_crea_schermate()
 	menu = Menu.new()
@@ -65,6 +70,15 @@ func _ready() -> void:
 	_mostra_titolo()
 
 
+## Il boss chiesto all'avvio: 1 con --boss, N con --boss=N (un numero fuori misura vale il più vicino, una scritta
+## senza numero vale 1), 0 se il comando non c'è.
+static func boss_richiesto(argomenti: PackedStringArray) -> int:
+	for a in argomenti:
+		if a == "--boss" or a.begins_with("--boss="):
+			return clampi(a.trim_prefix("--boss").trim_prefix("=").to_int(), 1, ECOSISTEMI.size())
+	return 0
+
+
 ## Gli stage presenti, in ordine (con --boss, solo l'ultimo di ogni bioma).
 static func sequenza() -> Array:
 	var tutti := []
@@ -76,12 +90,13 @@ static func sequenza() -> Array:
 
 
 func _torna_al_primo() -> void:
-	_stage = 0
+	if not solo_boss:  # coi soli boss il menu resta su quello che si stava affrontando
+		_stage = 0
 	if finale:
 		finale.queue_free()
 		finale = null
 	if not sequenza().is_empty():
-		scena_livello = sequenza()[0]
+		scena_livello = sequenza()[_stage]
 	_carica_livello()
 	_mostra_titolo()
 
@@ -157,7 +172,7 @@ func _mostra_titolo() -> void:
 	livello.camera.global_position = nives.global_position + Vector2(0, -260)
 	livello.camera.reset_smoothing()
 	Suoni.musica("titolo")
-	menu.apri("titolo", {"salvata": _nome_salvata(), "solo_boss": solo_boss})
+	menu.apri("titolo", {"salvata": _nome_salvata(), "boss": NOMI_BOSS if solo_boss else [], "scelto": _stage})
 
 
 func _process(delta: float) -> void:
@@ -193,6 +208,12 @@ func _process(delta: float) -> void:
 
 ## Le voci dei menu che riguardano la partita (le altre le gestisce menu.gd).
 func _su_scelta(voce: String) -> void:
+	if voce.begins_with("boss_"):
+		_stage = voce.trim_prefix("boss_").to_int()
+		scena_livello = sequenza()[_stage]
+		_carica_livello()
+		_nuova_partita()
+		return
 	match voce:
 		"nuova": _nuova_partita()
 		"continua": _continua_salvata()
@@ -216,12 +237,12 @@ func _su_scelta(voce: String) -> void:
 func _nuova_partita() -> void:
 	Partita.nuova_partita()
 	if solo_boss:
-		Partita.equipaggia_per_bioma(0)
+		Partita.equipaggia_per_bioma(_stage)
 	if livello.has_method("registra_in_partita"):
 		livello.registra_in_partita()
 	livello.hud.visible = true
 	_togli_pausa()
-	Suoni.musica("salina")
+	Suoni.musica(MUSICHE_BIOMI[_stage] if solo_boss else "salina")
 	if livello.has_method("inizio"):
 		livello.inizio()
 	_salva()
@@ -291,6 +312,7 @@ func _nome_livello() -> String:
 func _partita_completata() -> void:
 	if salva_su_disco:
 		Progressi.cancella()
+	_stage = 0
 	_torna_al_primo()
 
 
