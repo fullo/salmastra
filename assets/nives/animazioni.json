@@ -328,9 +328,9 @@
   ]
  },
  "caduta": {
-  "fotogrammi": 6,
-  "larghezza": 86,
-  "altezza": 55,
+  "fotogrammi": 9,
+  "larghezza": 64,
+  "altezza": 61,
   "fps": 8,
   "ciclo": false,
   "sfera": false

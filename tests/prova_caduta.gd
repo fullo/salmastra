@@ -108,7 +108,7 @@ func _caduta() -> void:
 		pose[nives._sprite.frame] = true
 		if i in [4, 24, 45, 80]:
 			await _foto("posa_%d" % i)
-	_verifica("Nives si accascia fino a restare distesa", nives._sprite.animation == "caduta" and nives._sprite.frame == 5 and pose.size() == 6, [nives._sprite.animation, pose.keys()])
+	_verifica("Nives si accascia fino a restare in ginocchio", nives._sprite.animation == "caduta" and nives._sprite.frame == 8 and pose.size() == 9, [nives._sprite.animation, pose.keys()])
 	_verifica("resta dov'è caduta, a terra", nives.global_position.x < 5 * U and nives.global_position.x > 1 * U and absf(nives.global_position.y) < 4.0, nives.global_position / U)
 	await _attendi(40)
 	_verifica("compare la schermata", gioco._strato.visible and gioco._titolo.text == "NIVES È CADUTA" and gioco._quadro.visible, gioco._titolo.text)
@@ -128,7 +128,7 @@ func _caduta() -> void:
 	Partita.danno(500.0)
 	Input.action_release("rotola")
 	await _attendi(80)
-	_verifica("anche dalla forma raccolta finisce distesa", nives._sprite.animation == "caduta" and nives._sprite.frame == 5, nives._sprite.frame)
+	_verifica("anche dalla forma raccolta finisce a terra", nives._sprite.animation == "caduta" and nives._sprite.frame == 8, nives._sprite.frame)
 	await _attendi(70)
 	await _tasto("sparo")
 	await _attendi(6)
