@@ -214,7 +214,7 @@ class Finto extends Node2D:
 func _catalogo() -> void:
 	var visti := {}
 	for v in Bestiario.VOCI:
-		var ok: bool = not visti.has(v["id"]) and v["storia"].length() <= 120 and (v["fa"] + v["batte"]).length() <= 300 and Bestiario.energia(v)[0] > 0
+		var ok: bool = not visti.has(v["id"]) and v["storia"].length() <= 165 and (v["fa"] + v["batte"]).length() <= 300 and Bestiario.energia(v)[0] > 0
 		for p in v["pezzi"] if v.has("pezzi") else [[v["ritratto"][0], 0, 0, v["ritratto"][1]]]:
 			var tex: Texture2D = load("res://assets/" + p[0])
 			ok = ok and tex != null and tex.get_width() % int(p[3]) == 0

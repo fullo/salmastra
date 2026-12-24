@@ -20,4 +20,7 @@ Voce del menu iniziale e della pausa: schede delle armi e dei mostri, una sezion
 **Un mostro nuovo** va aggiunto a `VOCI` in `scripts/schede/bestiario.gd` (testi, ritratto) e a
 `ESEMPLARI`. Aggiungendo o togliendo mostri da un livello si aggiorna `ESEMPLARI`: la prova stampa i numeri giusti.
 
+**Le storie** (al massimo 165 caratteri) dicono anche perché un animale piccolo è diventato così grande: sparito il mare,
+ciascuno è cresciuto con ciò che gli è rimasto da mangiare o da portarsi addosso (sale, quarzo, luce, vetro).
+
 Prova: `tests/prova_enciclopedia.gd`. Foto di tutte le schede: `tests/foto_enciclopedia.gd`.
