@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Compone la morte di Nives dalle tavole di Francesco (assets/finale/originali/nives-tavola.jpg).
+"""La morte di Nives, dalle tavole di Francesco.
 
-- assets/nives/caduta.png, animazione "caduta": colpita, abbassa il fucile, cade in ginocchio, la mano a terra e la
-  visiera che si spegne.
+- assets/nives/caduta.png, animazione "caduta", 18 pose da assets/nives/originali/caduta-tavola.jpg: barcolla,
+  il fucile le cade, cede in ginocchio, si distende e la visiera si spegne. Il fucile a terra sta davanti a lei,
+  qualche pixel sotto i piedi: "sotto" in animazioni.json.
 - assets/nives/lanterna_grande.png: la lanterna accesa (due pose) per la schermata «Nives è caduta», dove Nives è
   quella di spalle del finale (assets/finale/figure/spalle_seduta.png).
 
@@ -17,42 +18,43 @@ import ritaglia_scenario as sc
 import ritaglia_sprite as rs
 
 OUT = rs.OUT
-FPS = 8
-SCALA = 0.224  # in piedi come nelle altre animazioni di Nives
-RIGHE = {"stanca": (8, 214, 165), "ginocchio": (470, 636, 158), "tocca": (682, 848, 158)}
-# (riga, posa, visiera spenta)
-POSE = [("stanca", 2, 0.0), ("stanca", 5, 0.0), ("ginocchio", 0, 0.0), ("ginocchio", 2, 0.0), ("tocca", 1, 0.0),
-        ("tocca", 2, 0.35), ("tocca", 3, 0.7), ("tocca", 3, 1.0)]
-
-
-def spegni(im, quanto):
-    """La visiera: i pixel gialli accesi vanno verso il bruno."""
-    a = np.array(im).astype(float)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    accesi = (a[..., 3] > 0) & (r > 190) & (g > 125) & (r - b > 95)
-    a[accesi, :3] = a[accesi, :3] * (1 - quanto) + np.array([74, 42, 36]) * quanto
-    return Image.fromarray(a.astype(np.uint8))
+FPS = 12
+SCALA = 0.172  # in piedi come nelle altre animazioni di Nives
+FASCE = [(60, 470), (590, 990), (1150, 1510)]  # righe della tavola
+CENTRO = 210  # il punto fra i piedi, dentro la cella della tavola
+BORDO = 40
 
 
 def caduta():
+    rgb, fg = sc.chiave(np.asarray(Image.open(f"{OUT}/originali/caduta-tavola.jpg").convert("RGB")))
+    t = np.dstack([rgb, np.where(fg, 255, 0).astype(np.uint8)])
+    passo = t.shape[1] / 6
+    alto = max(b - a for a, b in FASCE)
+    celle, terra = [], []
+    for y0, y1 in FASCE:
+        riga = []
+        for i in range(6):
+            x0 = round(i * passo)
+            c = np.zeros((alto, 2 * (CENTRO + BORDO), 4), np.uint8)
+            pezzo = t[y0:y1, x0:round((i + 1) * passo)]
+            c[:y1 - y0, BORDO:BORDO + pezzo.shape[1]] = pezzo
+            riga.append(c)
+        celle += riga
+        # la terra è dove poggiano piedi e ginocchia, non il fucile: si legge nella metà sinistra delle celle
+        terra += [int(np.median([np.nonzero(c[:, BORDO:CENTRO, 3].any(1))[0].max() for c in riga])) + 1] * 6
+    w = round(celle[0].shape[1] * SCALA)
+    pose = pf.tavolozza([pf.rimpicciolisci(c, (w, round(alto * SCALA))) for c in celle], 40)
+    terra = [round(y * SCALA) for y in terra]
+    righe = [np.nonzero(p[..., 3].any(1))[0] for p in pose]
+    sopra = max(y - r.min() for y, r in zip(terra, righe))
+    sotto = max(r.max() + 1 - y for y, r in zip(terra, righe))
+    striscia = np.zeros((sopra + sotto, w * len(pose), 4), np.uint8)
+    for i, (p, y, r) in enumerate(zip(pose, terra, righe)):
+        striscia[sopra - y + r.min():sopra - y + r.max() + 1, i * w:(i + 1) * w] = p[r.min():r.max() + 1]
+    Image.fromarray(striscia).save(f"{OUT}/caduta.png")
     man = json.load(open(f"{OUT}/animazioni.json"))
-    d = man["colpita"]
-    colpita = Image.open(f"{OUT}/colpita.png").convert("RGBA").crop((0, 0, d["larghezza"], d["altezza"]))
-    t = pf.carica("nives-tavola.jpg")
-    righe = {k: pf.celle(t, y0, y1, cx, 317.3, 6, 157) for k, (y0, y1, cx) in RIGHE.items()}
-    piccole = [pf.rimpicciolisci(c, (round(c.shape[1] * SCALA), round(c.shape[0] * SCALA)))
-               for c in (righe[r][i] for r, i, _ in POSE)]
-    pose = [colpita] + [spegni(Image.fromarray(p), k) for p, (_, _, k) in zip(pf.tavolozza(piccole, 40), POSE)]
-    pose = [p.crop((0, 0, p.width, p.getbbox()[3])) for p in pose]
-    w = max(2 * max(p.width // 2 - p.getbbox()[0], p.getbbox()[2] - p.width // 2) for p in pose) + 2
-    h = max(p.height - p.getbbox()[1] for p in pose)
-    striscia = Image.new("RGBA", (w * len(pose), h))
-    for i, p in enumerate(pose):
-        cella = Image.new("RGBA", (w, h))
-        cella.paste(p, ((w - p.width) // 2, h - p.height))
-        striscia.paste(cella, (i * w, 0))
-    striscia.save(f"{OUT}/caduta.png")
-    man["caduta"] = {"fotogrammi": len(pose), "larghezza": w, "altezza": h, "fps": FPS, "ciclo": False, "sfera": False}
+    man["caduta"] = {"fotogrammi": len(pose), "larghezza": w, "altezza": int(sopra + sotto), "sotto": int(sotto), "fps": FPS,
+                     "ciclo": False, "sfera": False}
     json.dump(man, open(f"{OUT}/animazioni.json", "w"), indent=1, ensure_ascii=False)
     print(man["caduta"])
 

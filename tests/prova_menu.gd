@@ -105,7 +105,7 @@ func _initialize() -> void:
 	Partita.vite = 1
 	Partita.danno(1000.0)
 	_verifica("la vita persa è già salvata mentre Nives si accascia", Progressi.leggi()["partita"]["vite"] == Partita.VITE_INIZIALI and gioco.menu.pagina == "", gioco.menu.pagina)
-	await _attendi(110)
+	await _attendi(160)
 	_verifica("partita finita", gioco.menu.pagina == "fine" and Partita.stato == Partita.Stato.FINE, gioco.menu.pagina)
 	_verifica("salvata con vite piene e punteggio azzerato", Progressi.leggi()["partita"]["vite"] == Partita.VITE_INIZIALI and Progressi.leggi()["partita"]["punteggio"] == 0, Progressi.leggi()["partita"])
 	await _attendi(30)
