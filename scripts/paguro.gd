@@ -62,6 +62,7 @@ func _ready() -> void:
 	add_to_group("boss")
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _fotogrammi()
 	add_child(_sprite)
 	_lente = _area(Vector2(56, 56), true, "lente")
@@ -76,7 +77,7 @@ func _ready() -> void:
 	f.position.y = -1.7 * U
 	_urto.add_child(f)
 	add_child(_urto)
-	vita_max = VITA_FASI[fase]
+	vita_max = Partita.vita_mostro(VITA_FASI[fase])
 	vita = vita_max
 	_segnale = Segnale.new()
 	_segnale.boss = self
@@ -136,7 +137,7 @@ func _area(misura: Vector2, cerchio: bool, parte: String) -> Area2D:
 
 func _anima(nome: String, velocita := 1.0) -> void:
 	_sprite.play(nome)
-	_sprite.speed_scale = velocita
+	_sprite.speed_scale = velocita * Partita.ritmo
 	_appoggia()
 
 
@@ -164,6 +165,7 @@ func _cambia(s: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if _vinto:
 		return
 	_t += delta
@@ -314,6 +316,7 @@ func _posti_liberi(n: int, presi: Array) -> Array:
 
 func _sabbia(p: Vector2, scala: float) -> void:
 	var s := AnimatedSprite2D.new()
+	s.speed_scale = Partita.ritmo
 	s.sprite_frames = _sprite.sprite_frames
 	s.play("sabbia")
 	s.scale = Vector2(scala, scala)
@@ -326,7 +329,7 @@ func _sabbia(p: Vector2, scala: float) -> void:
 
 func _inizia_fase2() -> void:
 	fase = 2
-	vita_max = VITA_FASI[2]
+	vita_max = Partita.vita_mostro(VITA_FASI[2])
 	vita = vita_max
 	lente_aperta = false
 	corpo_vulnerabile = false
@@ -412,7 +415,7 @@ func lente_globale() -> Vector2:
 
 func _inizia_fase3() -> void:
 	fase = 3
-	vita_max = VITA_FASI[3]
+	vita_max = Partita.vita_mostro(VITA_FASI[3])
 	vita = vita_max
 	lente_aperta = false
 	corpo_vulnerabile = false
@@ -701,8 +704,10 @@ class Ombra extends Node2D:
 		add_to_group("boss_pezzo")  # sparisce col paguro: l'ancora piantata inoltra i colpi a lui
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
 		queue_redraw()
+		self_modulate.a = Partita.segno(_t / preavviso)
 		if _t > preavviso and not _fatto:
 			_fatto = true
 			if grande:
@@ -725,6 +730,7 @@ class Ombra extends Node2D:
 		if n and absf(n.global_position.x - global_position.x) < 1.4 * U and n.global_position.y > global_position.y - 3.0 * U:
 			n.ferisci(30.0, global_position)
 		var s := AnimatedSprite2D.new()
+		s.speed_scale = Partita.ritmo
 		s.sprite_frames = boss._sprite.sprite_frames
 		s.play("f2_chela_piantata")
 		s.position = Vector2(0, -115)
@@ -789,6 +795,7 @@ class Chela extends Area2D:
 		add_to_group("proiettile_nemico")
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
 		position.x += dir * 12.0 * U * delta
 		for b in get_overlapping_bodies():
@@ -827,6 +834,7 @@ class Raggio extends Node2D:
 		queue_redraw()
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
 		if not (_carica or attivo):
 			return

@@ -114,11 +114,15 @@ func _prove() -> void:
 	b.spore_addosso(b.global_position)
 	await _attendi(3)
 	_verifica("una vescia addosso gli fa alzare il cappello", b.stato == "tosse" and b.aperto, b.stato)
-	# una vita persa azzera lo scontro, e rientrando ricomincia
+	# finite le vite lo scontro si azzera, e rientrando ricomincia
 	nives._invulnerabile = 0.0
+	Partita.vite = 1
 	Partita.danno(999.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro si azzera", not liv.combattimento and liv.boss == null, liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro si azzera", not liv.combattimento and liv.boss == null, liv.combattimento)
 	await _entra()
 	b = liv.boss
 	_verifica("rientrando l'Agarico torna con tutta la vita", liv.combattimento and b.vita == b.vita_max, liv.combattimento)
@@ -145,12 +149,13 @@ func _sfida() -> void:
 	var inizio := 0.0
 	var tot := 0.0
 	var fonti := {}
+	var limite := float(OS.get_environment("LIMITE")) if OS.has_environment("LIMITE") else 420.0
 	await _entra()
-	while _orologio < 420.0:
+	while _orologio < limite:
 		await physics_frame
 		_orologio += 1.0 / 60.0
 		if Partita.stato == Partita.Stato.VINTO or liv.vinto:
-			print("SFIDA %s seme %s: vinto al tentativo %d, ultimo scontro %.0f s, in tutto %.0f s, energia %.0f, colpi da %s" % [nome, OS.get_environment("SFIDA"), tentativi, _orologio - inizio, _orologio, Partita.energia, fonti])
+			print("SFIDA %s seme %s: vinto al tentativo %d, ultimo scontro %.0f s, in tutto %.0f s, vite perse %d, energia %.0f, colpi da %s" % [nome, OS.get_environment("SFIDA"), tentativi, _orologio - inizio, _orologio, 99 - Partita.vite, Partita.energia, fonti])
 			return
 		if not liv.combattimento:
 			tentativi += 1
@@ -164,7 +169,7 @@ func _sfida() -> void:
 			tot = nives.colpi_subiti
 			var s: String = liv.boss.stato
 			fonti[s] = fonti.get(s, 0) + 1
-	print("SFIDA %s seme %s: non vinto in 420 s, tentativi %d, vita del boss %d, colpi da %s" % [nome, OS.get_environment("SFIDA"), tentativi, liv.boss.vita if liv.boss else -1, fonti])
+	print("SFIDA %s seme %s: non vinto in %.0f s, tentativi %d, vita del boss %d, colpi da %s" % [nome, OS.get_environment("SFIDA"), limite, tentativi, liv.boss.vita if liv.boss else -1, fonti])
 
 
 ## Vero se il pericolo è già stato notato (dopo la reazione) e il giocatore ha deciso di schivarlo.

@@ -62,10 +62,14 @@ var _a := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = Condotte.sprite(self, "siluro", "striscia")
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.visible = false
 	_fronte = Condotte.sprite(get_parent(), "fronte", "fronte")
+	_fronte.speed_scale = Partita.ritmo
 	_fronte.offset = Vector2(-47, -43)
 	_fronte.visible = false
 	_fronte.z_index = -3
@@ -125,6 +129,7 @@ func fuori() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_orologio += delta
 	if _nives == null:
 		_nives = get_tree().get_first_node_in_group("giocatrice")
@@ -513,6 +518,7 @@ class Rottame extends Area2D:
 		add_child(_s)
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
 		if _t < attesa:
 			_s.position = Vector2(roundf(sin(_t * 60.0) * 2.0), -11.0)
@@ -550,9 +556,11 @@ class Sputo extends Node2D:
 		z_index = 3
 		position = a
 		_s = Condotte.sprite(self, "palla", "palla")
+		_s.speed_scale = Partita.ritmo
 		_s.offset = Vector2(-8, -8)
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
 		var k := minf(_t / VOLO, 1.0)
 		_s.position = (da - a).lerp(Vector2.ZERO, k) + Vector2(0, -120.0 * sin(k * PI))

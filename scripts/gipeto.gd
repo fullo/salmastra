@@ -89,10 +89,11 @@ func _ready() -> void:
 	f.position.y = -52
 	_urto.add_child(f)
 	add_child(_urto)
-	vita_max = VITA_FASI[fase]
+	vita_max = Partita.vita_mostro(VITA_FASI[fase])
 	vita = vita_max
 	if ResourceLoader.exists("res://assets/gipeto/gipeto.json"):
 		_sprite = AnimatedSprite2D.new()
+		_sprite.speed_scale = Partita.ritmo
 		_sprite.sprite_frames = _fotogrammi()
 		_sprite.scale = Vector2(SCALA, SCALA)
 		add_child(_sprite)
@@ -212,6 +213,7 @@ func cristallo_globale() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_orologio += delta
 	_lampo = maxf(_lampo - delta * 6.0, 0.0)
@@ -428,7 +430,7 @@ func _x_pavimento(x: float) -> float:
 
 func _inizia_fase2() -> void:
 	fase = 2
-	vita_max = VITA_FASI[2]
+	vita_max = Partita.vita_mostro(VITA_FASI[2])
 	vita = vita_max
 	cristallo_aperto = false
 	_inclina = 0.0
@@ -602,7 +604,7 @@ func _mira_ventaglio() -> void:
 
 func _inizia_fase3() -> void:
 	fase = 3
-	vita_max = VITA_FASI[3]
+	vita_max = Partita.vita_mostro(VITA_FASI[3])
 	vita = vita_max
 	cristallo_aperto = false
 	_ala_rotta = true
@@ -1077,6 +1079,7 @@ class Masso extends Area2D:
 	func _ready() -> void:
 		if ResourceLoader.exists("res://assets/gipeto/gipeto.json"):
 			_vista = AnimatedSprite2D.new()
+			_vista.speed_scale = Partita.ritmo
 			_vista.sprite_frames = Grafica.strisce(["masso"])
 			_vista.animation = "masso"
 			_vista.visible = false
@@ -1103,6 +1106,7 @@ class Masso extends Area2D:
 			_spacca()
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		if _arrivo == Vector2.ZERO:
 			_arrivo = global_position  # il punto segnato: dove è stato messo
 		_t += delta
@@ -1210,6 +1214,7 @@ class Segno extends Node2D:
 		add_to_group("boss_pezzo")
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
 		queue_redraw()
 		if fine >= 0.0:
@@ -1226,6 +1231,8 @@ class Segno extends Node2D:
 			Grafica.veste(p, "sasso")
 			get_parent().add_child(p)
 			p.global_position = global_position + Vector2(0, -12.0 * U)
+		if tipo in ["lama", "sasso", "onde"]:
+			self_modulate.a = Partita.segno(_t / preavviso)
 		if tipo == "sasso" and _t > preavviso + 1.0:
 			queue_free()
 		if tipo in ["lama", "onde"] and _t > preavviso + 2.0:

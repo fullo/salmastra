@@ -75,6 +75,7 @@ class Anello extends Node2D:
 		z_index = 2
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		raggio += VELOCITA * delta
 		queue_redraw()
 		if raggio > 26.0 * 29.0:
@@ -102,9 +103,12 @@ class Anello extends Node2D:
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CARTELLA + "animazioni.json"))
 	_urto_tex = load(CARTELLA + "urto.png")
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	var sf := SpriteFrames.new()
 	for anim in man["animations"]:
 		var a: Dictionary = man["animations"][anim]
@@ -200,6 +204,7 @@ func _cambia(s: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_t_urto += delta
 	_dondolo = maxf(_dondolo - delta * 0.5, 0.0)
@@ -403,7 +408,7 @@ func _ferisci(d: int) -> void:
 	_danno_volta += d
 	_lampo = 0.07
 	Suoni.suona("colpo_boss", -8.0, 1.1)
-	if vita <= VITA / 2 and not furia:
+	if vita <= vita_max / 2 and not furia:
 		furia = true
 		_mossa = 0
 	if vita <= 0:

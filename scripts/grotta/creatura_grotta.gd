@@ -51,11 +51,12 @@ func _ready() -> void:
 	add_to_group("creatura_grotta")
 	collision_layer = 4
 	collision_mask = 2
-	vita_max = VITA[specie]
+	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	danno_contatto = DANNO[specie]
 	_origine = position
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = fotogrammi(specie)
 	add_child(_sprite)
 	_forma = CollisionShape2D.new()
@@ -137,6 +138,7 @@ func _luce(raggio: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_attesa -= delta
 	_ricarica -= delta

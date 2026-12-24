@@ -23,17 +23,18 @@ func _ready() -> void:
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = load("res://scripts/c3_creatura.gd").fotogrammi("onda")
 	_sprite.play("onda")
-	_sprite.speed_scale = 5.0 / 9.0 / DURATA
+	_sprite.speed_scale = Partita.ritmo * 5.0 / 9.0 / DURATA
 	add_child(_sprite)
 	rotation = velocita.angle()
 	z_index = 2
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	if _t > DURATA:
 		if _sprite.animation != "fine":
-			_sprite.speed_scale = 1.0
+			_sprite.speed_scale = Partita.ritmo
 			_sprite.play("fine")
 			set_deferred("monitoring", false)
 		elif not _sprite.is_playing():

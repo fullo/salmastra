@@ -73,8 +73,8 @@ acceso (con l'anello di segnale). Mosse a giro, tra un passo e l'altro verso Niv
 - **parete**: sale sulla cresta più vicina e sputa schegge mirate col sacco acceso, poi si lascia
   cadere con un'onda d'urto.
 
-Sotto metà vita è più veloce, sputa cinque schegge e i blocchi sono cinque. Dopo una vita persa
-lo scontro ricomincia da capo.
+Sotto metà vita è più veloce, sputa cinque schegge e i blocchi sono cinque. Persa una vita Nives
+si rialza sul posto; lo scontro ricomincia da capo solo quando le vite finiscono.
 
 ## Grafica
 

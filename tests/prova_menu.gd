@@ -5,6 +5,7 @@ extends SceneTree
 const FILE := "user://prova_partita.cfg"
 const FILE_OPZIONI := "user://prova_opzioni.cfg"
 const Progressi := preload("res://scripts/progressi.gd")
+const FILE_TRAGUARDI := "user://prova_traguardi.cfg"
 var falliti := 0
 var gioco: Node
 var Partita: Node:
@@ -16,6 +17,7 @@ var Opzioni: Node:
 func _initialize() -> void:
 	await process_frame
 	Progressi.percorso = FILE
+	load("res://scripts/traguardi.gd").percorso = FILE_TRAGUARDI
 	Progressi.cancella()
 	Opzioni.percorso = FILE_OPZIONI
 	await _apri_gioco()
@@ -149,10 +151,14 @@ func _initialize() -> void:
 	# ultimo stage superato: niente più da continuare
 	gioco._salva()
 	gioco._partita_completata()
-	_verifica("a gioco finito il menu riparte da Nuova partita", _nomi()[0] == "nuova" and not FileAccess.file_exists(FILE), _nomi())
+	_verifica("a gioco finito si apre la scelta della modalità", gioco.menu.pagina == "modalita", gioco.menu.pagina)
+	await _attendi(30)
+	await _premi("indietro")
+	_verifica("dietro c'è il titolo, che riparte da Nuova partita", _nomi()[0] == "nuova" and not FileAccess.file_exists(FILE), _nomi())
 
 	Progressi.cancella()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE_OPZIONI))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE_TRAGUARDI))
 	print("RISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "FALLITO", falliti])
 	quit(1 if falliti else 0)
 

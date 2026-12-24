@@ -57,6 +57,8 @@ var _bersagli: Array = []  # [x, tempo] dei punti in cui cadono le schegge ad ar
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_pezzi = Node2D.new()
 	_pezzi.show_behind_parent = true  # l'anello del geode e i segni a terra stanno davanti
@@ -90,6 +92,7 @@ func _ready() -> void:
 			at.region = Rect2(i * fw, 0, fw, fh)
 			sf.add_frame(a, at)
 	_sprite = AnimatedSprite2D.new()
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = sf
 	_sprite.centered = false
 	_sprite.offset = -piedi
@@ -143,6 +146,7 @@ func _apri(si: bool) -> void:
 # --- Andamento ----------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_t += delta
 	_tempo += delta
 	if _nives == null or not is_instance_valid(_nives):
@@ -231,7 +235,7 @@ func _mira() -> void:
 	_anima("carica", 0.0)
 	_sprite.frame = 0
 	_pezzi.position.x = sin(_tempo * 50.0) * 1.5
-	if int(_tempo * 9.0) != int((_tempo - get_physics_process_delta_time()) * 9.0):
+	if int(_tempo * 9.0) != int((_tempo - Partita.passo(get_physics_process_delta_time())) * 9.0):
 		Effetti.polvere(get_parent(), global_position + Vector2(-_dir * 70.0, 0))
 	if _tempo > (0.75 if furia else 0.95):
 		_pezzi.position.x = 0.0
@@ -405,7 +409,7 @@ func ferisci(danno: int, parte: String) -> void:
 	Suoni.suona("colpo_boss", -4.0, 1.1)
 	_pezzi.modulate = Color(1.6, 1.3, 1.8)
 	create_tween().tween_property(_pezzi, "modulate", Color.WHITE, 0.14)
-	if not furia and vita <= VITA / 2:
+	if not furia and vita <= vita_max / 2:
 		furia = true
 		Suoni.suona("ruggito", 0.0, 1.0)
 		Effetti.scuoti(0.4)
@@ -440,9 +444,9 @@ func _cede() -> void:
 
 
 func _sconfitta() -> void:
-	global_position.y = move_toward(global_position.y, suolo, 14.0 * U * get_physics_process_delta_time())
+	global_position.y = move_toward(global_position.y, suolo, 14.0 * U * Partita.passo(get_physics_process_delta_time()))
 	_anima("sconfitta")
-	if int(_tempo * 5.0) != int((_tempo - get_physics_process_delta_time()) * 5.0) and _tempo < 2.6:
+	if int(_tempo * 5.0) != int((_tempo - Partita.passo(get_physics_process_delta_time())) * 5.0) and _tempo < 2.6:
 		Effetti.scintille(get_parent(), global_position + Vector2(randf_range(-80, 80), randf_range(-80, -10)), Color(0.85, 0.65, 1.0))
 	if _tempo > 2.6:
 		_pezzi.modulate.a = clampf(1.0 - (_tempo - 2.6) / 0.8, 0.0, 1.0)
@@ -481,8 +485,9 @@ func _draw() -> void:
 	for sg in _segni:
 		var x: float = sg[0] - global_position.x
 		var k := 1.0 - clampf(float(sg[1]) / 1.2, 0.0, 1.0)
-		draw_rect(Rect2(x - 9.0, y - 90.0, 18.0, 90.0), Color(1.0, 0.85, 0.7, 0.1 + 0.18 * k))
-		draw_line(Vector2(x - 12, y - 1), Vector2(x + 12, y - 1), Color(1.0, 0.8, 0.5, 0.9), 2.0)
+		var a: float = Partita.segno(k)
+		draw_rect(Rect2(x - 9.0, y - 90.0, 18.0, 90.0), Color(1.0, 0.85, 0.7, (0.1 + 0.18 * k) * a))
+		draw_line(Vector2(x - 12, y - 1), Vector2(x + 12, y - 1), Color(1.0, 0.8, 0.5, 0.9 * a), 2.0)
 	for b in _bersagli:
 		var x: float = b[0] - global_position.x
 		if b[0] > x_sinistra and b[0] < x_destra:
@@ -502,6 +507,7 @@ class Scheggia extends "res://scripts/proiettile_nemico.gd":
 		for i in 3:
 			sf.add_frame("default", load("res://assets/c3/cervo/scheggia_%d.png" % i))
 		var s := AnimatedSprite2D.new()
+		s.speed_scale = Partita.ritmo
 		s.sprite_frames = sf
 		s.scale = Vector2(1.3, 1.3)
 		s.play("default")

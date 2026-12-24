@@ -51,8 +51,11 @@ var _segnale: Segnale
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	_sprite = Bosco.sprite(self, "agarico", "cammina")
+	_sprite.speed_scale = Partita.ritmo
 	_sprite.centered = false
 	_corpo = _parte(false, Vector2(54, 74), Vector2(0, -37))
 	_lamelle = _parte(true, Vector2(112, 58), Vector2(0, -LAMELLE_Y))
@@ -87,6 +90,7 @@ func _in_fretta() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	_orologio += delta
 	if _vinto or _nives == null:
 		return
@@ -436,6 +440,7 @@ class Onda extends Area2D:
 		z_index = 1
 		Bosco.forma(self, Vector2(26, 18), Vector2(0, -9))
 		var s := Bosco.sprite(self, "oggetti", "onda")
+		s.speed_scale = Partita.ritmo
 		s.centered = false
 		s.offset = Vector2(-35, -25)
 		s.flip_h = verso < 0.0
@@ -443,6 +448,7 @@ class Onda extends Area2D:
 		s.play("onda")
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
 		position.x += verso * 8.0 * U * delta
 		if position.x < x_min + 0.4 * U or position.x > x_max - 0.4 * U:
@@ -469,11 +475,13 @@ class Seme extends Area2D:
 		z_index = 3
 		Bosco.forma(self, Vector2(16, 16), Vector2.ZERO).position.y = -ALTO
 		_sprite = Bosco.sprite(self, "oggetti", "seme", Vector2(0, -ALTO))
+		_sprite.speed_scale = Partita.ritmo
 		_sprite.rotation = PI * 0.5
 		_sprite.visible = false
 		_sprite.play("seme")
 
 	func _physics_process(delta: float) -> void:
+		delta = Partita.passo(delta)
 		_t += delta
 		queue_redraw()
 		if _t < ritardo:

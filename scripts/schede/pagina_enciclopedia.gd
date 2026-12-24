@@ -195,7 +195,7 @@ func _disegna_mostro(v: Dictionary) -> void:
 	else:
 		righe.append(["Stormi colpiti" if v["id"] == "rondine" else "Uccisi", "%d su %d" % [Schede.diversi(v), Bestiario.da_uccidere(v)]])
 	if completa:
-		righe.append(["Punti ferita", " + ".join(Bestiario.energia(v).map(func(n): return str(int(n))))])
+		righe.append(["Punti ferita", " + ".join(Bestiario.energia(v).map(func(n): return str(Partita.vita_mostro(int(n)))))])
 	for i in righe.size():
 		var yr := 95.0 + i * 21.5
 		_scritta(Vector2(410, yr), righe[i][0], 9, SOTTO)

@@ -116,11 +116,15 @@ func _prove() -> void:
 		await _attendi(3)
 		_rilascia()
 		_verifica("chi si sposta quando il segno si ferma è salvo" if scappa else "chi resta sul segno è colpito", (nives.colpi_subiti == c0) == scappa, nives.colpi_subiti - c0)
-	# una vita persa azzera lo scontro, e rientrando ricomincia
+	# finite le vite lo scontro si azzera, e rientrando ricomincia
 	nives._invulnerabile = 0.0
+	Partita.vite = 1
 	Partita.danno(999.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro si azzera", not liv.combattimento and liv.boss.stato == "dorme", liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro si azzera", not liv.combattimento and liv.boss.stato == "dorme", liv.combattimento)
 	await _entra()
 	b = liv.boss
 	_verifica("rientrando il Siluro torna con tutta la vita", liv.combattimento and b.vita == b.vita_max, liv.combattimento)

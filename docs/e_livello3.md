@@ -64,8 +64,8 @@ collo è aperto (con l'anello) e prende danno, al massimo 44 per apertura.
   striscia, o si salta due volte.
 
 Quando è ferma le si passa sotto; mentre cammina le zampe fanno male, ma a sfera si passa. Sotto metà vita è più
-veloce, picchia due volte prima di restare piantata e lancia una salva in più. Una vita persa fa ricominciare lo
-scontro. Vinta, la chiusa di destra cede; fine del livello a x 586.
+veloce, picchia due volte prima di restare piantata e lancia una salva in più. Persa una vita Nives si rialza sul
+posto; lo scontro ricomincia solo quando le vite finiscono. Vinta, la chiusa di destra cede; fine del livello a x 586.
 
 Giocatore simulato con le armi di partenza e tre vite, quattro partite per riga:
 

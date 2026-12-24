@@ -13,6 +13,7 @@ Voce del menu iniziale e della pausa: schede delle armi e dei mostri, una sezion
   - Un boss basta sconfiggerlo una volta.
 - **Arma**: nella scheda completa elenca le armi ideali e quelle non utili, se esiste `DatiArmi.contro(id)`, che restituisce
   `{"migliori": [nomi], "inefficaci": [nomi]}`.
+- I punti ferita sono quelli della modalità in corso (docs/modalita.md).
 - Nel menu iniziale la voce non c'è finché si hanno solo le armi di partenza al primo livello e nessuna uccisione.
 - Le scoperte stanno in `user://enciclopedia.cfg`, separate dalla partita: restano ricominciando o finendo il gioco.
   Con `--boss` non si conta niente.

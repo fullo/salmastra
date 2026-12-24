@@ -73,10 +73,14 @@ func _initialize() -> void:
 	b._accendi(true)
 	b.ferisci(5, "sacco")
 	_verifica("sotto metà vita si infuria", b.furia, b.furia)
-	# una vita persa durante lo scontro riporta l'arena com'era
+	# finite le vite durante lo scontro, l'arena torna com'era
+	Partita.vite = 1
 	Partita.danno(500.0)
 	await _attendi(10)
-	_verifica("dopo una vita persa lo scontro ricomincia da capo", not liv.combattimento and not is_instance_valid(b), liv.combattimento)
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	_verifica("finite le vite lo scontro ricomincia da capo", not liv.combattimento and not is_instance_valid(b), liv.combattimento)
 	await _entra()
 	b = liv.boss
 	await _attendi(120)

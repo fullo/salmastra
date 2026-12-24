@@ -248,9 +248,10 @@ func _boss() -> void:
 		boss.colpo("sacca", 1)
 	_verifica("a ogni uscita la sacca regge al più 30", boss.vita == boss.VITA - 30, boss.vita)
 
-	# dopo una vita persa si ricomincia da capo
+	# finite le vite si ricomincia da capo
 	nives.set_physics_process(true)
 	nives.punto_ripartenza = Vector2(388 * U, -liv.ORLO * U)
+	Partita.vite = 1
 	for i in 8:
 		nives._invulnerabile = 0.0
 		nives.ferisci(200.0, nives.global_position)
@@ -258,7 +259,13 @@ func _boss() -> void:
 		if Partita.vite < 3:
 			break
 	await _attendi(150)
-	_verifica("persa una vita, l'arena torna com'era", not liv.combattimento and is_instance_valid(liv.boss) and liv.boss.vita == liv.boss.VITA and liv.raffiche.spinta_extra == 0.0, liv.combattimento)
+	while Partita.stato == Partita.Stato.CADUTA:
+		await physics_frame
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	await _attendi(5)
+	_verifica("finite le vite, l'arena torna com'era", not liv.combattimento and is_instance_valid(liv.boss) and liv.boss.vita == liv.boss.VITA and liv.raffiche.spinta_extra == 0.0, liv.combattimento)
 
 	# il giocatore di prova: sta sul bordo, evita i segni, salta lo scatto e spara alla sacca
 	Partita.nuova_partita()

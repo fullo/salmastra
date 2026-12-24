@@ -293,8 +293,9 @@ func _boss() -> void:
 		_verifica("l'onda della campana %s" % ("si attraversa a sfera" if a_sfera else "ferisce chi sta in piedi"), (Partita.energia == 50.0) == a_sfera, Partita.energia)
 	boss.process_mode = Node.PROCESS_MODE_INHERIT
 
-	# dopo una vita persa si ricomincia da capo
+	# finite le vite si ricomincia da capo
 	nives.punto_ripartenza = Vector2(390.5 * U, -liv.ARENA_Y * U)
+	Partita.vite = 1
 	for i in 8:
 		nives._invulnerabile = 0.0
 		nives.ferisci(200.0, nives.global_position)
@@ -302,7 +303,13 @@ func _boss() -> void:
 		if Partita.vite < 3:
 			break
 	await _attendi(150)
-	_verifica("persa una vita, l'arena torna com'era", not liv.combattimento and is_instance_valid(liv.boss) and liv.boss.vita == liv.boss.VITA, liv.combattimento)
+	while Partita.stato == Partita.Stato.CADUTA:
+		await physics_frame
+	Partita.continua()
+	paused = false
+	nives.riparti()
+	await _attendi(5)
+	_verifica("finite le vite, l'arena torna com'era", not liv.combattimento and is_instance_valid(liv.boss) and liv.boss.vita == liv.boss.VITA, liv.combattimento)
 
 	# il giocatore di prova: aspetta lontano, passa l'onda a sfera, salta le pietre, colpisce il quadrante aperto
 	Partita.nuova_partita()
@@ -348,7 +355,7 @@ func _sfida(seme: int, chi: String) -> void:
 	var t := 0
 	var danni := {}
 	var energia: float = Partita.energia
-	while not liv.vinto and t < 60 * 600 and Partita.stato == Partita.Stato.GIOCO:
+	while not liv.vinto and t < 60 * int(OS.get_environment("LIMITE") if OS.has_environment("LIMITE") else "600") and Partita.stato == Partita.Stato.GIOCO:
 		t += 1
 		_capito = t / 60.0 > p[2]
 		_combatti()

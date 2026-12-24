@@ -84,6 +84,8 @@ class Zona extends Area2D:
 
 func _ready() -> void:
 	add_to_group("boss")
+	vita_max = Partita.vita_mostro(vita_max)
+	vita = vita_max
 	_info = JSON.parse_string(FileAccess.get_file_as_string(CARTELLA + "opilione.json"))
 	for nome in _info:
 		_tex[nome] = load(CARTELLA + nome + ".png")
@@ -145,6 +147,7 @@ func _cambia(s: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	delta = Partita.passo(delta)
 	if _vinta:
 		return
 	_t += delta
@@ -390,7 +393,7 @@ func _ferisci(d: int) -> void:
 	_danno_volta += d
 	_lampo = 0.08
 	Suoni.suona("colpo_boss", -8.0, 1.2)
-	if vita <= VITA / 2:
+	if vita <= vita_max / 2:
 		furia = true
 	if vita <= 0:
 		_sconfitta()
