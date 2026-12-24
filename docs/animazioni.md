@@ -29,6 +29,9 @@ alla misura della tavola, li muove con le regole di un passo e solo alla fine ri
 - **I due passi devono essere uguali.** La corsa della 0.8.7 usava pose disegnate a mano libera, con un passo più lungo
   dell'altro: Nives sembrava zoppicare. Adesso le gambe fanno lo stesso movimento a mezzo ciclo di distanza
   (lo controlla `tests/prova_fluidita.gd`), e la gamba lontana è più scura.
+- **Ginocchia di Nives** (due osservazioni di Francesco): la coscia che avanza non supera i 45 gradi, altrimenti sembra
+  una marcia a ginocchia alte; la gamba d'appoggio è quasi distesa, altrimenti sembra che corra seduta. Per questo le
+  corse sono alte 60 pixel, come Nives in piedi. I valori sono in `CORSA` e `CORSA_BUSTO`.
 - Ordine degli strumenti: prima tutti i `ritaglia_*`, `prepara_citta.py` e `componi_pose.py`, poi `rimonta_passi.py`,
   poi `rifinisci_ase.sh` per ogni striscia. Rilanciare un ritaglio rimette le camminate vecchie.
 - Se cambia la falcata, aggiornare la voce in `Passo.STRADA`; se cambia il numero di pose, il ritratto in `bestiario.gd`.

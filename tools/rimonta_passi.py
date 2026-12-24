@@ -350,10 +350,16 @@ def gargolla():
     return fr, A / "citta/nemici/gargolla/cammina.png", 86, 58
 
 
-# Corsa di Nives, un ciclo in 12 pose. Caviglia rispetto all'anca (x in avanti, y in giù) e inclinazione del piede in gradi.
-CORSA = [(13, 30, 5), (8, 28.5, 28), (0, 28, 30), (-8, 29.5, 42), (-15, 31, 68), (-22, 22, 95),
-         (-23, 13, 108), (-16, 9, 98), (-4, 11, 72), (8, 14, 42), (16, 19, 18), (18, 25, 2)]
-CORSA_BUSTO = [1, 2.5, 3, 1.5, 0, -1.5]  # quanto scende l'anca; si ripete a ogni passo
+# Corsa di Nives, un ciclo in 12 pose: caviglia rispetto all'anca (x in avanti, y in giù) e inclinazione del piede in gradi.
+CORSA_BUSTO = [-1.5, -1, -1.3, -2.2, -3.2, -4]  # quanto scende l'anca; si ripete a ogni passo
+# Piede a terra: arretra a velocità costante e alla fine si stacca dal tallone. La gamba è quasi distesa: con l'anca più
+# bassa le ginocchia restano piegate e sembra che corra seduta.
+CORSA = [(x, 31 - b - t, g) for x, b, t, g in zip((12, 5.5, -1, -7.5, -14), CORSA_BUSTO, (0, 0, 0, 1, 3), (8, 24, 28, 44, 66))]
+# Piede in aria: angoli di coscia e stinco dalla verticale. La coscia non supera i 45 gradi, altrimenti sembra una marcia
+# a ginocchia alte.
+CORSA += [(15.6 * math.sin(math.radians(c)) + 19.9 * math.sin(math.radians(s)),
+           15.6 * math.cos(math.radians(c)) + 19.9 * math.cos(math.radians(s)), g)
+          for c, s, g in ((-20, -66, 88), (-10, -82, 98), (12, -82, 90), (32, -64, 68), (44, -32, 38), (45, -8, 14), (39, 5, 4))]
 
 
 BOCCHE = {}  # animazione -> bocca del fucile in ogni posa, in pixel dal punto fra i piedi
@@ -401,7 +407,7 @@ def corsa_nives(nome):
         def gamba(k, p, dx):
             x, y, g = CORSA[k % 12]
             if nome == "corsa_salita" and k % 12 > 5:
-                y -= 3 * math.sin(math.pi * (k % 12 - 5) / 7)  # in salita il ginocchio va più su
+                y -= 2 * math.sin(math.pi * (k % 12 - 5) / 7)  # in salita il ginocchio va più su
             h = anca + su + (dx, 0)
             a = h + (x, y)
             r = ginocchio(h, a, l1, l2, -1)
@@ -415,7 +421,7 @@ def corsa_nives(nome):
         gamba(i, pezzi, 0)
         sposta(tela, corpo, *su)
         fr.append(tela)
-    W, H = {"corsa_spara": 98, "corsa_su": 66}.get(nome, 66), 58
+    W, H = {"corsa_spara": 98, "corsa_su": 66}.get(nome, 66), 60
     s = NIVES_SCALA
     asse, y1 = 79 - 11.5 / s, 69 + 31 + 7.5
     x0 = asse - W / 2 / s
@@ -424,6 +430,17 @@ def corsa_nives(nome):
     q = (x0 * K, (y1 - H / s) * K, (x0 + W / s) * K, y1 * K)
     fr = [t.transform((round(W / s * K), round(H / s * K)), Image.EXTENT, q, Image.NEAREST) for t in fr]
     return fr, A / f"nives/{nome}.png", W, H
+
+
+def chiudi_fessure(f):
+    """Riempie col vicino più scuro i buchi di due o tre pixel fra cintura e coscia, che in corsa lampeggerebbero."""
+    et, n = nd.label(f[..., 3] == 0)
+    for k in range(1, n + 1):
+        buco = et == k
+        if buco.sum() <= 3:
+            vicini = f[nd.binary_dilation(buco) & (f[..., 3] > 0)]
+            f[buco] = vicini[np.argmin(vicini[:, :3].astype(int).sum(1))]
+    return f
 
 
 def vampate():
@@ -485,6 +502,8 @@ def main(nomi, uscita=None):
         if nome == "gargolla":  # pietra grigia: i pochi beige della striscia macchierebbero il corpo
             tav = tav[tav[:, 0].astype(int) - tav[:, 2] < 25]
         fr = [riduci(t, W, H, tav) for t in tele]
+        if nome in FPS_NIVES:
+            fr = [chiudi_fessure(np.array(f)) for f in fr]
         if nome == "corsa_spara":
             fr = con_vampata(fr, W, H)
         dove = Path(uscita) / f"{nome}.png" if uscita else file
