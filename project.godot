@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Salmastra"
-config/version="0.7"
+config/version="0.8"
 config/description="Run-and-gun esplorativo in 2D: Nives corre, salta, spara in 8 direzioni e rotola."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

@@ -2,7 +2,7 @@
 
 Salmastra è un run-and-gun esplorativo originale in 2D, in pixel art. Il mare si è prosciugato da secoli e il faro della Salina è spento: Nives Arcà, cercatrice di relitti con una corazza a scaglie che si chiude a sfera, sale verso la lanterna per riaccenderlo.
 
-Il gioco è diviso in biomi; ognuno ha tre livelli, ciascuno con un boss intermedio, e uno stage del boss in più fasi. La versione 0.7 contiene quattro biomi completi:
+Il gioco è diviso in biomi; ognuno ha tre livelli, ciascuno con un boss intermedio, e uno stage del boss in più fasi. La versione 0.8 contiene tutti e cinque i biomi e la scena finale:
 
 | Bioma | Livello 1 | Livello 2 | Livello 3 | Stage del boss |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@ Il gioco è diviso in biomi; ognuno ha tre livelli, ciascuno con un boss interme
 | B, la montagna | I Tornanti (Testuggine della Frana) | Le Teleferiche (Cabina Madre) | La Cresta Bianca (Salamandra di Brina) | Gipeto delle Frane |
 | C, la grotta | La Gola Buia (Opilione delle Volte) | Il Bosco Pallido (Agarico Vecchio) | Il Geode (Cervo Volante di Quarzo) | Talpa della Stella |
 | D, il deserto di vetro | Le Dune Lucide (Formicaleone) | Il Bosco dei Fulmini (Scorpione Parafulmine) | La Cattedrale del Vento (Mantide di Vetro) | Vipera Cornuta |
+| E, la città riemersa | I Tetti Sepolti (Battitore d'Ore) | Le Condotte (Siluro) | Il Cantiere (Gru) | Piovra di Ruggine |
 
 La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
