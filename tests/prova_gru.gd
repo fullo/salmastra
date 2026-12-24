@@ -167,9 +167,10 @@ func _via_creature() -> void:
 func _duelli(riflessi: float, partite: int) -> void:
 	_incerto = riflessi * 0.35
 	for k in partite:
-		seed(100 + k)
+		seed(100 + k + 100 * int(OS.get_environment("SEME")))
 		var pronti := riflessi * randf_range(0.85, 1.15)  # nessuna partita è uguale all'altra
 		await _entra()
+		preload("res://tests/corredo.gd").metti(Partita)
 		var vite: int = Partita.vite
 		var t := 0.0
 		var ferite: int = nives.colpi_subiti

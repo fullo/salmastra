@@ -117,8 +117,9 @@ func _initialize() -> void:
 func _duelli(riflessi: float, partite: int) -> void:
 	_incerto = riflessi * 0.35
 	for k in partite:
-		seed(100 + k)
+		seed(100 + k + 100 * int(OS.get_environment("SEME")))
 		await _entra()
+		preload("res://tests/corredo.gd").metti(Partita)
 		var vite: int = Partita.vite
 		var t := 0.0
 		var ferite: int = nives.colpi_subiti
@@ -127,7 +128,7 @@ func _duelli(riflessi: float, partite: int) -> void:
 		var salto_da := 0
 		var colpi := ferite
 		var diario := {}  # in quale stato del boss arrivano le ferite
-		while Partita.vite > 0 and not liv.vinto and t < 300.0:
+		while Partita.vite > 0 and not liv.vinto and t < (float(OS.get_environment("LIMITE")) if OS.has_environment("LIMITE") else 300.0):
 			await physics_frame
 			t += 1.0 / 60.0
 			var b: Node2D = liv.boss

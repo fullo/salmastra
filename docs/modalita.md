@@ -56,9 +56,28 @@ in normale):
 | Vipera | 1 | 5-6 | 53-55 |
 | Piovra | 0 | 3 | 25-26 |
 
+Con le regole nuove (Rosa a cinque livelli, Nives che si rialza sul posto; Rosa V in mano, due partite per modalità):
+
+| | Difficile, vite | Difficile, durata | Inferno, vite | Inferno, durata |
+|---|---|---|---|---|
+| Testuggine | 0 | 4:45 | 1-2 | 6:00-8:34 |
+| Cabina Madre | 0 | 2:30 | 6-7 | 3:50 |
+| Salamandra | 3 | 1:40 | 20-23 | 2:10 |
+| Opilione | 0 | 0:52 | 1 | 1:14 |
+| Cervo Volante | 2 | 1:30 | 96-97 | 9:50 |
+| Formicaleone | 0-1 | 1:07 | 7 | 1:28 |
+| Mantide | 0 | 1:30 | 4-9 | 2:20 |
+| Battitore | 0 | 0:55 | 0 | 1:21 |
+| Gru | 0 | 1:44 | 5-7 | 2:45 |
+
+Mare prosciugato, una partita sola: in difficile Sentinella 1, Manta 1, Paguro 0; in inferno Paguro 3. La Scolopendra, e in
+inferno anche Sentinella e Manta, restano da misurare.
+
 Il giocatore simulato ha riflessi buoni ma non impara: è una misura per confrontare le modalità, non per dire che un
-boss sia impossibile. Il Battitore non costa vite nemmeno in difficile; in inferno la sua prova si ferma alla prima vita
-persa. Gli altri boss non sono stati misurati.
+boss sia impossibile.
 
 Si rifanno con `LIMITE=3000 MODALITA=difficile`, mettendo `nives._invulnerabile = 9999.0` in `_salvagente`, e `tests/video_gipeto.gd`, `video_talpa.gd`, `video_vipera.gd`,
-`video_piovra.gd`; per i boss di livello, `SFIDA=n PROFILO=esperto` con `prova_c_boss2.gd` e simili.
+`video_piovra.gd`; per i boss di livello, `SFIDA=n PROFILO=esperto` con `prova_c_boss2.gd` e simili. Testuggine, Cabina, Salamandra,
+Opilione e Formicaleone: `BOSS=opilione PROFILO=esperto` con `tests/giocatori_boss.gd`; Cervo, Mantide e Gru:
+`-- duello 0.15 1` con la loro prova. Le armi in mano si scelgono con `ARMI` e `ARMA` (`tests/corredo.gd`). I livelli interi, con i mostri
+svegli: `STAGE=c_livello1 PROFILO=medio` con `tests/giocatori.gd`.

@@ -150,6 +150,8 @@ func _sfida() -> void:
 	var tot := 0.0
 	var fonti := {}
 	var limite := float(OS.get_environment("LIMITE")) if OS.has_environment("LIMITE") else 420.0
+	preload("res://tests/corredo.gd").metti(Partita)
+	Partita.vite = 99
 	await _entra()
 	while _orologio < limite:
 		await physics_frame

@@ -45,6 +45,7 @@ func _initialize() -> void:
 	Partita.vita_persa.connect(func(): vite_perse += 1)
 	Partita.rialzata_sul_posto.connect(func(): vite_perse += 1)
 	physics_frame.connect(_salvagente)
+	preload("res://tests/corredo.gd").metti(Partita)
 	await _attendi(30)
 	Input.action_press("destra")
 	for i in 600:

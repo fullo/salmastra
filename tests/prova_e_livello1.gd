@@ -350,12 +350,17 @@ func _sfida(seme: int, chi: String) -> void:
 	_sbaglia = p[1]
 	_anticipo = p[0] / 60.0
 	Partita.nuova_partita()
+	preload("res://tests/corredo.gd").metti(Partita)
+	var vite_prima: int = Partita.vite
 	nives.punto_ripartenza = Vector2(390.5 * U, -liv.ARENA_Y * U)
 	nives.global_position = nives.punto_ripartenza
 	var t := 0
 	var danni := {}
 	var energia: float = Partita.energia
-	while not liv.vinto and t < 60 * int(OS.get_environment("LIMITE") if OS.has_environment("LIMITE") else "600") and Partita.stato == Partita.Stato.GIOCO:
+	while not liv.vinto and t < 60 * int(OS.get_environment("LIMITE") if OS.has_environment("LIMITE") else "600") and Partita.stato != Partita.Stato.FINE:
+		if Partita.stato != Partita.Stato.GIOCO:
+			await physics_frame
+			continue
 		t += 1
 		_capito = t / 60.0 > p[2]
 		_combatti()
@@ -370,7 +375,7 @@ func _sfida(seme: int, chi: String) -> void:
 				print("  %.1f s, %s da %.2f s: -%.0f, x %.0f y %.0f, statua %.0f verso %.0f, vita %d, in aria %s, onde %s" % [t / 60.0, liv.boss.stato, liv.boss._t_stato, energia - Partita.energia, nives.global_position.x - liv.ARENA_X0 * U, -nives.global_position.y - liv.ARENA_Y * U, liv.boss.position.x - liv.ARENA_X0 * U, liv.boss._verso, liv.boss.vita, not nives.is_on_floor(), get_nodes_in_group("proiettile_nemico").map(func(z): return roundi(z.global_position.x - nives.global_position.x))])
 		energia = Partita.energia
 	_rilascia()
-	print("SFIDA %s seme %d: %s in %.0f s, vite perse %d, colpita %s" % [chi, seme, "vinta" if liv.vinto else "PERSA", t / 60.0, 3 - Partita.vite, danni])
+	print("SFIDA %s seme %d: %s in %.0f s, vite perse %d, colpita %s" % [chi, seme, "vinta" if liv.vinto else "PERSA", t / 60.0, vite_prima - Partita.vite, danni])
 
 
 func _sbagliata(m: Object) -> bool:
