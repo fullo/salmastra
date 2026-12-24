@@ -218,7 +218,7 @@ func _abbatti() -> void:
 	Partita.punti(PUNTI[specie])
 	var centro := global_position + Vector2(0, -18).rotated(posa)
 	Effetti.testo(get_parent(), centro + Vector2(0, -18), str(PUNTI[specie]))
-	Effetti.esplosione(get_parent(), centro, Color(1.0, 0.7, 0.35), 0.5)
+	Effetti.esplosione(get_parent(), centro, Color(1.0, 0.7, 0.35), 0.5, "macchina")
 	Suoni.suona("abbattuto")
 	if premio != "":
 		var p: Node2D = load("res://scripts/premio.gd").new()

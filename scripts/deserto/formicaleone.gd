@@ -425,7 +425,7 @@ func _sconfitta() -> void:
 	Effetti.scuoti(1.2)
 	Suoni.suona("esplosione")
 	Suoni.suona("vetro_rotto", 0.0, 0.8)
-	Effetti.esplosione(get_parent(), global_position + _punto(4, -54), Color(1.0, 0.7, 0.25), 1.2)
+	Effetti.esplosione(get_parent(), global_position + _punto(4, -54), Color(1.0, 0.7, 0.25), 1.2, "boss_grande")
 	_sprite.modulate = Color.WHITE
 	_sprite.position.x = 0.0
 	queue_redraw()

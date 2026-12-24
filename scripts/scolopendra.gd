@@ -456,7 +456,7 @@ func _sconfitta() -> void:
 			Effetti.esplosione(get_parent(), p.global_position, Color(0.8, 0.6, 1.0), 0.6)
 			Effetti.scuoti(0.3)
 		await get_tree().create_timer(0.16).timeout
-	Effetti.esplosione(get_parent(), _testa.global_position, Color(1.0, 0.8, 0.5), 1.3)
+	Effetti.esplosione(get_parent(), _testa.global_position, Color(1.0, 0.8, 0.5), 1.3, "boss_grande")
 	Effetti.scuoti(1.0)
 	Suoni.suona("vittoria")
 	var t := create_tween()

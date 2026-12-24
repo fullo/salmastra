@@ -19,6 +19,9 @@ const ECOSISTEMI := [
 ## radice emette `finito` quando i titoli sono scorsi o saltati, e si torna al titolo.
 const FINALE := "res://scenes/finale.tscn"
 const Menu := preload("res://scripts/menu.gd")
+const SfondoTitolo := preload("res://scripts/sfondo_titolo.gd")
+const Apertura := preload("res://scripts/apertura.gd")
+const Mappa := preload("res://scripts/mappa.gd")
 const QuadroCaduta := preload("res://scripts/quadro_caduta.gd")
 const CAUSE := {"energia": "L'energia è finita.", "vuoto": "È precipitata nel vuoto.", "tempo": "Il tempo è scaduto."}
 const Progressi := preload("res://scripts/progressi.gd")
@@ -40,7 +43,9 @@ var nives: Node:
 	get:
 		return livello.nives if livello else null
 var salva_su_disco := true  # falso nelle prove automatiche, che non devono toccare la partita di chi gioca
+var con_quadri := true  # la scena d'apertura e la mappa fra le tappe; spente nelle prove automatiche e coi soli boss
 var menu: Menu
+var _sfondo: SfondoTitolo
 var _strato: CanvasLayer
 var _velo: ColorRect
 var _fascia: ColorRect
@@ -66,6 +71,7 @@ func _ready() -> void:
 	else:
 		scena_livello = sequenza()[_stage]
 	salva_su_disco = get_tree().get_script() == null and not solo_boss
+	con_quadri = salva_su_disco
 	_crea_schermate()
 	menu = Menu.new()
 	menu.scrivi = _schermata
@@ -131,6 +137,9 @@ func _crea_schermate() -> void:
 	_strato = CanvasLayer.new()
 	_strato.layer = 10
 	add_child(_strato)
+	_sfondo = SfondoTitolo.new()
+	_sfondo.visible = false
+	_strato.add_child(_sfondo)
 	_velo = ColorRect.new()
 	_velo.size = Vector2(640, 360)
 	_velo.color = Color(0.1, 0.03, 0.08, 0.6)
@@ -180,6 +189,20 @@ func _schermata(titolo: String, testo: String, sotto: String, velo := 0.6) -> vo
 	_sotto.text = sotto
 	_velo.color.a = velo
 	_attesa = 0.4
+	# pagina del titolo: la scritta è disegnata e i testi stanno a sinistra, perché a destra c'è Nives
+	var principale: bool = Partita.stato == Partita.Stato.TITOLO and menu.pagina == "titolo"
+	if Partita.stato == Partita.Stato.TITOLO:
+		_sfondo.mostra(principale)
+	else:
+		_sfondo.visible = false
+	_titolo.visible = not principale
+	for l in [_testo, _sotto]:
+		l.offset_left = Menu.SPOSTA_TITOLO if principale else 0.0
+		l.offset_right = l.offset_left
+	if principale:
+		_fascia.visible = false
+		_velo.color.a = 0.0
+		_testo.offset_top = 108
 
 
 func _nascondi() -> void:
@@ -213,6 +236,8 @@ func _scelta_modalita() -> bool:
 func _process(delta: float) -> void:
 	_t += delta
 	_attesa -= delta
+	if _sfondo.visible:
+		_sfondo.mostra(menu.pagina == "titolo")  # l'Enciclopedia si apre senza passare da _schermata
 	_sotto.modulate.a = 1.0 if menu.aperto() else 0.6 + 0.4 * sin(_t * 4.0)
 	if _attesa > 0.0:
 		return
@@ -245,7 +270,7 @@ func _process(delta: float) -> void:
 				_vittoria_pronta = false
 				var seq := sequenza()
 				if _stage + 1 < seq.size():
-					_vai_allo_stage(_stage + 1)
+					_prosegui()
 				else:
 					_partita_completata()
 
@@ -262,7 +287,7 @@ func _su_scelta(voce: String) -> void:
 		_nuova_partita()
 		return
 	match voce:
-		"nuova": _nuova_partita()
+		"nuova": _racconta()
 		"continua": _continua_salvata()
 		"riprendi": _riprendi()
 		"armi_scelte":
@@ -282,6 +307,32 @@ func _su_scelta(voce: String) -> void:
 		"esci":
 			_salva()
 			get_tree().quit()
+
+
+## Prima di una partita nuova, la scena d'apertura.
+func _racconta() -> void:
+	if not con_quadri or solo_boss:
+		_nuova_partita()
+		return
+	menu.chiudi()
+	await _mostra_quadro(Apertura.new())
+	_nuova_partita()
+
+
+## Fra una tappa e la seguente, la mappa con il cammino fatto.
+func _prosegui() -> void:
+	if con_quadri and not solo_boss and _stage + 1 < Mappa.TAPPE.size():
+		var m := Mappa.new()
+		m.a = _stage + 1
+		await _mostra_quadro(m)
+	_vai_allo_stage(_stage + 1)
+
+
+## Mostra una scena a gioco fermo e aspetta che finisca; la toglie quando sotto c'è già quello che viene dopo.
+func _mostra_quadro(q: CanvasLayer) -> void:
+	add_child(q)
+	await Signal(q, "finita")
+	q.queue_free()
 
 
 func _nuova_partita() -> void:

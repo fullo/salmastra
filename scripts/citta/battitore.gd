@@ -425,7 +425,7 @@ func _sconfitta() -> void:
 	Partita.punti(20000)
 	Effetti.scuoti(1.0)
 	Suoni.suona("esplosione")
-	Effetti.esplosione(get_parent(), global_position + _punto(16, -80), Color(1.0, 0.6, 0.25), 1.1)
+	Effetti.esplosione(get_parent(), global_position + _punto(16, -80), Color(1.0, 0.6, 0.25), 1.1, "boss_grande")
 	_sprite.modulate = Color.WHITE
 	_sprite.position.x = 0.0
 	for i in 4:

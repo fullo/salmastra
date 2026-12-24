@@ -37,21 +37,30 @@ static func scintille(padre: Node, pos: Vector2, c: Color) -> void:
 
 ## Vampata alla bocca del fucile: segue Nives e dura un attimo.
 static func vampa(nives: Node2D, pos: Vector2, angolo: float) -> void:
-	var v := Vampa.new()
+	var v := Scoppio.new("vampa")
 	v.position = pos
 	v.rotation = angolo
+	v.offset = Vector2(v.misura.w / 2.0 - 20.0, 0)  # il fuoco comincia a 20 pixel dal bordo del fotogramma
+	v.passo = 0.03
+	v.ultimo = 2
 	v.z_index = 1
 	nives.add_child(v)
 
 
-static func esplosione(padre: Node, pos: Vector2, c: Color, scala := 1.0) -> void:
-	_scoppio(padre, pos, [Color(1, 0.95, 0.7), c, Color(0.6, 0.25, 0.1)], 28, 320.0 * scala, 0.6, 4.0 * scala)
-	_scoppio(padre, pos, [Color(0.8, 0.65, 0.45), Color(0.55, 0.4, 0.28)], 16, 120.0 * scala, 0.9, 6.0 * scala, -40.0)
-	var lampo := Lampo.new()
-	lampo.raggio = 34.0 * scala
-	lampo.colore = c
-	padre.add_child(lampo)
-	lampo.global_position = pos
+## Scoppio disegnato, più qualche scheggia. `tipo` è una striscia di assets/apertura/scoppi; se manca la sceglie il
+## colore: viola il cristallo, bianco il sale, bruno la sabbia, caldo il fuoco (dalla scala 1,1 quello dei boss).
+static func esplosione(padre: Node, pos: Vector2, c: Color, scala := 1.0, tipo := "") -> void:
+	if tipo == "":
+		if c.b > c.r * 0.9:
+			tipo = "sale" if c.g > 0.85 else "cristallo"
+		elif c.r < 0.8:
+			tipo = "sabbia"
+		else:
+			tipo = "boss" if scala >= 1.1 else "fuoco"
+	_scoppio(padre, pos, [Color(1, 0.95, 0.7), c, Color(0.6, 0.25, 0.1)], 12, 320.0 * scala, 0.6, 3.0 * scala)
+	var s := Scoppio.new(tipo)
+	padre.add_child(s)
+	s.global_position = pos.round()
 
 
 static func polvere(padre: Node, pos: Vector2) -> void:
@@ -101,37 +110,27 @@ static func testo(padre: Node, pos: Vector2, scritta: String, colore := Color(1.
 	tw.tween_callback(l.queue_free)
 
 
-## Cerchio di luce che si allarga e svanisce.
-class Lampo extends Node2D:
-	var raggio := 30.0
-	var colore := Color.WHITE
-	var t := 0.0
+## Una striscia di tools/prepara_apertura.py, mostrata una volta sola.
+class Scoppio extends Sprite2D:
+	static var _misure := {}
+	var misura: Dictionary
+	var passo := 0.06  # secondi per fotogramma
+	var ultimo := 0
+	var _t := 0.0
 
-	func _ready() -> void:
-		var m := CanvasItemMaterial.new()
-		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-		material = m
-
-	func _process(delta: float) -> void:
-		t += delta
-		queue_redraw()
-		if t > 0.25:
-			queue_free()
-
-	func _draw() -> void:
-		var k := t / 0.25
-		draw_circle(Vector2.ZERO, raggio * (0.5 + k), Color(colore, 0.8 * (1.0 - k)))
-		draw_circle(Vector2.ZERO, raggio * 0.5 * (1.0 - k), Color(1, 1, 0.9, 1.0 - k))
-
-
-class Vampa extends Node2D:
-	var t := 0.05
+	func _init(nome: String) -> void:
+		if _misure.is_empty():
+			_misure = JSON.parse_string(FileAccess.get_file_as_string("res://assets/apertura/scoppi/scoppi.json"))
+		misura = _misure[nome]
+		texture = load("res://assets/apertura/scoppi/%s.png" % nome)
+		hframes = int(misura.n)
+		ultimo = hframes
+		offset = Vector2(0, roundf(misura.h / 2.0 - misura.cy))
+		z_index = 5
 
 	func _process(delta: float) -> void:
-		t -= delta
-		if t <= 0.0:
+		_t += delta
+		if _t >= passo * ultimo:
 			queue_free()
-
-	func _draw() -> void:
-		draw_colored_polygon(PackedVector2Array([Vector2(-2, 0), Vector2(2, -5), Vector2(12, 0), Vector2(2, 5)]), Color(1.0, 0.6, 0.2))
-		draw_colored_polygon(PackedVector2Array([Vector2(-1, 0), Vector2(2, -2.5), Vector2(8, 0), Vector2(2, 2.5)]), Color(1.0, 0.95, 0.7))
+		else:
+			frame = int(_t / passo)

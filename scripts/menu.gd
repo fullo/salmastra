@@ -6,6 +6,7 @@ extends CanvasLayer
 signal scelto(voce: String)
 
 const PASSO := 18.0
+const SPOSTA_TITOLO := -88.0  # nella pagina del titolo voci e testi stanno a sinistra, sotto la scritta
 const COLORE := Color(0.86, 0.74, 0.66)
 const COLORE_SCELTA := Color(1.0, 0.85, 0.5)
 const AIUTO_TASTIERA := "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   E Lampo del faro   Esc pausa"
@@ -102,6 +103,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 	var y := 190.0
 	match nome:
 		"titolo":
+			y = 184.0
 			var salvata: String = dati.get("salvata", "")
 			voci = [["continua", "Continua  ·  " + salvata], ["ricomincia", "Ricomincia da capo"]] if salvata != "" else [["nuova", "Nuova partita"]]
 			var boss: Array = dati.get("boss", [])
@@ -110,7 +112,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			if not Schede.vuote():  # al primo avvio non c'è niente da leggere
 				voci.append(ENCICLOPEDIA)
 			voci += [["opzioni", "Opzioni"], ["chiedi_uscita", "Esci"]]
-			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if not boss.is_empty() else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti, sale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
+			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if not boss.is_empty() else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti,\nsale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
 		"modalita":
 			voci = Partita.MODALITA.keys().map(func(m): return ["modo_" + m, Partita.MODALITA[m]["nome"] + ("  (completata)" if m in dati["finite"] else "")])
 			voci.append(["indietro", "Indietro"])
@@ -219,7 +221,7 @@ func _disegna(y: float, passo := PASSO) -> void:
 		l.add_theme_color_override("font_outline_color", Color(0.15, 0.04, 0.1))
 		l.add_theme_constant_override("outline_size", 4)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.position = Vector2(160, y + i * passo)
+		l.position = Vector2(160 + (SPOSTA_TITOLO if pagina == "titolo" else 0.0), y + i * passo)
 		l.size = Vector2(320, passo)
 		l.mouse_filter = Control.MOUSE_FILTER_STOP
 		l.gui_input.connect(_su_mouse.bind(i))

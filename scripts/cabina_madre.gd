@@ -434,7 +434,7 @@ func _sconfitta() -> void:
 	var t := create_tween()
 	t.tween_property(self, "calo", FUNE_SU * U - (APPESA + ALTA) * U, 0.6).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	await t.finished
-	Effetti.esplosione(get_parent(), centro(), Color(1.0, 0.75, 0.5), 1.4)
+	Effetti.esplosione(get_parent(), centro(), Color(1.0, 0.75, 0.5), 1.4, "boss_grande")
 	Effetti.scuoti(1.0)
 	Suoni.suona("vittoria")
 	var t2 := create_tween()
