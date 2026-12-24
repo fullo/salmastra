@@ -72,16 +72,25 @@ func _initialize() -> void:
 	_verifica("dopo l'ultimo quadro si gioca", Partita.in_gioco() and not paused and _aperto("res://scripts/apertura.gd") == null)
 	_verifica("lo sfondo del titolo è sparito", not gioco._strato.visible)
 
-	# mappa fra le tappe
+	# la mappa compare solo quando comincia un bioma nuovo
+	var con_mappa := range(-1, scene.size() + 1).filter(func(i): return Mappa.cambia_bioma(i))
+	_verifica("la mappa compare all'inizio dei biomi dal secondo al quinto", con_mappa == [4, 8, 12, 16], con_mappa)
 	Partita.vinci()
 	await _attendi(200)
 	_verifica("schermata di livello superato", gioco._vittoria_pronta and gioco._titolo.visible and not gioco._sfondo.visible)
 	await _premi("salto")
+	await _attendi(20)
+	_verifica("dentro il bioma si passa alla tappa seguente senza mappa", gioco._stage == 1 and Partita.in_gioco() and not paused and _aperto("res://scripts/mappa.gd") == null, gioco._stage)
+	gioco._vai_allo_stage(3)
+	await _attendi(20)
+	Partita.vinci()
+	await _attendi(200)
+	await _premi("salto")
 	await _attendi(10)
 	var m := _aperto("res://scripts/mappa.gd")
-	_verifica("Spazio apre la mappa verso la seconda tappa", m != null and m.a == 1)
-	await _attendi(300)
-	_verifica("la mappa si chiude da sola e comincia la seconda tappa", gioco._stage == 1 and Partita.in_gioco() and not paused and _aperto("res://scripts/mappa.gd") == null, gioco._stage)
+	_verifica("dopo il mega boss si apre la mappa verso la montagna", m != null and m.a == 4)
+	await _attendi(420)
+	_verifica("la mappa si chiude da sola e comincia la montagna", gioco._stage == 4 and gioco.livello.nome_livello == "I Tornanti" and _aperto("res://scripts/mappa.gd") == null, gioco._stage)
 
 	# Esc salta l'apertura
 	gioco._torna_al_primo()

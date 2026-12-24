@@ -7,7 +7,7 @@ fuori dalle build. `python3 tools/prepara_apertura.py` le riduce alla misura del
 |---|---|---|
 | Titolo | `scripts/sfondo_titolo.gd` | sfondo, Nives col mantello al vento (`shaders/mantello.gdshader`), scritta. Resta dietro opzioni, modalità e conferme |
 | Scena d'apertura | `scripts/apertura.gd` | cinque quadri prima di una partita nuova. Spazio: avanti. Esc: salta tutto. Testi e luci in `QUADRI` |
-| Mappa del viaggio | `scripts/mappa.gd` | fra una tappa e la seguente. Posti e nomi in `TAPPE` |
+| Mappa del viaggio | `scripts/mappa.gd` | solo quando comincia un bioma nuovo: Nives ripercorre quello finito. Posti e nomi in `TAPPE` |
 | Scoppi | `Effetti.esplosione` e `Effetti.vampa` | il tipo si sceglie dal colore, oppure si passa per nome (`"boss_grande"`, `"macchina"`, ...) |
 
 Apertura e mappa si accendono con `con_quadri` in `scripts/gioco.gd`: spente nelle prove automatiche e coi soli boss.

@@ -32,11 +32,11 @@ func _initialize():
 		await _scatta("quadro_%d" % (i + 1))
 		ap.avanti()
 	ap.queue_free()
-	for a in [1, 4, 11, 19]:
+	for a in [4, 8, 12, 16]:
 		var m = load("res://scripts/mappa.gd").new()
 		m.a = a
 		root.add_child(m)
-		await _aspetta(1.5 if a == 4 else 3.0)
+		await _aspetta(2.2 if a == 4 else 4.5)
 		await _scatta("mappa_%d" % a)
 		m.queue_free()
 	gioco._nuova_partita()

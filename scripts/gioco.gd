@@ -43,7 +43,7 @@ var nives: Node:
 	get:
 		return livello.nives if livello else null
 var salva_su_disco := true  # falso nelle prove automatiche, che non devono toccare la partita di chi gioca
-var con_quadri := true  # la scena d'apertura e la mappa fra le tappe; spente nelle prove automatiche e coi soli boss
+var con_quadri := true  # la scena d'apertura e la mappa fra i biomi; spente nelle prove automatiche e coi soli boss
 var menu: Menu
 var _sfondo: SfondoTitolo
 var _strato: CanvasLayer
@@ -319,9 +319,9 @@ func _racconta() -> void:
 	_nuova_partita()
 
 
-## Fra una tappa e la seguente, la mappa con il cammino fatto.
+## Quando comincia un bioma nuovo, la mappa con il cammino fatto in quello appena finito.
 func _prosegui() -> void:
-	if con_quadri and not solo_boss and _stage + 1 < Mappa.TAPPE.size():
+	if con_quadri and not solo_boss and Mappa.cambia_bioma(_stage + 1):
 		var m := Mappa.new()
 		m.a = _stage + 1
 		await _mostra_quadro(m)

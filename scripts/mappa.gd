@@ -1,12 +1,13 @@
 extends CanvasLayer
-## La mappa del viaggio, fra una tappa e la seguente: il sentiero percorso, le tappe superate e l'elmo di Nives che
-## cammina fino alla prossima. Si chiude da sola o con Spazio, ed emette `finita`.
+## La mappa del viaggio, quando comincia un bioma nuovo (scelta di Francesco): il sentiero percorso, le tappe superate
+## e l'elmo di Nives che ripercorre il bioma appena finito e arriva alla prima tappa del seguente. Si chiude da sola o con Spazio, ed emette `finita`.
 ## Il fondo viene da tools/prepara_apertura.py; sentiero, tappe e scritte li disegna il codice.
 
 signal finita
 
-const CAMMINO := 1.6  # secondi che l'elmo impiega fra due tappe
-const DURATA := 4.2
+const CAMMINO := 3.2  # secondi che l'elmo impiega per ripercorrere il bioma
+const DURATA := 6.0
+const PER_BIOMA := 4  # tappe di ogni bioma
 const BIOMI := ["Il mare prosciugato", "La montagna", "La grotta", "Il deserto di vetro", "La città riemersa"]
 ## Posto sulla mappa e nome di ogni tappa, nell'ordine di gioco.ECOSISTEMI (prova_apertura.gd controlla i nomi).
 const TAPPE := [
@@ -25,7 +26,7 @@ const INCHIOSTRO := Color(0.2, 0.09, 0.1)
 const OTTONE := Color(1.0, 0.78, 0.38)
 const CARTA := Color(0.93, 0.86, 0.72)
 
-var a := 1  # indice della tappa verso cui si va; si parte da quella prima
+var a := PER_BIOMA  # indice della tappa verso cui si va, la prima di un bioma; si parte dalla prima di quello finito
 var _t := 0.0
 var _foglio := Node2D.new()
 var _nero: ColorRect
@@ -42,9 +43,8 @@ func _ready() -> void:
 	add_child(fondo)
 	add_child(_foglio)
 	_foglio.draw.connect(_disegna)
-	var bioma := a / 4
-	_scritta(Caratteri.DIM_MEDIO, 292.0, TAPPE[a][1], INCHIOSTRO).add_theme_font_override("font", Caratteri.MEDIO)
-	_scritta(11, 317.0, "%s  ·  %s" % [BIOMI[bioma], "tappa %d di 4" % (a % 4 + 1) + (": il boss" if a % 4 == 3 else "")], Color(0.45, 0.2, 0.14))
+	_scritta(Caratteri.DIM_MEDIO, 292.0, BIOMI[a / PER_BIOMA], INCHIOSTRO).add_theme_font_override("font", Caratteri.MEDIO)
+	_scritta(11, 317.0, "Prima tappa: %s" % TAPPE[a][1], Color(0.45, 0.2, 0.14))
 	_scritta(9, 340.0, "Spazio: prosegui", Color(0.5, 0.3, 0.22))
 	_nero = ColorRect.new()
 	_nero.color = Color.BLACK
@@ -75,6 +75,11 @@ func _process(delta: float) -> void:
 		finita.emit()
 
 
+## Vero se la tappa `i` è la prima di un bioma, escluso quello da cui si comincia a giocare.
+static func cambia_bioma(i: int) -> bool:
+	return i > 0 and i < TAPPE.size() and i % PER_BIOMA == 0
+
+
 ## Punto del sentiero fra la tappa i e la seguente: una curva leggera, ora da un lato ora dall'altro.
 static func sentiero(i: int, k: float) -> Vector2:
 	var da: Vector2 = TAPPE[i][0]
@@ -84,13 +89,14 @@ static func sentiero(i: int, k: float) -> Vector2:
 
 
 func _disegna() -> void:
-	var k := smoothstep(0.0, 1.0, clampf((_t - 0.6) / CAMMINO, 0.0, 1.0))
+	# cammino fatto, in tappe: la parte intera è l'ultima toccata, il resto quanto manca alla seguente
+	var fin_qui := a - PER_BIOMA + PER_BIOMA * smoothstep(0.0, 1.0, clampf((_t - 0.6) / CAMMINO, 0.0, 1.0))
 	for i in TAPPE.size() - 1:
 		var lungo: float = TAPPE[i][0].distance_to(TAPPE[i + 1][0])
 		var punti := int(lungo / 6.0)
 		for j in range(1, punti):
 			var q := float(j) / punti
-			var fatto := i < a - 1 or (i == a - 1 and q <= k)
+			var fatto := i + q <= fin_qui
 			if not fatto and i >= a:
 				continue  # il resto del viaggio non si vede ancora
 			var p := sentiero(i, q).round()
@@ -99,8 +105,10 @@ func _disegna() -> void:
 	for i in TAPPE.size():
 		if i > a:
 			break
-		_tappa(TAPPE[i][0], i % 4 == 3, i < a, i == a)
-	var qui := sentiero(a - 1, k).round() - Vector2(0, 17 + absf(roundf(sin(_t * 9.0) * 2.0)) * (1.0 if k > 0.0 and k < 1.0 else 0.0))
+		_tappa(TAPPE[i][0], i % PER_BIOMA == PER_BIOMA - 1, i <= fin_qui and i < a, i == a)
+	var tratto := mini(int(fin_qui), a - 1)
+	var cammina := fin_qui > a - PER_BIOMA and fin_qui < a
+	var qui := sentiero(tratto, fin_qui - tratto).round() - Vector2(0, 17 + (absf(roundf(sin(_t * 9.0) * 2.0)) if cammina else 0.0))
 	_foglio.draw_texture(_elmo, qui - _elmo.get_size() * 0.5)
 
 
