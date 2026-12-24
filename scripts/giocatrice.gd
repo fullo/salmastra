@@ -937,7 +937,10 @@ func _scegli_animazione() -> void:
 		elif corre and _t_partenza > 0.0 and not sparando:
 			_mostra("partenza")
 		elif corre and not _mira_ferma:
-			_mostra("corsa_spara" if sparando else ("corsa_salita" if salita else "corsa"))
+			if mira.y > 0.1:
+				_mostra("corsa_su")  # il fucile è già alzato prima del colpo
+			else:
+				_mostra("corsa_spara" if sparando else ("corsa_salita" if salita else "corsa"))
 			# il passo segue la velocità: in salita o col vento contro le gambe rallentano
 			_sprite.speed_scale = clampf(absf(velocity.x) / velocita_corsa, 0.55, 1.25)
 		elif mira.y > 0.5 and mira.x == 0.0:

@@ -385,16 +385,7 @@ def corsa_nives(nome):
     senza_resti(corpo, 150)
     punta = np.array((111.0, 42.0))
     if nome == "corsa_su":
-        # il busto della mira in diagonale (tavola delle mire: 132 pixel in piedi, qui 108), cintura su cintura
-        import componi_pose as cp
-        alto = cp.busto(cp.rs.leggi_tavole()["mira"][0][1], 1)
-        f, cintura = 108 / 132, np.array((55.0, 62.0))
-        corpo[:60] = 0
-        piccolo = cp.rs.scala(Image.fromarray(alto), f)
-        t = Image.fromarray(corpo)
-        t.alpha_composite(piccolo, tuple(int(v) for v in np.round(cintura - np.array(cp.CINTURA_MIRA[1]) * f)))
-        corpo = np.asarray(t).copy()
-        punta = cintura + (np.array(cp.PUNTA_MIRA[1]) - cp.CINTURA_MIRA[1]) * f
+        corpo[:60] = 0  # il busto è quello ridisegnato a mano: lo posa busto_su, a fotogrammi già ridotti
     fr, BOCCHE[nome] = [], []
     for i in range(12):
         su = np.array([0.0, CORSA_BUSTO[i % 6]])
@@ -430,6 +421,19 @@ def corsa_nives(nome):
     q = (x0 * K, (y1 - H / s) * K, (x0 + W / s) * K, y1 * K)
     fr = [t.transform((round(W / s * K), round(H / s * K)), Image.EXTENT, q, Image.NEAREST) for t in fr]
     return fr, A / f"nives/{nome}.png", W, H
+
+
+def busto_su(fr, W, H):
+    """Il busto che mira in alto, sempre lo stesso disegno e a pixel interi: in corsa non cambia e non trema."""
+    import componi_pose as cp
+    s = NIVES_SCALA
+    for i, f in enumerate(fr):
+        t = Image.fromarray(f)
+        giu = round((CORSA_BUSTO[i % 6] + 1) * s)
+        x, y = cp.posa_busto(t, W / 2 + (57 - 79) * s + 11.5, H - (69 + 31 + 7.5 - 59) * s + giu)
+        BOCCHE["corsa_su"][i] = [round(x - W / 2, 1), round(H - y, 1)]
+        fr[i] = np.asarray(t).copy()
+    return fr
 
 
 def chiudi_fessure(f):
@@ -502,6 +506,8 @@ def main(nomi, uscita=None):
         if nome == "gargolla":  # pietra grigia: i pochi beige della striscia macchierebbero il corpo
             tav = tav[tav[:, 0].astype(int) - tav[:, 2] < 25]
         fr = [riduci(t, W, H, tav) for t in tele]
+        if nome == "corsa_su":
+            fr = busto_su(fr, W, H)
         if nome in FPS_NIVES:
             fr = [chiudi_fessure(np.array(f)) for f in fr]
         if nome == "corsa_spara":

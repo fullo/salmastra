@@ -4,7 +4,7 @@
 Le tavole di Francesco hanno le cinque mire da ferma e la corsa che spara in orizzontale, ma non
 la corsa con mira in diagonale, il tiro in aria e il tiro da accovacciata. Qui si uniscono il busto
 di una mira e le gambe (con il mantello) di un'altra posa, all'altezza della cintura:
-  corsa_su              gambe di "corsa_spara", busto con mira diagonale in alto
+  mira (su-avanti)      gambe di "spara", busto proteso del salto
   aria                  2 gambe del salto (in salita, in caduta) x 5 mire (avanti, su-avanti, su, giu-avanti, giu)
   accovacciata          ginocchio a terra della "raccolta", busto con mira avanti
 Poi scrive in animazioni.json, per ogni fotogramma di tiro, "bocche": [x, y] in pixel dal punto
@@ -40,6 +40,61 @@ def busto(mira, k):
         tieni |= (xx - cx >= 14) & (yy < 97) & (yy - cy < (xx - cx - 14) * 0.9 + 14)
     a[~tieni] = 0
     return a
+
+
+# Il busto proteso che mira in su-avanti, uno solo per la corsa, il salto e la posa da ferma: la prima posa del salto,
+# ridotta alla misura del gioco e ridisegnata a mano, pixel per pixel, in LibreSprite. Si ritocca nel file, non qui.
+BUSTO_SU = f"{OUT}/originali/busto-su.png"
+CINTURA_BUSTO, PUNTA_BUSTO = (28, 31), (56, 5)  # pixel del disegno: fibbia della cintura e bocca del fucile
+COLORE_MANTELLO = (0x5E, 0x46, 0x34)  # l'attacco del mantello, che va dietro a quello della posa
+CINTURA_SPARA = (62, 69)  # la terza posa di "spara", senza vampata
+NIENTE = (np.zeros((4, 4, 4), np.uint8), (2, 2), (2, 2))  # un busto vuoto, dove poi va quello ridisegnato
+
+
+def posa_busto(im, x, y):
+    """Posa il busto ridisegnato con la cintura nel punto (x, y) dell'immagine. Ritorna la bocca del fucile."""
+    b = np.array(Image.open(BUSTO_SU).convert("RGBA"))
+    ox, oy = int(np.floor(x)) - CINTURA_BUSTO[0], int(np.floor(y)) - CINTURA_BUSTO[1]
+    a = np.array(im)
+    for v, u in zip(*np.nonzero(b[..., 3])):
+        py, px = v + oy, u + ox
+        if 0 <= py < a.shape[0] and 0 <= px < a.shape[1] and (a[py, px, 3] == 0 or tuple(b[v, u, :3]) != COLORE_MANTELLO):
+            a[py, px] = b[v, u]
+    im.paste(Image.fromarray(a))
+    return PUNTA_BUSTO[0] + ox + 0.5, PUNTA_BUSTO[1] + oy + 0.5
+
+
+def busto_nella_striscia(nome, i, man):
+    """Nel fotogramma i, montato con NIENTE, la "bocca" indica la cintura: ci mette il busto e la bocca vera."""
+    d = man[nome]
+    w, h = d["larghezza"], d["altezza"]
+    st = Image.open(f"{OUT}/{nome}.png").convert("RGBA")
+    f = st.crop((i * w, 0, (i + 1) * w, h))
+    x, y = d["bocche"][i]
+    px, py = posa_busto(f, w / 2 + x, h - y)
+    st.paste(f, (i * w, 0))
+    st.save(f"{OUT}/{nome}.png")
+    d["bocche"][i] = [round(px - w / 2, 1), round(h - py, 1)]
+
+
+def mira_su(posa, s, man):
+    """Da ferma: il busto proteso sulle gambe divaricate di chi spara, al posto della mira diagonale diritta."""
+    tela, cx, cintura, piedi = posa
+    d = man["mira"]
+    st = Image.open(f"{OUT}/mira.png").convert("RGBA")
+    w, h, n = d["larghezza"], d["altezza"], d["fotogrammi"]
+    x0, y0, x1, _ = tela.getbbox()
+    lati = max(cx - x0, x1 - cx, 68) + 2
+    disegno = rs.scala(tela.crop((cx - lati, y0 - 2, cx + lati, piedi)), s)
+    largo = max(w, disegno.width + disegno.width % 2)
+    nuova = Image.new("RGBA", (largo * n, h))
+    for i in range(n):
+        if i != 1:
+            nuova.paste(st.crop((i * w, 0, (i + 1) * w, h)), (i * largo + (largo - w) // 2, 0))
+    nuova.alpha_composite(disegno, (largo + (largo - disegno.width) // 2, h - disegno.height))
+    nuova.save(f"{OUT}/mira.png")
+    d["larghezza"] = largo
+    return [round((cintura[0] - cx) * s, 1), round((piedi - cintura[1]) * s, 1)]
 
 
 def busto_giu(mira):
@@ -146,10 +201,13 @@ def main():
     mire = F["mira"][0]
     alti = [(busto(mire[k], k), CINTURA_MIRA[k], PUNTA_MIRA[k]) for k in range(4)]
     alti.append(busto_giu(mire[3]))
-    corsa = F["corsa_spara"][0]
-    striscia("corsa_su", [unisci(corsa[i], CINTURA_CORSA[k], *alti[1]) for i, k in enumerate(rs.ORDINE_CORSA_SPARA)], s, man, 12, True)
+    alti[1] = NIENTE
+    cintura_mira = mira_su(unisci(F["spara"][0][2], CINTURA_SPARA, *alti[1]), s, man)
+    man["corsa_su"]["bocche"] = []  # la monta rimonta_passi.py, con le gambe della corsa
     salto = F["salto"][0]
     striscia("aria", [unisci(salto[g], CINTURA_SALTO[g], *alti[k]) for g in (1, 2) for k in range(5)], s, man, 1, False)
+    for i in (1, 6):
+        busto_nella_striscia("aria", i, man)
     ginocchio = np.array(F["raccolta"][0][0]).copy()
     ginocchio[:82, 92:] = 0  # la canna del fucile della vecchia posa
     ginocchio[:, 99:] = 0
@@ -157,6 +215,8 @@ def main():
     alto, (cx, cy), punta = alti[0]
     striscia("accovacciata", [unisci(ginocchio, CINTURA_GINOCCHIO, alto, (cx, cy - 8), punta, mantello=24, ginocchio=True)], s, man, 1, False)
     misura_bocche("mira", man, su=(2,))
+    man["mira"]["bocche"][1] = cintura_mira
+    busto_nella_striscia("mira", 1, man)
     misura_bocche("spara", man)
     misura_bocche("corsa_spara", man)
     json.dump(man, open(f"{OUT}/animazioni.json", "w"), indent=1, ensure_ascii=False)
