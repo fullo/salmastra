@@ -113,6 +113,15 @@ func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro
 	return poli
 
 
+## Il cuneo sotto la rampa prende lo stesso sale dei blocchi, senza giunture coi vicini.
+func _rampa(da: Vector2, a: Vector2, spessore := 12.0, tipo := "sabbia") -> void:
+	super._rampa(da, a, spessore, tipo)
+	var sotto: Polygon2D = get_child(-1)
+	sotto.material = null
+	sotto.texture = _tex(_riempimento(tipo, u(da.x, da.y).x))
+	sotto.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+
+
 static func _tex(nome: String) -> Texture2D:
 	return load(SCENA + nome + ".png")
 
@@ -121,6 +130,8 @@ func _riempimento(tipo: String, x: float) -> String:
 	if tipo == "relitto":
 		return "ponte_nave"
 	var m: String = MATERIALI.get(tipo, "sale")
+	if m == "sale":
+		return "sale_a"  # sempre lo stesso: tra due terrazze vicine il disegno continua senza giunture
 	return m + ("_a" if posmod(int(x / (7.0 * U)), 2) == 0 else "_b")
 
 
@@ -153,11 +164,18 @@ func _scoperto(corpo: StaticBody2D, misura: Vector2, verso: float) -> float:
 	var coperto := fondo  # fin dove scende il lato scoperto
 	for b in _blocchi:
 		var c: StaticBody2D = b[0]
-		if c == corpo or not is_instance_valid(c) or c.rotation != 0.0 or b[1].y < 0.6:
+		if c == corpo or not is_instance_valid(c) or b[1].y < 0.6:
 			continue
 		var m: Vector2 = b[1] * U * 0.5
+		if c.rotation != 0.0:  # una rampa che parte da qui copre tutto il lato
+			var q := (Vector2(bordo + verso * 6.0, cima + 0.5 * U) - c.position).rotated(-c.rotation)
+			if absf(q.x) <= m.x and absf(q.y) <= m.y:
+				return 0.0
+			continue
 		if bordo < c.position.x - m.x - 2.0 or bordo > c.position.x + m.x + 2.0:
 			continue
+		if (c.position.x + verso * m.x - bordo) * verso < 2.0:
+			continue  # sopra o sotto, a filo: non copre questo lato
 		var ccima := c.position.y - m.y
 		if ccima > fondo or c.position.y + m.y < cima:
 			continue
@@ -193,29 +211,40 @@ func _vesti(corpo: StaticBody2D, misura: Vector2, tipo: String, rng: RandomNumbe
 	var dx := 0.0
 	var lato_sx: Texture2D = _tex(m + "_sx")
 	var lato_dx: Texture2D = _tex(m + "_dx")
-	var alto_lato := float(lato_sx.get_height())
 	if corpo.rotation == 0.0 and h > 0.6 * U:
-		sx = minf(_scoperto(corpo, misura, -1.0), alto_lato - 4.0)
-		dx = minf(_scoperto(corpo, misura, 1.0), alto_lato - 4.0)
+		sx = _scoperto(corpo, misura, -1.0)
+		dx = _scoperto(corpo, misura, 1.0)
 	var dentro := 14.0
 	var p := PackedVector2Array()
 	var colori := PackedColorArray()
 	var scuro := Color(0.62, 0.56, 0.6)
-	var a_fondo := scuro if h > 6.0 * U else Color(1, 1, 1).lerp(scuro, h / (6.0 * U))
-	p.append(Vector2(-mezzo.x + (dentro if sx > 6.0 else 0.0), -mezzo.y))
-	p.append(Vector2(mezzo.x - (dentro if dx > 6.0 else 0.0), -mezzo.y))
-	if dx > 6.0:
+	# il sale non scurisce verso il basso: due terrazze di altezza diversa mostrerebbero uno stacco netto
+	var a_fondo := Color(1, 1, 1) if m == "sale" else (scuro if h > 6.0 * U else Color(1, 1, 1).lerp(scuro, h / (6.0 * U)))
+	# dove il lato è scoperto il blocco si stringe; sotto, dove comincia il vicino, torna largo
+	var rientro_sx := dentro if sx > 6.0 else 0.0
+	var rientro_dx := dentro if dx > 6.0 else 0.0
+	p.append(Vector2(-mezzo.x + rientro_sx, -mezzo.y))
+	p.append(Vector2(mezzo.x - rientro_dx, -mezzo.y))
+	if rientro_dx > 0.0 and dx < h - 1.0:
 		p.append(Vector2(mezzo.x - dentro, -mezzo.y + dx))
 		p.append(Vector2(mezzo.x, -mezzo.y + dx))
-	p.append(Vector2(mezzo.x, mezzo.y))
-	p.append(Vector2(-mezzo.x, mezzo.y))
-	if sx > 6.0:
+		rientro_dx = 0.0
+	p.append(Vector2(mezzo.x - rientro_dx, mezzo.y))
+	if rientro_sx > 0.0 and sx < h - 1.0:
+		p.append(Vector2(-mezzo.x, mezzo.y))
 		p.append(Vector2(-mezzo.x, -mezzo.y + sx))
 		p.append(Vector2(-mezzo.x + dentro, -mezzo.y + sx))
+	else:
+		p.append(Vector2(-mezzo.x + rientro_sx, mezzo.y))
 	for v in p:
 		colori.append(Color(1, 1, 1).lerp(a_fondo, clampf((v.y + mezzo.y) / maxf(h, 1.0), 0.0, 1.0)))
 	poli.polygon = p
 	poli.vertex_colors = colori
+	# i lati sbriciolati, ripetuti fin dove il lato è scoperto; la cima li copre
+	if sx > 6.0:
+		striscia(poli, lato_sx, Vector2(-mezzo.x - 5.0, -mezzo.y), Vector2(lato_sx.get_width(), sx))
+	if dx > 6.0:
+		striscia(poli, lato_dx, Vector2(mezzo.x + 5.0 - lato_dx.get_width(), -mezzo.y), Vector2(lato_dx.get_width(), dx))
 	# cima: crosta irregolare che sporge di qualche pixel e cola sul davanti
 	var cima: Texture2D = _tex(m + ("_cima_a" if rng.randf() < 0.5 else "_cima_b"))
 	var su := 4.0 if m == "pietra" else 7.0
@@ -223,15 +252,6 @@ func _vesti(corpo: StaticBody2D, misura: Vector2, tipo: String, rng: RandomNumbe
 		poli.color = Color(1, 1, 1, 0) if m == "fragile" else Color(1, 1, 1)
 	var c := striscia(poli, cima, Vector2(-mezzo.x - 3.0, -mezzo.y - su), Vector2(w + 6.0, cima.get_height()))
 	c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# i lati sbriciolati, sopra la cima
-	if sx > 6.0:
-		var r := striscia(poli, lato_sx, Vector2(-mezzo.x - 5.0, -mezzo.y - su * 0.5), Vector2(lato_sx.get_width(), sx + su))
-		r.stretch_mode = TextureRect.STRETCH_KEEP
-		r.clip_contents = true
-	if dx > 6.0:
-		var r := striscia(poli, lato_dx, Vector2(mezzo.x + 5.0 - lato_dx.get_width(), -mezzo.y - su * 0.5), Vector2(lato_dx.get_width(), dx + su))
-		r.stretch_mode = TextureRect.STRETCH_KEEP
-		r.clip_contents = true
 	# qualche oggetto sopra, dietro a Nives e ai nemici
 	if corpo.rotation == 0.0 and w >= 3.0 * U and m != "fragile" and not corpo.is_in_group("crosta"):
 		var elenco: Array = DECORI_PIETRA if m == "pietra" else DECORI_SALE
@@ -654,8 +674,9 @@ func _physics_process(delta: float) -> void:
 	if z != _zona:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
-		if Partita.in_gioco() and not combattimento:
-			Suoni.musica("porto")
+	# anche dopo una vita persa col boss: il tema riprende da qui
+	if Partita.in_gioco() and not combattimento and not vinto:
+		Suoni.musica("porto")
 	if x >= LANTERNA_BACINO:
 		_rosa_per_il_boss()
 	# scendendo nel bacino di carenaggio compare il suo quadro

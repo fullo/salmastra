@@ -704,8 +704,9 @@ func _physics_process(delta: float) -> void:
 	if z != _zona:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
-		if Partita.in_gioco() and not combattimento:
-			Suoni.musica("montagna")
+	# anche dopo una vita persa col boss: il tema riprende da qui
+	if Partita.in_gioco() and not combattimento and not vinto:
+		Suoni.musica("montagna")
 	# entrando nella stazione di vetta compare il suo interno
 	sfondo.interno(clampf((x - 388.0) / 6.0, 0.0, 1.0))
 	_riarmo -= delta

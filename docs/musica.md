@@ -11,6 +11,14 @@ Suoni.musica("grotta")        # il tema del livello; "" = silenzio
 Suoni.musica("grotta_boss")   # lo stesso tema in heavy metal, per il boss
 ```
 
+Il tema va richiesto a ogni passo, non solo al cambio di zona: chiederlo mentre suona già non fa niente, e così
+riprende da solo dopo una vita persa col boss.
+
+```gdscript
+if Partita.in_gioco() and not combattimento and not vinto:
+	Suoni.musica("grotta")
+```
+
 Ogni bioma ha i suoi temi, e il boss suona sempre la versione heavy metal del tema del suo livello; negli stage
 finali di bioma, quella del tema principale (il primo della riga).
 
@@ -68,3 +76,5 @@ fatto con la classe `Brano` di `tools/genera_suoni.py` funziona come prima, ma n
 - Nelle prove senza schermo (`--headless`) il motore resta spento. Con `--write-movie` lavora al passo del filmato.
 
 Prova: `godot --headless --path . --audio-driver Dummy -s tests/prova_musica.gd`, **senza** `--fixed-fps`.
+
+Nei livelli: `godot --headless --path . --fixed-fps 60 -s tests/prova_musica_livelli.gd`.

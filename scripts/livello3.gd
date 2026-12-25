@@ -588,8 +588,9 @@ func _physics_process(delta: float) -> void:
 	if z != _zona:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
-		if Partita.in_gioco() and not combattimento:
-			Suoni.musica("tempesta")
+	# anche dopo una vita persa col boss: il tema riprende da qui
+	if Partita.in_gioco() and not combattimento and not vinto:
+		Suoni.musica("tempesta")
 	# sul cassero, dietro l'arena, il ponte dell'ammiraglia
 	var sopra := nives.global_position.y < -(ARENA_Y - 3.0) * U
 	sfondo.ammiraglia(clampf((x - 541.0) / 5.0, 0.0, 1.0) if sopra else 0.0, 579.0 * U)

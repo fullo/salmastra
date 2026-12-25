@@ -486,8 +486,9 @@ func _physics_process(delta: float) -> void:
 	if z != _zona:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
-		if Partita.in_gioco() and not combattimento:
-			Suoni.musica("montagna")
+	# anche dopo una vita persa col boss: il tema riprende da qui
+	if Partita.in_gioco() and not combattimento and not vinto:
+		Suoni.musica("montagna")
 	# il limite di caduta segue la quota del sentiero: sotto i baratri si perde una vita
 	nives.limite_caduta = -((-14.0 if x < 116 else (-6.0 if x < 284 else 2.0)) * U)
 	# i massi dei tornanti

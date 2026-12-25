@@ -33,7 +33,6 @@ var _zona := -1
 var _panoramica := 0.0
 var _panoramica_fatta := false
 var _zoom := 1.0
-var arena_x := 686.0  # da qui in poi la musica del pianerottolo tace
 var nome_livello := "La Salina dei Relitti"
 var sentinella: Node2D
 var combattimento := false
@@ -567,8 +566,9 @@ func _physics_process(delta: float) -> void:
 	if z != _zona and z >= 0:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
-		if Partita.in_gioco():
-			Suoni.musica(ZONE[z][2])
+	# il tema della zona suona fino alla Sentinella e riprende dopo una vita persa: mai silenzio lungo la strada
+	if _zona >= 0 and Partita.in_gioco() and not combattimento and not vinto:
+		Suoni.musica(ZONE[_zona][2])
 	# panoramica all'ingresso del cimitero di navi
 	if not _panoramica_fatta and x > 152.0 and x < 170.0:
 		_panoramica_fatta = true
@@ -590,10 +590,7 @@ func _physics_process(delta: float) -> void:
 	# la torre gira mentre Nives sale
 	if torre:
 		torre.material.set_shader_parameter("giro", nives.global_position.x / U * 0.09 + nives.global_position.y / U * -0.05)
-	# sul pianerottolo la musica si spegne
 	var sul_pianerottolo := nives.global_position.y < -20.5 * U
-	if x > 664.0 and x < arena_x and sul_pianerottolo and not combattimento:
-		Suoni.musica("")
 	_riarmo -= delta
 	if combattimento and (not is_instance_valid(sentinella) or not sentinella.attivo):
 		_sentinella_vinta()

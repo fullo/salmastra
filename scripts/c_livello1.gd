@@ -544,8 +544,9 @@ func _physics_process(delta: float) -> void:
 	if z != _zona:
 		_zona = z
 		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
-		if Partita.in_gioco() and not combattimento:
-			Suoni.musica("grotta")
+	# anche dopo una vita persa col boss: il tema riprende da qui
+	if Partita.in_gioco() and not combattimento and not vinto:
+		Suoni.musica("grotta")
 	nives.limite_caduta = 30.0 * U
 	sfondo.sala(clampf((x - (ARENA_X0 - 8.0)) / 6.0, 0.0, 1.0), (ARENA_X0 + ARENA_X1) * 0.5 * U)
 	_riarmo -= delta

@@ -175,6 +175,10 @@ def _funzioni_fondali():
     return ns
 
 
+_spec3 = importlib.util.spec_from_file_location("togli_magenta", RADICE / "tools/togli_magenta.py")
+_tm = importlib.util.module_from_spec(_spec3)
+_spec3.loader.exec_module(_tm)
+
 # nome: (altezza in pixel, colori, scurisci, giunzione)
 STRISCE = {
     "saline": (300, 40, 0.92, 60),
@@ -192,6 +196,7 @@ def fondali():
         img = f["riduci"](img, h)
         img = f["ripetibile"](img, k)
         img = f["tavolozza"](img, colori, scuro)
+        img, _, _ = _tm.pulisci(img, nome in _tm.PRIMI_PIANI)
         img.save(dest / f"{nome}.png")
         print(nome, img.size)
     bac = Image.open(ORIG / "bacino.jpg").convert("RGB")
@@ -212,13 +217,14 @@ TERRENI = {
     "pietra_a": (544, 957, 626, 1038), "pietra_b": (544, 957, 1084, 1497),
 }
 PEZZI_TERRENI = {
-    # nome: (riquadro, scala)
+    # nome: (riquadro, scala). Nella tavola il primo pezzo di ogni coppia ha il bordo sbriciolato a destra: è il lato
+    # destro di un blocco (_dx), il secondo il sinistro (_sx)
     "sale_cima_a": ((1051, 1179, 84, 499), 0.28), "sale_cima_b": ((1207, 1337, 84, 499), 0.28),
     "fragile_cima_a": ((1058, 1167, 624, 1040), 0.28), "fragile_cima_b": ((1214, 1320, 624, 1040), 0.28),
     "pietra_cima_a": ((1058, 1207, 1165, 1580), 0.28), "pietra_cima_b": ((1238, 1351, 1165, 1581), 0.28),
-    "sale_sx": ((1374, 1788, 84, 250), 0.28), "sale_dx": ((1374, 1788, 333, 499), 0.28),
-    "fragile_sx": ((1374, 1788, 624, 785), 0.28), "fragile_dx": ((1374, 1788, 879, 1040), 0.28),
-    "pietra_sx": ((1374, 1788, 1165, 1326), 0.28), "pietra_dx": ((1379, 1788, 1415, 1580), 0.28),
+    "sale_dx": ((1374, 1788, 84, 250), 0.28), "sale_sx": ((1374, 1788, 333, 499), 0.28),
+    "fragile_dx": ((1374, 1788, 624, 785), 0.28), "fragile_sx": ((1374, 1788, 879, 1040), 0.28),
+    "pietra_dx": ((1374, 1788, 1165, 1326), 0.28), "pietra_sx": ((1379, 1788, 1415, 1580), 0.28),
     "pontile": ((1877, 2040, 42, 541), 0.2), "trave_ferro": ((1890, 2022, 583, 1081), 0.2),
     "ponte_nave": ((1872, 2039, 1123, 1622), 0.2), "rotaia": ((2124, 2265, 42, 541), 0.16),
     "bordo_vasca": ((2105, 2265, 583, 1082), 0.16), "trave_bassa": ((2146, 2265, 1123, 1622), 0.17),
@@ -276,6 +282,30 @@ def _ripetibile(a, k):
     return a.astype(np.uint8)
 
 
+def _sfuma_dentro(arr, nome):
+    """Il lato tagliato dritto dalla tavola si sgrana, così si perde nel riempimento del blocco."""
+    h, w = arr.shape[:2]
+    caso = np.random.default_rng(7)
+    onda = nd.gaussian_filter1d(caso.normal(size=h), 3.0, mode="wrap")
+    limite = 9.0 + onda / np.abs(onda).max() * 6.0
+    x = np.arange(w)[None, :] if nome.endswith("_dx") else np.arange(w)[::-1][None, :]
+    arr = arr.copy()
+    arr[x < limite[:, None]] = 0
+    return arr
+
+
+def _solo_cratere(rgba):
+    """Dello sfiato restano il cratere e il getto, senza il riquadro di terra che la tavola gli disegna attorno."""
+    h, w = rgba.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    y = y - h + 22  # le tre pose hanno la stessa base
+    cratere = ((x - 23.5) / 19.0) ** 2 + ((y - 11.5) / 10.0) ** 2 <= 1.0
+    getto = (y < 2) & (nd.uniform_filter((y < -2) * (rgba[..., 3] > 0) * 1.0, 9) > 0.02)
+    out = rgba.copy()
+    out[~(cratere | getto | (y < -2))] = 0
+    return out
+
+
 def scena():
     dest = OUT / "scena"
     dest.mkdir(exist_ok=True)
@@ -288,7 +318,10 @@ def scena():
         im = im.quantize(40, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
         im.save(dest / f"{nome}.png")
     for nome, (box, s) in PEZZI_TERRENI.items():
-        Image.fromarray(_riduci(_pezzo(rgb, fg, box, 0), s), "RGBA").save(dest / f"{nome}.png")
+        pezzo = _riduci(_pezzo(rgb, fg, box, 0), s)
+        if nome[-3:] in ("_sx", "_dx"):
+            pezzo = _sfuma_dentro(pezzo, nome)
+        Image.fromarray(pezzo, "RGBA").save(dest / f"{nome}.png")
     for i, box in enumerate(DECORI):
         Image.fromarray(_riduci(_pezzo(rgb, fg, box), 0.25, 24), "RGBA").save(dest / f"decoro_{i:02d}.png")
     a = np.asarray(Image.open(ORIG / "elementi-oggetti.jpg").convert("RGB"))
@@ -316,7 +349,7 @@ def scena():
     striscia("lanterna_spenta", [_riduci(_pezzo(rgb, fg, (1144, 1488, 1508, 1692)), 0.15)], 1, True)
     striscia("lanterna_accesa", [_riduci(_pezzo(rgb, fg, (1144, 1488, 1772, 1956)), 0.15)], 1, True)
     sfi = [(1816, 1996, 52, 408), (1756, 1996, 460, 820), (1588, 1996, 872, 1228)]
-    striscia("soffione", [_riduci(_pezzo(rgb, fg, b), 0.13) for b in sfi], 8, False)
+    striscia("soffione", [_solo_cratere(_riduci(_pezzo(rgb, fg, b), 0.13)) for b in sfi], 8, False)
     man["frame_w"] = man["animations"]["soffione"]["frame_w"]
     man["frame_h"] = man["animations"]["soffione"]["frame_h"]
     print("scena: fatto")

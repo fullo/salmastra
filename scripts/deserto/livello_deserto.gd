@@ -199,8 +199,9 @@ func _physics_process(delta: float) -> void:
 		_zona_nome = z
 		if z >= 0:
 			hud.avviso("%d · %s" % [z + 1, zone_nomi[z][1]], 3.0)
-		if Partita.in_gioco() and not combattimento:
-			Suoni.musica(musica_livello)
+	# anche dopo una vita persa col boss: il tema riprende da qui
+	if Partita.in_gioco() and not combattimento and not vinto:
+		Suoni.musica(musica_livello)
 	nives.limite_caduta = 30.0 * U
 	if arena_x0 == INF:
 		return
