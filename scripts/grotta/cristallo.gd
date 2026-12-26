@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 	set_meta("raggio", LUCE * (0.35 + 0.65 * k) + 4.0 * sin(_t * 7.0))
 	set_meta("intensita", 0.95)
 	_sprite.frame = 1 if _lampo > 0.0 else (2 if acceso > 1.2 else 3)
-	queue_redraw()
+	Vista.ridisegna(self)
 	if acceso <= 0.0:
 		remove_from_group("luce")
 		_sprite.frame = 0

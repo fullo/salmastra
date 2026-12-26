@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	_sprite.region_rect.position.x = posa * _misura().x
 	# spento è di cristallo scuro: schiarito, si stacca dal fondale
 	_sprite.modulate = Color.WHITE if posa > 0 else Color(2.1, 1.85, 2.3)
-	queue_redraw()
+	Vista.ridisegna(self)
 
 
 func suona_ora() -> bool:

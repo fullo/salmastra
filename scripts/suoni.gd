@@ -61,6 +61,9 @@ func _ready() -> void:
 	_vento.finished.connect(func(): _vento.play())
 	add_child(_vento)
 	add_child(_musica)
+	for f in ResourceLoader.list_directory("res://assets/suoni/"):
+		if f.ends_with(".wav"):  # tutti subito: aprirne uno durante il gioco costerebbe uno scatto
+			_flusso(f.get_basename())
 	if DisplayServer.get_name() != "headless":  # le prove automatiche restano senza motore
 		accendi_motore()
 

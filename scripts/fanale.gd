@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	# dondola col vento
 	rotation = sin(_t * 1.7) * 0.08
-	queue_redraw()
+	Vista.ridisegna(self)
 
 
 func _draw() -> void:

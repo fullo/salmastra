@@ -29,7 +29,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_lampo = maxf(_lampo - delta, 0.0)
-	queue_redraw()
+	Vista.ridisegna(self)
 
 
 func _su_corpo(corpo: Node) -> void:

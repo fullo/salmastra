@@ -11,6 +11,7 @@ var camera: Camera2D
 var _piani: Array = []  # [nodo, fattore x, fattore y, larghezza, quota]
 var _interno: CanvasLayer
 var _interno_k := 0.0
+var _dietro: Array = []  # gli strati che l'interno del faro copre
 var _terrazza: CanvasLayer
 var _terrazza_x := 0.0  # punto del livello (pixel) in cui il sole sta al centro dello schermo
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 	_piano(-8, "scheletri", 0.16, 0.08, -55.0)
 	_piano(-7, "relitti", 0.4, 0.2, 80.0)
 	_piani[-1][0].modulate = Color(0.86, 0.8, 0.84)  # un po' smorzati, per staccarli dal piano di gioco
+	_dietro = get_children()
 	_interno = _animato(-6, "interno_faro")
 	_interno.visible = false
 	_terrazza = CanvasLayer.new()
@@ -120,6 +122,8 @@ func interno(k: float) -> void:
 	_interno_k = k
 	_interno.visible = k > 0.0
 	_interno.get_child(0).modulate.a = k
+	for strato in _dietro:  # coperti del tutto: non si disegnano
+		strato.visible = k < 1.0
 
 
 ## Terrazza in cima al faro (k da 0 a 1): il panorama al tramonto dietro il pianerottolo.

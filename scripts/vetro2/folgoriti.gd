@@ -221,7 +221,7 @@ class Albero extends Area2D:
 	func _physics_process(delta: float) -> void:
 		_t += delta
 		if richiamo:
-			queue_redraw()
+			Vista.ridisegna(self, 600.0)
 		if periodo > 0.0:
 			_ciclo += delta
 			if _ciclo >= periodo - AVVISO and stato == "spento":

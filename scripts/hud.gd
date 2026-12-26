@@ -15,6 +15,7 @@ var _tempo: Label
 var _arma: Label
 var _avviso: Label
 var _t_avviso := 0.0
+var _allarme := false  # il tempo lampeggia in rosso
 var _suggerimento := ""
 var _t_suggerimento := 0.0
 var _aiuto: Label
@@ -104,7 +105,10 @@ func _process(delta: float) -> void:
 	_punteggio.text = "%07d" % Partita.punteggio
 	var s := int(ceil(Partita.tempo))
 	_tempo.text = "TEMPO %d:%02d" % [s / 60, s % 60]
-	_tempo.add_theme_color_override("font_color", Color(1.0, 0.4, 0.3) if s < 60 and s % 2 == 0 else Color(1.0, 0.85, 0.6))
+	var allarme := s < 60 and s % 2 == 0
+	if allarme != _allarme:  # cambiarlo a ogni fotogramma farebbe ricomporre la scritta ogni volta
+		_allarme = allarme
+		_tempo.add_theme_color_override("font_color", Color(1.0, 0.4, 0.3) if allarme else Color(1.0, 0.85, 0.6))
 	_arma.text = "%s %s" % [Partita.NOMI_ARMI[Partita.arma], Partita.ROMANI[Partita.livello_arma(Partita.arma)]]
 	for a in Partita.armi_da_assemblare:
 		if Partita.pezzi.get(a, 0) > 0:

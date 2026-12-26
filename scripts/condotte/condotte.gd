@@ -145,7 +145,7 @@ class Getto extends Node2D:
 					Suoni.suona("vapore_tubi", -12.0, 0.8 if caldo else 1.0)
 		_bocchetta.position.x = roundf(sin(_t * 60.0) * 1.5) if stato == "trema" else 0.0
 		forza = move_toward(forza, 1.0 if stato == "soffia" else 0.0, delta * (5.0 if stato == "soffia" else 3.5))
-		_colonna.queue_redraw()
+		Vista.ridisegna(_colonna, 600.0)
 		if soffia():
 			_tocca(delta)
 
@@ -504,7 +504,7 @@ class Valvola extends Area2D:
 		_lancetta.frame = 0 if piena < 0.34 else (1 if piena < 0.99 and piena < 0.67 else 2)
 		_angolo = lerp_angle(_angolo, giro * TAU / 6.0, minf(1.0, delta * 14.0))
 		_sprite.position.x = roundf(sin(_orologio * 50.0)) if _orologio - _ultimo < 0.1 else 0.0
-		queue_redraw()
+		Vista.ridisegna(self)
 
 	## Il volante disegnato non gira (è visto di tre quarti): girano i suoi raggi, su un'ellisse.
 	func _draw() -> void:

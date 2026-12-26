@@ -44,7 +44,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	queue_redraw()
+	Vista.ridisegna(self, 900.0)
 	if cede:
 		_reggi(delta)
 		return

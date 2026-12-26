@@ -53,14 +53,14 @@ func _physics_process(delta: float) -> void:
 		var meta := segue.global_position + Vector2(0, -28)
 		global_position = global_position.move_toward(meta, minf(3.0 + 14.0 * _t, 24.0) * U * delta)
 		if _t < 0.4:
-			queue_redraw()
+			Vista.ridisegna(self)
 			return
 	if _in_volo:
 		_vel.y += 30.0 * U * delta
 		position += _vel * delta
 		if _vel.y > 0.0 and position.y >= _quota - 0.4 * U:
 			_in_volo = false
-	queue_redraw()
+	Vista.ridisegna(self)
 	for b in get_overlapping_bodies():
 		_su_corpo(b)
 

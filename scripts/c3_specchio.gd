@@ -45,7 +45,10 @@ func _process(delta: float) -> void:
 	_t += delta
 	_ricarica -= delta
 	_luce = maxf(_luce - delta, 0.0)
-	queue_redraw()
+	if _luce > 0.0:
+		queue_redraw()  # il raggio arriva lontano
+	else:
+		Vista.ridisegna(self)
 
 
 func colpisci(_danno: int) -> void:

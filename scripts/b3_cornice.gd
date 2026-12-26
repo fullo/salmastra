@@ -112,7 +112,7 @@ class Disegno extends Node2D:
 	const ESTREMI := 18.0
 
 	func _process(_d: float) -> void:
-		queue_redraw()
+		Vista.ridisegna(self, 900.0)
 
 	func _draw() -> void:
 		# la cornice di Francesco (intera, poi incrinata), in tre parti: estremità e centro ripetuto

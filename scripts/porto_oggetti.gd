@@ -347,7 +347,7 @@ class Carico extends AnimatableBody2D:
 		_t += delta
 		var k := 0.5 - 0.5 * cos(_t / periodo * TAU)
 		global_position = da.lerp(a, k)
-		queue_redraw()
+		Vista.ridisegna(self, 900.0)
 
 	func _draw() -> void:
 		var w := larga * U * 0.5
@@ -495,7 +495,7 @@ class Fermo extends Area2D:
 
 	func _process(delta: float) -> void:
 		_lampo = maxf(_lampo - delta * 6.0, 0.0)
-		queue_redraw()
+		Vista.ridisegna(self, 900.0)
 
 	func _draw() -> void:
 		if not attivo:

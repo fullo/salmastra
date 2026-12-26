@@ -129,7 +129,7 @@ func _physics_process(delta: float) -> void:
 	for b in get_overlapping_bodies():
 		_su_corpo(b)
 	_anima()
-	queue_redraw()
+	Vista.ridisegna(self, 900.0)
 
 
 func _anima() -> void:

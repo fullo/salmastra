@@ -330,8 +330,17 @@ func _prosegui() -> void:
 
 ## Mostra una scena a gioco fermo e aspetta che finisca; la toglie quando sotto c'è già quello che viene dopo.
 func _mostra_quadro(q: CanvasLayer) -> void:
+	# sotto non si vede niente: livello e titolo non si disegnano finché il quadro li copre
+	var coperti: Array = [livello, _strato]
+	coperti.append_array(livello.find_children("*", "CanvasLayer", true, false))
+	coperti = coperti.filter(func(n): return n.visible)
+	for n in coperti:
+		n.visible = false
 	add_child(q)
 	await Signal(q, "finita")
+	for n in coperti:
+		if is_instance_valid(n):
+			n.visible = true
 	q.queue_free()
 
 

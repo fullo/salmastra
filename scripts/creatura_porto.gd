@@ -158,7 +158,7 @@ func _tessitore(delta: float) -> void:
 	var ondeggia := sin(_t * 1.6) * 3.0 if _stato == "appeso" else 0.0
 	_sprite.position = Vector2(ondeggia, _filo)
 	_forma.position = _sprite.position
-	queue_redraw()
+	Vista.ridisegna(self, 900.0)
 
 
 func _draw() -> void:

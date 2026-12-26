@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	_silenzio += delta
 	_posa = move_toward(_posa, lato * 4.0, delta * 14.0)
-	queue_redraw()
+	Vista.ridisegna(self)
 
 
 func colpisci(_danno: int) -> void:

@@ -74,6 +74,7 @@ func _process(delta: float) -> void:
 	intensita = move_toward(intensita, meta, delta * 0.8)
 	n.vento = verso * FORZA * intensita
 	_velo.color.a = velo_max * intensita
+	_velo.visible = intensita > 0.0
 	_sabbia.emitting = intensita > 0.3
 	_sabbia.direction = Vector2(verso, 0.05)
 	livello.sfondo.polvere(intensita * velo_max / 0.42)

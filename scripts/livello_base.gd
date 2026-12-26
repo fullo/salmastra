@@ -70,6 +70,7 @@ func _ready() -> void:
 	hud.nives = nives
 	hud.cartelli = cartelli
 	add_child(hud)
+	Preparazione.livello(self)
 
 
 ## Dice a Partita quanti segreti ha il livello e quali armi vi si ricompongono.

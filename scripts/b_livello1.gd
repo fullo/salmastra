@@ -281,7 +281,7 @@ class Costone extends Node2D:
 			p.danno = 10.0
 			p.position = livello.to_local(global_position)
 			livello.add_child(p)
-		queue_redraw()
+		Vista.ridisegna(self, 600.0)
 	func _draw() -> void:
 		var k := clampf((_t - (periodo - 1.1)) / 1.1, 0.0, 1.0)
 		if k > 0.0:

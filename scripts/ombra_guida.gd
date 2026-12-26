@@ -66,6 +66,7 @@ func _process(delta: float) -> void:
 		_finita = true
 	var nives := get_tree().get_first_node_in_group("giocatrice") as Node2D
 	var vicina := nives != null and absf(nives.global_position.x - global_position.x) < 14.0 * U
+	var prima := _forza
 	_forza = move_toward(_forza, 1.0 if vicina and not _finita else 0.0, delta * 2.5)
 	if _forza <= 0.0:
 		_t = 0.0  # la dimostrazione ricomincia da capo quando ci si avvicina
@@ -73,7 +74,8 @@ func _process(delta: float) -> void:
 			queue_free()
 	else:
 		_t += delta
-	queue_redraw()
+	if _forza > 0.0 or prima > 0.0:
+		queue_redraw()
 
 
 func _draw() -> void:

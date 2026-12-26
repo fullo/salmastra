@@ -29,7 +29,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_t += delta
-	queue_redraw()
+	Vista.ridisegna(self)
 	if not Partita.in_gioco():
 		return
 	for b in get_overlapping_bodies():

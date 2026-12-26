@@ -461,7 +461,7 @@ class Maglio extends Node2D:
 		_sp.position = Vector2(-tex.get_width() * 0.5 + scossa, -_y - tex.get_height())
 		if fase in ["cade", "giu"] and _n and _schiaccia():
 			_n.ferisci(20.0, global_position + Vector2(0, -_y - 20.0))
-		queue_redraw()
+		Vista.ridisegna(self, 900.0)
 
 	## Nives sotto il contrappeso che cade (o appena caduto): la sagoma del ferro la tocca.
 	func _schiaccia() -> bool:

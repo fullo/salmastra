@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	if acceso:
 		_t_acceso += delta
-		queue_redraw()
+		Vista.ridisegna(self)
 
 
 func _draw() -> void:

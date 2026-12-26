@@ -95,7 +95,10 @@ func _nel_fascio() -> bool:
 func _physics_process(delta: float) -> void:
 	_t += delta
 	_tinta = maxf(_tinta - delta, 0.0)
-	queue_redraw()
+	if _da_creare.is_empty():
+		Vista.ridisegna(self, 320.0 + catena * U)
+	else:
+		queue_redraw()  # le braci compaiono lontano da qui
 	if accesa:
 		_evoca(delta)
 		return

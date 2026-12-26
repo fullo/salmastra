@@ -2,6 +2,10 @@ extends CanvasLayer
 ## La scena d'apertura: cinque quadri con una riga di testo ciascuno, prima di una partita nuova. Spazio passa al
 ## quadro seguente, Esc salta tutto; senza toccare niente scorre da sola. Alla fine emette `finita`.
 ## Grafica da tools/prepara_apertura.py.
+##
+## I quadri si spostano di 4 pixel al secondo: a pixel interi si vedrebbe uno scatto ogni quarto di secondo. Perciò,
+## finché dura l'apertura, lo schermo si disegna alla sua misura vera invece che a 640x360 ingrandito, e lo shader
+## `scorre` sposta i quadri anche di frazioni di pixel tenendoli netti. All'uscita tutto torna com'era.
 
 signal finita
 
@@ -20,6 +24,9 @@ const QUADRI := [
 var indice := -1
 var _t := 0.0
 var _quadro: Node2D
+var _passati: Array = []  # [quadro, suo indice, suo tempo]: continuano a scorrere finché il nuovo li copre
+var _tavole: Array = []  # aperte tutte subito, così il cambio di quadro non aspetta il disco
+var _schermo := {}  # come era lo schermo prima dell'apertura
 var _testo: Label
 var _aiuto: Label
 var _nero: ColorRect
@@ -30,6 +37,13 @@ var _chiude := -1.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 12
+	var r := get_tree().root
+	_schermo = {"content_scale_mode": r.content_scale_mode, "snap_2d_transforms_to_pixel": r.snap_2d_transforms_to_pixel, "oversampling": r.oversampling}
+	r.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	r.snap_2d_transforms_to_pixel = false
+	r.oversampling = false  # le scritte restano a pixel, come nel resto del gioco
+	for i in QUADRI.size():
+		_tavole.append(load("res://assets/apertura/quadro_%d.png" % (i + 1)))
 	var fondo := ColorRect.new()
 	fondo.color = Color.BLACK
 	fondo.size = Vector2(640, 360)
@@ -59,6 +73,11 @@ func _ready() -> void:
 	avanti()
 
 
+func _exit_tree() -> void:
+	for k in _schermo:
+		get_tree().root.set(k, _schermo[k])
+
+
 func _etichetta(dim: int, colore: Color, y: float) -> Label:
 	var l := Label.new()
 	l.position = Vector2(0, y)
@@ -80,18 +99,22 @@ func avanti() -> void:
 	if indice + 1 >= QUADRI.size():
 		salta()
 		return
+	if _quadro:
+		_passati.append([_quadro, indice, _t])
 	indice += 1
 	_t = 0.0
-	if _quadro:
-		var vecchio := _quadro
-		create_tween().tween_callback(vecchio.queue_free).set_delay(DISSOLVENZA)
 	_quadro = Node2D.new()
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/apertura/quadro_%d.png" % (indice + 1))
+	s.texture = _tavole[indice]
 	s.centered = false
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	s.material = ShaderMaterial.new()
+	s.material.shader = preload("res://shaders/scorre.gdshader")
 	_quadro.add_child(s)
 	for l in QUADRI[indice][2]:
-		_quadro.add_child(LuceRadiale.crea(l[0], l[1], l[2]))
+		var luce := LuceRadiale.crea(l[0], l[1], l[2])
+		luce.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_quadro.add_child(luce)
 	_quadro.modulate.a = 0.0
 	add_child(_quadro)
 	_testo.text = QUADRI[indice][0]
@@ -106,6 +129,13 @@ func salta() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_attesa -= delta
+	for p in _passati:
+		p[2] += delta
+		_scorri(p[0], p[1], p[2])
+	if _t >= DISSOLVENZA:  # il quadro nuovo ha coperto quelli di prima
+		for p in _passati:
+			p[0].queue_free()
+		_passati.clear()
 	if _chiude >= 0.0:
 		_chiude += delta
 		_nero.color.a = clampf(_chiude / 0.6, 0.0, 1.0)
@@ -127,7 +157,11 @@ func _process(delta: float) -> void:
 
 
 func _disponi() -> void:
-	var k := clampf(_t / (DURATA + DISSOLVENZA), 0.0, 1.0)
 	_quadro.modulate.a = clampf(_t / DISSOLVENZA, 0.0, 1.0)
-	_quadro.position = Vector2(-roundf(SCORRE * (k if QUADRI[indice][1] > 0.0 else 1.0 - k)), -9)
+	_scorri(_quadro, indice, _t)
 	_testo.modulate.a = clampf((_t - 0.5) / 0.6, 0.0, 1.0)
+
+
+func _scorri(quadro: Node2D, quale: int, tempo: float) -> void:
+	var k := clampf(tempo / (DURATA + DISSOLVENZA), 0.0, 1.0)
+	quadro.position = Vector2(-SCORRE * (k if QUADRI[quale][1] > 0.0 else 1.0 - k), -9)

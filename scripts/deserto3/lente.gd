@@ -82,7 +82,8 @@ func _physics_process(delta: float) -> void:
 		if prima != 2:
 			Suoni.suona("raggio", -6.0, 1.3)
 		_scotta()
-	queue_redraw()
+	if vicina:
+		queue_redraw()
 
 
 func _mira(meta: Vector2) -> void:

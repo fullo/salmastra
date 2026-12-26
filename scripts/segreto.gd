@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	if aperto:
 		_t_aperto += delta
-	queue_redraw()
+	Vista.ridisegna(self)
 	for b in get_overlapping_bodies():
 		_su_corpo(b)
 

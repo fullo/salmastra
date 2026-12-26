@@ -32,7 +32,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_t += velocita * U * delta
-	queue_redraw()
+	Vista.ridisegna(self, 900.0)
 
 
 func _draw() -> void:
