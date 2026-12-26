@@ -31,6 +31,7 @@ func _initialize() -> void:
 	await _salto_e_fuoco()
 	await _armi_e_pausa()
 	await _schermate()
+	await _pavimento()
 	print("\nRISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "ERRORI", falliti])
 	quit(1 if falliti else 0)
 
@@ -195,6 +196,24 @@ func _schermate() -> void:
 	Input.parse_input_event(e)
 	await _attendi(2)
 	_verifica("usando un joypad i pulsanti spariscono", c.col_joypad, c.col_joypad)
+
+
+## Nell'arena della Sentinella il pavimento sta sopra le caselle delle armi, e ci resta anche saltando.
+func _pavimento() -> void:
+	var l: Node = T.gioco.livello
+	nives.global_position = Vector2((l.ARENA_X0 + 3.5) * U, -(l.ARENA_Y + 0.2) * U)
+	l.camera.global_position = nives.global_position
+	for i in 12:
+		await _attendi(10)
+		Partita.energia = 50.0
+	var casella: float = c._casella(0, 2).position.y
+	var piedi := func() -> float: return l.get_viewport().get_canvas_transform().origin.y - l.ARENA_Y * U
+	_verifica("arena: il pavimento sta sopra i pulsanti delle armi", l.combattimento and piedi.call() <= casella - 8.0, [piedi.call(), casella])
+	var prima: float = piedi.call()
+	Input.action_press("salto")
+	await _attendi(12)
+	_verifica("saltando l'inquadratura dell'arena non si muove", absf(piedi.call() - prima) < 9.0, piedi.call() - prima)
+	Input.action_release("salto")
 
 
 # --- Dita finte -------------------------------------------------------------------------------

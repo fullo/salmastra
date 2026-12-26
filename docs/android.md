@@ -15,6 +15,13 @@ Dei due giochi si riprende solo la disposizione; pulsanti e icone sono disegnati
 - Il tasto Indietro del telefono vale come Esc. Fuori dalla partita basta un tocco qualsiasi per proseguire.
 - Con un joypad i pulsanti spariscono, e tornano al primo tocco. La loro misura si sceglie nelle Opzioni.
 
+## Il pavimento sopra i pulsanti
+
+Nelle arene la telecamera si fermava con il pavimento a filo dello schermo, sotto le caselle delle armi. Sui telefoni
+`LivelloBase._alza_pavimento` abbassa l'inquadratura quanto basta perché i piedi di Nives stiano ad almeno 56 pixel dal
+fondo (Francesco: «più che sistemare i pulsanti alterei il livello del pavimento»). Il terreno vero non si sposta: salti,
+boss e versioni per computer restano com'erano.
+
 ## Come è fatto
 
 `project.godot` ha `run/main_scene.mobile`: sui telefoni parte `scenes/telefono.tscn`, che mette il gioco di sempre in un

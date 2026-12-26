@@ -34,6 +34,10 @@ var _materiali := {}
 var _anticipo := 0.0
 var _camera_vera := Vector2.ZERO  # posizione non arrotondata
 var _camera_scritta := Vector2.INF
+const PAVIMENTO_A_DITA := 56.0  # distanza minima dei piedi dal fondo dello schermo, coi comandi da toccare
+var _alza := 0.0
+var _alza_meta := 0.0
+var _alza_in_arena := false
 
 
 static func u(x: float, y: float) -> Vector2:
@@ -110,10 +114,27 @@ func _segui(delta: float) -> void:
 	var intera := (nives.global_position + Vector2(0.5, 0.5)).floor()
 	camera.global_position = intera + (_camera_vera - nives.global_position).round()
 	_camera_scritta = camera.global_position
-	camera.offset = Vector2.ZERO
+	camera.offset = Vector2(0, roundf(_alza_pavimento(delta)))
 	if Effetti.scossa > 0.0:
-		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Effetti.scossa * 8.0
+		camera.offset += Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Effetti.scossa * 8.0
 		Effetti.scossa = maxf(Effetti.scossa - delta * 2.0, 0.0)
+
+
+## Sui telefoni in basso ci sono le armi da toccare. Dove la telecamera si ferma con il pavimento a filo dello schermo
+## (soprattutto nelle arene) l'inquadratura scende, così il pavimento sta più in alto dei pulsanti (Francesco).
+func _alza_pavimento(delta: float) -> float:
+	if not Comandi.tocco:
+		return 0.0
+	var arena := camera.limit_bottom - camera.limit_top <= 361
+	if nives.is_on_floor():
+		var mezza := 180.0 / camera.zoom.y
+		var fondo := minf(maxf(camera.global_position.y, camera.limit_top + mezza) + mezza, camera.limit_bottom)
+		var meta := maxf(0.0, nives.global_position.y + PAVIMENTO_A_DITA / camera.zoom.y - fondo)
+		# in un'arena, salendo su una sporgenza, l'inquadratura non torna giù
+		_alza_meta = maxf(_alza_meta, meta) if arena and _alza_in_arena else meta
+		_alza_in_arena = arena
+	_alza = move_toward(_alza, _alza_meta, delta * 60.0)
+	return _alza
 
 
 class Operatore extends Node:
