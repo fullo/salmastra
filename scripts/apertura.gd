@@ -37,11 +37,14 @@ var _chiude := -1.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 12
-	var r := get_tree().root
-	_schermo = {"content_scale_mode": r.content_scale_mode, "snap_2d_transforms_to_pixel": r.snap_2d_transforms_to_pixel, "oversampling": r.oversampling}
-	r.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	r.snap_2d_transforms_to_pixel = false
-	r.oversampling = false  # le scritte restano a pixel, come nel resto del gioco
+	if Comandi.telefono:
+		Comandi.telefono.nitido(true)
+	else:
+		var r := get_tree().root
+		_schermo = {"content_scale_mode": r.content_scale_mode, "snap_2d_transforms_to_pixel": r.snap_2d_transforms_to_pixel, "oversampling": r.oversampling}
+		r.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+		r.snap_2d_transforms_to_pixel = false
+		r.oversampling = false  # le scritte restano a pixel, come nel resto del gioco
 	for i in QUADRI.size():
 		_tavole.append(load("res://assets/apertura/quadro_%d.png" % (i + 1)))
 	var fondo := ColorRect.new()
@@ -64,7 +67,7 @@ func _ready() -> void:
 	add_child(ombra)
 	_testo = _etichetta(12, Color(1.0, 0.93, 0.82), 304.0)
 	_aiuto = _etichetta(9, Color(1.0, 0.75, 0.45, 0.8), 343.0)
-	_aiuto.text = "Spazio: avanti   ·   Esc: salta"
+	_aiuto.text = Comandi.adatta("Spazio: avanti   ·   Esc: salta")
 	_nero = ColorRect.new()
 	_nero.color = Color(0, 0, 0, 0)
 	_nero.size = Vector2(640, 360)
@@ -74,6 +77,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if Comandi.telefono:
+		Comandi.telefono.nitido(false)
 	for k in _schermo:
 		get_tree().root.set(k, _schermo[k])
 

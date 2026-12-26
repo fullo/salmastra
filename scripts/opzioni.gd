@@ -4,12 +4,14 @@ extends Node
 
 const COMANDI := ["entrambi", "tastiera", "joypad"]
 const NOMI_COMANDI := {"entrambi": "Tastiera e joypad", "tastiera": "Tastiera", "joypad": "Joypad"}
+const SCALE_PULSANTI := {"piccoli": 0.85, "medi": 1.0, "grandi": 1.2}
 
 var percorso := "user://opzioni.cfg"
 var comandi := "entrambi"
 var musica := true
 var effetti := true
 var tutto_schermo := false
+var pulsanti := "medi"  # misura dei comandi da toccare, solo sui telefoni
 
 
 func _ready() -> void:
@@ -26,12 +28,14 @@ func carica() -> void:
 		musica = bool(f.get_value("opzioni", "musica", musica))
 		effetti = bool(f.get_value("opzioni", "effetti", effetti))
 		tutto_schermo = bool(f.get_value("opzioni", "tutto_schermo", tutto_schermo))
+		var p = f.get_value("opzioni", "pulsanti", pulsanti)
+		pulsanti = p if SCALE_PULSANTI.has(p) else "medi"
 	applica()
 
 
 func salva() -> void:
 	var f := ConfigFile.new()
-	for k in ["comandi", "musica", "effetti", "tutto_schermo"]:
+	for k in ["comandi", "musica", "effetti", "tutto_schermo", "pulsanti"]:
 		f.set_value("opzioni", k, get(k))
 	var errore := f.save(percorso)
 	if errore != OK:
@@ -42,6 +46,8 @@ func applica() -> void:
 	Comandi.usa(comandi)
 	Suoni.accendi("Musica", musica)
 	Suoni.accendi("Effetti", effetti)
+	if Comandi.tocco or OS.has_feature("mobile"):  # un telefono è sempre a tutto schermo
+		return
 	var modo := DisplayServer.window_get_mode()
 	var pieno := modo in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 	if pieno != tutto_schermo:  # una finestra ingrandita a mano resta com'è
@@ -52,6 +58,8 @@ func applica() -> void:
 func cambia(nome: String, verso := 1) -> void:
 	if nome == "comandi":
 		comandi = COMANDI[posmod(COMANDI.find(comandi) + verso, COMANDI.size())]
+	elif nome == "pulsanti":
+		pulsanti = SCALE_PULSANTI.keys()[posmod(SCALE_PULSANTI.keys().find(pulsanti) + verso, SCALE_PULSANTI.size())]
 	else:
 		set(nome, not get(nome))
 	applica()
@@ -62,4 +70,5 @@ func valore(nome: String) -> String:
 	match nome:
 		"comandi": return NOMI_COMANDI[comandi]
 		"tutto_schermo": return "Tutto schermo" if tutto_schermo else "Finestra"
+		"pulsanti": return pulsanti.capitalize()
 	return "Sì" if get(nome) else "No"

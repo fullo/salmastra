@@ -11,7 +11,12 @@ const COLORE := Color(0.86, 0.74, 0.66)
 const COLORE_SCELTA := Color(1.0, 0.85, 0.5)
 const AIUTO_TASTIERA := "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   E Lampo del faro   Esc pausa"
 const AIUTO_JOYPAD := "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   Y Lampo del faro   Start pausa"
-const OPZIONI := {"comandi": "Comandi", "musica": "Musica", "effetti": "Effetti sonori", "tutto_schermo": "Schermo"}
+const OPZIONI := {"comandi": "Comandi", "musica": "Musica", "effetti": "Effetti sonori", "tutto_schermo": "Schermo", "pulsanti": "Pulsanti da toccare"}
+const SOLO_COMPUTER := ["comandi", "tutto_schermo"]
+const SOLO_DITA := ["pulsanti"]
+const PASSO_A_DITA := 25.0  # sui telefoni le voci sono più distanti
+const SOTTO_A_DITA := 338.0  # e la riga in basso scende per lasciare loro il posto
+const DUE_TOCCHI := ["arsenale", "metti_via", "modalita"]  # il primo tocco mostra la descrizione, il secondo sceglie
 
 const PaginaEnciclopedia := preload("res://scripts/schede/pagina_enciclopedia.gd")
 const ENCICLOPEDIA := ["enciclopedia", "Enciclopedia"]
@@ -132,10 +137,10 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			scrivi.call("PARTITA FINITA", dati["testo"], "", 0.7)
 		"opzioni":
 			y = 142.0
-			voci = OPZIONI.keys().map(func(k): return [k, "%s:  ‹ %s ›" % [OPZIONI[k], Opzioni.valore(k)]])
+			voci = OPZIONI.keys().filter(func(k): return not k in (SOLO_COMPUTER if Comandi.tocco else SOLO_DITA)).map(func(k): return [k, "%s:  ‹ %s ›" % [OPZIONI[k], Opzioni.valore(k)]])
 			voci.append(["indietro", "Indietro"])
 			var avviso := "\nNessun joypad collegato: i menu e la pausa rispondono anche alla tastiera." if Opzioni.comandi == "joypad" and Input.get_connected_joypads().is_empty() else ""
-			scrivi.call("OPZIONI", "", _aiuto() + avviso, 0.7)
+			scrivi.call("OPZIONI", "", _aiuto() + ("" if Comandi.tocco else avviso), 0.7)
 		"ricomincia":
 			voci = [["indietro", "No, torna indietro"], ["nuova", "Sì, ricomincia da capo"]]
 			scrivi.call("RICOMINCIARE?", "La partita salvata (%s) sarà cancellata:\npunteggio, armi e segreti trovati andranno persi." % dati.get("salvata", ""), "", 0.7)
@@ -159,7 +164,11 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			voci = [["indietro", "No, resta"], ["esci", "Sì, esci"]]
 			scrivi.call("USCIRE DAL GIOCO?", "", "", 0.7)
 	indice = clampi(da, 0, voci.size() - 1)
-	_disegna(y, 17.0 if nome == "arsenale" else PASSO)
+	var passo := 17.0 if nome == "arsenale" else PASSO
+	if Comandi.tocco:
+		# quanto basta per un dito, ma senza arrivare alla riga in basso
+		passo = minf(PASSO_A_DITA, (SOTTO_A_DITA - 4.0 - y) / voci.size())
+	_disegna(y, passo)
 
 
 func _riga_arma(a: String) -> String:
@@ -176,7 +185,7 @@ func _riga_conferma() -> String:
 ## Testi delle schermate che cambiano con la voce indicata: per le armi, in basso, i loro pregi.
 func _descrivi(i: int) -> void:
 	if pagina == "modalita":
-		scrivi.call("MODALITÀ", TESTI_MODALITA.get(voci[i][0].trim_prefix("modo_"), ""), "", 0.7)
+		scrivi.call("MODALITÀ", TESTI_MODALITA.get(voci[i][0].trim_prefix("modo_"), ""), "Tocca di nuovo per scegliere" if Comandi.tocco else "", 0.7)
 		return
 	var pregio: String = PREGI.get(voci[i][0], "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta." if Partita.ultimo_bioma else "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina nascosta.")
 	if pagina == "arsenale":
@@ -203,6 +212,8 @@ func _tocca_arma(a: String) -> void:
 
 
 func _aiuto() -> String:
+	if Comandi.tocco:
+		return ""
 	match Opzioni.comandi:
 		"tastiera": return AIUTO_TASTIERA
 		"joypad": return AIUTO_JOYPAD
@@ -221,6 +232,7 @@ func _disegna(y: float, passo := PASSO) -> void:
 		l.add_theme_color_override("font_outline_color", Color(0.15, 0.04, 0.1))
 		l.add_theme_constant_override("outline_size", 4)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER if Comandi.tocco else VERTICAL_ALIGNMENT_TOP
 		l.position = Vector2(160 + (SPOSTA_TITOLO if pagina == "titolo" else 0.0), y + i * passo)
 		l.size = Vector2(320, passo)
 		l.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -254,7 +266,15 @@ func _indica(i: int) -> void:
 
 
 func _su_mouse(ev: InputEvent, i: int) -> void:
-	if ev is InputEventMouseMotion and i != indice:
+	if Comandi.tocco:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and _attesa <= 0.0:
+			if pagina in DUE_TOCCHI and i != indice:
+				Suoni.suona("tintinnio", -14.0, 1.4)
+				_indica(i)
+			else:
+				indice = i
+				_conferma()
+	elif ev is InputEventMouseMotion and i != indice:
 		_indica(i)
 	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and _attesa <= 0.0:
 		indice = i

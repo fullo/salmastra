@@ -7,7 +7,6 @@ signal indietro
 
 const Bestiario := preload("res://scripts/schede/bestiario.gd")
 const Premio := preload("res://scripts/premio.gd")
-const RIGA := 15.0
 const ELENCO := Rect2(16, 62, 184, 0)
 const SCHEDA := Rect2(212, 62, 412, 274)
 const RITRATTO := Rect2(222, 88, 176, 92)
@@ -20,6 +19,7 @@ const CONTORNO := Color(0.15, 0.04, 0.1)
 
 const ARMI := 0  # la prima sezione; le altre sono i biomi, in ordine
 
+var riga := 15.0  # altezza di una voce: sui telefoni più alta, per il dito
 var sezione := ARMI
 var indice := 0
 var _voci: Array = []  # nomi delle armi, o voci del bestiario. L'ultima riga dell'elenco è «Indietro»
@@ -58,6 +58,8 @@ func su_indietro() -> bool:
 func _apri_sezione(n: int) -> void:
 	sezione = n
 	_voci = Partita.ARMI.duplicate() if n == ARMI else Bestiario.del_bioma(n - 1)
+	if Comandi.tocco:
+		riga = clampf((SCHEDA.end.y - ELENCO.position.y) / (_voci.size() + 1), 15.0, 26.0)
 	_scegli(0)
 
 
@@ -119,7 +121,7 @@ func _ritratto(v: Dictionary) -> Node2D:
 
 
 func _riga(i: int) -> Rect2:
-	return Rect2(ELENCO.position + Vector2(0, i * RIGA), Vector2(ELENCO.size.x, RIGA))
+	return Rect2(ELENCO.position + Vector2(0, i * riga), Vector2(ELENCO.size.x, riga))
 
 
 func _gui_input(ev: InputEvent) -> void:
@@ -169,11 +171,11 @@ func _draw() -> void:
 		if i == indice:
 			draw_rect(r, Color(1.0, 0.7, 0.4, 0.16))
 		var colore := ORO if i == indice else (NORMALE if ultima or _nota(i) else SPENTO)
-		_scritta(r.position + Vector2(8, 11), "Indietro" if ultima else _nome(i), 11, colore)
+		_scritta(r.position + Vector2(8, riga * 0.5 + 3.5), "Indietro" if ultima else _nome(i), 11, colore)
 		if not ultima and sezione != ARMI and Schede.completa(_voci[i]):  # scheda completa: un cristallo
-			var c := r.position + Vector2(r.size.x - 9.0, 7.5)
+			var c := r.position + Vector2(r.size.x - 9.0, riga * 0.5)
 			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -4), c + Vector2(3, 0), c + Vector2(0, 4), c + Vector2(-3, 0)]), Color(0.7, 0.95, 1.0))
-	_scritta(Vector2(16, 352), "Su e giù: scegli   ·   Sinistra e destra: cambia sezione   ·   Esc o B: indietro", 9, NORMALE)
+	_scritta(Vector2(16, 352), "Tocca una voce per leggerla   ·   Tocca il titolo, a sinistra o a destra, per cambiare sezione" if Comandi.tocco else "Su e giù: scegli   ·   Sinistra e destra: cambia sezione   ·   Esc o B: indietro", 9, NORMALE)
 	if su_indietro():
 		return
 	draw_rect(SCHEDA, Color(0.17, 0.07, 0.13, 0.9))

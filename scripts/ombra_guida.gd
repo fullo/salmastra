@@ -101,7 +101,7 @@ func _draw() -> void:
 			su = sin(t / p[1] * PI * 0.5) * 2.4 * U if p[0] == "salto" else 2.4 * U * (1.0 - pow(t / p[1], 2.0)) + sin(t / p[1] * PI) * 1.2 * U
 		_disegna_posa(p[0], t, x + p[2] * U * t / p[1], p[2] < 0.0, alfa, su)
 		if p[3] != "":
-			_disegna_tasti(p[3], x + p[2] * U * t / p[1], alfa)
+			_disegna_tasti(Comandi.adatta_tasti(p[3]), x + p[2] * U * t / p[1], alfa)
 		return
 
 

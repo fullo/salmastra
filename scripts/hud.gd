@@ -79,18 +79,18 @@ func _ready() -> void:
 
 ## Scritta grande al centro per qualche secondo (nome della zona, avvisi).
 func avviso(testo: String, durata := 3.0) -> void:
-	_avviso.text = testo
+	_avviso.text = Comandi.adatta(testo)
 	_t_avviso = durata
 
 
 ## Consiglio in alto per qualche secondo, al posto del cartello del momento.
 func suggerisci(testo: String, durata := 6.0) -> void:
-	_suggerimento = testo
+	_suggerimento = Comandi.adatta(testo)
 	_t_suggerimento = durata
 
 
 func _process(delta: float) -> void:
-	_aiuto.visible = mostra_aiuto
+	_aiuto.visible = mostra_aiuto and not Comandi.tocco
 	_t_avviso -= delta
 	_avviso.modulate.a = clampf(_t_avviso, 0.0, 1.0)
 	_t_suggerimento -= delta
@@ -100,8 +100,9 @@ func _process(delta: float) -> void:
 		var testo := ""
 		for c in cartelli:
 			if nives.global_position.x >= c[0]:
-				testo = c[1] if nives.global_position.x < c[2] else ""
+				testo = Comandi.adatta(c[1]) if nives.global_position.x < c[2] else ""
 		_consiglio.text = testo
+	_consiglio.offset_top = 56.0 if Comandi.tocco and boss != null and is_instance_valid(boss) else 40.0
 	_punteggio.text = "%07d" % Partita.punteggio
 	var s := int(ceil(Partita.tempo))
 	_tempo.text = "TEMPO %d:%02d" % [s / 60, s % 60]
@@ -166,5 +167,6 @@ func _disegna() -> void:
 	# barra del boss
 	if boss != null and is_instance_valid(boss) and boss.get("vita_max"):
 		var q: float = float(boss.vita) / float(boss.vita_max)
-		_barra(Rect2(170, 338, 300, 6), q, Color(0.95, 0.45, 0.35), Color(0.25, 0.1, 0.12), "boss")
-		c.draw_string(ThemeDB.fallback_font, Vector2(170, 333), boss.get("nome_boss") if boss.get("nome_boss") else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 0.9, 0.75))
+		var y := 44.0 if Comandi.tocco else 338.0  # sui telefoni in basso ci sono le armi da toccare
+		_barra(Rect2(170, y, 300, 6), q, Color(0.95, 0.45, 0.35), Color(0.25, 0.1, 0.12), "boss")
+		c.draw_string(ThemeDB.fallback_font, Vector2(170, y - 5.0), boss.get("nome_boss") if boss.get("nome_boss") else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 0.9, 0.75))

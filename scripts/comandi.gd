@@ -51,6 +51,51 @@ const MENU := {
 }
 
 
+## Su un telefono si gioca con le dita: lo accende scripts/tocco/telefono.gd, che è anche `telefono`.
+var tocco := false
+var telefono: Node
+var mira_tocco := Vector2.ZERO  # la direzione del pulsante di fuoco trascinato (y in su); zero: mira come sempre
+
+## Come si dicono, senza tastiera, le istruzioni del gioco. Conta l'ordine: prima le frasi più lunghe.
+const A_DITA := [
+	["Spazio: avanti   ·   Esc: salta", "Tocca per andare avanti"],
+	["Spazio: prosegui   ·   Esc: menu iniziale", "Tocca per proseguire"],
+	["Spazio: prosegui", "Tocca per proseguire"],
+	["Spazio: continua", "Tocca lo schermo: continua"],
+	["Premi Spazio", "Tocca"],
+	["Tieni premuto Spazio per saltare", "Tieni il dito sullo schermo per saltare la scena"],
+	["più a lungo tieni Spazio", "più a lungo tieni il salto"],
+	["spara con J. Tieni L per mirare da fermo in 8 direzioni.", "spara: trascinando il pulsante di fuoco miri in 8 direzioni."],
+	["Tieni premuto K per raccoglierti", "Tocca il pulsante della sfera per raccoglierti"],
+	["premi di nuovo Spazio", "tocca di nuovo il salto"],
+	["tieni premuto K e rotola sotto il relitto. Lascia K per rialzarti", "tocca il pulsante della sfera e rotola sotto il relitto. Toccalo ancora per rialzarti"],
+	["tieni premuto K e rotola", "tocca il pulsante della sfera e rotola"],
+	["tieni Giù e dai un tocco a J, oppure J mentre sei a sfera", "leva in giù e un tocco al fuoco, oppure fuoco mentre sei a sfera"],
+	["tieni Giù e dai un tocco a J", "tieni la leva in giù e dai un tocco al fuoco"],
+	["(Q cambia arma)", "(si sceglie in basso)"],
+	[" (K)", ""],
+	["premi Giù", "porta la leva in giù"],
+	["premi Su", "porta la leva in su"],
+]
+const TASTI_A_DITA := {"A": "Leva a sinistra", "D": "Leva a destra", "S": "Leva in giù", "J": "Fuoco", "K": "Sfera", "Spazio": "Salto"}
+
+
+## Le istruzioni che nominano i tasti, riscritte per chi gioca con le dita.
+func adatta(testo: String) -> String:
+	if tocco:
+		for r in A_DITA:
+			testo = testo.replace(r[0], r[1])
+	return testo
+
+
+## Lo stesso per i tasti mostrati dall'ombra guida: «K + D», «D, poi J».
+func adatta_tasti(tasti: String) -> String:
+	if not tocco:
+		return tasti
+	var unione := ", poi " if ", poi " in tasti else " + "
+	return unione.join(Array(tasti.split(unione)).map(func(k): return TASTI_A_DITA.get(k, k)))
+
+
 func _enter_tree() -> void:
 	usa("entrambi")
 	for azione in MENU:

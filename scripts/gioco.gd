@@ -55,6 +55,7 @@ var _sotto: Label
 var _quadro: QuadroCaduta
 var _da_continuare := false  # la schermata «Nives è caduta» aspetta un tasto
 var _t := 0.0
+var quadro_aperto := false  # sullo schermo c'è l'apertura o la mappa: lo leggono i comandi da toccare
 var _attesa := 0.0  # evita che il tasto che apre una schermata la chiuda subito
 var _vittoria_pronta := false  # la schermata di fine livello è comparsa: solo allora Spazio fa proseguire
 
@@ -184,9 +185,9 @@ func _schermata(titolo: String, testo: String, sotto: String, velo := 0.6) -> vo
 	_titolo.offset_top = 62
 	_testo.offset_top = 136
 	_titolo.text = titolo
-	_testo.text = testo
-	_sotto.offset_top = 290
-	_sotto.text = sotto
+	_testo.text = Comandi.adatta(testo)
+	_sotto.offset_top = Menu.SOTTO_A_DITA if Comandi.tocco and menu.aperto() else 290.0
+	_sotto.text = Comandi.adatta(sotto)
 	_velo.color.a = velo
 	_attesa = 0.4
 	# pagina del titolo: la scritta è disegnata e i testi stanno a sinistra, perché a destra c'è Nives
@@ -250,10 +251,7 @@ func _process(delta: float) -> void:
 				Suoni.suona("pausa")
 				menu.apri(scelta, {}, 0.8)  # attesa lunga: di solito qui si sta ancora saltando o sparando
 			elif Input.is_action_just_pressed("pausa"):
-				Partita.stato = Partita.Stato.PAUSA
-				get_tree().paused = true
-				Suoni.suona("pausa")
-				menu.apri("pausa", {"testo": "Punteggio %07d%s\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, "   Modalità %s" % Partita.MODALITA[Partita.modalita]["nome"].to_lower() if Partita.dura() else "", Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali], "solo_boss": solo_boss}, 0.15)
+				_apri_pausa()
 		Partita.Stato.CADUTA:
 			if _da_continuare and ["salto", "sparo", "conferma", "pausa"].any(func(a): return Input.is_action_just_pressed(a)):
 				_continua_dalla_lanterna()
@@ -273,6 +271,13 @@ func _process(delta: float) -> void:
 					_prosegui()
 				else:
 					_partita_completata()
+
+
+func _apri_pausa() -> void:
+	Partita.stato = Partita.Stato.PAUSA
+	get_tree().paused = true
+	Suoni.suona("pausa")
+	menu.apri("pausa", {"testo": "Punteggio %07d%s\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, "   Modalità %s" % Partita.MODALITA[Partita.modalita]["nome"].to_lower() if Partita.dura() else "", Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali], "solo_boss": solo_boss}, 0.15)
 
 
 ## Le voci dei menu che riguardano la partita (le altre le gestisce menu.gd).
@@ -337,7 +342,9 @@ func _mostra_quadro(q: CanvasLayer) -> void:
 	for n in coperti:
 		n.visible = false
 	add_child(q)
+	quadro_aperto = true
 	await Signal(q, "finita")
+	quadro_aperto = false
 	for n in coperti:
 		if is_instance_valid(n):
 			n.visible = true
@@ -443,6 +450,11 @@ func _segna_finito() -> void:
 func _notification(cosa: int) -> void:
 	if cosa == NOTIFICATION_WM_CLOSE_REQUEST:
 		_salva()
+	elif cosa == NOTIFICATION_APPLICATION_PAUSED and livello:
+		# sul telefono si è passati a un'altra app: il sistema può chiudere il gioco senza avvisare
+		_salva()
+		if Partita.in_gioco() and not get_tree().paused:
+			_apri_pausa()
 
 
 func _vai_allo_stage(i: int) -> void:

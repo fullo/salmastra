@@ -4,7 +4,8 @@ al tramonto del primo bioma. Nessuna parte è ridisegnata: solo scontorno, ingra
 
     python3 tools/crea_icona.py [elmo|raccolta] [cartella]
 
-Scrive icona.png (finestra, Linux), icona_mac.png (col margine che macOS vuole attorno) e icona.ico (Windows).
+Scrive icona.png (finestra, Linux), icona_mac.png (col margine che macOS vuole attorno), icona.ico (Windows) e, per
+Android, icona_android.png (vecchi telefoni) con icona_android_fondo.png e icona_android_davanti.png (icona adattiva).
 """
 import os
 import sys
@@ -89,6 +90,12 @@ def main():
     piena = cornice(q, L, 190)
     piena.resize((256, 256), Image.LANCZOS).save(os.path.join(uscita, "icona.png"))
     cornice(q, 824, 185).save(os.path.join(uscita, "icona_mac.png"))
+    piena.resize((192, 192), Image.LANCZOS).save(os.path.join(uscita, "icona_android.png"))
+    # icona adattiva: il telefono ritaglia la forma che vuole nei 288 pixel centrali; attorno, il cielo sfuma
+    fondo = q.resize((432, 432), Image.LANCZOS).filter(ImageFilter.GaussianBlur(24))
+    fondo.paste(q.resize((292, 292), Image.LANCZOS), (70, 70))
+    fondo.convert("RGB").save(os.path.join(uscita, "icona_android_fondo.png"))
+    Image.new("RGBA", (432, 432)).save(os.path.join(uscita, "icona_android_davanti.png"))
     # a 16 e 24 pixel l'icona intera si impasta: si stringe sul volto, così la visiera resta leggibile
     vicina = cornice(q.crop(VICINO[soggetto]).resize((L, L), Image.LANCZOS), L, 150)
     misure = [(vicina if n < 32 else piena).resize((n, n), Image.LANCZOS) for n in (16, 24, 32, 48, 64, 128, 256)]

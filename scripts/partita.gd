@@ -353,6 +353,13 @@ func cambia_arma() -> void:
 	cambiato.emit()
 
 
+## Impugna subito una delle armi portate (sui telefoni si toccano).
+func prendi_arma(nome: String) -> void:
+	if porta(nome) and arma != nome:
+		arma = nome
+		cambiato.emit()
+
+
 ## L'ha trovata? (può averla messa via: per sapere se ce l'ha con sé c'è `porta`)
 func possiede(nome: String) -> bool:
 	return nome in armi_possedute

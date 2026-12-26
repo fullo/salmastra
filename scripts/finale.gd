@@ -105,7 +105,7 @@ func _ready() -> void:
 	_velo.color = Color.BLACK
 	_velo.size = Vector2(640, 360)
 	sopra.add_child(_velo)
-	_aiuto = _testo("Tieni premuto Spazio per saltare", 10, Color(1.0, 0.9, 0.75))
+	_aiuto = _testo(Comandi.adatta("Tieni premuto Spazio per saltare"), 10, Color(1.0, 0.9, 0.75))
 	_aiuto.position = Vector2(0, 334)
 	_aiuto.modulate.a = 0.0
 	sopra.add_child(_aiuto)

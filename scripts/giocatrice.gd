@@ -233,7 +233,7 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 		obiettivo += get_floor_normal().x * vetro_pendio
 		accel = vetro_spinta if absf(ix) > 0.3 and not _mira_ferma and not accovacciata else vetro_freno
 	velocity.x = move_toward(velocity.x, obiettivo, accel * delta)
-	if absf(ix) > 0.3:
+	if absf(ix) > 0.3 and Comandi.mira_tocco.x == 0.0:
 		verso = 1 if ix > 0 else -1
 	if verso != verso_prima and a_terra:
 		_schiaccia = Vector2(0.88, 1.04)  # girata: un attimo più stretta
@@ -305,6 +305,8 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	if a_terra and my < 0.0 and not _mira_ferma:
 		my = 0.0
 	mira = _direzione_8(ix, my)
+	if Comandi.mira_tocco != Vector2.ZERO and not (a_terra and giu):
+		mira = _mira_a_dito(Comandi.mira_tocco, ix, a_terra)
 	if mira == Vector2.ZERO:
 		mira = Vector2(verso, 0)
 	if mira.x != 0.0:
@@ -370,6 +372,14 @@ func _direzione_8(x: float, y: float) -> Vector2:
 	var sx := 0.0 if absf(x) < 0.4 else signf(x)
 	var sy := 0.0 if absf(y) < 0.4 else signf(y)
 	return Vector2(sx, sy).normalized()
+
+
+## Sul telefono si mira senza muoversi e si corre da una parte sparando dall'altra. Correndo a terra valgono le
+## due mire che hanno il passo disegnato, avanti e in alto davanti, come con la tastiera; da ferma e in aria tutte e 8.
+func _mira_a_dito(d: Vector2, ix: float, a_terra: bool) -> Vector2:
+	if not a_terra or absf(ix) <= 0.3:
+		return d
+	return _direzione_8(d.x if d.x != 0.0 else ix, maxf(d.y, 0.0))
 
 
 ## Accovacciarsi abbassa davvero il corpo: i colpi alti passano sopra.
