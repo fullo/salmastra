@@ -77,13 +77,34 @@ const A_DITA := [
 	["premi Giù", "porta la leva in giù"],
 	["premi Su", "porta la leva in su"],
 ]
+## Le stesse, per i testi inglesi di assets/lingue/en.po.
+const A_DITA_EN := [
+	["Space: next   ·   Esc: skip", "Tap to continue"],
+	["Space: continue   ·   Esc: main menu", "Tap to continue"],
+	["Space: continue", "Tap to continue"],
+	["Press Space", "Tap"],
+	["Hold Space to skip", "Hold your finger on the screen to skip"],
+	["hold Space longer", "hold the jump button longer"],
+	["shoot with J. Hold L to stand still and aim in 8 directions.", "shoot: drag the fire button to aim in 8 directions."],
+	["Hold K to curl", "Tap the ball button to curl"],
+	["press Space again", "tap the jump button again"],
+	["hold K and roll under the wreck. Release K to stand up", "tap the ball button and roll under the wreck. Tap it again to stand up"],
+	["hold K and roll", "tap the ball button and roll"],
+	["hold Down and tap J, or press J while you are a ball", "stick down and tap fire, or tap fire while you are a ball"],
+	["hold Down and tap J", "hold the stick down and tap fire"],
+	["(Q switches weapon)", "(pick it at the bottom)"],
+	[" (K)", ""],
+	["press Down", "push the stick down"],
+	["press Up", "push the stick up"],
+]
 const TASTI_A_DITA := {"A": "Leva a sinistra", "D": "Leva a destra", "S": "Leva in giù", "J": "Fuoco", "K": "Sfera", "Spazio": "Salto"}
 
 
-## Le istruzioni che nominano i tasti, riscritte per chi gioca con le dita.
+## Le istruzioni nella lingua scelta; se nominano i tasti, riscritte per chi gioca con le dita.
 func adatta(testo: String) -> String:
+	testo = tr(testo)
 	if tocco:
-		for r in A_DITA:
+		for r in A_DITA_EN if TranslationServer.get_locale().begins_with("en") else A_DITA:
 			testo = testo.replace(r[0], r[1])
 	return testo
 
@@ -91,9 +112,9 @@ func adatta(testo: String) -> String:
 ## Lo stesso per i tasti mostrati dall'ombra guida: «K + D», «D, poi J».
 func adatta_tasti(tasti: String) -> String:
 	if not tocco:
-		return tasti
+		return tr(tasti)
 	var unione := ", poi " if ", poi " in tasti else " + "
-	return unione.join(Array(tasti.split(unione)).map(func(k): return TASTI_A_DITA.get(k, k)))
+	return tr(unione).join(Array(tasti.split(unione)).map(func(k): return tr(TASTI_A_DITA.get(k, k))))
 
 
 func _enter_tree() -> void:

@@ -1,0 +1,2916 @@
+# Testi inglesi di Salmastra: a sinistra (msgid) la frase italiana scritta nel codice. Vedi docs/lingue.md.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. apertura.gd
+msgid "Una volta qui c'era il mare,\ne il faro della Salina riportava a casa le barche."
+msgstr "Once there was sea here,\nand the Salina lighthouse brought the boats home."
+
+msgid "Poi vennero le macchine e bevvero il mare.\nLa gente raccolse le sue cose e se ne andò."
+msgstr "Then the machines came and drank the sea.\nPeople gathered their things and left."
+
+msgid "Il faro si è spento da secoli.\nLa sua lente è in pezzi, dispersa fra i relitti."
+msgstr "The lighthouse has been dark for centuries.\nIts lens is in pieces, scattered among the wrecks."
+
+msgid "Nives Arcà cerca relitti.\nIn fondo a una stiva trova una lanterna che arde ancora."
+msgstr "Nives Arcà searches for wrecks.\nDeep in a ship's hold she finds a lantern still burning."
+
+msgid "Se arde una lanterna, può riaccendersi anche il faro.\nNives si mette in cammino."
+msgstr "If a lantern can burn, the lighthouse can shine again too.\nNives sets out."
+
+msgid "Spazio: avanti   ·   Esc: salta"
+msgstr "Space: next   ·   Esc: skip"
+
+#. b3_salamandra.gd
+msgid "La Salamandra di Brina"
+msgstr "The Frost Salamander"
+
+msgid "La Salamandra si infuria!"
+msgstr "The Salamander is furious!"
+
+#. b_livello1.gd
+msgid "Le pendici dei relitti"
+msgstr "The wreck slopes"
+
+msgid "I tornanti"
+msgstr "The switchbacks"
+
+msgid "La frana"
+msgstr "The rockslide"
+
+msgid "Le prime creste"
+msgstr "The first ridges"
+
+msgid "I Tornanti"
+msgstr "The Switchbacks"
+
+msgid "I Tornanti: il sentiero sale dai relitti alle prime creste. In discesa la sfera (K) prende slancio."
+msgstr "The Switchbacks: the path climbs from the wrecks to the first ridges. Downhill, the ball (K) picks up speed."
+
+msgid "Qui si ricompone la Valanga: tre pezzi nei segreti. Spara palle pesanti che rotolano giù per i pendii."
+msgstr "Here you can rebuild the Avalanche: three parts, hidden in the secrets. It fires heavy balls that roll down the slopes."
+
+msgid "Discesa lunga: rotola giù a sfera e salta in fondo, oltre il crepaccio."
+msgstr "A long descent: roll down as a ball and jump at the bottom, over the crevasse."
+
+msgid "I massi scendono lungo i tornanti: saltali, oppure spaccali a colpi."
+msgstr "Boulders come down the switchbacks: jump over them, or shoot them to pieces."
+
+msgid "Il ghiaione cede sotto i piedi: non fermarti sulle lastre crepate."
+msgstr "The scree gives way underfoot: don't stop on the cracked slabs."
+
+msgid "Ponte di corda: i gracchi aspettano chi si ferma a metà."
+msgstr "A rope bridge: the choughs wait for anyone who stops halfway."
+
+msgid "La prima cresta. Sulla lastra in alto c'è un mucchio di massi che respira."
+msgstr "The first ridge. On the slab above, a pile of boulders is breathing."
+
+msgid "Quando si chiude nel guscio, sali sul cornicione a sinistra."
+msgstr "When it closes into its shell, climb onto the ledge on the left."
+
+msgid "La Testuggine della Frana"
+msgstr "The Rockslide Tortoise"
+
+msgid "La via per le teleferiche è libera"
+msgstr "The way to the cableways is clear"
+
+#. b_livello2.gd
+msgid "La stazione di valle"
+msgstr "The valley station"
+
+msgid "Le funi sospese"
+msgstr "The hanging cables"
+
+msgid "Le creste del vento"
+msgstr "The windy ridges"
+
+msgid "Le Teleferiche"
+msgstr "The Cableways"
+
+msgid "LA STAZIONE DI VETTA È LIBERA"
+msgstr "THE SUMMIT STATION IS FREE"
+
+msgid "La teleferica della miniera sale fino alla vetta. Le funi reggono ancora: le cabine vanno e vengono."
+msgstr "The mine cableway climbs to the summit. The cables still hold: the cabins come and go."
+
+msgid "Il pilone si scala saltando di traversa in traversa."
+msgstr "Climb the pylon by jumping from crossbar to crossbar."
+
+msgid "Sali sul tetto della cabina quando arriva al bordo."
+msgstr "Get on the cabin roof when it reaches the edge."
+
+msgid "La discesa è ripida. Raccolta a sfera prendi slancio e, in fondo, salta: il burrone è largo."
+msgstr "The descent is steep. Curl into a ball to pick up speed and jump at the bottom: the ravine is wide."
+
+msgid "Le funi sospese. Sotto c'è solo il vuoto: le benne reggono poco, non fermarti."
+msgstr "The hanging cables. Below there is only the void: the ore buckets won't hold for long, so don't stop."
+
+msgid "In cima al pilone, salta di benna in benna: si rovesciano poco dopo che ci sali."
+msgstr "From the top of the pylon, jump from bucket to bucket: they tip over soon after you land."
+
+msgid "Il pianale scende fino alle creste. Nel vento tieniti al centro."
+msgstr "The flat car goes down to the ridges. In the wind, stay in the middle."
+
+msgid "Le creste del vento. Quando la manica si gonfia arriva la raffica: aspettala ferma su un piano sicuro e avanza nelle pause."
+msgstr "The windy ridges. When the windsock fills, a gust is coming: wait for it on safe ground and move on in the lulls."
+
+msgid "Un'altra discesa: a sfera, e salta in fondo."
+msgstr "Another descent: curl into a ball, and jump at the bottom."
+
+msgid "La stazione di vetta. Dentro, qualcosa fa girare ancora la ruota dell'argano."
+msgstr "The summit station. Inside, something still turns the winch wheel."
+
+msgid "La sala dell'argano di riserva. Nessuno ci scende da secoli."
+msgstr "The spare winch room. Nobody has come down here for centuries."
+
+msgid "La stazione di vetta è libera"
+msgstr "The summit station is free"
+
+#. b_livello3.gd
+msgid "Il crinale"
+msgstr "The ridge"
+
+msgid "Le cornici"
+msgstr "The cornices"
+
+msgid "Le lastre"
+msgstr "The slabs"
+
+msgid "La valanga"
+msgstr "The avalanche"
+
+msgid "La discesa"
+msgstr "The descent"
+
+msgid "La Cresta Bianca"
+msgstr "The White Ridge"
+
+msgid "La Cresta Bianca: la cima più alta, tutta sale gelato. Gli Slittoni scivolano giù dai pendii a testa bassa: saltali, o aspettali in fondo."
+msgstr "The White Ridge: the highest peak, all frozen salt. Sledgers slide headfirst down the slopes: jump over them, or wait for them at the bottom."
+
+msgid "In questo livello ci sono nove segreti, tre nelle lanterne: cime da raggiungere, sale incrinato, varchi bassi."
+msgstr "There are nine secrets in this level, three of them in the lanterns: peaks to reach, cracked salt, low gaps."
+
+msgid "Le lastre di sale vetrato scivolano: si frena male e in pendenza si scende da soli."
+msgstr "The slabs of glazed salt are slippery: braking is hard, and on a slope you slide down on your own."
+
+msgid "Il Mantice gonfia il sacco e soffia: il vento ti spinge via. Abbattilo prima, o passa mentre riprende fiato."
+msgstr "The Bellows puffs up its sac and blows: the wind pushes you away. Defeat it first, or pass while it catches its breath."
+
+msgid "Le cornici di sale cedono appena ci sali sopra: non fermarti."
+msgstr "The salt cornices give way as soon as you step on them: don't stop."
+
+msgid "Sotto la volta pendono ghiaccioli vivi: si staccano quando ci passi sotto."
+msgstr "Living icicles hang from the vault: they drop when you pass underneath."
+
+msgid "In salita sulle lastre si scivola indietro: fermati sui gradini di roccia, o salta da uno all'altro."
+msgstr "Going uphill on the slabs you slide back: stop on the rock steps, or jump from one to the next."
+
+msgid "La cresta trema. Se il sale si stacca, raccogliti a sfera (K) e rotola giù: di corsa non ce la fai."
+msgstr "The ridge is shaking. If the salt breaks loose, curl into a ball (K) and roll down: running is not fast enough."
+
+msgid "Sotto lo sperone si passa solo a sfera."
+msgstr "Only a ball fits under the spur."
+
+msgid "L'ultima sella. Laggiù, lontana, la bocca della grotta."
+msgstr "The last saddle. Down there, far away, the mouth of the cave."
+
+msgid "La cresta si apre: giù, verso la grotta"
+msgstr "The ridge opens: down, toward the cave"
+
+msgid "Verso la grotta"
+msgstr "Toward the cave"
+
+#. bufera.gd
+msgid "Arriva la bufera!  Vento "
+msgstr "A sandstorm is coming!  Wind "
+
+msgid "verso destra  >>>"
+msgstr "to the right  >>>"
+
+msgid "verso sinistra  <<<"
+msgstr "to the left  <<<"
+
+#. c3_cervo.gd
+msgid "Il Cervo Volante di Quarzo"
+msgstr "The Quartz Stag Beetle"
+
+msgid "Il Cervo Volante si infuria!"
+msgstr "The Stag Beetle is furious!"
+
+#. c_livello1.gd
+msgid "L'ingresso della grotta"
+msgstr "The cave entrance"
+
+msgid "Le colonne di sale"
+msgstr "The salt columns"
+
+msgid "La gola"
+msgstr "The gorge"
+
+msgid "Le volte"
+msgstr "The vaults"
+
+msgid "La Gola Buia"
+msgstr "The Dark Gorge"
+
+msgid "La Gola Buia. Dietro la frana c'era una grotta: laggiù qualcosa ascolta."
+msgstr "The Dark Gorge. Behind the rockslide there was a cave: something down there is listening."
+
+msgid "Qui si ricompone l'Eco: tre pezzi nei segreti. La sua onda attraversa le pareti sottili."
+msgstr "Here you can rebuild the Echo: three parts, hidden in the secrets. Its wave passes through thin walls."
+
+msgid "Le nottole dormono appese: gli spari le svegliano."
+msgstr "The bats sleep hanging from the ceiling: gunshots wake them."
+
+msgid "Colpisci i cristalli: risuonano e per qualche secondo fanno luce."
+msgstr "Hit the crystals: they ring and give light for a few seconds."
+
+msgid "Le stalattiti tremano prima di cadere: non fermarti lì sotto."
+msgstr "The stalactites tremble before they fall: don't stop under them."
+
+msgid "Il grillo è cieco e salta verso l'ultimo rumore. Chi non spara passa inosservato."
+msgstr "The cricket is blind and jumps toward the last noise. If you don't shoot, it won't notice you."
+
+msgid "Le cornici crepate cedono sotto i piedi."
+msgstr "The cracked ledges give way underfoot."
+
+msgid "Buio pieno. I cristalli e le chiocciole sono le sole luci: usale."
+msgstr "Total darkness. Crystals and snails are the only lights: use them."
+
+msgid "Strettoia: raccogliti a sfera (K) e rotola."
+msgstr "A tight spot: curl into a ball (K) and roll."
+
+msgid "I pilastri delle vecchie volte: le nottole aspettano sopra il vuoto."
+msgstr "The pillars of the old vaults: the bats wait above the void."
+
+msgid "Il pavimento qui è crepato: in aria, a sfera, premi Giù."
+msgstr "The floor is cracked here: in midair, as a ball, press Down."
+
+msgid "Graffi lunghi sulla volta. Quando pianta le zampe, il cristallo sotto il ventre è a tiro."
+msgstr "Long scratches on the vault. When it plants its legs, the crystal under its belly is within reach."
+
+msgid "L'Opilione delle Volte"
+msgstr "The Harvestman of the Vaults"
+
+msgid "La via per il bosco pallido è aperta"
+msgstr "The way to the pale forest is open"
+
+#. c_livello2.gd
+msgid "Il sottobosco"
+msgstr "The undergrowth"
+
+msgid "I cappelli giganti"
+msgstr "The giant caps"
+
+msgid "Le radici"
+msgstr "The roots"
+
+msgid "Il Bosco Pallido"
+msgstr "The Pale Forest"
+
+msgid "IL BOSCO PALLIDO RESPIRA"
+msgstr "THE PALE FOREST BREATHES"
+
+msgid "Le vesce, colpite, si gonfiano e scoppiano: allontanati prima dello scoppio."
+msgstr "When hit, puffballs swell and burst: get away before they do."
+
+msgid "I cappelli elastici fanno rimbalzare. Tieni premuto Salto per andare più in alto."
+msgstr "The springy caps bounce you up. Hold Jump to go higher."
+
+msgid "Le nubi di spore bruciano. Sparale, e si disperdono per un po'."
+msgstr "The spore clouds burn. Shoot them and they scatter for a while."
+
+msgid "La larva cala fili appiccicosi: abbassati o passa raccolta a sfera, oppure abbattila."
+msgstr "The larva lowers sticky threads: crouch or roll past as a ball, or bring it down."
+
+msgid "Una vescia che scoppia può aprire anche la roccia incrinata."
+msgstr "A bursting puffball can also open cracked rock."
+
+msgid "I cappelli giganti. Sotto c'è il vuoto: guarda dove atterri."
+msgstr "The giant caps. Below is the void: watch where you land."
+
+msgid "Le mensole crepate reggono poco: salta subito."
+msgstr "The cracked shelves won't hold for long: jump right away."
+
+msgid "Le radici. Qui la luce non arriva: fidati delle code delle larve."
+msgstr "The roots. No light reaches this place: trust the tails of the larvae."
+
+msgid "Il passaggio è basso: raccogliti a sfera."
+msgstr "The passage is low: curl into a ball."
+
+msgid "Il bosco torna a respirare"
+msgstr "The forest breathes again"
+
+#. c_livello3.gd
+msgid "La crepa"
+msgstr "The crack"
+
+msgid "Le lame"
+msgstr "The blades"
+
+msgid "Gli specchi"
+msgstr "The mirrors"
+
+msgid "Le campane"
+msgstr "The bells"
+
+msgid "Il cuore del geode"
+msgstr "The heart of the geode"
+
+msgid "Il Geode"
+msgstr "The Geode"
+
+msgid "Il Geode. Qui i cristalli esistono solo finché risuonano."
+msgstr "The Geode. Here, crystals exist only as long as they ring."
+
+msgid "Colpisci il diapason: finché suona, le piattaforme tracciate a puntini diventano solide."
+msgstr "Hit the tuning fork: while it sounds, the dotted platforms become solid."
+
+msgid "In questo livello ci sono nove segreti, tre nelle lanterne. Dove i puntini vanno in alto, qualcosa c'è."
+msgstr "There are nine secrets in this level, three of them in the lanterns. Where the dots lead upward, there is something to find."
+
+msgid "Il Lepisma inarca il dorso a specchio e rimanda i colpi: aspetta che riparta, o rovescialo con un colpo a terra."
+msgstr "The Silverfish arches its mirrored back and reflects shots: wait until it moves again, or flip it with a ground slam."
+
+msgid "Passaggio basso: raccogliti a sfera (K) e lasciati andare sull'agata."
+msgstr "A low passage: curl into a ball (K) and let yourself slide on the agate."
+
+msgid "Uno specchio devia i tuoi colpi. Segui i puntini di luce: dove vanno a finire?"
+msgstr "A mirror deflects your shots. Follow the dots of light: where do they end up?"
+
+msgid "Lo specchio in mezzo al vuoto manda la luce lassù."
+msgstr "The mirror in the middle of the void sends the light up there."
+
+msgid "Le Campane vive: il rintocco ferisce, ma i cristalli vicini gli rispondono. Non averne fretta."
+msgstr "The living Bells: their toll hurts, but the crystals nearby answer it. Take your time."
+
+msgid "Una nota sola per tutta la traversata. Corri finché dura."
+msgstr "A single note for the whole crossing. Run while it lasts."
+
+msgid "La luce scende dall'alto. Qualcosa, là dentro, affila il quarzo."
+msgstr "Light falls from above. In there, something is sharpening the quartz."
+
+msgid "La parete va in frantumi: di là filtra una luce"
+msgstr "The wall shatters: light filters in from beyond"
+
+msgid "Verso il Muro di Luce"
+msgstr "Toward the Wall of Light"
+
+#. cabina_madre.gd
+msgid "La Cabina Madre"
+msgstr "The Mother Cabin"
+
+#. citta/battitore.gd
+msgid "Il Battitore d'Ore"
+msgstr "The Hour Striker"
+
+#. citta3/gru.gd
+msgid "La Gru"
+msgstr "The Crane"
+
+msgid "La Gru perde la pazienza!"
+msgstr "The Crane loses its patience!"
+
+#. condotte/siluro.gd
+msgid "Il Siluro delle Condotte"
+msgstr "The Conduit Catfish"
+
+msgid "Ha inghiottito la mina!"
+msgstr "It swallowed the mine!"
+
+#. d_livello1.gd
+msgid "Le Dune Lucide"
+msgstr "The Shining Dunes"
+
+msgid "Fuori dalla grotta"
+msgstr "Out of the cave"
+
+msgid "Le onde ferme"
+msgstr "The still waves"
+
+msgid "I crinali"
+msgstr "The crests"
+
+msgid "Verso la conca"
+msgstr "Toward the hollow"
+
+msgid "Oltre la conca il cielo si fa scuro: è il bosco dei fulmini"
+msgstr "Beyond the hollow the sky turns dark: it is the lightning forest"
+
+msgid "Le Dune Lucide. Fulmini antichissimi hanno fuso la sabbia in vetro."
+msgstr "The Shining Dunes. Ancient lightning melted the sand into glass."
+
+msgid "Il vetro lucido riflette e fa scivolare. La sabbia opaca tiene."
+msgstr "Shiny glass reflects and makes you slide. Dull sand holds."
+
+msgid "Lo stercorario si ripara dietro la sua sfera: colpiscilo dall'alto o quando l'ha lanciata."
+msgstr "The dung beetle shelters behind its ball: hit it from above, or after it has thrown the ball."
+
+msgid "Quando la bandiera si alza, arriva la raffica. Le onde di vetro riparano."
+msgstr "When the flag rises, a gust is coming. The glass waves give shelter."
+
+msgid "Quella chiazza di vetro ha gli occhi: il geco colpisce da lontano. A sfera gli respingi la lingua."
+msgstr "That patch of glass has eyes: the gecko strikes from afar. As a ball, you deflect its tongue."
+
+msgid "Qui il vento cambia verso. Aspetta la calma, oppure salta quando soffia dalla tua parte."
+msgstr "Here the wind changes direction. Wait for the calm, or jump when it blows your way."
+
+msgid "Col vento alle spalle si salta più lontano."
+msgstr "With the wind at your back you jump farther."
+
+msgid "Discesa di vetro: in fondo cerca la sabbia per frenare, o salta con lo slancio."
+msgstr "A glass descent: at the bottom look for sand to brake, or use your speed to jump."
+
+msgid "Ora il vento spinge verso il vuoto: fermati dietro le onde e riparti nella calma."
+msgstr "Now the wind pushes toward the void: stop behind the waves and set off again in the calm."
+
+msgid "Il vetro qui è incrinato: in aria, a sfera, premi Giù."
+msgstr "The glass is cracked here: in midair, as a ball, press Down."
+
+msgid "Una folgorite spenta. Solo la Folgore può riaccenderla."
+msgstr "A dead fulgurite. Only the Thunderbolt can light it again."
+
+msgid "La sabbia scorre verso il fondo. Se le mandibole tremano, salta: la sacca d'ambra resta scoperta."
+msgstr "The sand flows toward the bottom. If the mandibles tremble, jump: the amber sac is left exposed."
+
+#. d_livello2.gd
+msgid "Il Bosco dei Fulmini"
+msgstr "The Lightning Forest"
+
+msgid "IL TEMPORALE SI ALLONTANA"
+msgstr "THE STORM MOVES AWAY"
+
+msgid "I rami a punta"
+msgstr "The pointed branches"
+
+msgid "Le colonne di sabbia"
+msgstr "The columns of sand"
+
+msgid "Il cuore del temporale"
+msgstr "The heart of the storm"
+
+msgid "Il temporale si allontana"
+msgstr "The storm moves away"
+
+msgid "Gli alberi a punta attirano i fulmini. Quando la cima si accende, stai lontana."
+msgstr "The pointed trees attract lightning. When the top lights up, stay away."
+
+msgid "L'istrice accende gli aculei prima di scagliarli. Poi resta spelato."
+msgstr "The porcupine lights its quills before firing them. Then it is left bare."
+
+msgid "Il fulmine fonde la sabbia in vetro. Regge pochi secondi: sali e riparti."
+msgstr "Lightning melts sand into glass. It holds for a few seconds: climb on and move along."
+
+msgid "Questo albero dorme: colpiscilo tre volte e il fulmine arriva quando vuoi tu."
+msgstr "This tree is asleep: hit it three times and lightning strikes when you choose."
+
+msgid "Le lucciole tendono un arco in due. Abbattine una e si spegne."
+msgstr "The fireflies stretch an arc between them. Bring one down and it goes out."
+
+msgid "Un fulmine può riaccendere anche la folgorite spenta. Guardati intorno."
+msgstr "Lightning can also relight a dead fulgurite. Look around."
+
+msgid "Le lastre si fondono una dopo l'altra: segui i fulmini, senza correre avanti."
+msgstr "The slabs melt one after another: follow the lightning, but don't run ahead of it."
+
+msgid "In salita, aspetta che si fonda la prima lastra e poi non fermarti."
+msgstr "Going up, wait for the first slab to melt, then don't stop."
+
+msgid "Il temporale ti ha vista. Muoviti, o riparati sotto un tronco."
+msgstr "The storm has seen you. Keep moving, or shelter under a trunk."
+
+msgid "Da qui i fulmini ti seguono, e dove sono già caduti il suolo è vetro: si scivola."
+msgstr "From here on lightning follows you, and where it has struck the ground is glass: it's slippery."
+
+#. d_livello3.gd
+msgid "Le prime arcate"
+msgstr "The first arches"
+
+msgid "Le canne"
+msgstr "The organ pipes"
+
+msgid "Le vele"
+msgstr "The sails"
+
+msgid "Le lenti"
+msgstr "The lenses"
+
+msgid "La navata"
+msgstr "The nave"
+
+msgid "La Cattedrale del Vento"
+msgstr "The Cathedral of Wind"
+
+msgid "La Cattedrale del Vento. Dove la sabbia ribolle, l'aria sale."
+msgstr "The Cathedral of Wind. Where the sand boils, the air rises."
+
+msgid "Entra nella corrente: ti porta in alto. Dalla cima puoi ancora saltare."
+msgstr "Step into the current: it carries you up. From the top you can still jump."
+
+msgid "In questo livello ci sono nove segreti, tre nelle lanterne. Dalla cima di una corrente guarda anche indietro."
+msgstr "There are nine secrets in this level, three of them in the lanterns. From the top of a current, look behind you too."
+
+msgid "Il Rotolacampo drizza le spine e scoppia: abbattilo prima, o allontanati."
+msgstr "The Tumbleweed raises its thorns and bursts: destroy it first, or get away."
+
+msgid "Queste correnti respirano. Aspetta sulla bocca: quando la sabbia ribolle, stanno per ripartire."
+msgstr "These currents breathe. Wait on the vent: when the sand boils, they are about to start again."
+
+msgid "La sfera pesa: raccolta (K), l'aria non la regge."
+msgstr "The ball is heavy: when you are curled up (K), the air can't hold you."
+
+msgid "La discesa è liscia: a sfera si vola oltre il vuoto."
+msgstr "The descent is smooth: as a ball you fly over the void."
+
+msgid "Colpisci la vela: gira e manda il vento all'altra bocca. I puntini dicono dove soffia."
+msgstr "Hit the sail: it turns and sends the wind to the other vent. The dots show where it blows."
+
+msgid "Una vela per tre bocche: salta, colpisci, risali."
+msgstr "One sail for three vents: jump, hit it, go up again."
+
+msgid "La lente raccoglie il sole. Quando si spegne corri, o fermati sotto una lastra."
+msgstr "The lens gathers the sun. When it goes dark run, or stop under a slab."
+
+msgid "Questa lente è spenta: colpiscila e guarda dove brucia."
+msgstr "This lens is dark: hit it and see where it burns."
+
+msgid "La navata. Si sale di corrente in corrente."
+msgstr "The nave. You climb from current to current."
+
+msgid "Giù per la grande vetrata."
+msgstr "Down the great stained-glass window."
+
+msgid "Dentro la navata qualcosa affila due lame."
+msgstr "Inside the nave, something is sharpening two blades."
+
+msgid "Quando le bandiere si alzano arriva la raffica: sulla sabbia opaca si resiste, dietro l'onda non soffia."
+msgstr "When the flags rise a gust is coming: dull sand gives you grip, and behind the wave there is no wind."
+
+msgid "La Mantide di Vetro"
+msgstr "The Glass Mantis"
+
+msgid "La vetrata va in frantumi: fuori ruggisce la tempesta"
+msgstr "The window shatters: outside, the storm roars"
+
+msgid "Verso l'Ultima Duna"
+msgstr "Toward the Last Dune"
+
+#. dati_armi.gd
+msgid "Schegge dritte e veloci, una in più a ogni livello, che si aprono a ventaglio allontanandosi."
+msgstr "Straight, fast shards, one more at each level, fanning out as they fly."
+
+msgid "Rende di più da vicino. Debole contro i boss: undici su venti sentono un colpo solo di ogni raffica."
+msgstr "Best at close range. Weak against bosses: eleven out of twenty feel only one hit from each burst."
+
+msgid "2 + 2"
+msgstr "2 + 2"
+
+msgid "3 + 2 da 1"
+msgstr "3 + 1 + 1"
+
+msgid "2 + 2 + 2 da 1"
+msgstr "2 + 2 + 1 + 1"
+
+msgid "3 + 2 + 2 + 2 da 1"
+msgstr "3 + 2 + 2 + 1 + 1"
+
+msgid "1 scheggia"
+msgstr "1 shard"
+
+msgid "2 schegge"
+msgstr "2 shards"
+
+msgid "3 schegge"
+msgstr "3 shards"
+
+msgid "4 schegge"
+msgstr "4 shards"
+
+msgid "5 schegge"
+msgstr "5 shards"
+
+msgid "Una scheggia grossa, dritta"
+msgstr "One large shard, straight ahead"
+
+msgid "Due schegge medie affiancate"
+msgstr "Two medium shards side by side"
+
+msgid "Una grossa al centro e due ai lati, a 12 gradi"
+msgstr "One large in the middle, two at the sides at 12 degrees"
+
+msgid "Due medie al centro e due ai lati, a 12 gradi"
+msgstr "Two medium in the middle, two at the sides at 12 degrees"
+
+msgid "Una grossa, due medie e due piccole, fino a 20 gradi"
+msgstr "One large, two medium and two small, up to 20 degrees"
+
+msgid "Dischi che rimbalzano su pareti, soffitti e pavimento, finché non colpiscono qualcuno."
+msgstr "Discs that bounce off walls, ceilings and floor until they hit someone."
+
+msgid "Danno il meglio nei cunicoli e dietro gli angoli, dove un tiro dritto non arriva. Scudi e gusci chiusi li respingono."
+msgstr "At their best in tunnels and around corners, where a straight shot can't reach. Shields and closed shells deflect them."
+
+msgid "1 disco"
+msgstr "1 disc"
+
+msgid "2 dischi"
+msgstr "2 discs"
+
+msgid "3 dischi"
+msgstr "3 discs"
+
+msgid "Un disco, 2 rimbalzi"
+msgstr "One disc, 2 bounces"
+
+msgid "Due dischi più forti, 4 rimbalzi"
+msgstr "Two stronger discs, 4 bounces"
+
+msgid "Tre dischi ancora più forti, 8 rimbalzi"
+msgstr "Three even stronger discs, 8 bounces"
+
+msgid "Un raggio di luce continuo, da girare in ogni direzione tenendo premuto Sparo. Consuma la carica della lanterna."
+msgstr "A continuous beam of light you can turn in any direction while holding Shoot. It uses up the lantern's charge."
+
+msgid "Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene. Alcuni mostri sono immuni alla luce."
+msgstr "Does little damage, but it is the only one that lights secret lanterns from afar. Attracts moths. Some monsters are immune to light."
+
+msgid "Dura 4,5 secondi, si ricarica in 5,6"
+msgstr "Lasts 4.5 seconds, recharges in 5.6"
+
+msgid "Rivela le pareti false"
+msgstr "Reveals false walls"
+
+msgid "Dura 5,7 secondi, si ricarica in 3,7"
+msgstr "Lasts 5.7 seconds, recharges in 3.7"
+
+msgid "Palle pesanti che cadono a terra e rotolano, travolgendo i nemici senza fermarsi."
+msgstr "Heavy balls that drop to the ground and roll, running enemies over without stopping."
+
+msgid "Sfonda scudi e gusci. In discesa accelera, in salita torna indietro. Può ricolpire lo stesso nemico ogni 0,3 secondi."
+msgstr "Breaks through shields and shells. Speeds up downhill, rolls back uphill. Can hit the same enemy again every 0.3 seconds."
+
+msgid "15 in piano"
+msgstr "15 on the flat"
+
+msgid "18 in piano"
+msgstr "18 on the flat"
+
+msgid "21 in piano"
+msgstr "21 on the flat"
+
+msgid "1 palla"
+msgstr "1 ball"
+
+msgid "2 palle"
+msgstr "2 balls"
+
+msgid "3 palle"
+msgstr "3 balls"
+
+msgid "Una palla larga 0,7"
+msgstr "One ball, 0.7 wide"
+
+msgid "Due palle insieme, più grandi e più forti"
+msgstr "Two balls at once, bigger and stronger"
+
+msgid "Tre palle insieme, ancora più forti"
+msgstr "Three balls at once, stronger still"
+
+msgid "Un'onda corta che si allarga e colpisce tutti quelli che attraversa, anche dietro le pareti sottili."
+msgstr "A short wave that widens and hits everyone it passes through, even behind thin walls."
+
+msgid "Attraversa scudi e gusci, rivela le pareti false, accende le lanterne segrete vicine. I cristalli che suonano fanno luce o piattaforme."
+msgstr "Passes through shields and shells, reveals false walls, lights nearby secret lanterns. Ringing crystals become lights or platforms."
+
+msgid "larga 2"
+msgstr "2 wide"
+
+msgid "larga 2,4"
+msgstr "2.4 wide"
+
+msgid "larga 2,8"
+msgstr "2.8 wide"
+
+msgid "Fa suonare i cristalli che tocca allo scoperto"
+msgstr "Rings the crystals it touches in the open"
+
+msgid "Risonanza: suonano anche i cristalli dietro le pareti"
+msgstr "Resonance: crystals behind walls ring too"
+
+msgid "Onda più lunga, più larga, più forte e più rapida"
+msgstr "Longer, wider, stronger and faster wave"
+
+msgid "Un arco elettrico che si aggancia da solo al nemico più vicino nella mira e salta su quelli accanto."
+msgstr "An electric arc that locks onto the nearest enemy in your aim and jumps to the ones next to it."
+
+msgid "Colpisce all'istante e a ogni salto perde 1 danno. Passa gli scudi di metallo, non i muri. Riaccende le folgoriti spente."
+msgstr "Hits instantly and loses 1 damage with each jump. Passes metal shields, not walls. Relights dead fulgurites."
+
+msgid "2 salti"
+msgstr "2 jumps"
+
+msgid "3 salti"
+msgstr "3 jumps"
+
+msgid "4 salti"
+msgstr "4 jumps"
+
+msgid "Salta su altri 2 nemici, entro 4,5 l'uno dall'altro"
+msgstr "Jumps to 2 more enemies, within 4.5 of each other"
+
+msgid "Salta su altri 3 nemici"
+msgstr "Jumps to 3 more enemies"
+
+msgid "Salta su altri 4 nemici"
+msgstr "Jumps to 4 more enemies"
+
+msgid "Una palla di ferro che si ferma, attira i colpi nemici e li spegne, poi scoppia in schegge tutto intorno."
+msgstr "An iron ball that stops, pulls in enemy shots and snuffs them out, then bursts into shards all around."
+
+msgid "Più difesa che attacco: trascina i nemici leggeri, strappa gli scudi di metallo e piega le saracinesche."
+msgstr "More defense than attack: drags light enemies, tears off metal shields and bends iron gates."
+
+msgid "3 + schegge"
+msgstr "3 + shards"
+
+msgid "4 + schegge"
+msgstr "4 + shards"
+
+msgid "5 + schegge"
+msgstr "5 + shards"
+
+msgid "scoppio 3"
+msgstr "blast 3"
+
+msgid "scoppio 3,6"
+msgstr "blast 3.6"
+
+msgid "scoppio 4,2"
+msgstr "blast 4.2"
+
+msgid "Attira entro 3, scoppia in 10 schegge"
+msgstr "Pulls within 3, bursts into 10 shards"
+
+msgid "Attira entro 4, scoppia in 12 schegge"
+msgstr "Pulls within 4, bursts into 12 shards"
+
+msgid "Attira entro 5,1, scoppia in 14 schegge"
+msgstr "Pulls within 5.1, bursts into 14 shards"
+
+#. deserto/formicaleone.gd
+msgid "Il Formicaleone"
+msgstr "The Antlion"
+
+#. deserto3/mantide.gd
+msgid "La Mantide si infuria!"
+msgstr "The Mantis is furious!"
+
+#. e_livello1.gd
+msgid "I Tetti Sepolti"
+msgstr "The Buried Rooftops"
+
+msgid "Fuori dalla duna"
+msgstr "Out of the dune"
+
+msgid "Le ruote"
+msgstr "The wheels"
+
+msgid "I campanili"
+msgstr "The bell towers"
+
+msgid "Verso la torre"
+msgstr "Toward the tower"
+
+msgid "Sotto il campanile si apre un pozzo: laggiù corrono le condotte"
+msgstr "A shaft opens under the bell tower: the conduits run down below"
+
+msgid "I Tetti Sepolti. La duna è crollata e ha scoperto una città: si cammina sui suoi tetti."
+msgstr "The Buried Rooftops. The dune collapsed and uncovered a city: you walk on its roofs."
+
+msgid "Il piccione d'ottone lascia cadere un bullone: quando si ferma sopra di te, spostati."
+msgstr "The brass pigeon drops a bolt: when it stops above you, move."
+
+msgid "Il topo caldaia si gonfia prima di soffiare: è allora che i colpi gli fanno più male."
+msgstr "The boiler rat swells before it blows: that is when shots hurt it most."
+
+msgid "Il ponte è calato nel buio. Entra nella ruota a sfera e continua a correre."
+msgstr "The bridge is lowered in the dark. Enter the wheel as a ball and keep running."
+
+msgid "Quella statua sul tetto ha gli occhi socchiusi. A sfera il suo getto di sabbia non ferisce."
+msgstr "That statue on the roof has its eyes half closed. As a ball, its jet of sand can't hurt you."
+
+msgid "La pietra qui è incrinata: in aria, a sfera, premi Giù."
+msgstr "The stone is cracked here: in midair, as a ball, press Down."
+
+msgid "Il ragno rammendatore ripara i compagni feriti: conviene abbatterlo per primo."
+msgstr "The mending spider repairs its wounded companions: better take it down first."
+
+msgid "Torri sul vuoto. I solai crepati reggono mezzo secondo: non fermarti."
+msgstr "Towers over the void. The cracked floors hold for half a second: don't stop."
+
+msgid "Questa ruota cala il montacarichi; quando si ferma, il contrappeso lo riporta su."
+msgstr "This wheel lowers the hoist; when it stops, the counterweight pulls it back up."
+
+msgid "Una saracinesca di ferro. Ci vorrebbe qualcosa che tiri il metallo."
+msgstr "An iron gate. You would need something that pulls metal."
+
+msgid "Il Battitore d'Ore. L'onda della campana si attraversa a sfera; quando il martello resta piantato, il petto è aperto."
+msgstr "The Hour Striker. Roll through the bell's wave as a ball; when the hammer gets stuck, its chest is open."
+
+#. e_livello2.gd
+msgid "Le Condotte"
+msgstr "The Conduits"
+
+msgid "LE CONDOTTE TORNANO A TACERE"
+msgstr "THE CONDUITS FALL SILENT AGAIN"
+
+msgid "La cisterna asciutta"
+msgstr "The dry cistern"
+
+msgid "I grandi tubi"
+msgstr "The big pipes"
+
+msgid "La sala delle pompe"
+msgstr "The pump room"
+
+msgid "Le condotte tornano a tacere"
+msgstr "The conduits fall silent again"
+
+msgid "Il vapore bianco solleva chi sta in piedi. In cima si resta sospesi: poi salta."
+msgstr "White steam lifts you when you stand. At the top you hover: then jump."
+
+msgid "Quando l'anguilla accende la lampadina, salta: la scintilla corre a terra."
+msgstr "When the eel's bulb lights up, jump: the spark runs along the ground."
+
+msgid "La sfera è pesante: il vapore bianco non la solleva."
+msgstr "The ball is heavy: white steam can't lift it."
+
+msgid "Entra nel tubo a sfera: ti spara dall'altra parte."
+msgstr "Enter the pipe as a ball: it shoots you out the other side."
+
+msgid "La patella chiusa para tutto. Trema, si apre e spara: colpiscila allora."
+msgstr "A closed limpet blocks everything. It trembles, opens and fires: hit it then."
+
+msgid "Quel vetro sul tubo sembra sottile."
+msgstr "The glass on that pipe looks thin."
+
+msgid "Spara alla valvola: gira dalla parte opposta a te."
+msgstr "Shoot the valve: it turns away from you."
+
+msgid "Il vapore arancio brucia anche la sfera: passa quando la bocchetta tace."
+msgstr "Orange steam burns the ball too: pass when the nozzle is quiet."
+
+msgid "Il cunicolo è basso: aspetta che la bocchetta taccia, poi rotola."
+msgstr "The tunnel is low: wait for the nozzle to go quiet, then roll."
+
+msgid "Questa valvola torna indietro da sola. Corri!"
+msgstr "This valve turns back on its own. Run!"
+
+#. e_livello3.gd
+msgid "I nastri"
+msgstr "The conveyor belts"
+
+msgid "Le presse"
+msgstr "The presses"
+
+msgid "I magneti"
+msgstr "The magnets"
+
+msgid "Lo scafo mai finito"
+msgstr "The unfinished hull"
+
+msgid "La grande gru"
+msgstr "The great crane"
+
+msgid "Il Cantiere"
+msgstr "The Shipyard"
+
+msgid "Il Cantiere. Le macchine non hanno mai smesso di aspettare."
+msgstr "The Shipyard. The machines have never stopped waiting."
+
+msgid "I nastri portano con sé chi ci sta sopra. Le frecce dicono da che parte."
+msgstr "The belts carry along whoever stands on them. The arrows show which way."
+
+msgid "Questo rema contro: a sfera (K) lo si supera d'un fiato."
+msgstr "This one runs against you: as a ball (K) you get past it in one go."
+
+msgid "Il Cane tenaglia balza e morde. Se lo eviti resta piantato: è il momento di colpirlo."
+msgstr "The Pincer Hound leaps and bites. Dodge it and it gets stuck: that's the time to hit it."
+
+msgid "La Rana pressa cade dove vede il segno, poi sfiata e resta ferma."
+msgstr "The Press Frog lands where you see the mark, then lets off steam and stays still."
+
+msgid "Quando la pressa trema sta per calare. Poi risale piano: è il momento di passare."
+msgstr "When the press trembles it is about to drop. Then it rises slowly: that's the time to pass."
+
+msgid "Il forno si attizza prima di soffiare. Aspetta che taccia."
+msgstr "The furnace flares up before it blows. Wait for it to go quiet."
+
+msgid "Uno dei forni è freddo da secoli."
+msgstr "One of the furnaces has been cold for centuries."
+
+msgid "Il magnete solleva solo la sfera (K). Riapriti per lasciarti cadere: puoi ancora saltare."
+msgstr "The magnet lifts only the ball (K). Uncurl to let yourself fall: you can still jump."
+
+msgid "Questo va e viene da solo. Aspettalo sull'orlo."
+msgstr "This one comes and goes on its own. Wait for it at the edge."
+
+msgid "Se si spegne, la sfera cade. Il ronzio dice che sta per riaccendersi."
+msgstr "If it turns off, the ball falls. The hum means it is about to turn on again."
+
+msgid "Una nave mai varata. Qualcuno le fa ancora la guardia."
+msgstr "A ship that was never launched. Someone still stands guard over her."
+
+msgid "Le lastre incrinate cedono a una mina o a un colpo a terra."
+msgstr "Cracked slabs give way to a mine or a ground slam."
+
+msgid "Una saracinesca di ferro. La Calamita la piegherebbe, ma un condotto porta sempre da qualche parte."
+msgstr "An iron gate. The Magnet would bend it, but a conduit always leads somewhere."
+
+msgid "La grande gru. In cima c'è ancora corrente."
+msgstr "The great crane. There is still power at the top."
+
+msgid "Il magnete della gru sale fino in cima. Tu dove scendi?"
+msgstr "The crane's magnet goes all the way up. Where will you get off?"
+
+msgid "Giù nel bacino di carenaggio."
+msgstr "Down into the dry dock."
+
+msgid "In fondo al bacino una gru volta la testa."
+msgstr "At the far end of the dock, a crane turns its head."
+
+msgid "La chiusa cede: oltre, un battito lontano"
+msgstr "The lock gate gives way: beyond it, a distant heartbeat"
+
+msgid "Verso il Cimitero delle Macchine"
+msgstr "Toward the Machine Graveyard"
+
+#. falsa.gd
+msgid "Passaggio segreto!"
+msgstr "Secret passage!"
+
+#. finale.gd
+msgid "Direzione"
+msgstr "Management"
+
+msgid "Amministratore delegato"
+msgstr "Chief executive officer"
+
+msgid "Produttore esecutivo"
+msgstr "Executive producer"
+
+msgid "Produttore"
+msgstr "Producer"
+
+msgid "Direttore dello studio"
+msgstr "Studio director"
+
+msgid "Direttore creativo"
+msgstr "Creative director"
+
+msgid "Direttore del gioco"
+msgstr "Game director"
+
+msgid "Direttore tecnico"
+msgstr "Technical director"
+
+msgid "Direttore operativo"
+msgstr "Chief operating officer"
+
+msgid "Direttore finanziario"
+msgstr "Chief financial officer"
+
+msgid "Direttore commerciale"
+msgstr "Sales director"
+
+msgid "Responsabile del prodotto"
+msgstr "Product manager"
+
+msgid "Responsabile di progetto"
+msgstr "Project manager"
+
+msgid "Responsabile dello sviluppo"
+msgstr "Development manager"
+
+msgid "Responsabile della qualità"
+msgstr "Quality manager"
+
+msgid "Responsabile dei collaudi"
+msgstr "Testing manager"
+
+msgid "Responsabile del marketing"
+msgstr "Marketing manager"
+
+msgid "Responsabile della comunità"
+msgstr "Community manager"
+
+msgid "Responsabile delle risorse umane"
+msgstr "Human resources manager"
+
+msgid "Responsabile dei responsabili"
+msgstr "Managers' manager"
+
+msgid "Codice"
+msgstr "Code"
+
+msgid "Programmazione del gioco"
+msgstr "Game programming"
+
+msgid "Movimento di Nives"
+msgstr "Nives's movement"
+
+msgid "Forma a sfera"
+msgstr "Ball form"
+
+msgid "Nemici"
+msgstr "Enemies"
+
+msgid "Boss intermedi"
+msgstr "End-of-level bosses"
+
+msgid "Mega boss"
+msgstr "Mega bosses"
+
+msgid "Livelli"
+msgstr "Levels"
+
+msgid "Segreti"
+msgstr "Secrets"
+
+msgid "Armi"
+msgstr "Weapons"
+
+msgid "Vento, sabbia e acqua"
+msgstr "Wind, sand and water"
+
+msgid "Strumenti"
+msgstr "Tools"
+
+msgid "Prove automatiche"
+msgstr "Automated tests"
+
+msgid "Musica e suoni"
+msgstr "Music and sound"
+
+msgid "Composizione"
+msgstr "Composition"
+
+msgid "Arrangiamenti"
+msgstr "Arrangements"
+
+msgid "Sintesi sonora"
+msgstr "Sound synthesis"
+
+#. varie
+msgid "Effetti sonori"
+msgstr "Sound effects"
+
+#. finale.gd
+msgid "Campane"
+msgstr "Bells"
+
+msgid "Silenzi"
+msgstr "Silences"
+
+msgid "Arte, design e grafica"
+msgstr "Art, design and graphics"
+
+msgid "Direzione artistica"
+msgstr "Art direction"
+
+msgid "Design visivo"
+msgstr "Visual design"
+
+msgid "Personaggi"
+msgstr "Characters"
+
+msgid "Creature"
+msgstr "Creatures"
+
+msgid "Fondali"
+msgstr "Backgrounds"
+
+msgid "Scenari e oggetti"
+msgstr "Scenery and objects"
+
+msgid "Animazioni"
+msgstr "Animation"
+
+msgid "Effetti visivi"
+msgstr "Visual effects"
+
+msgid "Tavolozza"
+msgstr "Palette"
+
+msgid "Quadri del finale"
+msgstr "Ending scenes"
+
+msgid "Gemini, Gemelli e Banana"
+msgstr "Gemini, Gemelli and Banana"
+
+msgid "Motore"
+msgstr "Engine"
+
+msgid "Godot Engine, licenza MIT"
+msgstr "Godot Engine, MIT license"
+
+msgid "Grazie per aver giocato"
+msgstr "Thank you for playing"
+
+msgid "Punteggio %07d   ·   Segreti trovati %d"
+msgstr "Score %07d   ·   Secrets found %d"
+
+#. giocatrice.gd
+msgid "Nives si rialza. "
+msgstr "Nives gets back up. "
+
+msgid "Resta una vita."
+msgstr "One life left."
+
+msgid "Restano %d vite."
+msgstr "%d lives left."
+
+#. gioco.gd
+msgid "L'energia è finita."
+msgstr "Out of energy."
+
+msgid "È precipitata nel vuoto."
+msgstr "She fell into the void."
+
+msgid "Il tempo è scaduto."
+msgstr "Time is up."
+
+msgid "Paguro della Lente"
+msgstr "Hermit Crab of the Lens"
+
+msgid "Gipeto delle Frane"
+msgstr "Rockslide Lammergeier"
+
+msgid "Talpa della Stella"
+msgstr "Star Mole"
+
+msgid "Vipera Cornuta"
+msgstr "Horned Viper"
+
+msgid "Piovra di Ruggine"
+msgstr "Rust Octopus"
+
+msgid "Punteggio %07d%s\nFrammenti della lente %d/5   Segreti %d/%d"
+msgstr "Score %07d%s\nLens fragments %d/5   Secrets %d/%d"
+
+msgid "   Modalità %s"
+msgstr "   Mode: %s"
+
+msgid "dopo %s"
+msgstr "after %s"
+
+msgid "Livello %d"
+msgstr "Level %d"
+
+msgid "NIVES È CADUTA"
+msgstr "NIVES HAS FALLEN"
+
+msgid "  Resta una vita."
+msgstr "  One life left."
+
+msgid "  Restano %d vite."
+msgstr "  %d lives left."
+
+msgid "Spazio: continua dalla precedente lanterna"
+msgstr "Space: continue from the last lantern"
+
+msgid "Punteggio %07d"
+msgstr "Score %07d"
+
+#. varie
+msgid "Livello"
+msgstr "Level"
+
+#. gioco.gd
+msgid "IL FARO È ACCESO"
+msgstr "THE LIGHTHOUSE IS LIT"
+
+msgid "LIVELLO SUPERATO"
+msgstr "LEVEL CLEARED"
+
+msgid "%s superata\n\nPunteggio %07d\n(bonus tempo %d)\nFrammenti della lente %d/5%s"
+msgstr "%s cleared\n\nScore %07d\n(time bonus %d)\nLens fragments %d/5%s"
+
+msgid "\nSegreti trovati %d/%d"
+msgstr "\nSecrets found %d/%d"
+
+msgid "Premi Spazio per tornare al titolo"
+msgstr "Press Space to return to the title screen"
+
+#. gipeto.gd
+msgid "Il Gipeto delle Frane"
+msgstr "The Rockslide Lammergeier"
+
+msgid "Massi dal pendio: saltali o passagli attraverso a sfera!"
+msgstr "Boulders from the slope: jump over them or roll through them as a ball!"
+
+msgid "Il becco è piantato nella roccia: colpisci il cristallo!"
+msgstr "Its beak is stuck in the rock: hit the crystal!"
+
+msgid "Il gipeto prende il volo: il nido crolla"
+msgstr "The lammergeier takes flight: the nest collapses"
+
+msgid "Raffica: raccogliti a sfera e passa sotto le penne!"
+msgstr "A volley: curl into a ball and pass under the feathers!"
+
+msgid "Il masso cade sull'ombra, poi rotola: spostati e saltalo!"
+msgstr "The boulder falls on the shadow, then rolls: move and jump over it!"
+
+msgid "L'ala si spezza: il gipeto precipita!"
+msgstr "The wing breaks: the lammergeier falls!"
+
+msgid "La Valanga lo fa inciampare: colpisci il cristallo!"
+msgstr "The Avalanche trips it up: hit the crystal!"
+
+msgid "Il becco si alza: salta le onde lungo il pavimento!"
+msgstr "The beak rises: jump over the waves along the floor!"
+
+msgid "Prendi la rincorsa e travolgilo a sfera!"
+msgstr "Take a run-up and ram it as a ball!"
+
+#. grotta2/agarico.gd
+msgid "L'Agarico Vecchio"
+msgstr "The Old Agaric"
+
+#. hud.gd
+msgid "A/D corri  W/S mira  Spazio salta  J spara  S accovacciati  S+J mina (tocco) o tiro basso  K rotola  L mira ferma  Q arma  E Lampo  Esc pausa"
+msgstr "A/D run  W/S aim  Space jump  J shoot  S crouch  S+J mine (tap) or low shot  K roll  L hold aim  Q weapon  E Flash  Esc pause"
+
+msgid "TEMPO %d:%02d"
+msgstr "TIME %d:%02d"
+
+msgid "Pezzi %s %d/%d   %s"
+msgstr "Parts %s %d/%d   %s"
+
+#. lanterna_segreta.gd
+msgid "Forse ti serve un fascio di luce per accenderla: torna più tardi."
+msgstr "Maybe you need a beam of light to light it: come back later."
+
+msgid "L'onda dell'Eco può accenderla, se le arrivi vicino."
+msgstr "The Echo's wave can light it, if you get close."
+
+msgid "Ci vorrebbe il Fascio, ma l'hai messo via."
+msgstr "You would need the Beam, but you put it away."
+
+msgid "La luce ha svegliato qualcosa!"
+msgstr "The light woke something up!"
+
+#. livello1.gd
+msgid "L'approdo nelle dune"
+msgstr "The landing in the dunes"
+
+msgid "Il cimitero di navi"
+msgstr "The ship graveyard"
+
+msgid "Le miniere di sale"
+msgstr "The salt mines"
+
+msgid "Le dune del vento"
+msgstr "The windy dunes"
+
+msgid "La torre del faro"
+msgstr "The lighthouse tower"
+
+msgid "La Salina dei Relitti"
+msgstr "The Salina of Wrecks"
+
+msgid "Corri, salta (più a lungo tieni Spazio, più in alto) e spara con J. Tieni L per mirare da fermo in 8 direzioni."
+msgstr "Run, jump (hold Space longer to go higher) and shoot with J. Hold L to stand still and aim in 8 directions."
+
+msgid "Vedi quel filo di luce sulla coffa? Lì c'è un segreto. Nives parte con la Rosa e i Dischi: il Fascio della lanterna va ricomposto con i pezzi nascosti nei segreti."
+msgstr "See that thread of light on the crow's nest? There is a secret there. Nives starts with the Shards and the Discs: the lantern's Beam must be rebuilt from the parts hidden in the secrets."
+
+msgid "Tieni premuto K per raccoglierti a sfera: in discesa la sfera accelera. In aria premi di nuovo Spazio per il balzo."
+msgstr "Hold K to curl into a ball: downhill the ball speeds up. In midair, press Space again for a second leap."
+
+msgid "Il varco è troppo basso per passare in piedi: tieni premuto K e rotola sotto il relitto. Lascia K per rialzarti."
+msgstr "The gap is too low to walk through: hold K and roll under the wreck. Release K to stand up."
+
+msgid "Il sale incrinato si apre con una mina: tieni Giù e dai un tocco a J. Esplode dopo due secondi."
+msgstr "Cracked salt opens with a mine: hold Down and tap J. It explodes after two seconds."
+
+msgid "Ponte marcio: salta, raccogliti a sfera e premi Giù per il colpo a terra."
+msgstr "A rotten bridge: jump, curl into a ball and press Down for a ground slam."
+
+msgid "Dallo scafo si esce a poppa, dal varco basso: tieni premuto K e rotola."
+msgstr "The way out of the hull is at the stern, through the low gap: hold K and roll."
+
+msgid "Quella parete di sale luccica in modo strano: prova a colpirla."
+msgstr "That wall of salt has a strange shine: try hitting it."
+
+msgid "Diario del guardiano: «Il paguro ha preso la lente. Senza la luce le carovane si perdono nella tempesta. Chi legge salga sulla torre.»"
+msgstr "The keeper's diary: “The hermit crab has taken the lens. Without the light, caravans lose their way in the storm. Whoever reads this, climb the tower.”"
+
+msgid "Una lanterna spenta, appesa alla volta. Solo la luce del Fascio può accenderla."
+msgstr "An unlit lantern, hanging from the vault. Only the light of the Beam can light it."
+
+msgid "Al buio la lanterna illumina poco. Se hai ricomposto il Fascio (Q cambia arma), fa luce lontano, ma attira le falene."
+msgstr "In the dark, the lantern doesn't light much. If you have rebuilt the Beam (Q switches weapon), it shines far, but attracts moths."
+
+msgid "Cunicolo basso: tieni premuto K e rotola."
+msgstr "A low tunnel: hold K and roll."
+
+msgid "Il sale incrinato si apre con una mina: tieni Giù e dai un tocco a J, oppure J mentre sei a sfera."
+msgstr "Cracked salt opens with a mine: hold Down and tap J, or press J while you are a ball."
+
+msgid "Rotola giù dalla duna e sfrutta lo slancio per superare il crepaccio. Durante la tempesta la sfera resiste meglio al vento."
+msgstr "Roll down the dune and use your speed to clear the crevasse. During the storm, the ball resists the wind better."
+
+msgid "La Corazza para i colpi davanti: il colpo a terra o una mina le strappano lo scudo."
+msgstr "The Hollow Armor blocks shots from the front: a ground slam or a mine tears its shield away."
+
+msgid "Il pianerottolo del faro. Davanti alla porta della lanterna, qualcosa di enorme fa la guardia."
+msgstr "The lighthouse landing. In front of the lantern room door, something huge stands guard."
+
+msgid "La Sentinella di Sale"
+msgstr "The Salt Sentinel"
+
+msgid "La porta della lanterna è aperta"
+msgstr "The door to the lantern room is open"
+
+#. livello2.gd
+msgid "Le saline a terrazze"
+msgstr "The terraced salt pans"
+
+msgid "I canali asciutti"
+msgstr "The dry canals"
+
+msgid "Il porto arenato"
+msgstr "The Stranded Harbor"
+
+msgid "IL BACINO È LIBERO"
+msgstr "THE BASIN IS FREE"
+
+msgid "Le saline del porto. Le vasche sono secche: la crosta di sale regge un attimo e poi cede."
+msgstr "The harbor's salt pans. The basins are dry: the salt crust holds for a moment, then gives way."
+
+msgid "Gli sfiati di salamoia sputano un getto a tempo: ti lanciano in alto. Raccolta a sfera vai ancora più su."
+msgstr "The brine vents spout at regular intervals and launch you upward. Curled into a ball, you go even higher."
+
+msgid "Il carrello delle saline corre sul ponte di legno sopra il canale. Sotto le travi basse passa solo la sfera."
+msgstr "The salt cart runs along the wooden bridge over the canal. Only a ball fits under the low beams."
+
+msgid "Il cunicolo sotto l'argine è basso: raccogliti a sfera e rotola."
+msgstr "The tunnel under the embankment is low: curl into a ball and roll."
+
+msgid "Un vecchio magazzino delle saline, murato da secoli. Sugli scaffali, attrezzi dei cercatori."
+msgstr "An old salt store, walled up for centuries. On the shelves, wreck-hunters' tools."
+
+msgid "Il porto arenato. Il fondo è asciutto e profondo: sali sul carico della gru."
+msgstr "The stranded harbor. The seabed is dry and deep: climb onto the crane's load."
+
+msgid "Ponte marcio: colpo a terra per entrare nello scafo, poi esci a sfera dal portello."
+msgstr "A rotten bridge: ground slam to get into the hull, then roll out through the hatch as a ball."
+
+msgid "Il ponte levatoio è alzato. Accendi la lanterna del molo col Fascio, oppure spezza a colpi il fermo della catena."
+msgstr "The drawbridge is raised. Light the lantern on the pier with the Beam, or shoot the chain's latch to pieces."
+
+msgid "Il bacino di carenaggio. Sotto la crosta qualcosa scava."
+msgstr "The dry dock. Something is digging under the crust."
+
+msgid "La lanterna del bacino rafforza la Rosa di schegge"
+msgstr "The dock lantern strengthens the Shard Spread"
+
+msgid "Il bacino di carenaggio è libero"
+msgstr "The dry dock is free"
+
+#. livello3.gd
+msgid "Il margine della tempesta"
+msgstr "The edge of the storm"
+
+msgid "La flotta arenata"
+msgstr "The stranded fleet"
+
+msgid "Il ponte di catene"
+msgstr "The bridge of chains"
+
+msgid "L'ammiraglia"
+msgstr "The flagship"
+
+msgid "La flotta nella tempesta"
+msgstr "The Fleet in the Storm"
+
+msgid "La grande bufera arriva a ondate: quando soffia, la sabbia nasconde tutto e il vento spinge. Raccolta a sfera (K) resisti meglio."
+msgstr "The great sandstorm comes in waves: when it blows, sand hides everything and the wind pushes. Curled into a ball (K) you resist it better."
+
+msgid "Spara al fanale per accenderlo: nella bufera fa luce."
+msgstr "Shoot the lamp to light it: it shines through the sandstorm."
+
+msgid "In questo livello ci sono otto segreti, tre nelle lanterne: cerca varchi bassi, sabbia e murate incrinate, cime degli alberi."
+msgstr "There are eight secrets in this level, three of them in the lanterns: look for low gaps, cracked sand and hulls, mastheads."
+
+msgid "Nelle stive il vento non entra. I ponti marci si sfondano col colpo a terra."
+msgstr "The wind can't get into the holds. Rotten decks break with a ground slam."
+
+msgid "Il ponte di catene: con la bufera il vento butta giù. Attraversa nella calma, o rotolando."
+msgstr "The bridge of chains: in the sandstorm the wind knocks you off. Cross in the calm, or rolling."
+
+msgid "L'ammiraglia della flotta. Sul cassero, nella bufera, qualcosa nuota."
+msgstr "The fleet's flagship. On the quarterdeck, in the sandstorm, something is swimming."
+
+msgid "La Manta della tempesta"
+msgstr "The Storm Manta"
+
+msgid "La bufera si placa"
+msgstr "The sandstorm dies down"
+
+#. manta.gd
+msgid "La Manta si infuria!"
+msgstr "The Manta is furious!"
+
+#. mappa.gd
+msgid "Il mare prosciugato"
+msgstr "The Dried-Up Sea"
+
+msgid "La montagna"
+msgstr "The Mountain"
+
+msgid "La grotta"
+msgstr "The Cave"
+
+msgid "Il deserto di vetro"
+msgstr "The Glass Desert"
+
+msgid "La città riemersa"
+msgstr "The Resurfaced City"
+
+msgid "La lanterna del faro"
+msgstr "The Lighthouse Lantern"
+
+msgid "La bocca della grotta"
+msgstr "The Mouth of the Cave"
+
+msgid "Il muro di luce"
+msgstr "The Wall of Light"
+
+msgid "L'ultima duna"
+msgstr "The Last Dune"
+
+msgid "Il cimitero delle macchine"
+msgstr "The Machine Graveyard"
+
+msgid "Prima tappa: %s"
+msgstr "First stop: %s"
+
+#. menu.gd
+msgid "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   E Lampo del faro   Esc pausa"
+msgstr "A/D run   W/S aim   Space jump (twice in midair)   J shoot\nK roll   S+J mine   L hold aim   Q switch weapon   E Lighthouse Flash   Esc pause"
+
+msgid "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   Y Lampo del faro   Start pausa"
+msgstr "stick or d-pad: run and aim   A jump (twice in midair)   X shoot\nB roll   down+X mine   RB hold aim   LB switch weapon   Y Lighthouse Flash   Start pause"
+
+msgid "Comandi"
+msgstr "Controls"
+
+msgid "Musica"
+msgstr "Music"
+
+msgid "Schermo"
+msgstr "Display"
+
+msgid "Pulsanti da toccare"
+msgstr "Touch buttons"
+
+msgid "Enciclopedia"
+msgstr "Encyclopedia"
+
+msgid "Schegge veloci, buone a ogni distanza."
+msgstr "Fast shards, good at any distance."
+
+msgid "Raggio continuo: fa poco danno, ma è la sola luce che accende le lanterne segrete."
+msgstr "Continuous beam: does little damage, but it is the only light that lights secret lanterns."
+
+msgid "Rimbalzano su pareti e soffitti: arrivano anche dietro gli angoli."
+msgstr "They bounce off walls and ceilings: they even reach around corners."
+
+msgid "Palla pesante che rotola lungo i pendii e travolge i nemici."
+msgstr "A heavy ball that rolls down slopes and runs enemies over."
+
+msgid "Onda corta e larga: attraversa i nemici e le pareti sottili."
+msgstr "A short, wide wave: passes through enemies and thin walls."
+
+msgid "Arco corto che salta da un nemico all'altro e riaccende le folgoriti."
+msgstr "A short arc that jumps from enemy to enemy and relights fulgurites."
+
+msgid "Attira colpi e nemici leggeri, poi scoppia. Piega le saracinesche."
+msgstr "Pulls in shots and light enemies, then bursts. Bends iron gates."
+
+msgid "Il gioco come lo conosci."
+msgstr "The game as you know it."
+
+msgid "Mostri più veloci, più forti e con il doppio dell'energia.\nI segni a terra svaniscono prima del colpo: ricordati dov'erano."
+msgstr "Monsters are faster, stronger and have twice the energy.\nMarks on the ground fade before the hit: remember where they were."
+
+msgid "Mostri veloci come nella difficile, con il triplo dell'energia.\nBasta un tocco per morire."
+msgstr "Monsters are as fast as in hard mode, with three times the energy.\nOne touch is enough to die."
+
+msgid "Continua  ·  "
+msgstr "Continue  ·  "
+
+msgid "Ricomincia da capo"
+msgstr "Start over"
+
+msgid "Nuova partita"
+msgstr "New game"
+
+msgid "Comincia  ·  "
+msgstr "Start  ·  "
+
+msgid "Scegli il boss"
+msgstr "Choose the boss"
+
+msgid "Opzioni"
+msgstr "Options"
+
+msgid "Esci"
+msgstr "Quit"
+
+msgid "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata."
+msgstr "Bosses only: the five biggest monsters, one after another.\nYour saved game is not affected."
+
+msgid "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti,\nsale verso la lanterna per riaccenderla."
+msgstr "The sea dried up centuries ago. The Salina lighthouse is dark.\nNives Arcà, a wreck hunter,\nclimbs to the lantern to light it again."
+
+msgid "  (completata)"
+msgstr "  (completed)"
+
+msgid "Indietro"
+msgstr "Back"
+
+msgid "SCEGLI IL BOSS"
+msgstr "CHOOSE THE BOSS"
+
+msgid "Dopo quello scelto vengono i successivi, fino al finale."
+msgstr "After the one you choose come the others, up to the ending."
+
+msgid "Riprendi"
+msgstr "Resume"
+
+msgid "Torna all'ultima lanterna"
+msgstr "Return to the last lantern"
+
+msgid "Torna al menu iniziale"
+msgstr "Return to the main menu"
+
+msgid "Esci dal gioco"
+msgstr "Quit the game"
+
+msgid "PAUSA"
+msgstr "PAUSE"
+
+msgid "Solo boss: dal menu iniziale se ne può scegliere un altro."
+msgstr "Bosses only: you can choose another one from the main menu."
+
+msgid "Uscendo, la partita si riprende poi dall'ultima lanterna."
+msgstr "If you quit, the game resumes from the last lantern."
+
+msgid "Continua dall'ultima lanterna"
+msgstr "Continue from the last lantern"
+
+msgid "PARTITA FINITA"
+msgstr "GAME OVER"
+
+msgid "\nNessun joypad collegato: i menu e la pausa rispondono anche alla tastiera."
+msgstr "\nNo gamepad connected: menus and pause also respond to the keyboard."
+
+msgid "OPZIONI"
+msgstr "OPTIONS"
+
+msgid "No, torna indietro"
+msgstr "No, go back"
+
+msgid "Sì, ricomincia da capo"
+msgstr "Yes, start over"
+
+msgid "RICOMINCIARE?"
+msgstr "START OVER?"
+
+msgid "La partita salvata (%s) sarà cancellata:\npunteggio, armi e segreti trovati andranno persi."
+msgstr "The saved game (%s) will be deleted:\nscore, weapons and secrets found will be lost."
+
+msgid "Sì, mettila via"
+msgstr "Yes, put it away"
+
+msgid "No, scegli un'altra"
+msgstr "No, choose another"
+
+msgid "METTERLA VIA?"
+msgstr "PUT IT AWAY?"
+
+msgid "Potrai riprenderla, coi suoi potenziamenti, solo in un'officina nascosta."
+msgstr "You can take it back, with its upgrades, only in a hidden workshop."
+
+msgid "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina nascosta."
+msgstr "You can take it back, with its upgrades, after the biome's boss\nor in a hidden workshop."
+
+msgid "No, resta"
+msgstr "No, stay"
+
+msgid "Sì, esci"
+msgstr "Yes, quit"
+
+msgid "USCIRE DAL GIOCO?"
+msgstr "QUIT THE GAME?"
+
+msgid "   (messa via)"
+msgstr "   (put away)"
+
+msgid "Riparti con queste quattro"
+msgstr "Set off with these four"
+
+msgid "Mettine via ancora %d"
+msgstr "Put away %d more"
+
+msgid "Scegline ancora %d"
+msgstr "Choose %d more"
+
+msgid "MODALITÀ"
+msgstr "MODE"
+
+msgid "Tocca di nuovo per scegliere"
+msgstr "Tap again to choose"
+
+msgid "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta."
+msgstr "Weapons you put away keep their upgrades: from now on you can take them back only in a hidden workshop."
+
+msgid "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina nascosta."
+msgstr "Weapons you put away keep their upgrades: take them back after the biome's boss or in a hidden workshop."
+
+msgid "ARSENALE"
+msgstr "ARSENAL"
+
+msgid "Nives porta quattro armi. Quali, da qui in poi?"
+msgstr "Nives carries four weapons. Which ones, from here on?"
+
+msgid "TROPPE ARMI"
+msgstr "TOO MANY WEAPONS"
+
+msgid "%s: completa! Ma Nives porta solo quattro armi.\nQuale metti via?"
+msgstr "%s: complete! But Nives carries only four weapons.\nWhich one do you put away?"
+
+msgid "Ne porti già quattro: prima mettine via una."
+msgstr "You already carry four: put one away first."
+
+msgid "\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, RB mira ferma, Start pausa"
+msgstr "\nGamepad: A jump, X shoot, B roll, Y Flash, LB weapon, RB hold aim, Start pause"
+
+#. mostro.gd
+msgid "Lo scudo si ricompone"
+msgstr "The shield mends itself"
+
+msgid "Scudo strappato!"
+msgstr "Shield torn off!"
+
+#. officina.gd
+msgid "Officina nascosta!"
+msgstr "Hidden workshop!"
+
+msgid "Officina: premi Su per cambiare le armi che porti."
+msgstr "Workshop: press Up to change the weapons you carry."
+
+msgid "Officina: qui si cambiano le armi, ma per ora le porti già tutte con te."
+msgstr "Workshop: you can change weapons here, but for now you already carry them all."
+
+#. ombra_guida.gd
+msgid "Spazio + D"
+msgstr "Space + D"
+
+msgid "D, poi J"
+msgstr "D, then J"
+
+#. opzioni.gd
+msgid "Tastiera e joypad"
+msgstr "Keyboard and gamepad"
+
+msgid "Tastiera"
+msgstr "Keyboard"
+
+msgid "Joypad"
+msgstr "Gamepad"
+
+msgid "Tutto schermo"
+msgstr "Full screen"
+
+msgid "Finestra"
+msgstr "Window"
+
+msgid "Sì"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+#. paguro.gd
+msgid "Il Paguro della Lente"
+msgstr "The Hermit Crab of the Lens"
+
+msgid "Sta per caricare: raccogliti a sfera (K) e passale attraverso!"
+msgstr "It is about to charge: curl into a ball (K) and roll through it!"
+
+msgid "Il paguro si ritira nella tempesta"
+msgstr "The hermit crab retreats into the storm"
+
+msgid "Guida le falene sulla lente con il Fascio (Q cambia arma)"
+msgstr "Guide the moths onto the lens with the Beam (Q switches weapon)"
+
+msgid "Abbatti le falene e colpisci la lente scoperta"
+msgstr "Defeat the moths and hit the exposed lens"
+
+msgid "Onda di sabbia: salta!"
+msgstr "A wave of sand: jump!"
+
+msgid "Il guscio si spacca!"
+msgstr "The shell cracks!"
+
+msgid "La lente si carica: riparati dietro un pilastro!"
+msgstr "The lens is charging: take cover behind a pillar!"
+
+msgid "Colpo a terra sulla lente!"
+msgstr "Ground slam on the lens!"
+
+#. palestra.gd
+msgid "1. Corri, salta (tieni premuto per saltare più in alto), spara. Tieni Mira ferma per mirare in 8 direzioni da fermo."
+msgstr "1. Run, jump (hold to jump higher), shoot. Hold Hold aim to stand still and aim in 8 directions."
+
+msgid "2. Tieni premuto Rotola: in discesa la sfera accelera."
+msgstr "2. Hold Roll: downhill, the ball speeds up."
+
+msgid "3. Il cunicolo: si passa solo in forma raccolta. Rotolando travolgi i nemici senza subire danno."
+msgstr "3. The tunnel: you can only pass curled up. Rolling runs enemies over without hurting you."
+
+msgid "4. Slancio: arriva sulla rampa a tutta velocità. Se cadi, riparti dall'ultima lanterna."
+msgstr "4. Momentum: reach the ramp at full speed. If you fall, you restart from the last lantern."
+
+msgid "5. Nel pozzo: spingi contro il muro per scivolare, poi salta per rimbalzare sull'altro. In aria hai un secondo salto, orientabile in 8 direzioni."
+msgstr "5. In the shaft: push against the wall to slide, then jump to bounce to the other one. In midair you have a second jump, which you can aim in 8 directions."
+
+msgid "6. Colpo a terra: in aria e in forma raccolta premi Giù. Il sale incrinato si sfonda."
+msgstr "6. Ground slam: in midair, curled up, press Down. Cracked salt breaks."
+
+msgid "7. In forma raccolta, Sparo lascia una mina: esplode dopo 2 secondi e apre il muro incrinato."
+msgstr "7. When curled up, Shoot drops a mine: it explodes after 2 seconds and opens the cracked wall."
+
+msgid "Fine del percorso. Prova a rifarlo più in fretta."
+msgstr "End of the course. Try doing it again faster."
+
+#. partita.gd
+msgid "Rosa di schegge"
+msgstr "Shard Spread"
+
+msgid "Fascio della lanterna"
+msgstr "Lantern Beam"
+
+msgid "Dischi rimbalzanti"
+msgstr "Bouncing Discs"
+
+msgid "Valanga"
+msgstr "Avalanche"
+
+msgid "Eco"
+msgstr "Echo"
+
+msgid "Folgore"
+msgstr "Thunderbolt"
+
+msgid "Calamita"
+msgstr "Magnet"
+
+msgid "del Fascio della lanterna"
+msgstr "of the Lantern Beam"
+
+msgid "della Valanga"
+msgstr "of the Avalanche"
+
+msgid "dell'Eco"
+msgstr "of the Echo"
+
+msgid "della Folgore"
+msgstr "of the Thunderbolt"
+
+msgid "della Calamita"
+msgstr "of the Magnet"
+
+msgid "Normale"
+msgstr "Normal"
+
+msgid "Difficile"
+msgstr "Hard"
+
+msgid "Inferno"
+msgstr "Inferno"
+
+#. piovra.gd
+msgid "La Piovra di Ruggine"
+msgstr "The Rust Octopus"
+
+msgid "È incastrata: colpisci il cuore nell'oblò!"
+msgstr "It is stuck: hit the heart in the porthole!"
+
+msgid "La luce l'ha accecata!"
+msgstr "The light blinded it!"
+
+msgid "Quando il segno si ferma, spostati!"
+msgstr "When the mark stops, move!"
+
+msgid "L'àncora torna indietro: saltala!"
+msgstr "The anchor is coming back: jump over it!"
+
+msgid "La sega bassa si salta"
+msgstr "The low saw: jump over it"
+
+msgid "La sega alta: giù!"
+msgstr "The high saw: get down!"
+
+msgid "Il gancio corre ad altezza del petto: abbassati o salta"
+msgstr "The hook runs at chest height: crouch or jump"
+
+msgid "Si fa una corazza: portala contro i pistoni carichi!"
+msgstr "It is building armor: lure it into the charged pistons!"
+
+msgid "Salta le onde di rottami!"
+msgstr "Jump over the waves of scrap!"
+
+msgid "Attraversala a sfera: si schianterà contro il pistone"
+msgstr "Roll through it as a ball: it will crash into the piston"
+
+msgid "Lampada rossa: quel pistone è scarico, usa l'altro"
+msgstr "Red light: that piston is empty, use the other one"
+
+msgid "La cabina è aperta: colpisci il cuore!"
+msgstr "The cab is open: hit the heart!"
+
+msgid "La draga si mette in moto!"
+msgstr "The dredger starts moving!"
+
+msgid "Si lascia cadere: via dal segno!"
+msgstr "It is letting itself drop: get off the mark!"
+
+msgid "L'olio prende fuoco: stagli lontano, o passaci a sfera"
+msgstr "The oil catches fire: keep away, or roll through as a ball"
+
+msgid "È stanca: colpisci il cuore, anche dalle benne!"
+msgstr "It is tired: hit the heart, even from the buckets!"
+
+#. premio.gd
+msgid ": il V si apre in montagna"
+msgstr ": V unlocks in the mountain"
+
+msgid "Energia"
+msgstr "Energy"
+
+msgid "Lampo +1"
+msgstr "Flash +1"
+
+msgid "Vita +1"
+msgstr "Life +1"
+
+msgid "Frammento di lente %d/5"
+msgstr "Lens fragment %d/5"
+
+msgid "Lanterna più capiente"
+msgstr "Bigger lantern"
+
+msgid "Mine a scaglia: due in più"
+msgstr "Shard mines: two more"
+
+#. salvataggio.gd
+msgid "Lanterna accesa"
+msgstr "Lantern lit"
+
+#. scolopendra.gd
+msgid "Abbagliata!"
+msgstr "Dazzled!"
+
+#. segreto.gd
+msgid "Segreto %d/%d"
+msgstr "Secret %d/%d"
+
+msgid "\n%s: arma completa!"
+msgstr "\n%s: weapon complete!"
+
+msgid "\nPezzo %s %d/%d"
+msgstr "\nPart %s %d/%d"
+
+#. stage_boss_a.gd
+msgid "La porta della lanterna. Dentro, qualcosa respira."
+msgstr "The door to the lantern room. Inside, something is breathing."
+
+msgid "Il faro di Salmastra è di nuovo acceso"
+msgstr "The lighthouse of Salmastra shines again"
+
+#. stage_boss_b.gd
+msgid "La bocca della grotta. Sopra l'ingresso, un nido enorme."
+msgstr "The mouth of the cave. Above the entrance, a huge nest."
+
+msgid "La grotta è aperta"
+msgstr "The cave is open"
+
+msgid "Nives entra nella grotta"
+msgstr "Nives enters the cave"
+
+#. stage_boss_c.gd
+msgid "Il muro di luce. Oltre la parete c'è il giorno; sotto i piedi, qualcosa scava."
+msgstr "The wall of light. Beyond it there is daylight; under your feet, something is digging."
+
+msgid "Il muro è aperto: oltre c'è il deserto di vetro"
+msgstr "The wall is open: beyond it lies the glass desert"
+
+msgid "Nives esce nel deserto di vetro"
+msgstr "Nives steps out into the glass desert"
+
+#. stage_boss_d.gd
+msgid "L'ultima duna. Il vetro scivola, la sabbia tiene; e qualcosa di grande striscia là fuori."
+msgstr "The last dune. Glass is slippery, sand holds; and something big is slithering out there."
+
+msgid "L'onda si è rotta: passa dall'altra parte!"
+msgstr "The wave is broken: get to the other side!"
+
+msgid "Sotto la duna c'era una città"
+msgstr "Under the dune there was a city"
+
+msgid "Nives entra nella città riemersa"
+msgstr "Nives enters the resurfaced city"
+
+#. stage_boss_e.gd
+msgid "Il cimitero delle macchine. L'ultima draga non si è mai fermata."
+msgstr "The machine graveyard. The last dredger has never stopped."
+
+#. talpa.gd
+msgid "La stella è il suo orecchio: colpiscila mentre annusa!"
+msgstr "The star is its ear: hit it while it is sniffing!"
+
+msgid "Il cumulo ti segue: quando si ferma, spostati!"
+msgstr "The mound follows you: when it stops, move!"
+
+msgid "Stanata!"
+msgstr "Flushed out!"
+
+msgid "La sala si fa buia: la talpa ascolta"
+msgstr "The hall goes dark: the mole is listening"
+
+msgid "I cristalli tacciono: ora ascolta solo te!"
+msgstr "The crystals fall silent: now it hears only you!"
+
+msgid "Balza dove sente rumore: fai suonare un cristallo e allontanati!"
+msgstr "It leaps toward noise: ring a crystal and get away!"
+
+msgid "Non ti sente e scuote la volta: attenta ai sassi!"
+msgstr "It can't hear you and shakes the vault: watch out for stones!"
+
+msgid "Da vicino sente i passi: balza di nuovo!"
+msgstr "Up close it hears your steps: it leaps again!"
+
+msgid "Il cristallo l'ha ingannata: colpisci la stella!"
+msgstr "The crystal fooled it: hit the star!"
+
+msgid "Ferita, carica alla cieca: attirala nelle lame di luce!"
+msgstr "Wounded, it charges blindly: lure it into the blades of light!"
+
+msgid "Saltala o attraversala a sfera!"
+msgstr "Jump over it or roll through it as a ball!"
+
+msgid "La luce l'acceca: colpisci la stella!"
+msgstr "The light blinds it: hit the star!"
+
+msgid "Prendi la rincorsa e travolgila a sfera!"
+msgstr "Take a run-up and ram it as a ball!"
+
+#. tempesta.gd
+msgid "Arriva la tempesta!  Vento "
+msgstr "The storm is coming!  Wind "
+
+msgid "alle spalle  >>>"
+msgstr "behind you  >>>"
+
+msgid "contro  <<<"
+msgstr "against you  <<<"
+
+#. tocco/comandi_schermo.gd
+msgid "Salta"
+msgstr "Skip"
+
+msgid "Menu"
+msgstr "Menu"
+
+#. vetro2/scorpione.gd
+msgid "L'albero gli ha rubato il fulmine!"
+msgstr "The tree stole its lightning!"
+
+#. vipera.gd
+msgid "Salta le onde di sabbia!"
+msgstr "Jump over the sand waves!"
+
+msgid "Quando il segno si ferma, scappa lontano da lei!"
+msgstr "When the mark stops, run away from it!"
+
+msgid "Le zanne sono bloccate: colpisci la gola!"
+msgstr "Its fangs are stuck: hit the throat!"
+
+msgid "Si alza la bufera: cerca riparo dietro le onde di vetro"
+msgstr "A sandstorm is rising: take shelter behind the glass waves"
+
+msgid "Soffia! Dalla scia dell'onda di vetro colpisci la gola"
+msgstr "It is blowing! From the shelter of the glass wave, hit the throat"
+
+msgid "Le scaglie cadono sui segni a terra"
+msgstr "Its scales fall on the marks on the ground"
+
+msgid "Soffia di nuovo: passa alle sue spalle!"
+msgstr "It blows again: get behind it!"
+
+msgid "È caduta: addosso!"
+msgstr "It is down: attack!"
+
+msgid "Cambia pelle: attenta al vetro fuso!"
+msgstr "It is shedding its skin: watch out for molten glass!"
+
+msgid "Quando la gola si gonfia è scoperta!"
+msgstr "When its throat swells, it is exposed!"
+
+msgid "È senza fiato: colpisci la gola!"
+msgstr "It is out of breath: hit the throat!"
+
+msgid "È diventata una statua: prendi la rincorsa e travolgila a sfera!"
+msgstr "It has turned into a statue: take a run-up and ram it as a ball!"
+
+#. schede/bestiario.gd
+msgid "Mare prosciugato"
+msgstr "Dried-up sea"
+
+msgid "Montagna"
+msgstr "Mountain"
+
+msgid "Grotta"
+msgstr "Cave"
+
+msgid "Deserto di vetro"
+msgstr "Glass desert"
+
+msgid "Città riemersa"
+msgstr "Resurfaced city"
+
+msgid "Scarabeo di sale"
+msgstr "Salt scarab"
+
+msgid "I minatori lo tenevano in tasca come portafortuna. Poi il mare se ne andò e lui, che mangia sale, ebbe un intero fondale da finire. Non ha più smesso di crescere."
+msgstr "Miners kept it in their pockets as a lucky charm. Then the sea went away, and this salt eater had an entire seabed to finish. It has never stopped growing."
+
+msgid "Va avanti e indietro. Appena lo colpisci si chiude nel guscio, e chiuso para quasi tutto."
+msgstr "Walks back and forth. As soon as you hit it, it closes into its shell, where it blocks almost everything."
+
+msgid "Travolgilo a sfera o usa un colpo a terra: si ribalta e resta scoperto. Il guscio cede anche dopo cinque colpi."
+msgstr "Ram it as a ball or use a ground slam: it flips over and is left exposed. The shell also gives way after five hits."
+
+msgid "Falena lanterna"
+msgstr "Lantern moth"
+
+msgid "Quando il faro si spense, le falene si divisero la sua luce. Era fatta per riempire l'orizzonte: per farcela stare sono dovute crescere."
+msgstr "When the lighthouse went dark, the moths shared out its light. It was made to fill the horizon: to hold it all, they had to grow."
+
+msgid "Vola piano intorno al suo posto. Se ti avvicini si lancia in picchiata. La luce del Fascio la attira."
+msgstr "Flies slowly around its spot. If you get close, it dives. The light of the Beam attracts it."
+
+msgid "Quando muore scoppia e ferisce le creature vicine: col Fascio puoi guidarla addosso a un altro mostro."
+msgstr "It bursts when it dies and hurts creatures nearby: with the Beam you can guide it into another monster."
+
+msgid "Cristallo cannoniere"
+msgstr "Gunner crystal"
+
+msgid "Cresce dove una nave è affondata coi cannoni carichi. Il sale ha imparato a sparare al posto loro."
+msgstr "It grows where a ship went down with loaded cannons. The salt has learned to fire in their place."
+
+msgid "Non si muove. Prende la mira un attimo, poi spara tre cristalli verso di te."
+msgstr "Doesn't move. It takes aim for a moment, then fires three crystals at you."
+
+msgid "Fra una raffica e l'altra passano due secondi: è il momento di uscire dal riparo e colpirlo."
+msgstr "Two seconds pass between one volley and the next: that's the time to leave cover and hit it."
+
+msgid "Verme delle dune"
+msgstr "Dune worm"
+
+msgid "Scavava il fondale quando era fango, ed era lungo un dito. La sabbia pesa di più: per spostarla si è dovuto allungare, un'onda dopo l'altra."
+msgstr "It dug through the seabed when it was mud, and was as long as a finger. Sand is heavier: to move it, the worm had to stretch, one wave after another."
+
+msgid "Sta sotto la sabbia e segue i tuoi passi. La sabbia si gonfia, poi lui esce e morde."
+msgstr "Stays under the sand and follows your steps. The sand swells, then it comes out and bites."
+
+msgid "Si ferisce solo quando è fuori. Se ti fermi si ferma anche il rigonfiamento: spostati all'ultimo e spara."
+msgstr "It can be hurt only when it is out. If you stop, the bulge stops too: move at the last moment and shoot."
+
+msgid "Rondine di polvere"
+msgstr "Dust swallow"
+
+msgid "Ogni autunno questi uccelli cercano ancora il mare. Sono fatti della polvere che ne è rimasta."
+msgstr "Every autumn these birds still look for the sea. They are made of the dust it left behind."
+
+msgid "Arriva in stormo da un lato dello schermo, scende in picchiata una volta sola e se ne va."
+msgstr "Arrives in a flock from one side of the screen, dives once and flies away."
+
+msgid "Basta un colpo. Contro lo stormo servono tiri larghi, oppure ti abbassi e lo lasci passare."
+msgstr "One hit is enough. Against the flock you need wide shots, or you can crouch and let it pass."
+
+msgid "Corazza vuota"
+msgstr "Hollow armor"
+
+msgid "L'armatura di un guardiano del porto. Dentro non c'è più nessuno, ma il turno non è mai finito."
+msgstr "The armor of a harbor guard. There is nobody inside anymore, but the shift never ended."
+
+msgid "Lo scudo para i colpi davanti; battuto a terra, manda un'onda di sale. Senza scudo è più svelta e lancia dardi."
+msgstr "The shield blocks shots from the front; slammed on the ground, it sends out a wave of salt. Without the shield it is quicker and throws darts."
+
+msgid "Una mina vicina o un colpo a terra le strappano lo scudo. In alternativa passa alle sue spalle rotolando."
+msgstr "A mine nearby or a ground slam tears the shield away. Otherwise, roll past it and get behind."
+
+msgid "Doveva impedire a chiunque di salire al faro. Il sale l'ha fatta crescere, un anno dopo l'altro."
+msgstr "It was meant to keep everyone from climbing the lighthouse. The salt has made it grow, year after year."
+
+msgid "Una Corazza gigante. Il colpo di scudo manda un'onda da saltare. A metà energia chiama due scarabei."
+msgstr "A giant Hollow Armor. Its shield slam sends out a wave you must jump over. At half energy it calls two scarabs."
+
+msgid "Strappale lo scudo con una mina o un colpo a terra, poi colpiscila: dopo qualche secondo lo ricompone col sale."
+msgstr "Tear its shield away with a mine or a ground slam, then hit it: after a few seconds it rebuilds the shield with salt."
+
+msgid "Tessitore"
+msgstr "Weaver"
+
+msgid "Riparava le reti dei pescatori in cambio di avanzi. Sparite le reti, fila il sale: un filo più pesante, che vuole zampe più grandi."
+msgstr "It mended the fishermen's nets in exchange for scraps. With the nets gone it spins salt: a heavier thread, which takes bigger legs."
+
+msgid "Ragno appeso a un filo. Quando passi sotto cala di colpo, morde e risale piano."
+msgstr "A spider hanging from a thread. When you pass underneath it drops suddenly, bites and climbs slowly back."
+
+msgid "Si può colpire sempre: sparagli da lontano, o mentre risale."
+msgstr "It can always be hit: shoot it from afar, or while it climbs back."
+
+msgid "Geode"
+msgstr "Geode crab"
+
+msgid "I marinai li usavano per zavorra. Le stive si sono svuotate, loro hanno messo le zampe."
+msgstr "Sailors used them as ballast. The holds were emptied, and they grew legs."
+
+msgid "Sembra un sasso di sale. Se ti avvicini si apre e spara un ventaglio di cristalli."
+msgstr "Looks like a lump of salt. If you get close it opens and fires a fan of crystals."
+
+msgid "Chiuso para quasi tutto: colpiscilo quando si apre. Una mina o un colpo a terra lo spaccano anche chiuso."
+msgstr "Closed, it blocks almost everything: hit it when it opens. A mine or a ground slam cracks it even when closed."
+
+msgid "La Scolopendra di Quarzo"
+msgstr "The Quartz Centipede"
+
+msgid "Puliva gli scafi dai crostacei e stava in una mano. Finiti gli scafi ha cominciato a mangiare il quarzo, e ogni boccone le è rimasto addosso."
+msgstr "It cleaned barnacles off the hulls and fit in one hand. When the hulls ran out it started eating quartz, and every bite has stayed on its back."
+
+msgid "Nuota sotto la crosta di sale. Salta fuori ad arco, corre rasoterra e sputa cristalli."
+msgstr "Swims under the salt crust. It leaps out in an arc, runs along the ground and spits crystals."
+
+msgid "Le placche parano: mira alla testa quando apre le mandibole, dopo la corsa contro il muro o mentre sputa. A sfera le passi attraverso."
+msgstr "Its plates block shots: aim at the head when it opens its mandibles, after it runs into the wall or while it spits. As a ball you pass right through it."
+
+msgid "Velaio"
+msgstr "Sailbearer"
+
+msgid "Abita sotto un brandello di vela maestra. Più il vento è forte, più si crede ancora una nave."
+msgstr "It lives under a scrap of mainsail. The stronger the wind, the more it believes it is still a ship."
+
+msgid "Granchio con un pezzo di vela. Con la calma cammina; con la bufera apre la vela e corre col vento."
+msgstr "A crab with a piece of sail. In the calm it walks; in a sandstorm it opens the sail and runs with the wind."
+
+msgid "Affrontalo quando il vento cala. Durante la bufera saltalo, oppure sparagli da lontano."
+msgstr "Face it when the wind drops. During the sandstorm jump over it, or shoot it from afar."
+
+msgid "Razza di sabbia"
+msgstr "Sand ray"
+
+msgid "Il mare se n'è andato e lei non si è fermata: ha imparato a nuotare nell'aria sporca di sabbia."
+msgstr "The sea went away and the ray didn't stop: it learned to swim in air thick with sand."
+
+msgid "Plana intorno al suo posto e scende in picchiata quando sei vicina. Con la bufera attacca più spesso."
+msgstr "Glides around its spot and dives when you are close. In a sandstorm it attacks more often."
+
+msgid "Ha poca energia: colpiscila mentre ondeggia, prima che scenda."
+msgstr "It has little energy: hit it while it sways, before it dives."
+
+msgid "Medusa di polvere"
+msgstr "Dust jellyfish"
+
+msgid "Una bolla di polvere tenuta insieme dalla corrente elettrica della tempesta. Non sa dove sta andando."
+msgstr "A bubble of dust held together by the storm's electricity. It doesn't know where it is going."
+
+msgid "Va alla deriva col vento. Toccata o colpita, scoppia e ferisce chi è vicino."
+msgstr "Drifts with the wind. When touched or hit, it bursts and hurts whoever is near."
+
+msgid "Falla scoppiare da lontano, meglio se accanto ad altri mostri: lo scoppio ferisce anche loro."
+msgstr "Burst it from afar, ideally next to other monsters: the blast hurts them too."
+
+msgid "I naufraghi raccontavano di un'ombra che teneva unita la tempesta. Avevano ragione."
+msgstr "Castaways told of a shadow that held the storm together. They were right."
+
+msgid "Attraversa l'arena a mezz'altezza, lascia cadere meduse e batte le ali per spingerti via."
+msgstr "Crosses the arena at mid height, drops jellyfish and beats its wings to push you away."
+
+msgid "Colpisci le branchie luminose sotto il ventre: si aprono con le meduse e col battito d'ali. Quando passa radente mettiti a sfera."
+msgstr "Hit the glowing gills under its belly: they open when it drops jellyfish and when it beats its wings. When it skims the ground, curl into a ball."
+
+msgid "Un paguro cresce quanto il guscio che trova. Lui trovò la lanterna del faro, e da quella notte la luce non è più uscita."
+msgstr "A hermit crab grows as big as the shell it finds. This one found the lighthouse lantern, and since that night the light has never come out."
+
+msgid "Porta sul guscio la lente del faro. Carica, spara mortai di cristallo, colpisce con l'ancora e, alla fine, col raggio della lente."
+msgstr "It carries the lighthouse lens on its shell. It charges, fires crystal mortars, strikes with the anchor and, at the end, with the beam of the lens."
+
+msgid "La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, chiudi con un colpo a terra."
+msgstr "The lens can be hurt when it is exposed. In the second phase hit the planted arm, in the third take cover behind the pillars. When it falls, finish it with a ground slam."
+
+msgid "Ariete di sale"
+msgstr "Salt ram"
+
+msgid "Lecca il sale dalle rocce da così tanto tempo che ormai ne è fatto. Difende il sentiero come un pascolo."
+msgstr "It has been licking salt off the rocks for so long that it is now made of it. It defends the path as if it were its pasture."
+
+msgid "Se ti vede alla sua altezza raspa il terreno e carica, anche in salita. Si ferma sull'orlo dei baratri."
+msgstr "If it sees you at its own height it paws the ground and charges, even uphill. It stops at the edge of a drop."
+
+msgid "Saltalo e lascia che sbatta contro una parete: resta stordito e i colpi valgono il doppio."
+msgstr "Jump over it and let it crash into a wall: it is left stunned, and hits count double."
+
+msgid "Riccio di pietra"
+msgstr "Stone hedgehog"
+
+msgid "Ha imparato a rotolare guardando le frane. I pastori dicevano che ogni valanga comincia da un riccio."
+msgstr "It learned to roll by watching rockslides. Shepherds used to say that every avalanche starts with a hedgehog."
+
+msgid "Vicino a te si chiude a palla e para i colpi. Su un pendio rotola a valle sempre più veloce."
+msgstr "Near you it closes into a ball and blocks shots. On a slope it rolls downhill, faster and faster."
+
+msgid "Passagli attraverso a sfera. In piano si riapre stordito; una mina o un colpo a terra lo spaccano anche chiuso."
+msgstr "Pass through it as a ball. On flat ground it opens up stunned; a mine or a ground slam cracks it even when closed."
+
+msgid "Gracchio dei sassi"
+msgstr "Stone chough"
+
+msgid "Lasciava cadere le conchiglie sui sassi per aprirle. Senza conchiglie, lascia cadere i sassi."
+msgstr "It used to drop shells on stones to open them. With no shells left, it drops the stones."
+
+msgid "Vola con un sasso fra le zampe e te lo lascia cadere addosso. Poi attacca in picchiata."
+msgstr "Flies with a stone in its claws and drops it on you. Then it dives."
+
+msgid "Guarda l'ombra a terra per schivare il sasso, poi sparagli quando scende."
+msgstr "Watch the shadow on the ground to dodge the stone, then shoot it when it comes down."
+
+msgid "Dormiva quando la montagna le è franata addosso. Si è svegliata con mezzo versante sul guscio."
+msgstr "It was asleep when the mountain fell on top of it. It woke up with half a hillside on its shell."
+
+msgid "Sta in cima alla lastra: fa rotolare massi, sputa ghiaia e scende rotolando chiusa nel guscio."
+msgstr "Stays at the top of the slab: it rolls boulders, spits gravel and rolls down closed in its shell."
+
+msgid "Quando rotola, riparati sul cornicione a sinistra: sbatte, si ribalta e mostra il cuore di cristallo, dove il danno è triplo."
+msgstr "When it rolls, take shelter on the ledge on the left: it crashes, flips over and shows its crystal heart, where damage is triple."
+
+msgid "Manutentore"
+msgstr "Lineman"
+
+msgid "L'ultimo ordine ricevuto dice: tenere libera la linea. Nessuno gli ha spiegato che la linea è chiusa."
+msgstr "The last order it received says: keep the line clear. Nobody told it that the line is closed."
+
+msgid "Drone appeso a una fune. Quando gli passi sotto accende l'occhio e lascia cadere un bullone rovente."
+msgstr "A drone hanging from a cable. When you pass underneath, its eye lights up and it drops a red-hot bolt."
+
+msgid "Il segno a terra dice dove cadrà il bullone. Si può colpire sempre."
+msgstr "The mark on the ground shows where the bolt will fall. It can always be hit."
+
+msgid "Rocchetto"
+msgstr "Spool"
+
+msgid "Un tamburo che tirava le cabine su per la montagna. Ha strappato il cavo e adesso lo porta a spasso."
+msgstr "A drum that hauled the cabins up the mountain. It tore its cable loose, and now takes it for walks."
+
+msgid "Tamburo d'argano che cammina. Accende la lampada, poi frusta il cavo rasoterra."
+msgstr "A walking winch drum. It lights its lamp, then whips the cable along the ground."
+
+msgid "Salta il cavo e colpisci mentre frusta. Mentre carica para i colpi davanti: prendilo alle spalle."
+msgstr "Jump over the cable and hit it while it whips. While it winds up it blocks shots from the front: get behind it."
+
+msgid "Portava su gli operai e giù il sale. I cristalli cresciuti nel motore l'hanno rimessa in servizio."
+msgstr "It took the workers up and the salt down. The crystals that grew in its engine have put it back in service."
+
+msgid "Corre sulle funi, lascia cadere benne e bulloni roventi, poi si abbassa e spazza l'arena con le braccia."
+msgstr "Runs along the cables, drops ore buckets and red-hot bolts, then comes down and sweeps the arena with its arms."
+
+msgid "Colpisci il nucleo quando apre le porte, dopo la benna e dopo il pendolo. Il pendolo si evita a sfera; il Fascio sui finestrini la abbaglia."
+msgstr "Hit the core when it opens its doors, after the bucket and after the pendulum. Avoid the pendulum as a ball; the Beam on its windows dazzles it."
+
+msgid "Slittone"
+msgstr "Sledger"
+
+msgid "Parente di montagna dello scarabeo, cresciuto con lo stesso sale. Ha scoperto che scendere costa molta meno fatica che camminare."
+msgstr "The scarab's mountain cousin, raised on the same salt. It found out that sliding down is much less work than walking."
+
+msgid "In piano cammina. Su un pendio ritira le zampe e scivola a testa bassa: intanto il guscio para i colpi."
+msgstr "On flat ground it walks. On a slope it tucks in its legs and slides headfirst: meanwhile the shell blocks shots."
+
+msgid "Salta e colpiscilo quando si ferma in fondo, oppure travolgilo a sfera."
+msgstr "Jump, and hit it when it stops at the bottom, or ram it as a ball."
+
+msgid "Mantice"
+msgstr "Bellows"
+
+msgid "Nelle fucine di cresta ravvivava il fuoco. Il fuoco è spento, il fiato gli è rimasto freddo."
+msgstr "In the forges on the ridge it kept the fire alive. The fire is out, and its breath has stayed cold."
+
+msgid "Rospo delle cornici: gonfia il sacco e soffia un vento gelato che ti spinge giù. Il soffio non ferisce."
+msgstr "A toad of the cornices: it puffs up its sac and blows an icy wind that pushes you off. The breath doesn't hurt."
+
+msgid "Colpiscilo mentre si gonfia, e non restare vicino all'orlo."
+msgstr "Hit it while it puffs up, and don't stay near the edge."
+
+msgid "Pendente"
+msgstr "Dangler"
+
+msgid "Nasce goccia a goccia sotto le cornici. Impiega anni a crescere e un istante a cadere."
+msgstr "It forms drop by drop under the cornices. It takes years to grow and an instant to fall."
+
+msgid "Sembra un ghiacciolo. Quando gli passi sotto trema, cade di punta e quel che resta ti striscia incontro."
+msgstr "Looks like an icicle. When you pass underneath it trembles, falls point first, and what is left crawls toward you."
+
+msgid "Fallo cadere passando in fretta, poi finiscilo a terra: ha pochissima energia."
+msgstr "Make it fall by passing quickly, then finish it on the ground: it has very little energy."
+
+msgid "Le salamandre del fuoco scesero a valle. Lei restò sulla cresta, e la brina la coprì."
+msgstr "The fire salamanders went down to the valley. This one stayed on the ridge, and the frost covered it."
+
+msgid "Soffia gelo davanti a sé, batte la coda facendo cadere blocchi di sale e sputa schegge dalla parete."
+msgstr "Breathes frost ahead of it, beats its tail to bring down blocks of salt and spits shards from the wall."
+
+msgid "Il punto debole è il sacco sotto la gola: si accende quando prende fiato e quando sputa. Tieniti fuori dal soffio e spara."
+msgstr "Its weak spot is the sac under its throat: it lights up when it draws breath and when it spits. Stay out of its breath and shoot."
+
+msgid "Fa il nido con le frane. Le penne d'ardesia vengono dai tetti di un paese che non c'è più."
+msgstr "It builds its nest with rockslides. Its slate feathers come from the roofs of a village that is no longer there."
+
+msgid "Fa rotolare massi dal nido, scende in picchiata, lancia penne di pietra e, con l'ala rotta, martella il pavimento col becco."
+msgstr "Rolls boulders from the nest, dives, throws stone feathers and, once its wing is broken, hammers the floor with its beak."
+
+msgid "Colpisci il cristallo nel petto quando grida o resta piantato col becco. Contro la raffica resisti a sfera. Alla fine, quando è sfinito, travolgilo a sfera."
+msgstr "Hit the crystal in its chest when it screeches or when its beak is stuck. Against the volley, hold out as a ball. At the end, when it is exhausted, ram it as a ball."
+
+msgid "Nottola di quarzo"
+msgstr "Quartz bat"
+
+msgid "Le sue ali di quarzo suonano se le sfiori. Per questo dorme ferma e odia i rumori."
+msgstr "Its quartz wings ring if you brush against them. That is why it sleeps so still and hates noise."
+
+msgid "Dorme appesa alla volta. Un rumore o i tuoi passi la svegliano: apre gli occhi e scende in picchiata."
+msgstr "Sleeps hanging from the vault. A noise or your steps wake it: it opens its eyes and dives."
+
+msgid "Due colpi bastano. Se non spari puoi passare senza svegliarla; se ti perde torna ad appendersi."
+msgstr "Two hits are enough. If you don't shoot you can pass without waking it; if it loses you, it goes back to hang."
+
+msgid "Grillo cieco"
+msgstr "Blind cricket"
+
+msgid "Al buio nessuno vede quanto sei grande, e lui ha continuato a crescere. Ha perso gli occhi, ma sente cadere un granello di sabbia."
+msgstr "In the dark nobody sees how big you are, so it kept growing. It has lost its eyes, but it can hear a grain of sand fall."
+
+msgid "Non vede: salta verso l'ultimo rumore, che sia uno sparo, una mina o un cristallo."
+msgstr "It can't see: it jumps toward the last noise, be it a shot, a mine or a crystal."
+
+msgid "Passa in silenzio, oppure attiralo altrove con una mina e colpiscilo da un'altra parte."
+msgstr "Pass in silence, or lure it elsewhere with a mine and hit it from another side."
+
+msgid "Chiocciola lucerna"
+msgstr "Lamp snail"
+
+msgid "I minatori la seguivano per ritrovare l'uscita. Il suo guscio aggiunge un giro ogni anno, e da quando sono andati via ne ha aggiunti parecchi."
+msgstr "Miners followed it to find the way out. Its shell adds one turn every year, and since they left it has added quite a few."
+
+msgid "Fa luce anche nel buio e sputa scintille. Colpita, si chiude nel guscio e brilla di più."
+msgstr "Gives light even in the dark and spits sparks. When hit, it closes into its shell and glows brighter."
+
+msgid "Chiusa para quasi tutti i colpi: aspetta che si riapra. Finché è viva, la sua luce ti è utile."
+msgstr "Closed, it blocks almost every shot: wait for it to open. As long as it is alive, its light is useful to you."
+
+msgid "A ogni crollo la volta si alzava, e lui allungava le zampe per toccarla ancora. Non sopporta che qualcuno cammini di sotto."
+msgstr "With every collapse the vault rose, and it stretched its legs to keep touching it. It can't stand anyone walking below."
+
+msgid "Cammina sulla volta a testa in giù, pianta le zampe come lance, fa cadere stalattiti e attraversa la sala."
+msgstr "Walks upside down on the vault, plants its legs like spears, brings down stalactites and crosses the hall."
+
+msgid "Schiva gli sbuffi di polvere. Quando le zampe restano piantate, colpisci da sotto il cristallo sul ventre."
+msgstr "Dodge the puffs of dust. When its legs are stuck in the ground, hit the crystal on its belly from below."
+
+msgid "Vescia"
+msgstr "Puffball"
+
+msgid "Un fungo che ha perso la pazienza di aspettare il vento per spargere le spore."
+msgstr "A mushroom that ran out of patience waiting for the wind to scatter its spores."
+
+msgid "Fungo che passeggia. Colpita si gonfia per quasi un secondo e scoppia, lasciando una nube di spore."
+msgstr "A walking mushroom. When hit, it swells for almost a second and bursts, leaving a cloud of spores."
+
+msgid "Colpiscila e allontanati: lo scoppio ferisce gli altri mostri e rompe la roccia incrinata."
+msgstr "Hit it and get away: the blast hurts other monsters and breaks cracked rock."
+
+msgid "Larva dei fili"
+msgstr "Thread larva"
+
+msgid "Nessuno ha mai visto che cosa diventa da grande. Forse aspetta che il bosco torni a crescere."
+msgstr "Nobody has ever seen what it becomes when it grows up. Perhaps it is waiting for the forest to grow back."
+
+msgid "Appesa alla volta, cala fili appiccicosi: in piedi resti impigliata e dopo un attimo ti ferisce."
+msgstr "Hanging from the vault, it lowers sticky threads: if you are standing you get caught, and after a moment it hurts you."
+
+msgid "Passa sotto i fili a sfera o accovacciata, oppure colpiscila dal basso."
+msgstr "Pass under the threads as a ball or crouching, or hit it from below."
+
+msgid "Il più vecchio del Bosco Pallido. Tutti i funghi intorno sono figli suoi, e lui li conta ogni giorno."
+msgstr "The oldest in the Pale Forest. All the mushrooms around are its children, and it counts them every day."
+
+msgid "Soffia nubi di spore, batte il cappello a terra e fa piovere semi."
+msgstr "Blows clouds of spores, slams its cap on the ground and makes seeds rain down."
+
+msgid "Mira alle lamelle quando solleva il cappello: dopo il soffio resta ad ansimare. Una vescia che gli scoppia addosso lo fa tossire."
+msgstr "Aim at the gills when it lifts its cap: after blowing, it is left panting. A puffball bursting against it makes it cough."
+
+msgid "Lepisma"
+msgstr "Silverfish"
+
+msgid "Viveva fra le pagine dei registri della miniera, sottile come un foglio. Mangiate quelle è passata ai cristalli, che nutrono molto di più."
+msgstr "It lived between the pages of the mine's ledgers, thin as a sheet of paper. Once it had eaten those it moved on to crystals, which are far more filling."
+
+msgid "Corre su pavimenti, pareti e volte. Quando ti vede inarca il dorso a specchio e rimanda i colpi."
+msgstr "Runs along floors, walls and vaults. When it sees you it arches its mirrored back and reflects shots."
+
+msgid "Sparale mentre corre. Una mina o un colpo a terra la rovesciano: sul dorso prende danno doppio."
+msgstr "Shoot it while it runs. A mine or a ground slam flips it: on its back it takes double damage."
+
+msgid "Campana"
+msgstr "Bell"
+
+msgid "Segnava il cambio di turno nella miniera. Suona ancora, per operai che non arrivano."
+msgstr "It rang the change of shift in the mine. It still rings, for workers who never arrive."
+
+msgid "Appesa alla volta, oscilla e suona: manda un'onda ad anello e fa risuonare i cristalli vicini."
+msgstr "Hanging from the vault, it swings and tolls: it sends out a ring-shaped wave and makes nearby crystals resonate."
+
+msgid "Colpiscila prima che oscilli, e allontanati: distrutta, suona un'ultima volta."
+msgstr "Hit it before it swings, then get away: when destroyed, it rings one last time."
+
+msgid "Due cervi volanti si contendevano il Geode, e a ogni scontro crescevano un po'. Lui è quello che ha vinto, e non ha smesso di caricare."
+msgstr "Two stag beetles fought over the Geode, and with every clash they grew a little. This is the one that won, and it hasn't stopped charging."
+
+msgid "Carica da una parete all'altra, lancia ventagli di cristalli e si lascia cadere dall'alto."
+msgstr "Charges from one wall to the other, throws fans of crystals and drops from above."
+
+msgid "Salta la carica: le mandibole si incastrano nella parete e le ali si aprono. Colpisci da dietro il geode sul dorso."
+msgstr "Jump over the charge: its mandibles get stuck in the wall and its wings open. From behind, hit the geode on its back."
+
+msgid "La Talpa della Stella"
+msgstr "The Star Mole"
+
+msgid "Scavava cercando la stella che sentiva cantare, e cresceva insieme alla grotta. La stella era la sua, sulla punta del muso."
+msgstr "It dug in search of the star it could hear singing, and grew along with the cave. The star was its own, on the tip of its nose."
+
+msgid "Cieca, ti insegue sotto il pavimento, poi balza dove sente rumore e alla fine carica da una parete all'altra."
+msgstr "Blind, it chases you under the floor, then leaps toward noise and at the end charges from one wall to the other."
+
+msgid "Colpisci la stella sul muso quando è scoperta. Una mina sul cumulo la stana; al buio, un cristallo che suona la inganna. Sfinita, travolgila a sfera."
+msgstr "Hit the star on its nose when it is exposed. A mine on the mound flushes it out; in the dark, a ringing crystal fools it. When it is exhausted, ram it as a ball."
+
+msgid "Stercorario"
+msgstr "Dung beetle"
+
+msgid "Fa rotolare la sabbia finché il fulmine non la fonde. Ogni estate la sfera è più grande, e lui cresce quanto basta per spingerla."
+msgstr "It rolls sand until lightning melts it. Every summer the ball is bigger, and the beetle grows just enough to push it."
+
+msgid "Spinge una sfera di vetro che gli fa da scudo. Quando ti vede si impunta e te la calcia contro."
+msgstr "Pushes a glass ball that acts as its shield. When it sees you it digs in its heels and kicks the ball at you."
+
+msgid "Colpiscilo da dietro o dall'alto. Senza sfera è indifeso; mine e colpi a terra la spaccano."
+msgstr "Hit it from behind or from above. Without the ball it is defenseless; mines and ground slams break the ball."
+
+msgid "Locusta di vetro"
+msgstr "Glass locust"
+
+msgid "Lo sciame passò sul deserto la notte in cui la sabbia fuse. Il vetro le colò addosso a strati: là dentro la locusta è ancora piccola."
+msgstr "The swarm crossed the desert on the night the sand melted. The glass ran over it in layers: in there, the locust is still small."
+
+msgid "Sta ferma, si raccoglie e ti salta addosso. Durante le raffiche si lascia portare dal vento."
+msgstr "Stays still, gathers itself and leaps at you. During gusts it lets the wind carry it."
+
+msgid "Quando si raccoglie sta per saltare: spostati e colpiscila all'atterraggio."
+msgstr "When it gathers itself it is about to leap: move, and hit it when it lands."
+
+msgid "Geco specchio"
+msgstr "Mirror gecko"
+
+msgid "Si è guardato in una lastra così a lungo che la lastra ha cominciato a somigliare a lui."
+msgstr "It looked at itself in a slab of glass for so long that the slab began to look like it."
+
+msgid "Immobile, si confonde col vetro. Vicino a te si illumina, apre la bocca e colpisce con la lingua."
+msgstr "Motionless, it blends in with the glass. Near you it lights up, opens its mouth and strikes with its tongue."
+
+msgid "Mettiti a sfera quando apre la bocca: la lingua rimbalza e lui resta stordito."
+msgstr "Curl into a ball when it opens its mouth: the tongue bounces off and the gecko is left stunned."
+
+msgid "Aveva scavato una trappola per le formiche. Finite le formiche ci è caduto dentro di tutto, e lui è cresciuto insieme alla trappola."
+msgstr "It had dug a trap for ants. Once the ants ran out everything else fell in, and it grew along with the trap."
+
+msgid "Ti trascina verso il centro del suo imbuto, lancia zolle di sabbia e scatta fuori con le mandibole aperte."
+msgstr "Drags you toward the center of its funnel, throws clods of sand and springs out with its mandibles open."
+
+msgid "Salta lo scatto: resta disteso, la sabbia si ferma e la sacca d'ambra dietro la testa è scoperta."
+msgstr "Jump over the lunge: it lies stretched out, the sand stops and the amber sac behind its head is exposed."
+
+msgid "Istrice"
+msgstr "Porcupine"
+
+msgid "Sulla sua schiena le folgoriti crescono come spighe. Quando pungono troppo, se ne libera."
+msgstr "Fulgurites grow on its back like ears of wheat. When they prick too much, it gets rid of them."
+
+msgid "Accende gli aculei e ne scaglia tre ad arco: uno corto, uno su di te, uno lungo."
+msgstr "Lights its quills and fires three in an arc: one short, one at you, one long."
+
+msgid "Dopo il lancio resta senza aculei per un po': avvicinati allora."
+msgstr "After firing it has no quills for a while: that's when to get close."
+
+msgid "Lucciola"
+msgstr "Firefly"
+
+msgid "Una sola non fa luce. Le coppie si scelgono da giovani e non si lasciano più."
+msgstr "One alone gives no light. Pairs choose each other when young and never part."
+
+msgid "Vola in coppia: a intervalli le due lucciole tendono fra loro un arco elettrico."
+msgstr "Flies in pairs: at intervals the two fireflies stretch an electric arc between them."
+
+msgid "Abbattine una e l'arco si spegne. Altrimenti passa quando non c'è corrente."
+msgstr "Bring one down and the arc goes out. Otherwise, pass when there is no current."
+
+msgid "Tarantola"
+msgstr "Tarantula"
+
+msgid "Il fulmine scava tubi di vetro nella sabbia. Lei arriva per prima e ci mette un coperchio."
+msgstr "Lightning digs glass tubes in the sand. The tarantula gets there first and puts a lid on them."
+
+msgid "Aspetta chiusa nel suo tubo. Quando sei vicina alza il coperchio, balza fuori e ti insegue."
+msgstr "Waits shut in its tube. When you are close it lifts the lid, leaps out and chases you."
+
+msgid "Nel tubo para quasi tutto. Il coperchio che si alza ti avvisa: indietreggia sparando. Una mina rompe il tubo."
+msgstr "In its tube it blocks almost everything. The rising lid warns you: back away while shooting. A mine breaks the tube."
+
+msgid "Lo Scorpione Parafulmine"
+msgstr "The Lightning Rod Scorpion"
+
+msgid "Prima di lui i fulmini cadevano dove volevano. Adesso cadono sulla sua coda, e ognuno gli lascia addosso un anello di vetro in più."
+msgstr "Before it came, lightning struck where it pleased. Now it strikes the scorpion's tail, and every bolt leaves one more ring of glass."
+
+msgid "Pianta il pungiglione, richiama i fulmini con la coda, manda scintille a terra e carica con le pinze."
+msgstr "Plants its stinger, calls down lightning with its tail, sends sparks along the ground and charges with its pincers."
+
+msgid "Colpisci il bulbo quando il pungiglione resta nella sabbia. Se colpisci la cima degli alberi mentre si carica, gli rubi il fulmine."
+msgstr "Hit the bulb when the stinger is stuck in the sand. If you hit the treetop while it is charging up, you steal its lightning."
+
+msgid "Libellula"
+msgstr "Dragonfly"
+
+msgid "Segue le correnti della Cattedrale come se fossero un fiume. In un vento che regge tutto, le ali hanno potuto crescere quanto volevano."
+msgstr "It follows the currents of the Cathedral as if they were a river. In a wind that holds up everything, its wings could grow as much as they liked."
+
+msgid "Sale sopra di te, si ferma un attimo e scende in picchiata dritta dove ti trovavi."
+msgstr "Rises above you, stops for a moment and dives straight at the spot where you were."
+
+msgid "In picchiata non cambia direzione: spostati appena si ferma e colpiscila quando risale."
+msgstr "It can't change direction in a dive: move as soon as it stops, and hit it when it climbs back."
+
+msgid "Rotolacampo"
+msgstr "Tumbleweed"
+
+msgid "Nessuna radice, nessuna meta. Raccoglie schegge per strada finché non ne può più."
+msgstr "No roots, no destination. It picks up shards along the way until it can't take any more."
+
+msgid "Rotola col vento verso di te. Vicino si ferma, drizza le spine e scoppia in schegge."
+msgstr "Rolls toward you with the wind. When close it stops, raises its thorns and bursts into shards."
+
+msgid "Abbattilo prima che drizzi le spine: si sbriciola senza fare danno."
+msgstr "Destroy it before it raises its thorns: it crumbles without doing any harm."
+
+msgid "È cresciuta quanto la navata, e sta là in fondo con le lame giunte. Chi la crede in preghiera non torna a raccontarlo."
+msgstr "It has grown as tall as the nave, and waits at the far end with its blades joined. Those who think it is praying don't come back to tell of it."
+
+msgid "Fendenti da vicino, lame di vento da lontano, raffiche che ti spingono via."
+msgstr "Slashes up close, blades of wind from afar, gusts that push you away."
+
+msgid "Il cuore arancio nel petto si vede solo ad ali aperte. Le lame basse si saltano, sotto le alte ci si accovaccia."
+msgstr "The orange heart in its chest shows only when its wings are open. Jump over the low blades, crouch under the high ones."
+
+msgid "La Vipera Cornuta"
+msgstr "The Horned Viper"
+
+msgid "Ogni muta le lascia addosso uno strato di vetro. L'ultima l'ha resa più grande della sua duna."
+msgstr "Every time it sheds its skin, a layer of glass stays on. The last one made it bigger than its own dune."
+
+msgid "Scatta sul segno a terra, soffia dalla colonna e infine, incandescente, sputa vetro fuso."
+msgstr "Strikes at the mark on the ground, blows from the column and finally, red-hot, spits molten glass."
+
+msgid "Mira alla gola quando apre la bocca: dopo uno scatto a vuoto le zanne restano piantate. Dal soffio riparati dietro le onde di vetro. Alla fine travolgi la statua a sfera."
+msgstr "Aim at the throat when it opens its mouth: after a missed strike its fangs stay stuck. Shelter from its breath behind the glass waves. At the end, ram the statue as a ball."
+
+msgid "Piccione d'ottone"
+msgstr "Brass pigeon"
+
+msgid "Portava messaggi fra i tetti della città. Ha ancora la carica, ma non ha più destinatari."
+msgstr "It carried messages between the city's rooftops. It is still wound up, but has nobody left to write to."
+
+msgid "Uccello a molla. Ti vola sopra, si ferma un attimo e lascia cadere un bullone."
+msgstr "A clockwork bird. It flies over you, stops for a moment and drops a bolt."
+
+msgid "Quando la chiave sul dorso gira, spostati. È leggero: la Calamita lo attira."
+msgstr "When the key on its back turns, move. It is light: the Magnet attracts it."
+
+msgid "Topo caldaia"
+msgstr "Boiler rat"
+
+msgid "Vive nelle caldaie e beve vapore, e il vapore gonfia. Quando ha paura gli scappa tutto insieme."
+msgstr "It lives in boilers and drinks steam, and steam makes you swell. When it is scared, it all comes out at once."
+
+msgid "Corre verso di te, si gonfia e soffia un getto di vapore che spinge e scotta."
+msgstr "Runs toward you, swells and blows a jet of steam that pushes and burns."
+
+msgid "Mentre è gonfio i colpi valgono il doppio, e scoppiando ferisce i mostri vicini."
+msgstr "While it is swollen hits count double, and when it bursts it hurts nearby monsters."
+
+msgid "Ragno rammendatore"
+msgstr "Mending spider"
+
+msgid "Il Comune lo costruì per rammendare tende e cavi. Per lui un mostro rotto è solo un altro strappo."
+msgstr "The city council built it to mend awnings and cables. To it, a broken monster is just another tear."
+
+msgid "Scende dal soffitto e ripara i mostri feriti. Se non ce ne sono, viene verso di te."
+msgstr "Comes down from the ceiling and repairs wounded monsters. If there are none, it comes for you."
+
+msgid "Eliminalo per primo, altrimenti annulla il tuo lavoro. È leggero: la Calamita lo attira."
+msgstr "Take it out first, or it will undo your work. It is light: the Magnet attracts it."
+
+msgid "Gargolla"
+msgstr "Gargoyle"
+
+msgid "Teneva la pioggia lontana dai muri. Senza pioggia, le è rimasta la gola piena di sabbia."
+msgstr "It kept the rain away from the walls. With no more rain, all it has left is a throat full of sand."
+
+msgid "Sembra una statua. Quando sei vicina trema, si sveglia, sputa due getti di sabbia e poi balza."
+msgstr "Looks like a statue. When you are close it trembles, wakes up, spits two jets of sand and then leaps."
+
+msgid "Finché è di pietra para tutto. Girale alle spalle: il getto va solo in avanti."
+msgstr "As long as it is stone it blocks everything. Get behind it: the jet only goes forward."
+
+msgid "Per cent'anni ha battuto le ore di una città sepolta. Sei la prima persona in ritardo che incontra."
+msgstr "For a hundred years it has struck the hours of a buried city. You are the first late person it has met."
+
+msgid "Abbatte il martello, batte la campana e attraversa la sala sulla rotaia."
+msgstr "Brings down its hammer, rings the bell and crosses the hall on its rail."
+
+msgid "Quando il martello resta piantato, il quadrante acceso sul petto è scoperto: sali sulla testa del martello e spara. L'onda della campana si passa a sfera."
+msgstr "When the hammer gets stuck, the glowing dial on its chest is exposed: climb onto the hammer head and shoot. Roll through the bell's wave as a ball."
+
+msgid "Anguilla di tubo"
+msgstr "Pipe eel"
+
+msgid "I tubi si sono svuotati e lei ha trovato un'altra corrente, quella dei fili."
+msgstr "The pipes ran dry and it found another current, the one in the wires."
+
+msgid "Sbuca da un tubo, arriccia la coda, accende la lampadina e fa correre una scintilla a terra."
+msgstr "Comes out of a pipe, curls its tail, lights its bulb and sends a spark running along the ground."
+
+msgid "Salta la scintilla e colpiscila subito dopo. È leggera: la Calamita la attira."
+msgstr "Jump over the spark and hit it right after. It is light: the Magnet attracts it."
+
+msgid "Patella corazzata"
+msgstr "Armored limpet"
+
+msgid "Si attaccò a una valvola il giorno in cui chiusero l'acqua. Aggiunge una placca per ogni anno di attesa, e aspetta ancora che qualcuno riapra."
+msgstr "It clung to a valve on the day the water was shut off. It adds a plate for every year of waiting, and still waits for someone to open it again."
+
+msgid "Attaccata a pavimenti, muri e soffitti. Trema, si apre e spara dove ti trovavi."
+msgstr "Clings to floors, walls and ceilings. It trembles, opens and fires at the spot where you were."
+
+msgid "Chiusa para tutto: spostati dopo la mira e colpiscila finché resta aperta. Una mina la scoperchia."
+msgstr "Closed, it blocks everything: move after it aims, and hit it while it stays open. A mine pops it open."
+
+msgid "Lo misero nelle condotte da piccolo, perché mangiasse le alghe. Nessuno venne a riprenderlo, e lui non ha mai smesso di mangiare."
+msgstr "They put it in the conduits when it was small, to eat the algae. Nobody came back for it, and it has never stopped eating."
+
+msgid "Esce dalle bocche dei tubi, risucchia l'aria, si butta di pancia e sputa."
+msgstr "Comes out of the pipe mouths, sucks in air, belly-flops and spits."
+
+msgid "La sacca sul fianco si ferisce solo quando è gonfio. Una mina lasciata a terra durante il risucchio finisce inghiottita."
+msgstr "The sac on its side can be hurt only when it is swollen. A mine left on the ground while it sucks in air gets swallowed."
+
+msgid "Cane tenaglia"
+msgstr "Pincer hound"
+
+msgid "Faceva la guardia agli attrezzi. Gli attrezzi, col tempo, sono diventati la sua bocca."
+msgstr "It guarded the tools. In time, the tools became its mouth."
+
+msgid "Sta di guardia seduto. Quando ti vede si alza, corre e balza per mordere."
+msgstr "Sits on guard. When it sees you it gets up, runs and leaps to bite."
+
+msgid "Se il morso va a vuoto le tenaglie restano nel terreno: i colpi valgono il doppio. È leggero: la Calamita lo attira."
+msgstr "If it misses, its pincers get stuck in the ground: hits count double. It is light: the Magnet attracts it."
+
+msgid "Rana pressa"
+msgstr "Press frog"
+
+msgid "Pressava lamiere, una ogni tre secondi. Quando finirono le lamiere, si mise a cercarne altre."
+msgstr "It pressed sheet metal, one every three seconds. When the sheets ran out, it went looking for more."
+
+msgid "Si schiaccia, salta e batte a terra dove vedi l'ombra."
+msgstr "Squats down, jumps and slams the ground where you see the shadow."
+
+msgid "Dopo lo schianto sfiata ferma: è il momento buono, i colpi valgono il doppio."
+msgstr "After the slam it lets off steam and stays still: that's the right moment, hits count double."
+
+msgid "Metà uccello migratore, metà macchina da cantiere. Sta costruendo un nido che non finirà mai."
+msgstr "Half migratory bird, half construction machine. It is building a nest it will never finish."
+
+msgid "Picchia col becco, lancia penne di ferro che ricadono dritte e manda il gancio raso terra."
+msgstr "Pecks with its beak, throws iron feathers that fall straight down and sends its hook along the ground."
+
+msgid "Quando il becco resta piantato, il forno alla base del collo è aperto. Contro le penne mettiti fra un segno e l'altro; il gancio si salta all'andata e al ritorno."
+msgstr "When its beak is stuck, the furnace at the base of its neck is open. Against the feathers, stand between the marks; jump over the hook both on its way out and on its way back."
+
+msgid "Raccolse a uno a uno gli attrezzi del cimitero e si mise a guardia della draga che tiene lontano il mare."
+msgstr "It gathered the graveyard's tools one by one and set itself to guard the dredger that keeps the sea away."
+
+msgid "Ogni braccio regge un attrezzo. Poi si chiude in un escavatore e infine si appende alla draga accesa."
+msgstr "Each arm holds a tool. Then it shuts itself in an excavator, and finally hangs from the running dredger."
+
+msgid "Il cuore è dietro l'oblò: colpiscilo quando si apre. Maglio, àncora e gancio piantati a terra lo scoprono; l'escavatore si apre dopo tre urti contro la parete."
+msgstr "Its heart is behind the porthole: hit it when it opens. When hammer, anchor and hook are stuck in the ground they expose it; the excavator opens after three crashes into the wall."
+
+#. schede/pagina_enciclopedia.gd
+msgid "ENCICLOPEDIA"
+msgstr "ENCYCLOPEDIA"
+
+msgid "Regione da esplorare"
+msgstr "Unexplored region"
+
+msgid "‹   %s  ·  %d su %d   ›"
+msgstr "‹   %s  ·  %d of %d   ›"
+
+msgid "Tocca una voce per leggerla   ·   Tocca il titolo, a sinistra o a destra, per cambiare sezione"
+msgstr "Tap an entry to read it   ·   Tap the title, on the left or right, to change section"
+
+msgid "Su e giù: scegli   ·   Sinistra e destra: cambia sezione   ·   Esc o B: indietro"
+msgstr "Up and down: choose   ·   Left and right: change section   ·   Esc or B: back"
+
+msgid "Non ancora sconfitto"
+msgstr "Not defeated yet"
+
+msgid "La sua scheda si apre quando ne uccidi uno."
+msgstr "Its entry opens when you kill one."
+
+msgid "Primo incontro"
+msgstr "First encounter"
+
+msgid "Tipo"
+msgstr "Type"
+
+msgid "Boss di fine livello"
+msgstr "End-of-level boss"
+
+msgid "Grande boss"
+msgstr "Mega boss"
+
+msgid "Stormi colpiti"
+msgstr "Flocks hit"
+
+msgid "Uccisi"
+msgstr "Killed"
+
+msgid "%d su %d"
+msgstr "%d of %d"
+
+msgid "Punti ferita"
+msgstr "Hit points"
+
+msgid "Storia"
+msgstr "Story"
+
+msgid "Tattica"
+msgstr "Tactics"
+
+msgid "Si scopre colpendo almeno una rondine di ogni stormo."
+msgstr "Revealed by hitting at least one swallow in every flock."
+
+msgid "Si scopre uccidendo tutti quelli del gioco."
+msgstr "Revealed by killing all of them in the game."
+
+msgid "%s Mancano: %s."
+msgstr "%s Missing: %s."
+
+msgid "Ideali: "
+msgstr "Best: "
+
+msgid "Non utili: "
+msgstr "Not useful: "
+
+msgid "Arma"
+msgstr "Weapon"
+
+msgid "una ancora da trovare"
+msgstr "one yet to be found"
+
+msgid "Non ancora trovata"
+msgstr "Not found yet"
+
+msgid "Alcuni segreti nascondono i pezzi di un'arma: la scheda si apre quando l'arma è ricomposta."
+msgstr "Some secrets hide the parts of a weapon: its entry opens when the weapon is rebuilt."
+
+msgid "Che cosa fa"
+msgstr "What it does"
+
+msgid "In particolare"
+msgstr "Details"
+
+msgid "Gittata"
+msgstr "Range"
+
+msgid "Danno"
+msgstr "Damage"
+
+msgid "Area"
+msgstr "Area"
+
+msgid "Si scopre potenziando l'arma"
+msgstr "Revealed by upgrading the weapon"
+
+#. schede/schede.gd
+msgid "Enciclopedia: scheda completa, %s"
+msgstr "Encyclopedia: entry complete, %s"
+
+msgid "Enciclopedia: %s"
+msgstr "Encyclopedia: %s"
+
+#. varie
+msgid "Rosa"
+msgstr "Shards"
+
+msgid "Fascio"
+msgstr "Beam"
+
+msgid "Dischi"
+msgstr "Discs"
+
+msgid "Piccoli"
+msgstr "Small"
+
+msgid "Medi"
+msgstr "Medium"
+
+msgid "Grandi"
+msgstr "Large"
+
+msgid "Leva a sinistra"
+msgstr "Stick left"
+
+msgid "Leva a destra"
+msgstr "Stick right"
+
+msgid "Leva in giù"
+msgstr "Stick down"
+
+msgid "Fuoco"
+msgstr "Fire"
+
+msgid "Sfera"
+msgstr "Ball"
+
+msgid "Salto"
+msgstr "Jump"
+
+msgid "Spazio"
+msgstr "Space"
+
+msgid ", poi "
+msgstr ", then "
+
+msgid "continuo"
+msgstr "continuous"
+
+msgid "raggio"
+msgstr "beam"
+
+msgid "Boss"
+msgstr "Bosses"
+
+msgid "Tieni premuto Spazio per saltare"
+msgstr "Hold Space to skip"
+
+msgid "Spazio: prosegui"
+msgstr "Space: continue"

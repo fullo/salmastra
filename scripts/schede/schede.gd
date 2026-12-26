@@ -245,9 +245,9 @@ func conta(v: Dictionary, numero := -1) -> void:
 	uccisi[v["id"]] = n
 	var nuovo: bool = n == 1 if v.has("boss") else numero >= 0 and _segna(v["id"], numero)
 	if nuovo and completa(v):
-		_coda.append("Enciclopedia: scheda completa, %s" % v["nome"])
+		_coda.append(tr("Enciclopedia: scheda completa, %s") % tr(v["nome"]))
 	elif n == 1:
-		_coda.append("Enciclopedia: %s" % v["nome"])
+		_coda.append(tr("Enciclopedia: %s") % tr(v["nome"]))
 	if v.has("boss"):
 		salva()  # dopo un boss il gioco può fermarsi o cambiare stage subito
 	else:

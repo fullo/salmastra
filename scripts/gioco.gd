@@ -219,7 +219,7 @@ func _mostra_titolo() -> void:
 	livello.camera.global_position = nives.global_position + Vector2(0, -260)
 	livello.camera.reset_smoothing()
 	Suoni.musica("titolo")
-	menu.apri("titolo", {"salvata": _nome_salvata(), "boss": NOMI_BOSS if solo_boss else [], "scelto": _stage,
+	menu.apri("titolo", {"salvata": _nome_salvata, "boss": NOMI_BOSS if solo_boss else [], "scelto": _stage,
 		"modalita": _scelta_modalita(), "finite": _finite()})
 
 
@@ -277,7 +277,14 @@ func _apri_pausa() -> void:
 	Partita.stato = Partita.Stato.PAUSA
 	get_tree().paused = true
 	Suoni.suona("pausa")
-	menu.apri("pausa", {"testo": "Punteggio %07d%s\nFrammenti della lente %d/5   Segreti %d/%d" % [Partita.punteggio, "   Modalità %s" % Partita.MODALITA[Partita.modalita]["nome"].to_lower() if Partita.dura() else "", Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali], "solo_boss": solo_boss}, 0.15)
+	menu.apri("pausa", {"testo": _testo_pausa, "solo_boss": solo_boss}, 0.15)
+
+
+## I testi con dentro dei numeri il menu li chiede ogni volta che si apre: la lingua può essere cambiata nel frattempo.
+func _testo_pausa() -> String:
+	var modo: String = tr("   Modalità %s") % tr(Partita.MODALITA[Partita.modalita]["nome"]).to_lower() if Partita.dura() else ""
+	return tr("Punteggio %07d%s\nFrammenti della lente %d/5   Segreti %d/%d") % [Partita.punteggio, modo,
+		Partita.frammenti_lente, Partita.segreti_livello.size(), Partita.segreti_totali]
 
 
 ## Le voci dei menu che riguardano la partita (le altre le gestisce menu.gd).
@@ -424,11 +431,13 @@ func _nome_salvata() -> String:
 	if dati.is_empty():
 		return ""
 	var m: String = str(dati["partita"].get("modalita", "normale"))
-	return dati["nome"] + ("" if m == "normale" or not Partita.MODALITA.has(m) else " (%s)" % Partita.MODALITA[m]["nome"].to_lower())
+	var nome: String = dati["nome"]  # nel file è sempre in italiano, come nel codice
+	nome = tr("dopo %s") % tr(nome.trim_prefix("dopo ")) if nome.begins_with("dopo ") else tr(nome)
+	return nome + ("" if m == "normale" or not Partita.MODALITA.has(m) else " (%s)" % tr(Partita.MODALITA[m]["nome"]).to_lower())
 
 
 func _nome_livello() -> String:
-	return livello.nome_livello if livello.get("nome_livello") else "Livello %d" % (_stage + 1)
+	return livello.nome_livello if livello.get("nome_livello") else tr("Livello %d") % (_stage + 1)
 
 
 ## Dopo l'ultimo stage (o la scena finale) non c'è più niente da continuare: si torna al titolo.
@@ -496,7 +505,7 @@ func _togli_pausa() -> void:
 ## Nives si è accasciata: stacco, le vite che restano, e si riparte solo quando chi gioca lo decide.
 func _mostra_caduta() -> void:
 	menu.chiudi()
-	_schermata("NIVES È CADUTA", CAUSE[Partita.causa] + ("  Resta una vita." if Partita.vite == 1 else "  Restano %d vite." % Partita.vite),
+	_schermata("NIVES È CADUTA", tr(CAUSE[Partita.causa]) + (tr("  Resta una vita.") if Partita.vite == 1 else tr("  Restano %d vite.") % Partita.vite),
 		"Spazio: continua dalla precedente lanterna", 0.2)
 	_quadro.mostra(Partita.livello_corrente)
 	_titolo.offset_top = 26
@@ -522,7 +531,7 @@ func _su_fine_partita() -> void:
 	Suoni.musica("")
 	Suoni.suona("fine_partita")
 	_salva()
-	menu.apri("fine", {"testo": "Punteggio %07d" % Partita.punteggio})
+	menu.apri("fine", {"testo": func(): return tr("Punteggio %07d") % Partita.punteggio})
 
 
 ## Dallo stage della Piovra alla scena finale: il gioco non è in pausa e lo stato resta VINTO, quindi tempo e
@@ -560,7 +569,7 @@ func _su_livello_superato() -> void:
 	var ultimo := _stage + 1 >= sequenza().size()
 	var nome: String = livello.get("nome_livello") if livello.get("nome_livello") else "Livello"
 	_schermata("IL FARO È ACCESO" if livello.has_method("faro_acceso") else "LIVELLO SUPERATO",
-		"%s superata\n\nPunteggio %07d\n(bonus tempo %d)\nFrammenti della lente %d/5%s" % [
-			nome, Partita.punteggio, bonus_tempo, Partita.frammenti_lente,
-			("\nSegreti trovati %d/%d" % [Partita.segreti_livello.size(), Partita.segreti_totali]) if Partita.segreti_totali > 0 else ""],
+		tr("%s superata\n\nPunteggio %07d\n(bonus tempo %d)\nFrammenti della lente %d/5%s") % [
+			tr(nome), Partita.punteggio, bonus_tempo, Partita.frammenti_lente,
+			(tr("\nSegreti trovati %d/%d") % [Partita.segreti_livello.size(), Partita.segreti_totali]) if Partita.segreti_totali > 0 else ""],
 		"Premi Spazio per tornare al titolo" if ultimo else "Spazio: prosegui   ·   Esc: menu iniziale", 0.65)

@@ -509,7 +509,7 @@ func _physics_process(delta: float) -> void:
 			z = i
 	if z != _zona:
 		_zona = z
-		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
+		hud.zona(z + 1, ZONE[z][1])
 	# anche dopo una vita persa col boss: il tema riprende da qui
 	if Partita.in_gioco() and not combattimento and not vinto:
 		Suoni.musica("montagna")

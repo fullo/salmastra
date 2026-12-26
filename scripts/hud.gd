@@ -83,6 +83,11 @@ func avviso(testo: String, durata := 3.0) -> void:
 	_t_avviso = durata
 
 
+## Il nome della zona in cui si entra, col suo numero.
+func zona(numero: int, nome: String) -> void:
+	avviso("%d · %s" % [numero, tr(nome)], 3.0)
+
+
 ## Consiglio in alto per qualche secondo, al posto del cartello del momento.
 func suggerisci(testo: String, durata := 6.0) -> void:
 	_suggerimento = Comandi.adatta(testo)
@@ -105,15 +110,15 @@ func _process(delta: float) -> void:
 	_consiglio.offset_top = 56.0 if Comandi.tocco and boss != null and is_instance_valid(boss) else 40.0
 	_punteggio.text = "%07d" % Partita.punteggio
 	var s := int(ceil(Partita.tempo))
-	_tempo.text = "TEMPO %d:%02d" % [s / 60, s % 60]
+	_tempo.text = tr("TEMPO %d:%02d") % [s / 60, s % 60]
 	var allarme := s < 60 and s % 2 == 0
 	if allarme != _allarme:  # cambiarlo a ogni fotogramma farebbe ricomporre la scritta ogni volta
 		_allarme = allarme
 		_tempo.add_theme_color_override("font_color", Color(1.0, 0.4, 0.3) if allarme else Color(1.0, 0.85, 0.6))
-	_arma.text = "%s %s" % [Partita.NOMI_ARMI[Partita.arma], Partita.ROMANI[Partita.livello_arma(Partita.arma)]]
+	_arma.text = "%s %s" % [tr(Partita.NOMI_ARMI[Partita.arma]), Partita.ROMANI[Partita.livello_arma(Partita.arma)]]
 	for a in Partita.armi_da_assemblare:
 		if Partita.pezzi.get(a, 0) > 0:
-			_arma.text = "Pezzi %s %d/%d   %s" % [Partita.NOMI_ARMI[a].split(" ")[0], Partita.pezzi[a], Partita.PEZZI_ARMI[a], _arma.text]
+			_arma.text = tr("Pezzi %s %d/%d   %s") % [Partita.nome_breve(a), Partita.pezzi[a], Partita.PEZZI_ARMI[a], _arma.text]
 	_pannello.queue_redraw()
 
 
@@ -169,4 +174,4 @@ func _disegna() -> void:
 		var q: float = float(boss.vita) / float(boss.vita_max)
 		var y := 44.0 if Comandi.tocco else 338.0  # sui telefoni in basso ci sono le armi da toccare
 		_barra(Rect2(170, y, 300, 6), q, Color(0.95, 0.45, 0.35), Color(0.25, 0.1, 0.12), "boss")
-		c.draw_string(ThemeDB.fallback_font, Vector2(170, y - 5.0), boss.get("nome_boss") if boss.get("nome_boss") else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 0.9, 0.75))
+		c.draw_string(ThemeDB.fallback_font, Vector2(170, y - 5.0), tr(boss.get("nome_boss")) if boss.get("nome_boss") else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 0.9, 0.75))

@@ -101,11 +101,11 @@ func _nome() -> String:
 	match tipo:
 		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
 			var vale: int = Partita.livello_arma(_potenziata)
-			return Partita.NOMI_ARMI[_potenziata] + " " + Partita.ROMANI[vale] + (": il V si apre in montagna" if vale < Partita.livelli_armi[_potenziata] else "")
+			return tr(Partita.NOMI_ARMI[_potenziata]) + " " + Partita.ROMANI[vale] + (tr(": il V si apre in montagna") if vale < Partita.livelli_armi[_potenziata] else "")
 		"energia": return "Energia"
 		"lampo": return "Lampo +1"
 		"vita": return "Vita +1"
-		"lente": return "Frammento di lente %d/5" % Partita.frammenti_lente
+		"lente": return tr("Frammento di lente %d/5") % Partita.frammenti_lente
 		"lanterna": return "Lanterna più capiente"
 		"mine": return "Mine a scaglia: due in più"
 	return "+%d" % PUNTI.get(tipo, 100)

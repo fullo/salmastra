@@ -11,7 +11,7 @@ const COLORE := Color(0.86, 0.74, 0.66)
 const COLORE_SCELTA := Color(1.0, 0.85, 0.5)
 const AIUTO_TASTIERA := "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   E Lampo del faro   Esc pausa"
 const AIUTO_JOYPAD := "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   Y Lampo del faro   Start pausa"
-const OPZIONI := {"comandi": "Comandi", "musica": "Musica", "effetti": "Effetti sonori", "tutto_schermo": "Schermo", "pulsanti": "Pulsanti da toccare"}
+const OPZIONI := {"comandi": "Comandi", "musica": "Musica", "effetti": "Effetti sonori", "tutto_schermo": "Schermo", "pulsanti": "Pulsanti da toccare", "lingua": "Lingua / Language"}  # la lingua la deve trovare anche chi non legge quella in uso
 const SOLO_COMPUTER := ["comandi", "tutto_schermo"]
 const SOLO_DITA := ["pulsanti"]
 const PASSO_A_DITA := 25.0  # sui telefoni le voci sono più distanti
@@ -109,41 +109,41 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 	match nome:
 		"titolo":
 			y = 184.0
-			var salvata: String = dati.get("salvata", "")
-			voci = [["continua", "Continua  ·  " + salvata], ["ricomincia", "Ricomincia da capo"]] if salvata != "" else [["nuova", "Nuova partita"]]
+			var salvata := _testo_di("salvata")
+			voci = [["continua", tr("Continua  ·  ") + salvata], ["ricomincia", "Ricomincia da capo"]] if salvata != "" else [["nuova", "Nuova partita"]]
 			var boss: Array = dati.get("boss", [])
 			if not boss.is_empty():
-				voci = [["nuova", "Comincia  ·  " + boss[dati["scelto"]]], ["scegli_boss", "Scegli il boss"]]
+				voci = [["nuova", tr("Comincia  ·  ") + tr(boss[dati["scelto"]])], ["scegli_boss", "Scegli il boss"]]
 			if not Schede.vuote():  # al primo avvio non c'è niente da leggere
 				voci.append(ENCICLOPEDIA)
 			voci += [["opzioni", "Opzioni"], ["chiedi_uscita", "Esci"]]
 			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if not boss.is_empty() else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti,\nsale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
 		"modalita":
-			voci = Partita.MODALITA.keys().map(func(m): return ["modo_" + m, Partita.MODALITA[m]["nome"] + ("  (completata)" if m in dati["finite"] else "")])
+			voci = Partita.MODALITA.keys().map(func(m): return ["modo_" + m, tr(Partita.MODALITA[m]["nome"]) + (tr("  (completata)") if m in dati["finite"] else "")])
 			voci.append(["indietro", "Indietro"])
 			_descrivi(clampi(da, 0, voci.size() - 1))
 		"scegli_boss":
 			y = 142.0
-			voci = range(dati["boss"].size()).map(func(i): return ["boss_%d" % i, "%d  ·  %s" % [i + 1, dati["boss"][i]]])
+			voci = range(dati["boss"].size()).map(func(i): return ["boss_%d" % i, "%d  ·  %s" % [i + 1, tr(dati["boss"][i])]])
 			voci.append(["indietro", "Indietro"])
 			scrivi.call("SCEGLI IL BOSS", "", "Dopo quello scelto vengono i successivi, fino al finale.", 0.7)
 		"pausa":
 			voci = [["riprendi", "Riprendi"], ["lanterna", "Torna all'ultima lanterna"], ENCICLOPEDIA, ["opzioni", "Opzioni"],
 				["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
 			y = 180.0
-			scrivi.call("PAUSA", dati["testo"], "Solo boss: dal menu iniziale se ne può scegliere un altro." if dati.get("solo_boss", false) else "Uscendo, la partita si riprende poi dall'ultima lanterna.", 0.6)
+			scrivi.call("PAUSA", _testo_di("testo"), "Solo boss: dal menu iniziale se ne può scegliere un altro." if dati.get("solo_boss", false) else "Uscendo, la partita si riprende poi dall'ultima lanterna.", 0.6)
 		"fine":
 			voci = [["riprova", "Continua dall'ultima lanterna"], ["titolo", "Torna al menu iniziale"], ["esci", "Esci dal gioco"]]
-			scrivi.call("PARTITA FINITA", dati["testo"], "", 0.7)
+			scrivi.call("PARTITA FINITA", _testo_di("testo"), "", 0.7)
 		"opzioni":
 			y = 142.0
-			voci = OPZIONI.keys().filter(func(k): return not k in (SOLO_COMPUTER if Comandi.tocco else SOLO_DITA)).map(func(k): return [k, "%s:  ‹ %s ›" % [OPZIONI[k], Opzioni.valore(k)]])
+			voci = OPZIONI.keys().filter(func(k): return not k in (SOLO_COMPUTER if Comandi.tocco else SOLO_DITA)).map(func(k): return [k, "%s:  ‹ %s ›" % [tr(OPZIONI[k]), Opzioni.valore(k)]])
 			voci.append(["indietro", "Indietro"])
-			var avviso := "\nNessun joypad collegato: i menu e la pausa rispondono anche alla tastiera." if Opzioni.comandi == "joypad" and Input.get_connected_joypads().is_empty() else ""
+			var avviso := tr("\nNessun joypad collegato: i menu e la pausa rispondono anche alla tastiera.") if Opzioni.comandi == "joypad" and Input.get_connected_joypads().is_empty() else ""
 			scrivi.call("OPZIONI", "", _aiuto() + ("" if Comandi.tocco else avviso), 0.7)
 		"ricomincia":
 			voci = [["indietro", "No, torna indietro"], ["nuova", "Sì, ricomincia da capo"]]
-			scrivi.call("RICOMINCIARE?", "La partita salvata (%s) sarà cancellata:\npunteggio, armi e segreti trovati andranno persi." % dati.get("salvata", ""), "", 0.7)
+			scrivi.call("RICOMINCIARE?", tr("La partita salvata (%s) sarà cancellata:\npunteggio, armi e segreti trovati andranno persi.") % _testo_di("salvata"), "", 0.7)
 		"arsenale":
 			y = 153.0
 			voci = Partita.ARMI.filter(Partita.possiede).map(func(a): return [a, _riga_arma(a)])
@@ -159,7 +159,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			_descrivi(clampi(da, 0, voci.size() - 1))
 		"conferma_via":
 			voci = [["via_si", "Sì, mettila via"], ["indietro", "No, scegli un'altra"]]
-			scrivi.call("METTERLA VIA?", "%s\n%s" % [Partita.NOMI_ARMI[_via], "Potrai riprenderla, coi suoi potenziamenti, solo in un'officina nascosta." if Partita.ultimo_bioma else "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina nascosta."], "", 0.75)
+			scrivi.call("METTERLA VIA?", "%s\n%s" % [tr(Partita.NOMI_ARMI[_via]), tr("Potrai riprenderla, coi suoi potenziamenti, solo in un'officina nascosta." if Partita.ultimo_bioma else "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina nascosta.")], "", 0.75)
 		"chiedi_uscita":
 			voci = [["indietro", "No, resta"], ["esci", "Sì, esci"]]
 			scrivi.call("USCIRE DAL GIOCO?", "", "", 0.7)
@@ -171,15 +171,21 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 	_disegna(y, passo)
 
 
+## Un testo di chi ha aperto il menu: pronto, o da comporre nella lingua del momento.
+func _testo_di(nome: String) -> String:
+	var v: Variant = _dati.get(nome, "")
+	return v.call() if v is Callable else v
+
+
 func _riga_arma(a: String) -> String:
-	return "%s  %s%s" % [Partita.NOMI_ARMI[a], Partita.ROMANI[Partita.livello_arma(a)], "" if Partita.porta(a) else "   (messa via)"]
+	return "%s  %s%s" % [tr(Partita.NOMI_ARMI[a]), Partita.ROMANI[Partita.livello_arma(a)], "" if Partita.porta(a) else tr("   (messa via)")]
 
 
 func _riga_conferma() -> String:
 	var n: int = Partita.armi_portate().size() - Partita.ARMI_MAX
 	if n == 0:
 		return "Riparti con queste quattro"
-	return "Mettine via ancora %d" % n if n > 0 else "Scegline ancora %d" % -n
+	return tr("Mettine via ancora %d") % n if n > 0 else tr("Scegline ancora %d") % -n
 
 
 ## Testi delle schermate che cambiano con la voce indicata: per le armi, in basso, i loro pregi.
@@ -191,7 +197,7 @@ func _descrivi(i: int) -> void:
 	if pagina == "arsenale":
 		scrivi.call("ARSENALE", "Nives porta quattro armi. Quali, da qui in poi?", pregio, 0.8)
 	else:
-		scrivi.call("TROPPE ARMI", "%s: completa! Ma Nives porta solo quattro armi.\nQuale metti via?" % Partita.NOMI_ARMI[Partita.arma], pregio, 0.8)
+		scrivi.call("TROPPE ARMI", tr("%s: completa! Ma Nives porta solo quattro armi.\nQuale metti via?") % tr(Partita.NOMI_ARMI[Partita.arma]), pregio, 0.8)
 
 
 func _tocca_arma(a: String) -> void:
@@ -215,9 +221,9 @@ func _aiuto() -> String:
 	if Comandi.tocco:
 		return ""
 	match Opzioni.comandi:
-		"tastiera": return AIUTO_TASTIERA
-		"joypad": return AIUTO_JOYPAD
-	return AIUTO_TASTIERA + "\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, RB mira ferma, Start pausa"
+		"tastiera": return tr(AIUTO_TASTIERA)
+		"joypad": return tr(AIUTO_JOYPAD)
+	return tr(AIUTO_TASTIERA) + tr("\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, RB mira ferma, Start pausa")
 
 
 func _disegna(y: float, passo := PASSO) -> void:
@@ -227,7 +233,7 @@ func _disegna(y: float, passo := PASSO) -> void:
 	_gemme.clear()
 	for i in voci.size():
 		var l := Label.new()
-		l.text = voci[i][1]
+		l.text = tr(voci[i][1])
 		l.add_theme_font_size_override("font_size", 13)
 		l.add_theme_color_override("font_outline_color", Color(0.15, 0.04, 0.1))
 		l.add_theme_constant_override("outline_size", 4)
@@ -253,7 +259,7 @@ func _disegna(y: float, passo := PASSO) -> void:
 
 func _colora() -> void:
 	for i in _righe.size():
-		_righe[i].text = ("›  %s  ‹" if i == indice and not voci[i][0] in OPZIONI else "%s") % voci[i][1]
+		_righe[i].text = ("›  %s  ‹" if i == indice and not voci[i][0] in OPZIONI else "%s") % tr(voci[i][1])
 		_righe[i].add_theme_color_override("font_color", COLORE_SCELTA if i == indice else (COLORE.darkened(0.35) if voci[i][0] in PREGI and not Partita.porta(voci[i][0]) else COLORE))
 
 

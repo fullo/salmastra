@@ -791,7 +791,7 @@ func _crea_titoli() -> Quadro:
 	q.f["rullo"] = rullo
 	var y := 0.0
 	for s in TITOLI:
-		var capo := _testo(s[0].to_upper(), 16, Color(1.0, 0.76, 0.46))
+		var capo := _testo(tr(s[0]).to_upper(), 16, Color(1.0, 0.76, 0.46))
 		capo.position = Vector2(0, y)
 		rullo.add_child(capo)
 		y += SEZIONE - 14.0
@@ -812,7 +812,7 @@ func _crea_titoli() -> Quadro:
 	saluto.position = Vector2(0, 150)
 	q.add_child(saluto)
 	q.f["saluto"] = saluto
-	var conto := _testo("Punteggio %07d   ·   Segreti trovati %d" % [Partita.punteggio, Partita.segreti_trovati], 12, Color(0.93, 0.82, 0.82))
+	var conto := _testo(tr("Punteggio %07d   ·   Segreti trovati %d") % [Partita.punteggio, Partita.segreti_trovati], 12, Color(0.93, 0.82, 0.82))
 	conto.position = Vector2(0, 186)
 	q.add_child(conto)
 	q.f["conto"] = conto

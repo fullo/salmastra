@@ -1,3 +1,5 @@
+(English below)
+
 SALMASTRA per Windows
 
 Serve Windows 10 o successivo a 64 bit, con una scheda video che supporti OpenGL 3.3.
@@ -18,3 +20,28 @@ COMANDI (si vedono anche nel menu)
 Funziona anche con un joypad.
 
 La partita si salva da sola a ogni lanterna.
+La lingua si cambia in Opzioni > Lingua / Language.
+
+----------------------------------------------------------------------
+
+SALMASTRA for Windows
+
+You need 64-bit Windows 10 or later and a graphics card that supports OpenGL 3.3.
+
+HOW TO START
+1. Right-click the zip and choose "Extract All": don't start the game from inside the zip.
+2. Double-click Salmastra.exe.
+3. If "Windows protected your PC" appears, click "More info" and then
+   "Run anyway". It happens because the game has no digital signature.
+
+CONTROLS (they are also shown in the menu)
+  A / D      run                W / S      aim
+  Space      jump (twice in midair)
+  J          shoot              K          roll
+  S          crouch             S + J      mine
+  L          hold aim           Q          switch weapon
+  E          Lighthouse Flash   Esc        pause
+It also works with a gamepad.
+
+The game saves by itself at every lantern.
+To change language: Options > Lingua / Language.

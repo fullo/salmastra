@@ -857,7 +857,7 @@ func _rimettiti_in_piedi(quanto: float) -> void:
 func _su_rialzata() -> void:
 	_fine_caduta()
 	_invulnerabile = INVULNERABILE_RIALZATA
-	get_parent().hud.avviso("Nives si rialza. " + ("Resta una vita." if Partita.vite == 1 else "Restano %d vite." % Partita.vite), 1.6)
+	get_parent().hud.avviso(tr("Nives si rialza. ") + (tr("Resta una vita.") if Partita.vite == 1 else tr("Restano %d vite.") % Partita.vite), 1.6)
 
 
 func _su_vita_persa() -> void:

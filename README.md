@@ -46,7 +46,7 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
 - I menu si usano con frecce o W/S, Invio o Spazio, Esc per tornare indietro; oppure col joypad (croce o levetta, A, B) o col mouse.
 - **Menu iniziale**: se c'è una partita salvata, «Continua» la riprende e «Ricomincia da capo» la cancella (chiede conferma); poi «Opzioni» ed «Esci».
-- **Opzioni**: comandi (tastiera, joypad o entrambi), musica, effetti sonori, finestra o tutto schermo. Restano salvate.
+- **Opzioni**: comandi (tastiera, joypad o entrambi), musica, effetti sonori, finestra o tutto schermo, lingua (italiano o inglese, docs/lingue.md). Restano salvate.
 - **Esc durante il gioco** apre la pausa: riprendi, torna all'ultima lanterna, opzioni, menu iniziale, esci dal gioco.
 - Il gioco salva da solo a ogni lanterna, segreto, vita persa e stage superato, e quando si esce. Riprendendo si riparte dall'ultima lanterna con vite, punteggio, tempo, armi, pezzi e segreti; premi e casse già presi non tornano, i nemici sì.
 - I file sono `partita.cfg` e `opzioni.cfg` nella cartella dei dati utente di Godot (`user://`).

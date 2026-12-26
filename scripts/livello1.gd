@@ -565,7 +565,7 @@ func _physics_process(delta: float) -> void:
 		z = _zona  # la cabina nascosta non cambia zona
 	if z != _zona and z >= 0:
 		_zona = z
-		hud.avviso("%d · %s" % [z + 1, ZONE[z][1]], 3.0)
+		hud.zona(z + 1, ZONE[z][1])
 	# il tema della zona suona fino alla Sentinella e riprende dopo una vita persa: mai silenzio lungo la strada
 	if _zona >= 0 and Partita.in_gioco() and not combattimento and not vinto:
 		Suoni.musica(ZONE[_zona][2])

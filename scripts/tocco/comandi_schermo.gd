@@ -89,8 +89,8 @@ func _uscita() -> String:
 	if modo != "quadro":
 		return ""
 	if gioco.quadro_aperto:
-		return "Salta"
-	return "Menu" if gioco._vittoria_pronta else ""
+		return tr("Salta")
+	return tr("Menu") if gioco._vittoria_pronta else ""
 
 
 # --- Dita ------------------------------------------------------------------------------------

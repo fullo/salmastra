@@ -1,3 +1,5 @@
+(English below)
+
 SALMASTRA per Linux
 
 Serve un sistema a 64 bit (x86_64) con glibc 2.28 o successiva e OpenGL 3.3.
@@ -23,3 +25,33 @@ COMANDI (si vedono anche nel menu)
 Funziona anche con un joypad.
 
 La partita si salva da sola a ogni lanterna.
+La lingua si cambia in Opzioni > Lingua / Language.
+
+----------------------------------------------------------------------
+
+SALMASTRA for Linux
+
+You need a 64-bit system (x86_64) with glibc 2.28 or later and OpenGL 3.3.
+
+HOW TO START
+1. Extract the zip:
+     unzip salmastra_VERSIONE_linux.zip
+2. Make the game executable (it usually is already):
+     chmod +x Salmastra.x86_64
+3. Start it:
+     ./Salmastra.x86_64
+
+The file icona.png is the game's icon: on Linux an executable cannot contain one,
+you can assign it yourself from the file's properties or from a shortcut.
+
+CONTROLS (they are also shown in the menu)
+  A / D      run                W / S      aim
+  Space      jump (twice in midair)
+  J          shoot              K          roll
+  S          crouch             S + J      mine
+  L          hold aim           Q          switch weapon
+  E          Lighthouse Flash   Esc        pause
+It also works with a gamepad.
+
+The game saves by itself at every lantern.
+To change language: Options > Lingua / Language.

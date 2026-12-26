@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 				_avvisato = true
 				verso = -verso
 				if livello.hud:
-					livello.hud.avviso("Arriva la bufera!  Vento " + ("verso destra  >>>" if verso > 0 else "verso sinistra  <<<"), 2.5)
+					livello.hud.avviso(tr("Arriva la bufera!  Vento ") + tr("verso destra  >>>" if verso > 0 else "verso sinistra  <<<"), 2.5)
 				Suoni.suona("raffica")
 		elif ciclo >= CALMA + AVVISO:
 			meta = 1.0

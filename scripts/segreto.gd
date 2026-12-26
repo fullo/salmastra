@@ -58,14 +58,14 @@ func _su_corpo(corpo: Node) -> void:
 
 ## Scritta per un segreto appena scoperto (la usano anche le lanterne segrete).
 static func annuncio(esito: Dictionary) -> String:
-	var testo := "Segreto %d/%d" % [Partita.segreti_livello.size(), Partita.segreti_totali]
+	var testo := Partita.tr("Segreto %d/%d") % [Partita.segreti_livello.size(), Partita.segreti_totali]
 	if esito.get("tipo") == "pezzo":
-		var nome: String = Partita.NOMI_ARMI[esito["arma"]]
+		var nome: String = Partita.tr(Partita.NOMI_ARMI[esito["arma"]])
 		if esito["completa"]:
-			testo += "\n%s: arma completa!" % nome
+			testo += Partita.tr("\n%s: arma completa!") % nome
 			Suoni.suona("premio")
 		else:
-			testo += "\nPezzo %s %d/%d" % [Partita.DI_ARMI[esito["arma"]], esito["n"], esito["di"]]
+			testo += Partita.tr("\nPezzo %s %d/%d") % [Partita.tr(Partita.DI_ARMI[esito["arma"]]), esito["n"], esito["di"]]
 	return testo
 
 

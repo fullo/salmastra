@@ -33,7 +33,7 @@ const TAPPE := {
 	"stage_boss_e": ["piovra/arena", "piovra/piovra", "piovra/attrezzi", "piovra/braccio", "piovra/effetti", "piovra/draga"],
 }
 const FOTOGRAMMI := 3  # quanti ne bastano perché la scheda video abbia visto tutto
-const LETTERE := "0123456789 +/%:!?.,'·«»ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzàèéìòù"
+const LETTERE := "0123456789 +/%:!?.,'·«»“”ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzàèéìòù"
 
 static var _comuni: Array = []  # immagini tenute in memoria per tutta la partita
 static var _di_tappa: Array = []  # quelle della tappa in corso: cambiando tappa si liberano

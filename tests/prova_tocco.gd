@@ -75,7 +75,7 @@ func _menu() -> void:
 	await _attendi(30)
 	await _tocca_voce(voci.find("opzioni"))
 	_verifica("un tocco apre le Opzioni", T.gioco.menu.pagina == "opzioni", T.gioco.menu.pagina)
-	_verifica("sul telefono: pulsanti sì, finestra e tastiera no", T.gioco.menu.voci.map(func(v): return v[0]) == ["musica", "effetti", "pulsanti", "indietro"], T.gioco.menu.voci)
+	_verifica("sul telefono: pulsanti sì, finestra e tastiera no", T.gioco.menu.voci.map(func(v): return v[0]) == ["musica", "effetti", "pulsanti", "lingua", "indietro"], T.gioco.menu.voci)
 	c.indietro()
 	await _attendi(10)
 	_verifica("il tasto Indietro torna al titolo", T.gioco.menu.pagina == "titolo", T.gioco.menu.pagina)

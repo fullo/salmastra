@@ -141,6 +141,7 @@ func _gui_input(ev: InputEvent) -> void:
 
 
 func _scritta(pos: Vector2, testo: String, dim: int, colore: Color, largo := -1.0, dove := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	testo = tr(testo)
 	var f: Font = ThemeDB.fallback_font
 	if dim > 20:
 		f = Caratteri.GRANDE
@@ -154,6 +155,7 @@ func _paragrafo(y: float, titolo: String, testo: String) -> float:
 	var f := ThemeDB.fallback_font
 	var x := SCHEDA.position.x + 10.0
 	var largo := SCHEDA.size.x - 20.0
+	testo = tr(testo)
 	_scritta(Vector2(x, y), titolo, 10, SOTTO)
 	draw_multiline_string(f, Vector2(x, y + 14.0), testo, HORIZONTAL_ALIGNMENT_LEFT, largo, 11, -1, CHIARO)
 	return y + 14.0 + f.get_multiline_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, largo, 11).y
@@ -164,7 +166,7 @@ func _draw() -> void:
 	var note := range(_voci.size()).filter(func(i): return _nota(i)).size()
 	_scritta(Vector2(0, 27), "ENCICLOPEDIA", 22, Color(1.0, 0.82, 0.55), 640, HORIZONTAL_ALIGNMENT_CENTER)
 	var nome_sezione: String = "Armi" if sezione == ARMI else Bestiario.BIOMI[sezione - 1] if note > 0 else "Regione da esplorare"
-	_scritta(Vector2(0, 48), "‹   %s  ·  %d su %d   ›" % [nome_sezione, note, _voci.size()], 12, SOTTO, 640, HORIZONTAL_ALIGNMENT_CENTER)
+	_scritta(Vector2(0, 48), tr("‹   %s  ·  %d su %d   ›") % [tr(nome_sezione), note, _voci.size()], 12, SOTTO, 640, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in _voci.size() + 1:
 		var ultima := i == _voci.size()
 		var r := _riga(i)
@@ -198,7 +200,7 @@ func _disegna_mostro(v: Dictionary) -> void:
 	if v.has("boss"):
 		righe.push_front(["Tipo", "Boss di fine livello" if v["boss"] == 1 else "Grande boss"])
 	else:
-		righe.append(["Stormi colpiti" if v["id"] == "rondine" else "Uccisi", "%d su %d" % [Schede.diversi(v), Bestiario.da_uccidere(v)]])
+		righe.append(["Stormi colpiti" if v["id"] == "rondine" else "Uccisi", tr("%d su %d") % [Schede.diversi(v), Bestiario.da_uccidere(v)]])
 	if completa:
 		righe.append(["Punti ferita", " + ".join(Bestiario.energia(v).map(func(n): return str(Partita.vita_mostro(int(n)))))])
 	for i in righe.size():
@@ -209,7 +211,7 @@ func _disegna_mostro(v: Dictionary) -> void:
 		_disegna_armi_contro(_armi_contro(v["id"]), 95.0 + righe.size() * 21.5)
 	var y := _paragrafo(198, "Storia", v["storia"])
 	if completa:
-		_paragrafo(y + 6.0, "Tattica", v["fa"] + " " + v["batte"])
+		_paragrafo(y + 6.0, "Tattica", tr(v["fa"]) + " " + tr(v["batte"]))
 	else:
 		_paragrafo(y + 6.0, "Tattica", _dove_mancano(v))
 
@@ -219,9 +221,9 @@ func _dove_mancano(v: Dictionary) -> String:
 	var dove: Dictionary = Schede.mancanti(v)
 	var posti := []
 	for stage in dove:
-		posti.append("%s (%d)" % [_nome_stage(stage), dove[stage]])
+		posti.append("%s (%d)" % [tr(_nome_stage(stage)), dove[stage]])
 	var che := "Si scopre colpendo almeno una rondine di ogni stormo." if v["id"] == "rondine" else "Si scopre uccidendo tutti quelli del gioco."
-	return "%s Mancano: %s." % [che, ", ".join(posti)]
+	return tr("%s Mancano: %s.") % [tr(che), ", ".join(posti)]
 
 
 ## La voce «Arma» della scheda completa: quali convengono e quali no.
@@ -229,7 +231,7 @@ func _disegna_armi_contro(contro: Dictionary, y: float) -> void:
 	var righe := []
 	for r in [["Ideali: ", "migliori"], ["Non utili: ", "inefficaci"]]:
 		if not contro.get(r[1], []).is_empty():
-			righe.append(r[0] + _nomi_armi(contro[r[1]]))
+			righe.append(tr(r[0]) + _nomi_armi(contro[r[1]]))
 	if righe.is_empty():
 		return
 	_scritta(Vector2(410, y), "Arma", 9, SOTTO)
@@ -247,7 +249,7 @@ func _armi_contro(id: String) -> Dictionary:
 func _nomi_armi(armi: Array) -> String:
 	var nomi := []
 	for a in armi:
-		var n: String = Partita.NOMI_ARMI[a].split(" ")[0] if Schede.livello_arma(a) > 0 else "una ancora da trovare"
+		var n: String = Partita.nome_breve(a) if Schede.livello_arma(a) > 0 else tr("una ancora da trovare")
 		if not n in nomi:
 			nomi.append(n)
 	return ", ".join(nomi)
@@ -258,6 +260,12 @@ func _nome_stage(n: int) -> String:
 		var scena: String = load("res://scripts/gioco.gd").ECOSISTEMI[n / 4][n % 4]
 		_nomi_stage[n] = Bestiario.iniziale("res://scripts/%s.gd" % scena.get_file().get_basename(), "nome_livello")
 	return _nomi_stage[n]
+
+
+## Le misure delle armi sono scritte coi decimali all'italiana: in inglese vogliono il punto («6,6» -> «6.6»).
+func _misura(testo: String) -> String:
+	var punto := TranslationServer.get_locale().begins_with("en") and testo.replace(",", ".").is_valid_float()
+	return testo.replace(",", ".") if punto else testo
 
 
 func _disegna_arma(nome: String) -> void:
@@ -284,5 +292,5 @@ func _disegna_arma(nome: String) -> void:
 			continue
 		var testi := [d["gittata"][l], d["danno"][l], d["area"][l]]
 		for i in 3:
-			_scritta(Vector2(colonne[i + 1], yl), testi[i], 11, CHIARO)
+			_scritta(Vector2(colonne[i + 1], yl), _misura(testi[i]), 11, CHIARO)
 		_scritta(Vector2(colonne[1], yl + 11.0), d["livelli"][l], 9, NORMALE)

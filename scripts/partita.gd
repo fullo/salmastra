@@ -109,6 +109,11 @@ const DA_CONSERVARE := ["modalita", "vite", "punteggio", "tempo", "arma", "livel
 	"presi_livello", "_prossima_vita_extra", "rosa_a_cinque"]
 
 
+## La prima parola del nome, dove c'è poco posto: «Rosa», «Fascio», «Dischi».
+func nome_breve(a: String) -> String:
+	return tr(NOMI_ARMI[a].split(" ")[0])
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if get_tree().get_script() != null:

@@ -44,7 +44,7 @@ func _ready() -> void:
 	add_child(_foglio)
 	_foglio.draw.connect(_disegna)
 	_scritta(Caratteri.DIM_MEDIO, 292.0, BIOMI[a / PER_BIOMA], INCHIOSTRO).add_theme_font_override("font", Caratteri.MEDIO)
-	_scritta(11, 317.0, "Prima tappa: %s" % TAPPE[a][1], Color(0.45, 0.2, 0.14))
+	_scritta(11, 317.0, tr("Prima tappa: %s") % tr(TAPPE[a][1]), Color(0.45, 0.2, 0.14))
 	_scritta(9, 340.0, Comandi.adatta("Spazio: prosegui"), Color(0.5, 0.3, 0.22))
 	_nero = ColorRect.new()
 	_nero.color = Color.BLACK
