@@ -87,7 +87,7 @@ func _prova_riparo(s: String) -> void:
 			"dischi":
 				_verifica("%s: il Disco rimbalza" % s, not consumato and not ferito and not aperto, [consumato, m.vita])
 			"fascio":
-				_verifica("%s: chiuso, il Fascio non fa niente" % s, not ferito and not aperto, m.vita)
+				_verifica("%s: chiuso, la Torcia non fa niente" % s, not ferito and not aperto, m.vita)
 			"rosa":
 				_verifica("%s: la scheggia è parata" % s, consumato and not ferito, m.vita)
 			"eco":
@@ -120,7 +120,7 @@ func _prova_doppio_e_meta() -> void:
 		m.set_physics_process(false)
 		var vita: int = m.vita
 		Dati.colpisci(m, 3, "fascio")
-		_verifica("%s: allo scoperto, immune al Fascio" % s, not m.guscio_chiuso() and m.vita == vita, m.vita)
+		_verifica("%s: allo scoperto, immune alla Torcia" % s, not m.guscio_chiuso() and m.vita == vita, m.vita)
 		m.free()
 
 

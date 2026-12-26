@@ -8,7 +8,7 @@ extends Node2D
 ##     stordita a mandibole aperte. Si salta col balzo o si passa rotolando.
 ##   Sputo: alza la testa da un buco al centro e sputa ventagli di cristalli a mandibole aperte.
 ## Le placche parano i colpi; la testa si ferisce solo a mandibole aperte.
-## Il Fascio tenuto sugli occhi la abbaglia: si ferma e apre le mandibole (poi per un po' non ci ricasca).
+## La Torcia tenuta sugli occhi la abbaglia: si ferma e apre le mandibole (poi per un po' non ci ricasca).
 
 signal sconfitto
 
@@ -323,7 +323,7 @@ func _abbagliata() -> void:
 		_cambia("rientro" if testa.y < suolo else "scelta")
 
 
-## Il Fascio sugli occhi: se ci resta mezzo secondo la scolopendra si ferma abbagliata.
+## La Torcia sugli occhi: se ci resta mezzo secondo la scolopendra si ferma abbagliata.
 func _controlla_fascio(delta: float) -> void:
 	if stato in ["abbagliata", "stordita", "ingresso"] or _ricarica_abbaglio > 0.0 or testa.y > suolo:
 		_abbaglio = 0.0

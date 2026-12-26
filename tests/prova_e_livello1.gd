@@ -240,7 +240,7 @@ func _segreti() -> void:
 	await _attendi(90)
 	await _tieni(["destra"], 110)
 	_trovato("e1_saracinesca")
-	# le lanterne: nessuna è a portata di mano, tutte sono a portata del Fascio
+	# le lanterne: nessuna è a portata di mano, tutte sono a portata della Torcia
 	for l in get_nodes_in_group("lanterna_segreta"):
 		print("       lanterna segreta a ", l.global_position / Vector2(U, -U))
 

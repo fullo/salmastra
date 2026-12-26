@@ -372,7 +372,7 @@ func _oltre(x: float) -> void:
 	await _guida(x)
 
 
-## Le quattro lanterne si accendono col Fascio da un posto dove si arriva senza altri aiuti.
+## Le quattro lanterne si accendono con la Torcia da un posto dove si arriva senza altri aiuti.
 func _lanterne() -> void:
 	Partita.armi_possedute.append("fascio")
 	await _illumina(85.4, 5.5, "su")

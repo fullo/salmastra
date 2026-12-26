@@ -582,7 +582,7 @@ func _ascolta(delta: float) -> void:
 			if rumore != null:
 				_sentito = rumore
 			elif n._fascio.visible:
-				_sentito = n.global_position  # anche il raggio continuo del Fascio ronza
+				_sentito = n.global_position  # anche il raggio continuo della Torcia ronza
 		# un'onda che torna al muso dal punto in cui ha sentito qualcosa
 		_t_onda -= delta
 		if _sentito != Vector2.INF:

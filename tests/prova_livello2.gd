@@ -169,14 +169,14 @@ func _prove() -> void:
 	Input.action_release("destra")
 	_verifica("si risale dal canale al porto", P().x > 293.0 and P().y > -0.2, P())
 
-	# Zona 3: il casotto del dazio si apre col Fascio
+	# Zona 3: il casotto del dazio si apre con la Torcia
 	await _metti(Vector2(304, 0.1))
 	Partita.arma = "fascio"
 	Partita.livelli_armi["fascio"] = 2  # le pareti false si vedono dal livello II
 	nives.verso = 1
 	await _tieni(["sparo"], 60)
 	Partita.arma = "rosa"
-	_verifica("il Fascio rivela la porta del casotto", get_nodes_in_group("falsa").size() == 0, get_nodes_in_group("falsa").size())
+	_verifica("la Torcia rivela la porta del casotto", get_nodes_in_group("falsa").size() == 0, get_nodes_in_group("falsa").size())
 	await _vai_a(310.0)
 	_verifica("nel casotto c'è un segreto", _segreto("casotto_del_dazio").aperto, P())
 	_verifica("il livello ha almeno 5 segreti con un potenziamento d'arma", get_nodes_in_group("segreto").filter(func(x): return x.premio in ["rosa", "fascio", "dischi"]).size() >= 5, get_nodes_in_group("segreto").size())
@@ -224,7 +224,7 @@ func _prove() -> void:
 	await _tieni(["rotola", "destra"], 90)
 	await _attendi(40)
 	_verifica("dallo scafo si esce dal portello rotolando", P().x > 355.0 and P().x < 360.0, P())
-	# il ponte levatoio è alzato: si accende la lanterna col Fascio
+	# il ponte levatoio è alzato: si accende la lanterna con la Torcia
 	await _metti(Vector2(355, 0.1))
 	await _tieni(["destra"], 60)
 	_verifica("il ponte alzato sbarra la strada", P().x < 360.0, P())
@@ -233,11 +233,11 @@ func _prove() -> void:
 	nives.verso = 1
 	await _tieni(["sparo"], 70)
 	Partita.arma = "rosa"
-	_verifica("il Fascio accende la lanterna del molo", liv.lanterna_molo.acceso, liv.lanterna_molo.luce)
+	_verifica("la Torcia accende la lanterna del molo", liv.lanterna_molo.acceso, liv.lanterna_molo.luce)
 	await _attendi(100)
 	await _tieni(["destra"], 150)
 	_verifica("il ponte abbassato porta alla banchina del bacino", P().x > 368.0 and P().y > -0.5, P())
-	# senza Fascio: il fermo della catena si spezza con la Rosa sparando in diagonale
+	# senza Torcia: il fermo della catena si spezza con la Rosa sparando in diagonale
 	liv.ponte.rotation = -PI * 0.5
 	liv.ponte.abbassato = false
 	await _metti(Vector2(354.6, 0.1))

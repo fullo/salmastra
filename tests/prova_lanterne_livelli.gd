@@ -1,6 +1,6 @@
 extends SceneTree
 ## Ogni lanterna segreta di un livello si può accendere davvero: cerca un punto da cui Nives, in piedi,
-## la prende mirando in una delle otto direzioni, ci va, apre il blocco se serve e usa il Fascio.
+## la prende mirando in una delle otto direzioni, ci va, apre il blocco se serve e usa la Torcia.
 ##   LIVELLO=c_livello1 godot --headless --path . --fixed-fps 60 -s tests/prova_lanterne_livelli.gd
 
 const U := 29.0

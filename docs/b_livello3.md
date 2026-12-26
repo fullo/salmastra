@@ -45,7 +45,7 @@ Nessun pezzo d'arma nuova qui: se mancano pezzi della Valanga (o di un'arma di p
 | b3_grotta_volta | zona 2, x 186 | sale incrinato sotto la volta, colpo a terra; si esce dalla galleria | Dischi |
 | b3_terrazzino | zona 2, x 233 | cornici alte sopra il crepaccio | Dischi (+ Lampo) |
 | b3_cumulo_cavo | zona 3, x 344 | varco basso, solo rotolando | Rosa |
-| b3_sperone | zona 4, x 469 | sopra lo sperone, dalle piattaforme | Fascio |
+| b3_sperone | zona 4, x 469 | sopra lo sperone, dalle piattaforme | Torcia |
 | b3_nicchia | zona 5, x 533 | sale incrinato sul ripiano, colpo a terra | Dischi |
 
 Nessun passaggio obbligato e nemmeno il boss richiedono un'arma da assemblare.

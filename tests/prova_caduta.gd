@@ -91,7 +91,7 @@ func _scrigno() -> void:
 	await _attendi(45)
 	Input.action_release("sinistra")
 	await _attendi(80)
-	_verifica("dà il potenziamento della Rosa, non un pezzo del Fascio", s.aperto and Partita.livello_arma("rosa") == 2 and Partita.pezzi["fascio"] == 0 and Partita.segreti_livello.has("parete_di_partenza"), [s.aperto, Partita.livelli_armi, Partita.pezzi])
+	_verifica("dà il potenziamento della Rosa, non un pezzo della Torcia", s.aperto and Partita.livello_arma("rosa") == 2 and Partita.pezzi["fascio"] == 0 and Partita.segreti_livello.has("parete_di_partenza"), [s.aperto, Partita.livelli_armi, Partita.pezzi])
 	Partita.livelli_armi["rosa"] = 1
 
 

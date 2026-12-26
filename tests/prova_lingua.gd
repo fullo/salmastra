@@ -121,7 +121,7 @@ func _nel_gioco(opzioni: Node) -> void:
 	partita.pezzi["fascio"] = 1
 	var segreto: Script = load("res://scripts/segreto.gd")
 	var annuncio: String = segreto.annuncio({"tipo": "pezzo", "arma": "fascio", "completa": false, "n": 1, "di": 3})
-	_verifica("annuncio di un segreto", annuncio.begins_with("Secret ") and annuncio.ends_with("Part of the Lantern Beam 1/3"), annuncio)
+	_verifica("annuncio di un segreto", annuncio.begins_with("Secret ") and annuncio.ends_with("Part of the Torch 1/3"), annuncio)
 	_verifica("nome breve di un'arma", partita.nome_breve("dischi") == "Discs", partita.nome_breve("dischi"))
 	gioco.queue_free()
 	await process_frame

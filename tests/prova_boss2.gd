@@ -62,7 +62,7 @@ func _prove() -> void:
 	_verifica("a sfera il contatto con la Scolopendra non fa male", nives.colpi_subiti == colpi, nives.colpi_subiti - colpi)
 	Input.action_release("rotola")
 	await _attendi(10)
-	# il Fascio sugli occhi la abbaglia
+	# la Torcia sugli occhi la abbaglia
 	await _fino_a_stato(b, "sputo")
 	for i in 120:
 		await physics_frame
@@ -84,7 +84,7 @@ func _prove() -> void:
 	for a in ["mira_ferma", "destra", "su", "sparo"]:
 		Input.action_release(a)
 	Partita.arma = "rosa"
-	_verifica("il Fascio sugli occhi la abbaglia", abbagliata, b.stato)
+	_verifica("la Torcia sugli occhi la abbaglia", abbagliata, b.stato)
 	if abbagliata:
 		await _attendi(5)
 		v0 = b.vita

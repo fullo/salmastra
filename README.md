@@ -57,9 +57,9 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 - **Rosa di schegge**: cinque livelli, da un colpo a cinque; il quinto si apre solo dal secondo bioma (`SCHEGGE_ROSA` in `scripts/partita.gd`). Prima della Scolopendra tre segreti la potenziano sempre, e a chi li salta la lanterna del bacino la porta comunque al terzo livello. Le altre armi hanno tre livelli.
 - **Continue** illimitati: si riparte dall'ultima lanterna con le vite piene e il punteggio azzerato.
 - **Tempo** di 15 minuti; quello avanzato diventa un bonus alla fine.
-- **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti; dalla grotta in poi può farlo anche in certe officine nascoste. Nessuna è obbligatoria, ma solo il Fascio e, da vicino, l'Eco accendono le lanterne segrete (docs/arsenale.md).
+- **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti; dalla grotta in poi può farlo anche in certe officine nascoste. Nessuna è obbligatoria, ma solo la Torcia e, da vicino, l'Eco accendono le lanterne segrete (docs/arsenale.md).
   Che cosa fa ogni arma, livello per livello: [guida alle armi](docs/armi.md). Tutti i mostri e i boss: [guida ai mostri](docs/mostri.md).
-- **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Fascio della lanterna, Dischi rimbalzanti (la Rosa fino al livello 5, le altre fino al 3), energia, Lampi, vite, punti.
+- **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Torcia, Dischi rimbalzanti (la Rosa fino al livello 5, le altre fino al 3), energia, Lampi, vite, punti.
 - **Difficile e inferno**: due modalità che si aprono finendo il gioco (docs/modalita.md).
 - **Cinque frammenti di lente** nascosti nel livello: raccolti tutti, la lanterna di Nives dura di più.
 
@@ -67,7 +67,7 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
 1. **L'approdo nelle dune**: corsa, prima arma, la duna da scendere rotolando, le due lezioni (il varco basso da passare a sfera, il sale incrinato da aprire con una mina), la coffa di un albero spezzato.
 2. **Il cimitero di navi**: ponti marci da sfondare col colpo a terra, la "Clementina" con il pozzo che scende sotto la sabbia, una parete falsa e la galleria verso la cabina nascosta del guardiano.
-3. **Le miniere di sale**: buio, il Fascio che fa luce e attira le falene, un cunicolo da fare rotolando, un muro di sale da aprire con una mina.
+3. **Le miniere di sale**: buio, la Torcia che fa luce e attira le falene, un cunicolo da fare rotolando, un muro di sale da aprire con una mina.
 4. **Le dune del vento**: tempesta di sabbia a cicli (il vento spinge chi sta in piedi, la sfera resiste meglio), crepacci da saltare con lo slancio, il Verme, la Corazza vuota.
 5. **La torre del faro**: la spirale intorno alla torre che ruota, fino al pianerottolo.
 
@@ -76,7 +76,7 @@ Sul pianerottolo, davanti alla porta della lanterna, la **Sentinella di Sale**: 
 Nello stage del boss, la lanterna del faro e il **Paguro della Lente**:
 
 - **Fase 1**: carica laterale (dopo l'urto contro la parete resta stordito e il corpo si colpisce), mortai di cristallo (la lente è scoperta mentre spara), chela radente (si passa sotto solo rotolando).
-- **Fase 2**: si ritira nella tempesta. Il pugno dell'ancora resta piantato e si colpisce; le falene che evoca, senza il Fascio, tornano alla sua lente e la feriscono; l'onda di sabbia si salta.
+- **Fase 2**: si ritira nella tempesta. Il pugno dell'ancora resta piantato e si colpisce; le falene che evoca, senza la Torcia, tornano alla sua lente e la feriscono; l'onda di sabbia si salta.
 - **Fase 3**: il guscio si spacca, cadono due pilastri, il paguro si aggrappa alla parete. Il raggio della lente si evita dietro i pilastri, e subito dopo la lente è fragile. A vita finita cade a terra: il colpo finale è un **colpo a terra sulla lente**.
 
 Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro riprende dalla fase raggiunta.

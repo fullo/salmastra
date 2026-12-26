@@ -6,7 +6,7 @@ extends LivelloBase
 ##   2. I canali asciutti     (x 140..300)  carrello delle saline sul ponte di legno sopra la gola,
 ##                                           travi basse da passare a sfera, il cunicolo sotto l'argine
 ##   3. Il porto arenato      (x 300..400)  carico della gru sopra il fondo asciutto, scafo da sfondare,
-##                                           lanterna del molo da accendere col Fascio per il ponte levatoio
+##                                           lanterna del molo da accendere con la Torcia per il ponte levatoio
 ## Poi il bacino di carenaggio (x 402..428) con la Scolopendra di Quarzo, a una sola fase.
 ## Coordinate in unità (U = 29 px), Y verso l'alto.
 
@@ -54,7 +54,7 @@ func _costruisci() -> void:
 	_lanterne()
 
 
-## Lanterne segrete (docs/lanterne-segrete.md): le accende solo il Fascio e sono tutte facoltative.
+## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
 	_lanterna(Vector2(273, -0.6), "lanterna_canale", "rosa")
 	_lanterna_nel_blocco(Vector2(263.75, -0.3), "lanterna_argine", "dischi", "fragile")
@@ -562,14 +562,14 @@ func _zona3() -> void:
 	ponte.position = u(360, 0)
 	add_child(ponte)
 	lanterna_molo.accesa.connect(ponte.abbassa)
-	# senza Fascio: si spezza a colpi il fermo della catena che tiene alzato il ponte
+	# senza Torcia: si spezza a colpi il fermo della catena che tiene alzato il ponte
 	fermo = PortoOggetti.Fermo.new()
 	fermo.position = u(359.6, 6.4)  # davanti al ponte alzato, così una diagonale da terra lo prende
 	fermo.aggancio = u(366.5, 0.3)
 	add_child(fermo)
 	fermo.spezzato.connect(ponte.abbassa)
 	_palo(366.5, 0, 1.2)
-	_cartello(354, "Il ponte levatoio è alzato. Accendi la lanterna del molo col Fascio, oppure spezza a colpi il fermo della catena.")
+	_cartello(354, "Il ponte levatoio è alzato. Accendi la lanterna del molo con la Torcia, oppure spezza a colpi il fermo della catena.")
 	_baratro(360, 367, -16)
 	_rett(366.9, -30, 367.5, 0, "pietra")
 	# banchina C: la Corazza fa da guardia al bacino

@@ -111,7 +111,7 @@ func _prove() -> void:
 	await _salta(20); await _attendi(60)
 	Input.action_release("destra")
 	_verifica("si sale sulla rupe", P().y > 1.0 and P().x > 300.0, P())
-	# la parete falsa cede ai colpi della Rosa (senza Fascio) e porta alla cabina del guardiano
+	# la parete falsa cede ai colpi della Rosa (senza Torcia) e porta alla cabina del guardiano
 	await _metti(Vector2(297, -2.9))
 	nives.verso = 1
 	await _tieni(["sparo"], 90)

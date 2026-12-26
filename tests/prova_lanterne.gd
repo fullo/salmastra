@@ -25,12 +25,12 @@ func _initialize() -> void:
 	liv.registra_in_partita()
 	_verifica("contano fra i segreti solo quelle col premio", Partita.segreti_totali == 2, Partita.segreti_totali)
 
-	# senza Fascio non si accendono
+	# senza Torcia non si accendono
 	await _porta(-2)
 	await _spara("su", 60)
 	_verifica("la Rosa non accende la lanterna", not alta.accesa, alta.accesa)
 	var aiuto: String = alta.AIUTO
-	_verifica("senza Fascio il colpo fa comparire l'aiuto", liv.hud._consiglio.text == aiuto, liv.hud._consiglio.text)
+	_verifica("senza Torcia il colpo fa comparire l'aiuto", liv.hud._consiglio.text == aiuto, liv.hud._consiglio.text)
 	await _attendi(360)
 	_verifica("l'aiuto sparisce da solo", liv.hud._consiglio.text != aiuto, liv.hud._consiglio.text)
 	alta.colpisci(5)
@@ -41,22 +41,22 @@ func _initialize() -> void:
 	Partita.arma = "fascio"
 	var lampi: int = Partita.lampi
 	await _spara("su", 50)
-	_verifica("il Fascio accende la lanterna in alto", alta.accesa, alta.luce)
+	_verifica("la Torcia accende la lanterna in alto", alta.accesa, alta.luce)
 	await _attendi(90)
 	_verifica("il premio vola da Nives", Partita.lampi == lampi + 1, Partita.lampi)
 	_verifica("vale come segreto", Partita.segreti_livello.has("alta"), Partita.segreti_livello)
 
-	# chi ha il Fascio non riceve l'aiuto
+	# chi ha la Torcia non riceve l'aiuto
 	liv.remove_meta("aiuto_lanterna")
 	trappola.colpisci(5)
 	await _attendi(2)
-	_verifica("col Fascio niente aiuto", liv.hud._consiglio.text != aiuto, liv.hud._consiglio.text)
+	_verifica("con la Torcia niente aiuto", liv.hud._consiglio.text != aiuto, liv.hud._consiglio.text)
 
 	# nel blocco: la luce si ferma sul blocco, i colpi lo rompono, poi si accende
 	Partita.lanterna = Partita.lanterna_max
 	await _porta(-1)
 	await _spara("destra_fermo", 60)
-	_verifica("murata, il Fascio non la accende", not murata.accesa and murata.nascosta(), murata.luce)
+	_verifica("murata, la Torcia non la accende", not murata.accesa and murata.nascosta(), murata.luce)
 	Partita.arma = "rosa"
 	await _spara("destra_fermo", 150)
 	_verifica("i colpi aprono il blocco", not murata.nascosta(), murata.nascosta())

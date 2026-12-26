@@ -24,26 +24,26 @@ func _initialize() -> void:
 	Partita.cambia_arma()
 	_verifica("Q alterna solo le armi possedute", seconda == "dischi" and Partita.arma == "rosa", [seconda, Partita.arma])
 	_verifica("il livello 1 ha almeno 5 segreti", Partita.segreti_totali >= 5, Partita.segreti_totali)
-	_verifica("nel livello 1 si ricompone il Fascio", Partita.armi_da_assemblare == ["fascio"], Partita.armi_da_assemblare)
+	_verifica("nel livello 1 si ricompone la Torcia", Partita.armi_da_assemblare == ["fascio"], Partita.armi_da_assemblare)
 
-	# una cassa del Fascio senza Fascio potenzia l'arma in mano
+	# una cassa della Torcia senza Torcia potenzia l'arma in mano
 	Partita.potenzia("fascio")
-	_verifica("senza Fascio la sua cassa potenzia l'arma in mano", Partita.arma == "rosa" and Partita.livelli_armi["rosa"] == 2, Partita.livelli_armi)
+	_verifica("senza Torcia la sua cassa potenzia l'arma in mano", Partita.arma == "rosa" and Partita.livelli_armi["rosa"] == 2, Partita.livelli_armi)
 
 	var segreti: Array = liv.get_children().filter(func(n): return n.is_in_group("segreto"))
 	segreti = segreti.filter(func(n): return n.id != "parete_di_partenza")  # dà sempre la Rosa: prova a parte
 	segreti.sort_custom(func(a, b): return a.position.x < b.position.x)
-	# tocca i primi tre segreti: tre pezzi e il Fascio è ricomposto
+	# tocca i primi tre segreti: tre pezzi e la Torcia è ricomposta
 	for i in 3:
 		await _tocca(nives, segreti[i])
 		if i < 2:
 			_verifica("segreto %d: pezzo %d/3" % [i + 1, i + 1], Partita.pezzi.get("fascio", 0) == i + 1 and not Partita.possiede("fascio"), Partita.pezzi)
-	_verifica("al terzo pezzo il Fascio è ricomposto e in mano", Partita.possiede("fascio") and Partita.arma == "fascio", [Partita.armi_possedute, Partita.arma])
+	_verifica("al terzo pezzo la Torcia è ricomposta e in mano", Partita.possiede("fascio") and Partita.arma == "fascio", [Partita.armi_possedute, Partita.arma])
 	# il quarto dà il premio suo
 	var lanterna_prima: float = Partita.lanterna_max
 	await _tocca(nives, segreti[3])
 	await _attendi(60)
-	_verifica("a Fascio completo il segreto dà il suo premio (olio della lanterna)", Partita.lanterna_max > lanterna_prima, [lanterna_prima, Partita.lanterna_max])
+	_verifica("a Torcia completa il segreto dà il suo premio (olio della lanterna)", Partita.lanterna_max > lanterna_prima, [lanterna_prima, Partita.lanterna_max])
 	_verifica("un segreto si conta una volta sola", Partita.scopri_segreto(segreti[3].id, "rosa").is_empty() and Partita.segreti_livello.size() == 4, Partita.segreti_livello.size())
 
 	# pezzi mancati: si recuperano nei segreti dei livelli dopo, al posto dei potenziamenti
@@ -55,7 +55,7 @@ func _initialize() -> void:
 	_verifica("nel livello dopo il segreto dà il pezzo mancante", e.get("tipo") == "pezzo" and Partita.pezzi["fascio"] == 2, e)
 	_verifica("il contatore del livello riparte", Partita.segreti_livello.size() == 1 and Partita.segreti_totali == 5, Partita.segreti_livello)
 
-	# la parete falsa cede ai colpi anche senza Fascio
+	# la parete falsa cede ai colpi anche senza Torcia
 	var falsa = get_nodes_in_group("falsa")[0]
 	for i in 8:
 		falsa.incrina(1)

@@ -330,7 +330,7 @@ func _aggancia(x: float) -> Node:
 	return null
 
 
-# --- Lanterne segrete (solo col Fascio) ---
+# --- Lanterne segrete (solo con la Torcia) ---
 
 func _prove_lanterne() -> void:
 	_via_creature()
@@ -341,7 +341,7 @@ func _prove_lanterne() -> void:
 		await _metti(Vector2(q[1], q[2]))
 		_col_fascio()
 		await _tieni(["su", "sparo"], 60)
-		_verifica("il Fascio accende %s da terra" % q[0], tutte[q[0]].accesa, P())
+		_verifica("la Torcia accende %s da terra" % q[0], tutte[q[0]].accesa, P())
 	await _attendi(70)
 	_verifica("compaiono il Cane e la Rana", tutte["mostri"]._creati.size() == 2, tutte["mostri"]._creati.size())
 	_via_creature()
@@ -361,7 +361,7 @@ func _prove_lanterne() -> void:
 	_verifica("i colpi aprono il blocco della lanterna murata", not tutte["e3_lanterna_murata"].nascosta(), "")
 	_col_fascio()
 	await _tieni(["sparo"], 60)
-	_verifica("e il Fascio la accende", tutte["e3_lanterna_murata"].accesa, tutte["e3_lanterna_murata"].luce)
+	_verifica("e la Torcia la accende", tutte["e3_lanterna_murata"].accesa, tutte["e3_lanterna_murata"].luce)
 
 
 func _col_fascio() -> void:

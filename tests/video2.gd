@@ -49,7 +49,7 @@ func _dimostrazione() -> void:
 	liv.camera.reset_smoothing()
 	await _dissolvi(0.0, 40)
 	await _attendi(60)
-	# il Fascio ricomposto nel livello 1
+	# la Torcia ricomposta nel livello 1
 	if not Partita.possiede("fascio"):
 		Partita.armi_possedute.append("fascio")
 	Partita.livelli_armi["rosa"] = 2

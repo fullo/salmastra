@@ -1,5 +1,5 @@
 extends SceneTree
-## Che cosa cambia, a ogni livello, in Fascio, Eco, Folgore e Calamita (docs/armi.md).
+## Che cosa cambia, a ogni livello, in Torcia, Eco, Folgore e Calamita (docs/armi.md).
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_armi_livelli.gd
 
 const U := 29.0
@@ -46,7 +46,7 @@ func _prova_gittate() -> void:
 		await _attendi(3)
 		var luce: float = nives._fascio.lunghezza / U
 		nives._fascio.attivo = false
-		_verifica("Fascio %d: gittata" % l, absf(luce - float(dati["fascio"]["gittata"][l - 1])) < 0.2, luce)
+		_verifica("Torcia %d: gittata" % l, absf(luce - float(dati["fascio"]["gittata"][l - 1])) < 0.2, luce)
 		for a in ["dischi", "valanga", "eco"]:
 			var c: Node2D = {"dischi": Disco, "valanga": Valanga, "eco": Eco}[a].new()
 			c.livello = l
@@ -96,11 +96,11 @@ func _prova_fascio() -> void:
 		var prima: float = Partita.lanterna
 		await _attendi(30)
 		ricarica.append((Partita.lanterna - prima) * 2.0)
-		_verifica("Fascio %d: %s la parete falsa" % [l, "rivela" if l >= 2 else "non rivela"], (not is_instance_valid(falsa) or falsa._rivelata) == (l >= 2), l)
+		_verifica("Torcia %d: %s la parete falsa" % [l, "rivela" if l >= 2 else "non rivela"], (not is_instance_valid(falsa) or falsa._rivelata) == (l >= 2), l)
 		if is_instance_valid(falsa):
 			falsa.queue_free()
 		await _attendi(2)
-	_verifica("al livello III il Fascio dura il 25% in più", absf(consumo[0] / consumo[2] - 1.25) < 0.02 and is_equal_approx(consumo[0], consumo[1]), consumo)
+	_verifica("al livello III la Torcia dura il 25% in più", absf(consumo[0] / consumo[2] - 1.25) < 0.02 and is_equal_approx(consumo[0], consumo[1]), consumo)
 	_verifica("e si ricarica più in fretta", ricarica[2] > ricarica[1] * 1.4 and is_equal_approx(ricarica[0], ricarica[1]), ricarica)
 
 

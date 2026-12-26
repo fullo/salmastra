@@ -25,7 +25,7 @@ const RIPARI := """
 ## Quale arma contro quale mostro
 
 L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella inadatta ne fa metà. Chi è segnato come
-immune al Fascio non sente affatto la luce. Le macchine ne sentono al massimo metà, perché il metallo la riflette. Le altre fanno il
+immune alla Torcia non sente affatto la luce. Le macchine ne sentono al massimo metà, perché il metallo la riflette. Le altre fanno il
 danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
 che ci rimbalza sopra. Fanno eccezione il Geode e la Chiocciola lucerna: l'Eco li ferisce il doppio anche da chiusi. Il
 Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Nessuna arma è mai obbligatoria.
@@ -39,15 +39,15 @@ Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché s
 | **Eco** | Attraversa il riparo e ferisce chi c'è dentro |
 | **Folgore** | Passa se il riparo è di metallo, altrimenti è parata |
 | **Calamita** | Strappa il riparo se è di metallo, altrimenti è parata |
-| **Fascio** | Non fa alcun danno, nemmeno al riparo |
+| **Torcia** | Non fa alcun danno, nemmeno al riparo |
 | **Rosa** | È parata; certi ripari cedono dopo molti colpi |
 
 Quando il mostro si scopre, ogni arma torna a ferirlo. Le tabelle consigliano solo armi che a quel punto del viaggio
-si possono già avere, tranne che per il Geode. Col Fascio contro un mostro immune si sente solo il suono della parata.
+si possono già avere, tranne che per il Geode. Con la Torcia contro un mostro immune si sente solo il suono della parata.
 """
 const BIOMI := ["Il mare prosciugato", "La montagna", "La grotta", "Il deserto di vetro", "La città riemersa"]
 const Bestiario := preload("res://scripts/schede/bestiario.gd")
-const CORTI := {"rosa": "Rosa", "dischi": "Dischi", "fascio": "Fascio", "valanga": "Valanga", "eco": "Eco", "folgore": "Folgore",
+const CORTI := {"rosa": "Rosa", "dischi": "Dischi", "fascio": "Torcia", "valanga": "Valanga", "eco": "Eco", "folgore": "Folgore",
 	"calamita": "Calamita"}
 
 

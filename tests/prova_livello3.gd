@@ -177,7 +177,7 @@ func _prove_percorso() -> void:
 	await _attendi(150)
 	Input.action_release("rotola"); Input.action_release("destra")
 	_verifica("si esce dalla stiva della nave B rotolando", P().x > 258.5, P())
-	# scafo sepolto: sopra si passa col doppio salto, la parete falsa si apre col Fascio
+	# scafo sepolto: sopra si passa col doppio salto, la parete falsa si apre con la Torcia
 	await _metti(Vector2(296, -1.9))
 	Input.action_press("destra")
 	await _fino_a(297.5)
@@ -232,7 +232,7 @@ func _prove_segreti() -> void:
 	await _metti(Vector2(117, -1.9))
 	await _tieni(["destra", "rotola"], 70)
 	_verifica("rotolando si trova il segreto della duna cava", nomi["l3_duna_cava"].aperto, P())
-	_verifica("il segreto si conta (e dà un pezzo del Fascio o un premio)", Partita.segreti_trovati == 1, [Partita.segreti_trovati, Partita.pezzi])
+	_verifica("il segreto si conta (e dà un pezzo della Torcia o un premio)", Partita.segreti_trovati == 1, [Partita.segreti_trovati, Partita.pezzi])
 	Input.action_press("rotola"); Input.action_press("sinistra")
 	await _attendi(60)
 	Input.action_release("rotola"); Input.action_release("sinistra")

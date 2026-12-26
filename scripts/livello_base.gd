@@ -492,10 +492,10 @@ func _scala_d_eco(pos: Vector2, id: String, tipo := "legno", premio := "eco") ->
 	return _segreto(Vector2(pos.x + 2.0, pos.y + 9.1), id, premio)
 
 
-## Lanterna segreta: la accendono il Fascio e, da vicino, l'Eco (vedi lanterna_segreta.gd). `pos` è il centro del vetro.
+## Lanterna segreta: la accendono la Torcia e, da vicino, l'Eco (vedi lanterna_segreta.gd). `pos` è il centro del vetro.
 ## Conta fra i segreti del livello e segue la loro regola: pezzo d'arma mancante, altrimenti `premio`.
 ## `appesa`: "boa" (sospesa in aria), "catena" (al soffitto, lunga `catena` unità) o "terra" (centro a 0,5
-## unità dal suolo). Deve stare a meno di 10 unità (il Fascio al livello I) da un punto da cui Nives può mirarla.
+## unità dal suolo). Deve stare a meno di 10 unità (la Torcia al livello I) da un punto da cui Nives può mirarla.
 func _lanterna(pos: Vector2, id: String, premio := "rosa", appesa := "boa", catena := 1.0) -> Node2D:
 	var l := Lanterna.new()
 	l.id = id
@@ -574,7 +574,7 @@ func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro
 	return poli
 
 
-## Parete falsa: si rivela col Fascio dal livello II, o cede ai colpi.
+## Parete falsa: si rivela con la Torcia dal livello II, o cede ai colpi.
 func _falsa(x0: float, y0: float, x1: float, y1: float, tipo := "sale") -> StaticBody2D:
 	var b := _rett(x0, y0, x1, y1, tipo)
 	b.set_script(Falsa)

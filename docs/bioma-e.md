@@ -115,7 +115,7 @@ colpisce solo quando l'oblò è aperto e ha l'anello che pulsa. Nessuna fase ric
 - **Finale**: si trascina sulla ruota e ci resta presa; velo nero, `Partita.vinci()`, e continua la scena finale.
 - Fra una fase e l'altra vola da Nives mezza carica d'energia. Persa una vita, si riprende dalla fase raggiunta.
 - **Lanterne segrete**, facoltative: una murata sotto la volta, alle spalle di chi arriva; una appesa in alto
-  sopra la fossa. Quest'ultima, accesa col Fascio durante lo scontro, acceca la Piovra una volta sola: resta
+  sopra la fossa. Quest'ultima, accesa con la Torcia durante lo scontro, acceca la Piovra una volta sola: resta
   scoperta (fasi 1 e 3) o le si incrina la cabina (fase 2).
 
 Taratura con il giocatore automatico (`tests/video_piovra.gd`, profili negato, medio, esperto): il medio vince

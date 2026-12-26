@@ -123,23 +123,23 @@ func _prove() -> void:
 		ancora.colpisci(3)
 	_verifica("l'ancora piantata si colpisce", b.vita < v0, b.vita)
 	await _fino_a_stato(b, "attesa", 400)
-	# falene senza Fascio: puntano su Nives e il paguro non si fa nulla
+	# falene senza Torcia: puntano su Nives e il paguro non si fa nulla
 	nives._invulnerabile = 0.0
 	Partita.energia = 100.0
 	Partita.arma = "rosa"
 	v0 = b.vita
 	await _prossima(b, "falene")
 	await _attendi(240)
-	_verifica("senza Fascio le falene attaccano Nives", Partita.energia < 100.0 and b.vita == v0, [Partita.energia, b.vita])
+	_verifica("senza Torcia le falene attaccano Nives", Partita.energia < 100.0 and b.vita == v0, [Partita.energia, b.vita])
 	var falene_boss: Array = get_nodes_in_group("creatura").filter(func(n): return n.get("boss") != null and n.vita > 0)
 	for f in falene_boss:
 		f.colpisci(4)
 	await _attendi(2)
-	_verifica("senza Fascio le falene si abbattono con le altre armi", falene_boss.size() > 0 and falene_boss.all(func(f): return not is_instance_valid(f) or f.vita <= 0), falene_boss.size())
+	_verifica("senza Torcia le falene si abbattono con le altre armi", falene_boss.size() > 0 and falene_boss.all(func(f): return not is_instance_valid(f) or f.vita <= 0), falene_boss.size())
 	_verifica("mentre le falene volano la lente è scoperta", b.lente_aperta or b.stato != "falene", [b.lente_aperta, b.stato])
 	await _fino_a_stato(b, "attesa", 400)
 	_pulisci_falene()
-	# falene col Fascio puntato sulla lente: lo seguono e scoppiano sulla lente
+	# falene con la Torcia puntata sulla lente: la seguono e scoppiano sulla lente
 	nives._invulnerabile = 999.0
 	Partita.arma = "fascio"
 	Partita.lanterna = Partita.lanterna_max
@@ -151,7 +151,7 @@ func _prove() -> void:
 	Input.action_press("mira_ferma"); Input.action_press("destra"); Input.action_press("su"); Input.action_press("sparo")
 	await _attendi(240)
 	_rilascia()
-	_verifica("col Fascio sulla lente le falene feriscono il paguro", b.vita < v0, "%d -> %d" % [v0, b.vita])
+	_verifica("con la Torcia sulla lente le falene feriscono il paguro", b.vita < v0, "%d -> %d" % [v0, b.vita])
 	await _fino_a_stato(b, "attesa", 400)
 
 	# --- Fase 3 ---

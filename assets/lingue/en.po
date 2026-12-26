@@ -1251,14 +1251,14 @@ msgid "Pezzi %s %d/%d   %s"
 msgstr "Parts %s %d/%d   %s"
 
 #. lanterna_segreta.gd
-msgid "Forse ti serve un fascio di luce per accenderla: torna più tardi."
-msgstr "Maybe you need a beam of light to light it: come back later."
+msgid "Forse ti serve una torcia per accenderla: torna più tardi."
+msgstr "Maybe you need a torch to light it: come back later."
 
 msgid "L'onda dell'Eco può accenderla, se le arrivi vicino."
 msgstr "The Echo's wave can light it, if you get close."
 
-msgid "Ci vorrebbe il Fascio, ma l'hai messo via."
-msgstr "You would need the Beam, but you put it away."
+msgid "Ci vorrebbe la Torcia, ma l'hai messa via."
+msgstr "You would need the Torch, but you put it away."
 
 msgid "La luce ha svegliato qualcosa!"
 msgstr "The light woke something up!"
@@ -1285,8 +1285,8 @@ msgstr "The Salina of Wrecks"
 msgid "Corri, salta (più a lungo tieni Spazio, più in alto) e spara con J. Tieni L per mirare da fermo in 8 direzioni."
 msgstr "Run, jump (hold Space longer to go higher) and shoot with J. Hold L to stand still and aim in 8 directions."
 
-msgid "Vedi quel filo di luce sulla coffa? Lì c'è un segreto. Nives parte con la Rosa e i Dischi: il Fascio della lanterna va ricomposto con i pezzi nascosti nei segreti."
-msgstr "See that thread of light on the crow's nest? There is a secret there. Nives starts with the Shards and the Discs: the lantern's Beam must be rebuilt from the parts hidden in the secrets."
+msgid "Vedi quel filo di luce sulla coffa? Lì c'è un segreto. Nives parte con la Rosa e i Dischi: la Torcia va ricomposta con i pezzi nascosti nei segreti."
+msgstr "See that thread of light on the crow's nest? There is a secret there. Nives starts with the Shards and the Discs: the Torch must be rebuilt from the parts hidden in the secrets."
 
 msgid "Tieni premuto K per raccoglierti a sfera: in discesa la sfera accelera. In aria premi di nuovo Spazio per il balzo."
 msgstr "Hold K to curl into a ball: downhill the ball speeds up. In midair, press Space again for a second leap."
@@ -1309,11 +1309,11 @@ msgstr "That wall of salt has a strange shine: try hitting it."
 msgid "Diario del guardiano: «Il paguro ha preso la lente. Senza la luce le carovane si perdono nella tempesta. Chi legge salga sulla torre.»"
 msgstr "The keeper's diary: “The hermit crab has taken the lens. Without the light, caravans lose their way in the storm. Whoever reads this, climb the tower.”"
 
-msgid "Una lanterna spenta, appesa alla volta. Solo la luce del Fascio può accenderla."
-msgstr "An unlit lantern, hanging from the vault. Only the light of the Beam can light it."
+msgid "Una lanterna spenta, appesa alla volta. Solo la luce della Torcia può accenderla."
+msgstr "An unlit lantern, hanging from the vault. Only the light of the Torch can light it."
 
-msgid "Al buio la lanterna illumina poco. Se hai ricomposto il Fascio (Q cambia arma), fa luce lontano, ma attira le falene."
-msgstr "In the dark, the lantern doesn't light much. If you have rebuilt the Beam (Q switches weapon), it shines far, but attracts moths."
+msgid "Al buio la lanterna illumina poco. Se hai ricomposto la Torcia (Q cambia arma), fa luce lontano, ma attira le falene."
+msgstr "In the dark, the lantern doesn't light much. If you have rebuilt the Torch (Q switches weapon), it shines far, but attracts moths."
 
 msgid "Cunicolo basso: tieni premuto K e rotola."
 msgstr "A low tunnel: hold K and roll."
@@ -1370,8 +1370,8 @@ msgstr "The stranded harbor. The seabed is dry and deep: climb onto the crane's 
 msgid "Ponte marcio: colpo a terra per entrare nello scafo, poi esci a sfera dal portello."
 msgstr "A rotten bridge: ground slam to get into the hull, then roll out through the hatch as a ball."
 
-msgid "Il ponte levatoio è alzato. Accendi la lanterna del molo col Fascio, oppure spezza a colpi il fermo della catena."
-msgstr "The drawbridge is raised. Light the lantern on the pier with the Beam, or shoot the chain's latch to pieces."
+msgid "Il ponte levatoio è alzato. Accendi la lanterna del molo con la Torcia, oppure spezza a colpi il fermo della catena."
+msgstr "The drawbridge is raised. Light the lantern on the pier with the Torch, or shoot the chain's latch to pieces."
 
 msgid "Il bacino di carenaggio. Sotto la crosta qualcosa scava."
 msgstr "The dry dock. Something is digging under the crust."
@@ -1718,8 +1718,8 @@ msgstr "It is about to charge: curl into a ball (K) and roll through it!"
 msgid "Il paguro si ritira nella tempesta"
 msgstr "The hermit crab retreats into the storm"
 
-msgid "Guida le falene sulla lente con il Fascio (Q cambia arma)"
-msgstr "Guide the moths onto the lens with the Beam (Q switches weapon)"
+msgid "Guida le falene sulla lente con la Torcia (Q cambia arma)"
+msgstr "Guide the moths onto the lens with the Torch (Q switches weapon)"
 
 msgid "Abbatti le falene e colpisci la lente scoperta"
 msgstr "Defeat the moths and hit the exposed lens"
@@ -1765,8 +1765,8 @@ msgstr "End of the course. Try doing it again faster."
 msgid "Rosa di schegge"
 msgstr "Shard Spread"
 
-msgid "Fascio della lanterna"
-msgstr "Lantern Beam"
+msgid "Torcia"
+msgstr "Torch"
 
 msgid "Dischi rimbalzanti"
 msgstr "Bouncing Discs"
@@ -1783,8 +1783,8 @@ msgstr "Thunderbolt"
 msgid "Calamita"
 msgstr "Magnet"
 
-msgid "del Fascio della lanterna"
-msgstr "of the Lantern Beam"
+msgid "della Torcia"
+msgstr "of the Torch"
 
 msgid "della Valanga"
 msgstr "of the Avalanche"
@@ -2075,11 +2075,11 @@ msgstr "Lantern moth"
 msgid "Quando il faro si spense, le falene si divisero la sua luce. Era fatta per riempire l'orizzonte: per farcela stare sono dovute crescere."
 msgstr "When the lighthouse went dark, the moths shared out its light. It was made to fill the horizon: to hold it all, they had to grow."
 
-msgid "Vola piano intorno al suo posto. Se ti avvicini si lancia in picchiata. La luce del Fascio la attira."
-msgstr "Flies slowly around its spot. If you get close, it dives. The light of the Beam attracts it."
+msgid "Vola piano intorno al suo posto. Se ti avvicini si lancia in picchiata. La luce della Torcia la attira."
+msgstr "Flies slowly around its spot. If you get close, it dives. The light of the Torch attracts it."
 
-msgid "Quando muore scoppia e ferisce le creature vicine: col Fascio puoi guidarla addosso a un altro mostro."
-msgstr "It bursts when it dies and hurts creatures nearby: with the Beam you can guide it into another monster."
+msgid "Quando muore scoppia e ferisce le creature vicine: con la Torcia puoi guidarla addosso a un altro mostro."
+msgstr "It bursts when it dies and hurts creatures nearby: with the Torch you can guide it into another monster."
 
 msgid "Cristallo cannoniere"
 msgstr "Gunner crystal"
@@ -2303,8 +2303,8 @@ msgstr "It took the workers up and the salt down. The crystals that grew in its 
 msgid "Corre sulle funi, lascia cadere benne e bulloni roventi, poi si abbassa e spazza l'arena con le braccia."
 msgstr "Runs along the cables, drops ore buckets and red-hot bolts, then comes down and sweeps the arena with its arms."
 
-msgid "Colpisci il nucleo quando apre le porte, dopo la benna e dopo il pendolo. Il pendolo si evita a sfera; il Fascio sui finestrini la abbaglia."
-msgstr "Hit the core when it opens its doors, after the bucket and after the pendulum. Avoid the pendulum as a ball; the Beam on its windows dazzles it."
+msgid "Colpisci il nucleo quando apre le porte, dopo la benna e dopo il pendolo. Il pendolo si evita a sfera; la Torcia sui finestrini la abbaglia."
+msgstr "Hit the core when it opens its doors, after the bucket and after the pendulum. Avoid the pendulum as a ball; the Torch on its windows dazzles it."
 
 msgid "Slittone"
 msgstr "Sledger"
@@ -2860,9 +2860,6 @@ msgstr "Encyclopedia: %s"
 #. varie
 msgid "Rosa"
 msgstr "Shards"
-
-msgid "Fascio"
-msgstr "Beam"
 
 msgid "Dischi"
 msgstr "Discs"

@@ -1,5 +1,5 @@
 extends Node2D
-## Fascio della lanterna: raggio continuo che si orienta a 360 gradi tenendo premuto Sparo.
+## Torcia: raggio continuo che si orienta a 360 gradi tenendo premuto Sparo.
 ## Consuma la carica della lanterna, che si ricarica da sola. A ogni livello arriva più lontano. Dal livello II rivela le pareti
 ## false; al livello III la carica dura il 25% in più e si ricarica più in fretta.
 
@@ -23,7 +23,7 @@ func _ready() -> void:
 	material = m
 
 
-## Metà di com'era fino alla 0.8 (Francesco, 2026-12-24): il Fascio serve soprattutto a scoprire i segreti.
+## Metà di com'era fino alla 0.8 (Francesco, 2026-12-24): la Torcia serve soprattutto a scoprire i segreti.
 static func danno_al_secondo(livello: int) -> float:
 	return 2.5 + 1.5 * livello
 

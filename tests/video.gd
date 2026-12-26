@@ -80,7 +80,7 @@ func _dimostrazione() -> void:
 	Input.action_release("destra")
 
 	print("zona 1 fatta ", P())
-	# il primo segreto: lo scrigno sulla coffa, primo pezzo del Fascio
+	# il primo segreto: lo scrigno sulla coffa, primo pezzo della Torcia
 	await _taglio(Vector2(39.6, 6.6))
 	await _attendi(30)
 	Input.action_press("destra")
@@ -127,8 +127,8 @@ func _dimostrazione() -> void:
 	await _fino_a(306.5)
 	Input.action_release("destra")
 	await _attendi(130)
-	print("segreti ", Partita.segreti_livello.keys(), " Fascio: ", Partita.possiede("fascio"))
-	# 3. Le miniere al buio: il Fascio fa luce e attira le falene
+	print("segreti ", Partita.segreti_livello.keys(), " Torcia: ", Partita.possiede("fascio"))
+	# 3. Le miniere al buio: la Torcia fa luce e attira le falene
 	await _taglio(Vector2(352, -11.9))
 	_arma("fascio")
 	Input.action_press("destra")
@@ -312,7 +312,7 @@ func _scontro() -> void:
 					else:
 						_mira_verso(ax, false)
 				elif b.stato == "falene":
-					# col Fascio in diagonale sulla lente: le falene seguono la luce e ci scoppiano sopra
+					# con la Torcia in diagonale sulla lente: le falene seguono la luce e ci scoppiano sopra
 					_arma("fascio")
 					var lx: float = b.lente_globale().x / U
 					var alto: float = -b.lente_globale().y / U - 24.0

@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Buio delle miniere: un velo scuro con l'alone della lanterna e il cono del Fascio.
+## Buio delle miniere: un velo scuro con l'alone della lanterna e il cono della Torcia.
 ## Le zone buie sono rettangoli (in pixel); entrandoci il buio cala in mezzo secondo.
 
 var nives: Node2D

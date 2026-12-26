@@ -6,7 +6,7 @@ extends LivelloCitta
 ##   3. La sala delle pompe   (x 211..309)   vapore che brucia, la valvola a tempo, l'ultimo sparo
 ## Poi la vasca di raccolta (x 320..341) con il Siluro delle Condotte, a una sola fase.
 ## Ogni mossa nuova si vede prima in un punto dove sbagliare non costa una vita.
-## Dieci segreti, tre dei quali sono lanterne da accendere col Fascio; una quarta lanterna sveglia dei mostri.
+## Dieci segreti, tre dei quali sono lanterne da accendere con la Torcia; una quarta lanterna sveglia dei mostri.
 ## Nessun passaggio obbligato né il boss chiede un'arma da assemblare.
 ## Oggetti in scripts/condotte/condotte.gd, creature in creatura_condotte.gd, boss in siluro.gd.
 ## Prove: tests/prova_e_livello2.gd, tests/prova_e_boss2.gd.

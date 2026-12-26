@@ -70,7 +70,7 @@ func _tocca(spazio: PhysicsDirectSpaceState2D) -> void:
 			continue  # dal livello II ci pensa la risonanza, qui sotto
 		_colpiti[c.get_instance_id()] = true
 		if c.is_in_group("lanterna_segreta"):
-			c.accendi()  # come il Fascio, ma solo fin dove arriva l'onda
+			c.accendi()  # come la Torcia, ma solo fin dove arriva l'onda
 		elif c.is_in_group("falsa"):
 			c.rivela()
 		elif c.has_method("colpisci"):

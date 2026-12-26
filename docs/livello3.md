@@ -10,7 +10,7 @@ boss stage, che non fa parte di questo livello.
 - Cicli più serrati che nelle dune del livello 1: 12 s di calma, 3 s di avviso, 12 s di bufera.
   Il vento cambia verso a ogni ciclo (contro, poi alle spalle) e spinge anche in aria.
 - **Visibilità a cicli**: durante la bufera un velo di sabbia copre lo schermo e lascia un
-  alone attorno a Nives; il Fascio buca il velo, come il buio delle miniere.
+  alone attorno a Nives; la Torcia buca il velo, come il buio delle miniere.
 - **Fanali di segnalazione**: vecchie lanterne di bordo appese agli alberi. Si accendono
   sparandoci (una volta per tutte) e fanno luce nel velo; accenderle dà punti.
 - **Ripari**: dentro gli scafi e dietro le murate alte il vento non soffia.
@@ -38,14 +38,14 @@ nuove in questo livello). Hanno un nome stabile per il sistema comune dei segret
 
 | Nome | Dove | Come | Arma |
 |---|---|---|---|
-| l3_duna_cava | zona 1, x 121 | varco basso nella duna, solo rotolando | Fascio |
+| l3_duna_cava | zona 1, x 121 | varco basso nella duna, solo rotolando | Torcia |
 | l3_coffa | zona 2, nave B | sulla coffa dell'albero, col doppio salto | Rosa |
 | l3_buca | zona 2, x 267 | sabbia incrinata, colpo a terra | Dischi |
 | l3_scafo_sepolto | zona 2, x 300 | murata incrinata, una mina | Rosa |
 | l3_cabina | zona 4, fiancata | varco basso alla base, solo rotolando | Dischi |
 
-Nessun passaggio obbligato e nemmeno il boss richiedono il Fascio: i fanali si accendono con
-qualsiasi arma, e il Fascio serve solo a vedere meglio nel velo.
+Nessun passaggio obbligato e nemmeno il boss richiedono la Torcia: i fanali si accendono con
+qualsiasi arma, e la Torcia serve solo a vedere meglio nel velo.
 
 ## Nemici nuovi (pixel art originale, scripts/creatura3.gd)
 

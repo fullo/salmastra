@@ -3,7 +3,7 @@ extends LivelloBase
 ##   1. L'approdo nelle dune      (x -14..150)  corsa, Rosa di schegge, prima discesa rotolando
 ##   2. Il cimitero di navi       (x 150..318)  ponti marci da sfondare, panoramica, primi segreti,
 ##                                              il pozzo della "Clementina" (ramo che salta le miniere)
-##   3. Le miniere di sale        (x 318..466)  buio, Fascio, cunicoli, muro da aprire con una mina
+##   3. Le miniere di sale        (x 318..466)  buio, Torcia, cunicoli, muro da aprire con una mina
 ##   4. Le dune del vento         (x 466..650)  tempesta di sabbia, slancio, Verme, Corazza vuota
 ##   5. La torre del faro         (x 650..705)  spirale intorno alla torre che ruota, pianerottolo
 ## Sul pianerottolo, davanti alla porta della lanterna, la Sentinella di Sale (boss intermedio).
@@ -46,7 +46,7 @@ var _riarmo := 0.0
 func _costruisci() -> void:
 	partenza = Vector2(-7, 0)
 	tratto_cartelli = 22.0
-	armi_da_trovare = ["fascio"]  # il Fascio si ricompone qui: fa da guida ai segreti
+	armi_da_trovare = ["fascio"]  # la Torcia si ricompone qui: fa da guida ai segreti
 	limiti = Rect2(-14 * U, -100000, 200000, 200000)
 	_zona1()
 	_zona2()
@@ -59,11 +59,11 @@ func _costruisci() -> void:
 	_lanterne()
 
 
-## Lanterne segrete (docs/lanterne-segrete.md): le accende solo il Fascio e sono tutte facoltative.
+## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
-	# in alto sopra la "Clementina": non ci si arriva, ma dal ponte il Fascio la prende
+	# in alto sopra la "Clementina": non ci si arriva, ma dal ponte la Torcia la prende
 	_lanterna(Vector2(217, 12.2), "lanterna_clementina", "rosa")
-	# la prima che si incontra col Fascio ricomposto, in vista all'ingresso delle miniere
+	# la prima che si incontra con la Torcia ricomposta, in vista all'ingresso delle miniere
 	_lanterna(Vector2(343.5, -7.6), "lanterna_miniera", "fascio", "catena", 6.1)
 	# murata nella volta sopra la passerella più alta
 	_lanterna_nel_blocco(Vector2(409.2, -1.75), "lanterna_murata", "lanterna", "fragile_sale")
@@ -130,7 +130,7 @@ func _zona1() -> void:
 	# la duna: si sale e poi si scende rotolando
 	_rampa(Vector2(30, 0), Vector2(38, 3))
 	_suolo(38, 44, 3)
-	_cartello(29, "Vedi quel filo di luce sulla coffa? Lì c'è un segreto. Nives parte con la Rosa e i Dischi: il Fascio della lanterna va ricomposto con i pezzi nascosti nei segreti.")
+	_cartello(29, "Vedi quel filo di luce sulla coffa? Lì c'è un segreto. Nives parte con la Rosa e i Dischi: la Torcia va ricomposta con i pezzi nascosti nei segreti.")
 	_cartello(40, "Tieni premuto K per raccoglierti a sfera: in discesa la sfera accelera. In aria premi di nuovo Spazio per il balzo.")
 	# coffa di un albero spezzato, sopra la cima della duna: primo frammento di lente
 	_palo(40.5, 3, 7)
@@ -293,8 +293,8 @@ func _zona3() -> void:
 	_cristalli_luce(Vector2(366, -12), 0.8)
 	_mostro("scarabeo", Vector2(360, -12))
 	_mostro("falena", Vector2(368, -8))
-	_cartello(338, "Una lanterna spenta, appesa alla volta. Solo la luce del Fascio può accenderla.")
-	_cartello(352, "Al buio la lanterna illumina poco. Se hai ricomposto il Fascio (Q cambia arma), fa luce lontano, ma attira le falene.")
+	_cartello(338, "Una lanterna spenta, appesa alla volta. Solo la luce della Torcia può accenderla.")
+	_cartello(352, "Al buio la lanterna illumina poco. Se hai ricomposto la Torcia (Q cambia arma), fa luce lontano, ma attira le falene.")
 	# cunicolo basso: si passa solo rotolando
 	_cartello(378, "Cunicolo basso: tieni premuto K e rotola.")
 	_rett(380, -10.7, 392, -1, "miniera")

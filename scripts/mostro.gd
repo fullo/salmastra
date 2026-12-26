@@ -2,7 +2,7 @@ extends Area2D
 ## Creature della Salina, animate con le strisce di assets/mostri (rivolte a sinistra).
 ##   Scarabeo di sale: cammina, si chiude nella corazza quando è colpito (chiuso è immune);
 ##     travolto rotolando o dal colpo a terra si ribalta.
-##   Falena lanterna: vola lenta, attratta dal Fascio; vicina si lancia in picchiata.
+##   Falena lanterna: vola lenta, attratta dalla Torcia; vicina si lancia in picchiata.
 ##     Se scoppia accanto a un'altra creatura la danneggia.
 ##   Cristallo cannoniere: torretta che mira e spara raffiche di cristalli.
 ##   Verme delle dune: sotto la sabbia; quando Nives passa, la sabbia si gonfia e poi morde.
@@ -34,7 +34,7 @@ var _scudo_t := 0.0
 var _evocati := false
 var _ultimo_colpo := -1.0
 var _ultimo_contatto := -1.0
-var boss: Node = null  # falene evocate dal Paguro: senza il Fascio tornano alla sua lente
+var boss: Node = null  # falene evocate dal Paguro: senza la Torcia tornano alla sua lente
 
 var _sprite: AnimatedSprite2D
 var _passo: Passo
@@ -257,7 +257,7 @@ func _falena(delta: float) -> void:
 					boss.ferisci(5, "falena")
 					colpisci(vita)
 			elif boss and is_instance_valid(boss):
-				# evocata dal Paguro: senza la luce del Fascio punta dritta su Nives
+				# evocata dal Paguro: senza la luce della Torcia punta dritta su Nives
 				if _stato != "attratta":
 					_anima("attratta")
 				meta = d
@@ -283,7 +283,7 @@ func _falena(delta: float) -> void:
 				_anima("volo")
 
 
-## Attratta dal Fascio, la falena può scontrarsi con un'altra creatura e scoppiarle addosso.
+## Attratta dalla Torcia, la falena può scontrarsi con un'altra creatura e scoppiarle addosso.
 func _cerca_altre_creature() -> void:
 	for c in get_tree().get_nodes_in_group("creatura"):
 		if c != self and c.attivo and c.specie != "falena" and c.global_position.distance_to(global_position) < 1.2 * U:

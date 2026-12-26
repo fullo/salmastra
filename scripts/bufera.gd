@@ -2,7 +2,7 @@ extends Node
 ## Bufera del livello 3: la grande tempesta di sabbia, a cicli più serrati delle dune del livello 1.
 ## 12 secondi di calma, 3 di avviso, 12 di bufera; il vento cambia verso a ogni ciclo e spinge
 ## Nives anche in aria. Durante la bufera un velo di sabbia copre lo schermo e lascia solo
-## l'alone della lanterna di Nives, il cono del Fascio e le luci del livello (fanali accesi).
+## l'alone della lanterna di Nives, il cono della Torcia e le luci del livello (fanali accesi).
 ## Dentro i ripari (stive, murate alte) il vento non soffia.
 ## Le creature leggono la bufera dal gruppo "bufera" (intensita, verso).
 

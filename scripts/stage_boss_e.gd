@@ -37,7 +37,7 @@ var _pavimento: StaticBody2D
 var _vista_nastro: Node2D
 var _x_camera := 0.0  # durante lo scontro la telecamera tiene in vista anche la Piovra
 var _cancello: StaticBody2D
-var _lanterna_fossa: Node2D  # accesa col Fascio durante lo scontro, acceca la Piovra una volta
+var _lanterna_fossa: Node2D  # accesa con la Torcia durante lo scontro, acceca la Piovra una volta
 var _luce_usata := false
 var _riarmo := 0.0  # dopo una vita persa il varco si riarma solo quando Nives è tornata alla lanterna
 var _t_battito := 0.0

@@ -503,7 +503,7 @@ func _spara() -> void:
 			get_parent().add_child(c)
 			c.global_position = da
 		"fascio":
-			pass  # il Fascio è continuo, lo gestisce il suo nodo
+			pass  # la Torcia è continua, lo gestisce il suo nodo
 
 
 ## Lampo del faro: luce che ripulisce lo schermo da proiettili e nemici piccoli.

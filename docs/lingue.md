@@ -31,7 +31,8 @@ solo lettere latine.
 |---|---|---|
 | Salina | Salina | è il nome del luogo |
 | Rosa di schegge | Shard Spread | la «rosa» è quella dei pallini, non il fiore |
-| Fascio, Folgore, Calamita | Beam, Thunderbolt, Magnet | |
+| Torcia | Torch | nel codice e nei salvataggi si chiama ancora `fascio`, il suo nome fino alla 0.9.2 |
+| Folgore, Calamita | Thunderbolt, Magnet | |
 | Officina | Workshop | «office» è un falso amico |
 | Cervo Volante | Stag Beetle | l'insetto, non un cervo che vola |
 | Siluro | Catfish | il pesce, non l'arma |

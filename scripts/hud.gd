@@ -164,7 +164,7 @@ func _disegna() -> void:
 		c.draw_rect(r, Color(1.0, 0.6, 0.35) if i < liv else Color(0.3, 0.2, 0.22))
 		if i < liv:
 			c.draw_rect(Rect2(r.position, Vector2(r.size.x, 1)), Color(1.0, 0.82, 0.6))
-	# lanterna (il Fascio e le miniere buie la consumano)
+	# lanterna (la Torcia e le miniere buie la consumano)
 	_barra(Rect2(508, 17, 60, 4), Partita.lanterna / Partita.lanterna_max, Color(1.0, 0.88, 0.5), Color(0.3, 0.22, 0.16), "lanterna")
 	# cariche del Lampo
 	for i in Partita.lampi:

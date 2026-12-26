@@ -295,7 +295,7 @@ func _physics_process(delta: float) -> void:
 
 # --- Lanterne segrete e nemici comuni della città --------------------------------------------------------
 
-## Tutte facoltative: si accendono solo col Fascio (docs/lanterne-segrete.md).
+## Tutte facoltative: si accendono solo con la Torcia (docs/lanterne-segrete.md).
 func _lanterne() -> void:
 	_lanterna(Vector2(51.5, 5.2), "e3_lanterna_banchina", "dischi")
 	_lanterna_nel_blocco(Vector2(171, 9), "e3_lanterna_murata", "rosa", "fragile_e3", 2.0)

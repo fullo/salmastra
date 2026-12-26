@@ -26,7 +26,7 @@ Va avanti e indietro. Appena lo colpisci si chiude nel guscio, e chiuso para qua
 | **Riparo** | sale |
 | **Armi adatte** | Rosa |
 | **Armi inadatte** | Dischi |
-| **Immune a** | Fascio |
+| **Immune a** | Torcia |
 
 ### Falena lanterna
 
@@ -34,14 +34,14 @@ Va avanti e indietro. Appena lo colpisci si chiude nel guscio, e chiuso para qua
 
 Quando il faro si spense, le falene si divisero la sua luce. Era fatta per riempire l'orizzonte: per farcela stare sono dovute crescere.
 
-Vola piano intorno al suo posto. Se ti avvicini si lancia in picchiata. La luce del Fascio la attira. Quando muore scoppia e ferisce le creature vicine: col Fascio puoi guidarla addosso a un altro mostro.
+Vola piano intorno al suo posto. Se ti avvicini si lancia in picchiata. La luce della Torcia la attira. Quando muore scoppia e ferisce le creature vicine: con la Torcia puoi guidarla addosso a un altro mostro.
 
 | | |
 |---|---|
 | **Dove, e quanti** | La Salina dei Relitti (17), Il porto arenato (9) |
 | **Punti ferita** | 2 |
 | **Armi adatte** | Rosa |
-| **Immune a** | Fascio |
+| **Immune a** | Torcia |
 
 ### Cristallo cannoniere
 
@@ -56,7 +56,7 @@ Non si muove. Prende la mira un attimo, poi spara tre cristalli verso di te. Fra
 | **Dove, e quanti** | La Salina dei Relitti (6), Il porto arenato (2), La flotta nella tempesta (4) |
 | **Punti ferita** | 7 |
 | **Armi adatte** | Dischi |
-| **Immune a** | Fascio |
+| **Immune a** | Torcia |
 
 ### Verme delle dune
 
@@ -101,7 +101,7 @@ Lo scudo para i colpi davanti; battuto a terra, manda un'onda di sale. Senza scu
 | **Punti ferita** | 16 |
 | **Riparo** | metallo |
 | **Armi adatte** | Rosa |
-| **Armi inadatte** | Fascio, Dischi |
+| **Armi inadatte** | Torcia, Dischi |
 
 ### La Sentinella di Sale
 
@@ -118,7 +118,7 @@ Una Corazza gigante. Il colpo di scudo manda un'onda da saltare. A metà energia
 | **Punti ferita** | 100 |
 | **Riparo** | metallo |
 | **Armi adatte** | Rosa |
-| **Armi inadatte** | Fascio, Dischi |
+| **Armi inadatte** | Torcia, Dischi |
 
 ### Tessitore
 
@@ -133,7 +133,7 @@ Ragno appeso a un filo. Quando passi sotto cala di colpo, morde e risale piano. 
 | **Dove, e quanti** | Il porto arenato (3) |
 | **Punti ferita** | 3 |
 | **Armi adatte** | Dischi |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ### Geode
 
@@ -149,7 +149,7 @@ Sembra un sasso di sale. Se ti avvicini si apre e spara un ventaglio di cristall
 | **Punti ferita** | 6 |
 | **Riparo** | pietra |
 | **Armi adatte** | Eco |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### La Scolopendra di Quarzo
 
@@ -179,7 +179,7 @@ Granchio con un pezzo di vela. Con la calma cammina; con la bufera apre la vela 
 | **Dove, e quanti** | La flotta nella tempesta (9) |
 | **Punti ferita** | 4 |
 | **Armi adatte** | Dischi |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ### Razza di sabbia
 
@@ -270,7 +270,7 @@ Vicino a te si chiude a palla e para i colpi. Su un pendio rotola a valle sempre
 | **Punti ferita** | 4 |
 | **Riparo** | pietra |
 | **Armi adatte** | Valanga |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### Gracchio dei sassi
 
@@ -316,7 +316,7 @@ Drone appeso a una fune. Quando gli passi sotto accende l'occhio e lascia cadere
 | **Dove, e quanti** | Le Teleferiche (2) |
 | **Punti ferita** | 4 |
 | **Armi adatte** | Dischi |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ### Rocchetto
 
@@ -332,7 +332,7 @@ Tamburo d'argano che cammina. Accende la lampada, poi frusta il cavo rasoterra. 
 | **Punti ferita** | 7 |
 | **Riparo** | metallo |
 | **Armi adatte** | Valanga |
-| **Armi inadatte** | Fascio, Dischi |
+| **Armi inadatte** | Torcia, Dischi |
 
 ### La Cabina Madre
 
@@ -340,7 +340,7 @@ Tamburo d'argano che cammina. Accende la lampada, poi frusta il cavo rasoterra. 
 
 Portava su gli operai e giù il sale. I cristalli cresciuti nel motore l'hanno rimessa in servizio.
 
-Corre sulle funi, lascia cadere benne e bulloni roventi, poi si abbassa e spazza l'arena con le braccia. Colpisci il nucleo quando apre le porte, dopo la benna e dopo il pendolo. Il pendolo si evita a sfera; il Fascio sui finestrini la abbaglia.
+Corre sulle funi, lascia cadere benne e bulloni roventi, poi si abbassa e spazza l'arena con le braccia. Colpisci il nucleo quando apre le porte, dopo la benna e dopo il pendolo. Il pendolo si evita a sfera; la Torcia sui finestrini la abbaglia.
 
 | | |
 |---|---|
@@ -348,7 +348,7 @@ Corre sulle funi, lascia cadere benne e bulloni roventi, poi si abbassa e spazza
 | **Dove** | Le Teleferiche |
 | **Punti ferita** | 76 |
 | **Armi adatte** | Valanga |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ### Slittone
 
@@ -364,7 +364,7 @@ In piano cammina. Su un pendio ritira le zampe e scivola a testa bassa: intanto 
 | **Punti ferita** | 4 |
 | **Riparo** | sale |
 | **Armi adatte** | Valanga |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### Mantice
 
@@ -379,7 +379,7 @@ Rospo delle cornici: gonfia il sacco e soffia un vento gelato che ti spinge giù
 | **Dove, e quanti** | La Cresta Bianca (4) |
 | **Punti ferita** | 3 |
 | **Armi adatte** | Rosa |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### Pendente
 
@@ -394,7 +394,7 @@ Sembra un ghiacciolo. Quando gli passi sotto trema, cade di punta e quel che res
 | **Dove, e quanti** | La Cresta Bianca (8) |
 | **Punti ferita** | 2 |
 | **Armi adatte** | Dischi |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ### La Salamandra di Brina
 
@@ -409,7 +409,7 @@ Soffia gelo davanti a sé, batte la coda facendo cadere blocchi di sale e sputa 
 | **Tipo** | Boss di fine livello |
 | **Dove** | La Cresta Bianca |
 | **Punti ferita** | 140 |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ### Il Gipeto delle Frane
 
@@ -425,7 +425,7 @@ Fa rotolare massi dal nido, scende in picchiata, lancia penne di pietra e, con l
 | **Dove** | La bocca della grotta |
 | **Punti ferita** | 90 + 80 + 50 |
 | **Armi adatte** | Dischi |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ## Grotta
 
@@ -457,7 +457,7 @@ Non vede: salta verso l'ultimo rumore, che sia uno sparo, una mina o un cristall
 | **Dove, e quanti** | La Gola Buia (9), Il Bosco Pallido (4), Il Geode (3) |
 | **Punti ferita** | 4 |
 | **Armi adatte** | Valanga |
-| **Immune a** | Fascio |
+| **Immune a** | Torcia |
 
 ### Chiocciola lucerna
 
@@ -473,7 +473,7 @@ Fa luce anche nel buio e sputa scintille. Colpita, si chiude nel guscio e brilla
 | **Punti ferita** | 6 |
 | **Riparo** | pietra |
 | **Armi adatte** | Eco |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### L'Opilione delle Volte
 
@@ -549,7 +549,7 @@ Corre su pavimenti, pareti e volte. Quando ti vede inarca il dorso a specchio e 
 | **Punti ferita** | 5 |
 | **Riparo** | vetro |
 | **Armi adatte** | Valanga, Eco |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### Campana
 
@@ -596,7 +596,7 @@ Cieca, ti insegue sotto il pavimento, poi balza dove sente rumore e alla fine ca
 | **Dove** | Il muro di luce |
 | **Punti ferita** | 110 + 110 + 100 |
 | **Armi adatte** | Eco |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ## Deserto di vetro
 
@@ -614,7 +614,7 @@ Spinge una sfera di vetro che gli fa da scudo. Quando ti vede si impunta e te la
 | **Punti ferita** | 5 |
 | **Riparo** | vetro |
 | **Armi adatte** | Folgore, Valanga, Eco |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### Locusta di vetro
 
@@ -629,7 +629,7 @@ Sta ferma, si raccoglie e ti salta addosso. Durante le raffiche si lascia portar
 | **Dove, e quanti** | Le Dune Lucide (7), Il Bosco dei Fulmini (4), La Cattedrale del Vento (2) |
 | **Punti ferita** | 3 |
 | **Armi adatte** | Eco |
-| **Immune a** | Fascio |
+| **Immune a** | Torcia |
 
 ### Geco specchio
 
@@ -644,7 +644,7 @@ Immobile, si confonde col vetro. Vicino a te si illumina, apre la bocca e colpis
 | **Dove, e quanti** | Le Dune Lucide (3), La Cattedrale del Vento (2) |
 | **Punti ferita** | 4 |
 | **Armi adatte** | Folgore |
-| **Immune a** | Fascio |
+| **Immune a** | Torcia |
 
 ### Il Formicaleone
 
@@ -706,7 +706,7 @@ Aspetta chiusa nel suo tubo. Quando sei vicina alza il coperchio, balza fuori e 
 | **Punti ferita** | 3 |
 | **Riparo** | pietra |
 | **Armi adatte** | Valanga, Eco |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### Lo Scorpione Parafulmine
 
@@ -751,7 +751,7 @@ Rotola col vento verso di te. Vicino si ferma, drizza le spine e scoppia in sche
 |---|---|
 | **Dove, e quanti** | La Cattedrale del Vento (7) |
 | **Punti ferita** | 3 |
-| **Armi adatte** | Fascio |
+| **Armi adatte** | Torcia |
 | **Armi inadatte** | Folgore |
 
 ### La Mantide di Vetro
@@ -784,7 +784,7 @@ Scatta sul segno a terra, soffia dalla colonna e infine, incandescente, sputa ve
 | **Dove** | L'ultima duna |
 | **Punti ferita** | 110 + 150 + 85 |
 | **Armi adatte** | Folgore |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ## Città riemersa
 
@@ -801,7 +801,7 @@ Uccello a molla. Ti vola sopra, si ferma un attimo e lascia cadere un bullone. Q
 | **Dove, e quanti** | I Tetti Sepolti (7), Le Condotte (3), Il Cantiere (4) |
 | **Punti ferita** | 3 |
 | **Armi adatte** | Calamita |
-| **Armi inadatte** | Valanga, Fascio |
+| **Armi inadatte** | Valanga, Torcia |
 
 ### Topo caldaia
 
@@ -816,7 +816,7 @@ Corre verso di te, si gonfia e soffia un getto di vapore che spinge e scotta. Me
 | **Dove, e quanti** | I Tetti Sepolti (8), Le Condotte (2), Il Cantiere (4) |
 | **Punti ferita** | 6 |
 | **Armi adatte** | Folgore |
-| **Armi inadatte** | Rosa, Fascio |
+| **Armi inadatte** | Rosa, Torcia |
 
 ### Ragno rammendatore
 
@@ -831,7 +831,7 @@ Scende dal soffitto e ripara i mostri feriti. Se non ce ne sono, viene verso di 
 | **Dove, e quanti** | I Tetti Sepolti (3), Le Condotte (1), Il Cantiere (1) |
 | **Punti ferita** | 4 |
 | **Armi adatte** | Folgore |
-| **Armi inadatte** | Valanga, Fascio |
+| **Armi inadatte** | Valanga, Torcia |
 
 ### Gargolla
 
@@ -847,7 +847,7 @@ Sembra una statua. Quando sei vicina trema, si sveglia, sputa due getti di sabbi
 | **Punti ferita** | 9 |
 | **Riparo** | pietra |
 | **Armi adatte** | Valanga, Eco |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### Il Battitore d'Ore
 
@@ -863,7 +863,7 @@ Abbatte il martello, batte la campana e attraversa la sala sulla rotaia. Quando 
 | **Dove** | I Tetti Sepolti |
 | **Punti ferita** | 140 |
 | **Armi adatte** | Eco |
-| **Armi inadatte** | Rosa, Dischi, Fascio |
+| **Armi inadatte** | Rosa, Dischi, Torcia |
 
 ### Anguilla di tubo
 
@@ -894,7 +894,7 @@ Attaccata a pavimenti, muri e soffitti. Trema, si apre e spara dove ti trovavi. 
 | **Punti ferita** | 4 |
 | **Riparo** | metallo |
 | **Armi adatte** | Valanga, Eco, Calamita, Folgore |
-| **Armi inadatte** | Fascio, Dischi |
+| **Armi inadatte** | Torcia, Dischi |
 
 ### Il Siluro delle Condotte
 
@@ -910,7 +910,7 @@ Esce dalle bocche dei tubi, risucchia l'aria, si butta di pancia e sputa. La sac
 | **Dove** | Le Condotte |
 | **Punti ferita** | 120 |
 | **Armi adatte** | Folgore |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ### Cane tenaglia
 
@@ -925,7 +925,7 @@ Sta di guardia seduto. Quando ti vede si alza, corre e balza per mordere. Se il 
 | **Dove, e quanti** | Il Cantiere (5) |
 | **Punti ferita** | 6 |
 | **Armi adatte** | Calamita |
-| **Armi inadatte** | Rosa, Fascio |
+| **Armi inadatte** | Rosa, Torcia |
 
 ### Rana pressa
 
@@ -940,7 +940,7 @@ Si schiaccia, salta e batte a terra dove vedi l'ombra. Dopo lo schianto sfiata f
 | **Dove, e quanti** | Il Cantiere (4) |
 | **Punti ferita** | 9 |
 | **Armi adatte** | Folgore |
-| **Armi inadatte** | Dischi, Fascio |
+| **Armi inadatte** | Dischi, Torcia |
 
 ### La Gru
 
@@ -956,7 +956,7 @@ Picchia col becco, lancia penne di ferro che ricadono dritte e manda il gancio r
 | **Dove** | Il Cantiere |
 | **Punti ferita** | 280 |
 | **Armi adatte** | Folgore |
-| **Armi inadatte** | Rosa, Dischi, Fascio |
+| **Armi inadatte** | Rosa, Dischi, Torcia |
 
 ### La Piovra di Ruggine
 
@@ -972,7 +972,7 @@ Ogni braccio regge un attrezzo. Poi si chiude in un escavatore e infine si appen
 | **Dove** | Il cimitero delle macchine |
 | **Punti ferita** | 100 + 90 + 90 |
 | **Armi adatte** | Folgore |
-| **Armi inadatte** | Fascio |
+| **Armi inadatte** | Torcia |
 
 ---
 

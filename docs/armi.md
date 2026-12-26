@@ -43,11 +43,11 @@ Dischi che rimbalzano su pareti, soffitti e pavimento, finché non colpiscono qu
 | **Danno al secondo, boss** | 7 | 11 | 14 |
 | **Effetto** | Un disco, 2 rimbalzi | Due dischi più forti, 4 rimbalzi | Tre dischi ancora più forti, 8 rimbalzi |
 
-## Fascio della lanterna
+## Torcia
 
 Un raggio di luce continuo, da girare in ogni direzione tenendo premuto Sparo. Consuma la carica della lanterna. Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene. Alcuni mostri sono immuni alla luce.
 
-![Fascio della lanterna ai diversi livelli](armi/fascio.png)
+![Torcia ai diversi livelli](armi/fascio.png)
 
 | | I | II | III |
 |---|---|---|---|
@@ -126,7 +126,7 @@ Una palla di ferro che si ferma, attira i colpi nemici e li spegne, poi scoppia 
 ## Quale arma contro quale mostro
 
 L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella inadatta ne fa metà. Chi è segnato come
-immune al Fascio non sente affatto la luce. Le macchine ne sentono al massimo metà, perché il metallo la riflette. Le altre fanno il
+immune alla Torcia non sente affatto la luce. Le macchine ne sentono al massimo metà, perché il metallo la riflette. Le altre fanno il
 danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
 che ci rimbalza sopra. Fanno eccezione il Geode e la Chiocciola lucerna: l'Eco li ferisce il doppio anche da chiusi. Il
 Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Nessuna arma è mai obbligatoria.
@@ -140,27 +140,27 @@ Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché s
 | **Eco** | Attraversa il riparo e ferisce chi c'è dentro |
 | **Folgore** | Passa se il riparo è di metallo, altrimenti è parata |
 | **Calamita** | Strappa il riparo se è di metallo, altrimenti è parata |
-| **Fascio** | Non fa alcun danno, nemmeno al riparo |
+| **Torcia** | Non fa alcun danno, nemmeno al riparo |
 | **Rosa** | È parata; certi ripari cedono dopo molti colpi |
 
 Quando il mostro si scopre, ogni arma torna a ferirlo. Le tabelle consigliano solo armi che a quel punto del viaggio
-si possono già avere, tranne che per il Geode. Col Fascio contro un mostro immune si sente solo il suono della parata.
+si possono già avere, tranne che per il Geode. Con la Torcia contro un mostro immune si sente solo il suono della parata.
 
 ### Il mare prosciugato
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Scarabeo di sale** | sale | Rosa | Fascio (immune), Dischi |
-| **Falena lanterna** |  | Rosa | Fascio (immune) |
-| **Cristallo cannoniere** |  | Dischi | Fascio (immune) |
+| **Scarabeo di sale** | sale | Rosa | Torcia (immune), Dischi |
+| **Falena lanterna** |  | Rosa | Torcia (immune) |
+| **Cristallo cannoniere** |  | Dischi | Torcia (immune) |
 | **Verme delle dune** |  | Rosa | Dischi |
 | **Rondine di polvere** |  | Rosa |  |
-| **Corazza vuota** | metallo | Rosa | Fascio, Dischi |
-| **Tessitore** |  | Dischi | Fascio |
-| **Geode** | pietra | Eco | Dischi, Fascio |
-| **Velaio** |  | Dischi | Fascio |
+| **Corazza vuota** | metallo | Rosa | Torcia, Dischi |
+| **Tessitore** |  | Dischi | Torcia |
+| **Geode** | pietra | Eco | Dischi, Torcia |
+| **Velaio** |  | Dischi | Torcia |
 | **Razza di sabbia** |  | Rosa | Dischi |
-| **La Sentinella di Sale** (boss) | metallo | Rosa | Fascio, Dischi |
+| **La Sentinella di Sale** (boss) | metallo | Rosa | Torcia, Dischi |
 | **La Scolopendra di Quarzo** (boss) |  | Dischi |  |
 | **La Manta della tempesta** (boss) |  | Dischi |  |
 | **Il Paguro della Lente** (boss) |  | Dischi |  |
@@ -170,66 +170,66 @@ si possono già avere, tranne che per il Geode. Col Fascio contro un mostro immu
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
 | **Ariete di sale** |  | Valanga | Dischi |
-| **Riccio di pietra** | pietra | Valanga | Dischi, Fascio |
+| **Riccio di pietra** | pietra | Valanga | Dischi, Torcia |
 | **Gracchio dei sassi** |  | Rosa | Valanga |
-| **Manutentore** |  | Dischi | Fascio |
-| **Rocchetto** | metallo | Valanga | Fascio, Dischi |
-| **Slittone** | sale | Valanga | Dischi, Fascio |
-| **Mantice** |  | Rosa | Dischi, Fascio |
-| **Pendente** |  | Dischi | Fascio |
+| **Manutentore** |  | Dischi | Torcia |
+| **Rocchetto** | metallo | Valanga | Torcia, Dischi |
+| **Slittone** | sale | Valanga | Dischi, Torcia |
+| **Mantice** |  | Rosa | Dischi, Torcia |
+| **Pendente** |  | Dischi | Torcia |
 | **La Testuggine della Frana** (boss) |  | Dischi | Rosa |
-| **La Cabina Madre** (boss) |  | Valanga | Fascio |
-| **La Salamandra di Brina** (boss) |  |  | Fascio |
-| **Il Gipeto delle Frane** (boss) |  | Dischi | Fascio |
+| **La Cabina Madre** (boss) |  | Valanga | Torcia |
+| **La Salamandra di Brina** (boss) |  |  | Torcia |
+| **Il Gipeto delle Frane** (boss) |  | Dischi | Torcia |
 
 ### La grotta
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
 | **Nottola di quarzo** |  | Eco | Dischi |
-| **Grillo cieco** |  | Valanga | Fascio (immune) |
-| **Chiocciola lucerna** | pietra | Eco | Dischi, Fascio |
+| **Grillo cieco** |  | Valanga | Torcia (immune) |
+| **Chiocciola lucerna** | pietra | Eco | Dischi, Torcia |
 | **Larva dei fili** |  | Rosa | Valanga |
-| **Lepisma** | vetro | Valanga, Eco | Dischi, Fascio |
+| **Lepisma** | vetro | Valanga, Eco | Dischi, Torcia |
 | **Campana** |  | Eco | Rosa |
 | **L'Opilione delle Volte** (boss) |  | Eco | Rosa, Dischi |
 | **L'Agarico Vecchio** (boss) |  | Eco | Valanga |
 | **Il Cervo Volante di Quarzo** (boss) |  | Eco | Rosa, Dischi |
-| **La Talpa della Stella** (boss) |  | Eco | Fascio |
+| **La Talpa della Stella** (boss) |  | Eco | Torcia |
 
 ### Il deserto di vetro
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Stercorario** | vetro | Folgore, Valanga, Eco | Dischi, Fascio |
-| **Locusta di vetro** |  | Eco | Fascio (immune) |
-| **Geco specchio** |  | Folgore | Fascio (immune) |
+| **Stercorario** | vetro | Folgore, Valanga, Eco | Dischi, Torcia |
+| **Locusta di vetro** |  | Eco | Torcia (immune) |
+| **Geco specchio** |  | Folgore | Torcia (immune) |
 | **Istrice** |  | Folgore | Rosa |
 | **Lucciola** |  | Rosa | Folgore |
-| **Tarantola** | pietra | Valanga, Eco | Dischi, Fascio |
+| **Tarantola** | pietra | Valanga, Eco | Dischi, Torcia |
 | **Libellula** |  | Folgore | Valanga |
-| **Rotolacampo** |  | Fascio | Folgore |
+| **Rotolacampo** |  | Torcia | Folgore |
 | **Il Formicaleone** (boss) |  | Folgore | Rosa, Dischi |
 | **Lo Scorpione Parafulmine** (boss) |  | Eco | Folgore |
 | **La Mantide di Vetro** (boss) |  | Eco | Rosa, Dischi |
-| **La Vipera Cornuta** (boss) |  | Folgore | Fascio |
+| **La Vipera Cornuta** (boss) |  | Folgore | Torcia |
 
 ### La città riemersa
 
 | | Riparo | Adatte | Inadatte |
 |---|---|---|---|
-| **Piccione d'ottone** |  | Calamita | Valanga, Fascio |
-| **Topo caldaia** |  | Folgore | Rosa, Fascio |
-| **Ragno rammendatore** |  | Folgore | Valanga, Fascio |
-| **Gargolla** | pietra | Valanga, Eco | Dischi, Fascio |
+| **Piccione d'ottone** |  | Calamita | Valanga, Torcia |
+| **Topo caldaia** |  | Folgore | Rosa, Torcia |
+| **Ragno rammendatore** |  | Folgore | Valanga, Torcia |
+| **Gargolla** | pietra | Valanga, Eco | Dischi, Torcia |
 | **Anguilla di tubo** |  | Valanga | Folgore |
-| **Patella corazzata** | metallo | Valanga, Eco, Calamita, Folgore | Fascio, Dischi |
-| **Cane tenaglia** |  | Calamita | Rosa, Fascio |
-| **Rana pressa** |  | Folgore | Dischi, Fascio |
-| **Il Battitore d'Ore** (boss) |  | Eco | Rosa, Dischi, Fascio |
-| **Il Siluro delle Condotte** (boss) |  | Folgore | Fascio |
-| **La Gru** (boss) |  | Folgore | Rosa, Dischi, Fascio |
-| **La Piovra di Ruggine** (boss) |  | Folgore | Fascio |
+| **Patella corazzata** | metallo | Valanga, Eco, Calamita, Folgore | Torcia, Dischi |
+| **Cane tenaglia** |  | Calamita | Rosa, Torcia |
+| **Rana pressa** |  | Folgore | Dischi, Torcia |
+| **Il Battitore d'Ore** (boss) |  | Eco | Rosa, Dischi, Torcia |
+| **Il Siluro delle Condotte** (boss) |  | Folgore | Torcia |
+| **La Gru** (boss) |  | Folgore | Rosa, Dischi, Torcia |
+| **La Piovra di Ruggine** (boss) |  | Folgore | Torcia |
 
 ---
 

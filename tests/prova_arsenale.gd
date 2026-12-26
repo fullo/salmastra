@@ -1,6 +1,6 @@
 extends SceneTree
 ## Prova del limite di quattro armi: la scelta alla quinta raccolta, l'arsenale da ricomporre dopo il boss di ogni
-## bioma, il salvataggio e il Fascio a metà danno (docs/arsenale.md).
+## bioma, il salvataggio e la Torcia a metà danno (docs/arsenale.md).
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_arsenale.gd
 
 const FILE := "user://prova_arsenale.cfg"
@@ -54,8 +54,8 @@ func _initialize() -> void:
 	await _scegli("fascio")
 	await _scegli("via_si")
 	await _attendi(15)
-	_verifica("messo via il Fascio si riprende a giocare", not paused and Partita.in_gioco() and Partita.armi_portate() == ["rosa", "dischi", "valanga", "eco"], Partita.armi_portate())
-	_verifica("il Fascio resta trovato, col suo livello", Partita.possiede("fascio") and Partita.livelli_armi["fascio"] == 3, Partita.livelli_armi)
+	_verifica("messa via la Torcia si riprende a giocare", not paused and Partita.in_gioco() and Partita.armi_portate() == ["rosa", "dischi", "valanga", "eco"], Partita.armi_portate())
+	_verifica("la Torcia resta trovata, col suo livello", Partita.possiede("fascio") and Partita.livelli_armi["fascio"] == 3, Partita.livelli_armi)
 	_verifica("la scelta è salvata", Progressi.leggi()["partita"]["messe_via"] == ["fascio"], Progressi.leggi()["partita"]["messe_via"])
 	var giro := []
 	for i in 4:
@@ -108,9 +108,9 @@ func _initialize() -> void:
 	Partita.ripristina(vecchia)
 	_verifica("con tre armi no", Partita.scelta_armi() == "", Partita.armi_portate())
 
-	# --- il Fascio ---
+	# --- la Torcia ---
 	for l in [1, 2, 3]:
-		_verifica("Fascio %d: metà del danno di prima" % l, is_equal_approx(load("res://scripts/fascio.gd").danno_al_secondo(l), (5.0 + 3.0 * l) * 0.5), load("res://scripts/fascio.gd").danno_al_secondo(l))
+		_verifica("Torcia %d: metà del danno di prima" % l, is_equal_approx(load("res://scripts/fascio.gd").danno_al_secondo(l), (5.0 + 3.0 * l) * 0.5), load("res://scripts/fascio.gd").danno_al_secondo(l))
 
 	Progressi.cancella()
 	print("RISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "FALLITO", falliti])

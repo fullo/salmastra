@@ -383,7 +383,7 @@ class Gru extends Node2D:
 		return base.y - (t.get_height() - 3.0) + BRACCIO_Y
 
 
-## Lanterna di segnalazione del molo: tenuta nel Fascio per un attimo si accende
+## Lanterna di segnalazione del molo: tenuta nella luce della Torcia per un attimo si accende
 ## e abbassa il ponte levatoio collegato.
 class LanternaMolo extends Node2D:
 	signal accesa
@@ -403,7 +403,7 @@ class LanternaMolo extends Node2D:
 	func centro() -> Vector2:
 		return global_position + Vector2(7, -27)  # il vetro, appeso al braccio del palo
 
-	## Il Fascio di Nives passa sulla lente?
+	## La Torcia di Nives passa sulla lente?
 	func nel_fascio() -> bool:
 		if _n == null:
 			_n = get_tree().get_first_node_in_group("giocatrice")
@@ -468,7 +468,7 @@ class Ponte extends StaticBody2D:
 		tw.tween_callback(func(): Effetti.scuoti(0.4))
 
 
-## Il fermo della catena che tiene alzato il ponte levatoio: chi non ha il Fascio
+## Il fermo della catena che tiene alzato il ponte levatoio: chi non ha la Torcia
 ## lo spezza a colpi (Rosa, Dischi, una mina lanciata vicino) e il ponte cade giù.
 class Fermo extends Area2D:
 	signal spezzato

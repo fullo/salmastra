@@ -1,8 +1,8 @@
 extends Area2D
-## Lanterna segreta: si accende se il Fascio la illumina per un attimo, o se la raggiunge l'onda dell'Eco (che però
+## Lanterna segreta: si accende se la Torcia la illumina per un attimo, o se la raggiunge l'onda dell'Eco (che però
 ## arriva solo a 6 unità, 8 al livello III); gli altri colpi la fanno tintinnare e basta. Accesa, libera un premio che vola da Nives (vale come segreto: dà il pezzo d'arma
 ## mancante, se c'è) oppure fa comparire dei mostri; battuti tutti, il premio arriva lo stesso.
-## È sempre facoltativa: Fascio ed Eco si possono non avere.
+## È sempre facoltativa: Torcia ed Eco si possono non avere.
 ## Si crea con LivelloBase._lanterna(), _lanterna_nel_blocco() o _lanterna_mostri().
 
 const U := 29.0
@@ -10,12 +10,12 @@ const Premio := preload("res://scripts/premio.gd")
 const Segreto := preload("res://scripts/segreto.gd")
 const SPENTA := preload("res://assets/mostri3/fanale/spento.png")
 const ACCESA := preload("res://assets/mostri3/fanale/acceso.png")
-const TEMPO_LUCE := 0.35  # secondi nel Fascio per accenderla
+const TEMPO_LUCE := 0.35  # secondi nella luce della Torcia per accenderla
 const TOLLERANZA := 16.0  # pixel fra il centro del raggio e il vetro
 const PREAVVISO := 0.9  # secondi fra le braci e la comparsa dei mostri
-const AIUTO := "Forse ti serve un fascio di luce per accenderla: torna più tardi."
+const AIUTO := "Forse ti serve una torcia per accenderla: torna più tardi."
 const AIUTO_ECO := "L'onda dell'Eco può accenderla, se le arrivi vicino."
-const AIUTO_MESSO_VIA := "Ci vorrebbe il Fascio, ma l'hai messo via."
+const AIUTO_MESSO_VIA := "Ci vorrebbe la Torcia, ma l'hai messa via."
 
 var id := ""
 var premio := "rosa"
@@ -68,7 +68,7 @@ func colpisci(_danno: int) -> void:
 	_aiuta()
 
 
-## Chi non ha con sé il Fascio non può sapere che cosa manca: glielo dice il primo colpo in ogni livello.
+## Chi non ha con sé la Torcia non può sapere che cosa manca: glielo dice il primo colpo in ogni livello.
 func _aiuta() -> void:
 	var livello := get_parent()
 	if Partita.porta("fascio") or livello.has_meta("aiuto_lanterna"):

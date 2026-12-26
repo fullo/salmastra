@@ -14,7 +14,7 @@ Regola di Francesco (24 dicembre 2026): Nives porta quattro armi, così ogni par
 - **Armi messe via**: conservano i potenziamenti. Una cassa che le riguarda potenzia l'arma in mano, come per le armi
   non ancora trovate.
 - **Nessuna arma è obbligatoria**: ogni boss si batte con qualunque arsenale. Colpo a terra e mine ci sono sempre.
-- **Fascio della lanterna**: conta fra le quattro e fa metà del danno che faceva fino alla 0.8. Chi lo mette via
+- **Torcia**: conta fra le quattro e fa metà del danno che faceva fino alla 0.8. Chi la mette via
   rinuncia a parte delle lanterne segrete: è voluto. Con l'Eco può accendere solo quelle entro 6 unità (8 al livello III), e in cambio porta
   un'arma che fa più danno. Se ne colpisce una, l'aiuto glielo ricorda.
 
@@ -32,7 +32,7 @@ Regola di Francesco (24 dicembre 2026): Nives porta quattro armi, così ogni par
 
 ## Prove
 
-- `tests/prova_arsenale.gd`: regole, schermate, salvataggio, danno del Fascio. Foto: `tests/foto_arsenale.gd`.
+- `tests/prova_arsenale.gd`: regole, schermate, salvataggio, danno della Torcia. Foto: `tests/foto_arsenale.gd`.
 - `tests/prova_officine.gd`: dove sono le officine, che ci si arrivi a piedi e che il cambio si possa rifare.
 - `STAGE=<scena> tests/prova_armi_boss.gd`: un giocatore automatico affronta il boss con un'arma sola alla volta. In ogni
   fase devono poterlo ferire almeno quattro armi su sette, così qualunque arsenale ne contiene una; nel mare

@@ -88,7 +88,7 @@ func _prove() -> void:
 			break
 	Input.action_release("rotola")
 	_verifica("a sfera il pendolo passa sopra", nives.colpi_subiti == colpi and b.stato == "intontita", [nives.colpi_subiti - colpi, b.stato])
-	# il Fascio sui finestrini la abbaglia: porte aperte e colpi doppi
+	# la Torcia sui finestrini la abbaglia: porte aperte e colpi doppi
 	await _fino_a_stato(b, "bulloni")
 	await _fino_a_stato(b, "pausa")
 	nives.set("_invulnerabile", 99.0)
@@ -108,7 +108,7 @@ func _prove() -> void:
 	for a in ["mira_ferma", "destra", "su", "sparo"]:
 		Input.action_release(a)
 	Partita.arma = "rosa"
-	_verifica("il Fascio sui finestrini la abbaglia", abbagliata, b.stato)
+	_verifica("la Torcia sui finestrini la abbaglia", abbagliata, b.stato)
 	if abbagliata:
 		await _attendi(5)
 		v0 = b.vita

@@ -25,10 +25,11 @@ const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare; di più nelle 
 const SOGLIA_VITA_EXTRA := 50000
 const CARICHE_LAMPO := 2
 const LANTERNA_MAX := 100.0
+## «fascio» è la Torcia: fino alla 0.9.2 si chiamava Fascio della lanterna. La chiave resta quella, è nei salvataggi.
 const ARMI := ["rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita"]
-const NOMI_ARMI := {"rosa": "Rosa di schegge", "fascio": "Fascio della lanterna", "dischi": "Dischi rimbalzanti", "valanga": "Valanga", "eco": "Eco", "folgore": "Folgore", "calamita": "Calamita"}
-## Per scrivere «Pezzo del Fascio», «Pezzo della Valanga», «Pezzo dell'Eco».
-const DI_ARMI := {"fascio": "del Fascio della lanterna", "valanga": "della Valanga", "eco": "dell'Eco", "folgore": "della Folgore", "calamita": "della Calamita"}
+const NOMI_ARMI := {"rosa": "Rosa di schegge", "fascio": "Torcia", "dischi": "Dischi rimbalzanti", "valanga": "Valanga", "eco": "Eco", "folgore": "Folgore", "calamita": "Calamita"}
+## Per scrivere «Pezzo della Torcia», «Pezzo della Valanga», «Pezzo dell'Eco».
+const DI_ARMI := {"fascio": "della Torcia", "valanga": "della Valanga", "eco": "dell'Eco", "folgore": "della Folgore", "calamita": "della Calamita"}
 ## Armi di partenza. Le altre si assemblano con i pezzi trovati nei segreti: ogni livello
 ## dichiara quali armi "si possono trovare" da lì in poi (LivelloBase.armi_da_trovare).
 const ARMI_INIZIALI := ["rosa", "dischi"]
@@ -47,7 +48,7 @@ const SCHEGGE_ROSA := [[3], [2, 2], [1, 3, 1], [1, 2, 2, 1], [1, 2, 3, 2, 1]]
 ## 12 gradi, quanto serve per raggiungere i boss che si muovono in alto (provato col giocatore simulato medio).
 const ANGOLI_ROSA := [[0.0], [-2.0, 2.0], [-12.0, 0.0, 12.0], [-12.0, -2.0, 2.0, 12.0], [-20.0, -10.0, 0.0, 10.0, 20.0]]
 const PRIMO_BIOMA := ["livello1.tscn", "livello2.tscn", "livello3.tscn", "stage_boss_a.tscn"]
-## Fascio: arma del bioma A (mare prosciugato). Valanga: arma del bioma B (montagna), colpi pesanti che
+## Torcia: arma del bioma A (mare prosciugato). Valanga: arma del bioma B (montagna), colpi pesanti che
 ## cadono a terra e rotolano lungo i pendii. Eco: arma del bioma C (grotta), un'onda corta e larga che
 ## attraversa le pareti sottili, fa risuonare i cristalli e rivela le pareti false. Folgore: arma del bioma D
 ## (deserto di vetro), un arco elettrico corto che salta da un nemico all'altro e riaccende le folgoriti.
@@ -109,7 +110,7 @@ const DA_CONSERVARE := ["modalita", "vite", "punteggio", "tempo", "arma", "livel
 	"presi_livello", "_prossima_vita_extra", "rosa_a_cinque"]
 
 
-## La prima parola del nome, dove c'è poco posto: «Rosa», «Fascio», «Dischi».
+## La prima parola del nome, dove c'è poco posto: «Rosa», «Torcia», «Dischi».
 func nome_breve(a: String) -> String:
 	return tr(NOMI_ARMI[a].split(" ")[0])
 

@@ -142,7 +142,7 @@ func _prove() -> void:
 				dardi += 1
 	_verifica("senza scudo lancia dardi di cristallo", dardi > 0, dardi)
 
-	# Falena: attratta dal Fascio
+	# Falena: attratta dalla Torcia
 	await _pulisci()
 	var f = arena._mostro("falena", Vector2(6, 3))
 	Partita.arma = "fascio"
@@ -153,7 +153,7 @@ func _prove() -> void:
 		if is_instance_valid(f) and f._stato == "attratta":
 			attratta = true
 	Input.action_release("sparo")
-	_verifica("la Falena è attratta dal Fascio", attratta, attratta)
+	_verifica("la Falena è attratta dalla Torcia", attratta, attratta)
 
 	# Ondata di rondini
 	await _pulisci()

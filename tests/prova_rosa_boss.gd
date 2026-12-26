@@ -14,7 +14,7 @@ var Partita: Node:
 
 func _initialize() -> void:
 	await process_frame
-	# coi Dischi in mano e il Fascio ancora da ricomporre: i tre segreti danno comunque la Rosa
+	# coi Dischi in mano e la Torcia ancora da ricomporre: i tre segreti danno comunque la Rosa
 	Partita.nuova_partita()
 	await _apri("livello1")
 	for i in 3:

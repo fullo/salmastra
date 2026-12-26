@@ -1,6 +1,6 @@
 extends StaticBody2D
 ## Parete falsa: sembra sale come il resto, ma ogni tanto ha un riflesso diverso.
-## Il Fascio della lanterna, dal livello II, la rivela subito; altrimenti la si sbriciola a colpi
+## La Torcia, dal livello II, la rivela subito; altrimenti la si sbriciola a colpi
 ## (si incrina un po' a ogni colpo) o con l'onda d'urto di una mina o di un colpo a terra.
 
 const COLPI := 8

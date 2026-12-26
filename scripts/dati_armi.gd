@@ -72,11 +72,11 @@ static func scheda(nome: String) -> Dictionary:
 ##                 Eco       lo attraversa e ferisce chi c'è dentro
 ##                 Folgore   passa se è di metallo, altrimenti è parata
 ##                 Calamita  lo strappa se è di metallo, altrimenti è parata
-##                 Fascio    non fa niente, nemmeno al guscio (scelta di Francesco)
+##                 Torcia    non fa niente, nemmeno al guscio (scelta di Francesco)
 ##                 Rosa      è parata, e dove il guscio cede ai colpi lo consuma
 ##   migliori    fanno il doppio del danno (contro i boss una volta e mezza)
-##   inefficaci  fanno metà danno; il Fascio lo è contro ogni macchina, perché il metallo riflette la luce (Francesco)
-##   immuni      non fanno niente: solo la luce del Fascio, contro chi vive di luce, la riflette, è cieco
+##   inefficaci  fanno metà danno; la Torcia lo è contro ogni macchina, perché il metallo riflette la luce (Francesco)
+##   immuni      non fanno niente: solo la luce della Torcia, contro chi vive di luce, la riflette, è cieco
 ##               o ha una scorza di sale (lo Scarabeo, scelta di Francesco)
 ##   ideale      l'unica da consigliare, col doppio del danno anche attraverso il guscio, pure se si trova solo più avanti
 ##               nel viaggio (scelta di Francesco: l'Eco per Geode e Chiocciola)

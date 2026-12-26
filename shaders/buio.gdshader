@@ -1,6 +1,6 @@
 shader_type canvas_item;
 // Buio delle miniere: tutto scuro tranne l'alone della lanterna di Nives,
-// il cono del Fascio e le luci del livello (lanterne, cristalli).
+// il cono della Torcia e le luci del livello (lanterne, cristalli).
 uniform float forza = 0.0;
 uniform vec2 centro = vec2(320.0, 180.0);
 uniform float raggio = 70.0;

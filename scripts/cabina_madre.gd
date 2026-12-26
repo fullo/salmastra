@@ -10,7 +10,7 @@ extends Node2D
 ##     braccia a un'unità e mezza dal suolo: in piedi si viene colpiti, a sfera ci si passa sotto.
 ##     Alla fine resta giù, intontita, a porte aperte.
 ## Il nucleo di cristallo dietro le porte è l'unico punto debole: le placche parano il resto.
-## Il Fascio tenuto sui finestrini la abbaglia: apre le porte e i colpi valgono il doppio
+## La Torcia tenuta sui finestrini la abbaglia: apre le porte e i colpi valgono il doppio
 ## (non è necessario: le porte si aprono comunque dopo la benna e dopo il pendolo).
 ## Sprite dalla tavola di Francesco (assets/monte2/cabina_madre e colpi_cabina).
 
@@ -344,7 +344,7 @@ func _chiudi() -> void:
 	Suoni.suona("cancello", -8.0, 1.0)
 
 
-## Il Fascio tenuto sui finestrini (davanti al corpo) per un po': la cabina resta abbagliata.
+## La Torcia tenuta sui finestrini (davanti al corpo) per un po': la cabina resta abbagliata.
 func _controlla_fascio(delta: float) -> void:
 	if aperta or stato in ["ingresso", "pendolo", "pendolo_carica"] or _ricarica_abbaglio > 0.0 or _nives == null:
 		_abbaglio = 0.0
