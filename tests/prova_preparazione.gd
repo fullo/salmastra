@@ -29,9 +29,8 @@ func _initialize() -> void:
 	var nives = liv.nives
 	var x0: float = nives.global_position.x
 	var fine := x0
-	for nome in ["ARENA_X0", "arena_x0"]:
-		if liv.get(nome) != null:
-			fine = float(liv.get(nome)) * U
+	if liv.get("ARENA_X0") != null:  # la costante: in alcune tappe la variabile arena_x0 è infinita finché il boss non arriva
+		fine = float(liv.get("ARENA_X0")) * U
 	var spazio: PhysicsDirectSpaceState2D = liv.get_world_2d().direct_space_state
 	var boss := stage.begins_with("stage")
 	Input.action_press("sparo")
