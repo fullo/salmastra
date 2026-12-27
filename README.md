@@ -16,6 +16,8 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
 ![Il Paguro della Lente](docs/boss.jpg)
 
+Il sito del gioco, in italiano e in inglese, è in `docs/index.html` e `docs/site/`; `docs/_config.yml` tiene fuori dal sito gli altri documenti. Racconta solo il primo bioma, per non rovinare le scoperte.
+
 ## Come provarlo
 
 1. Scarica Godot 4.7 o successivo (versione standard, non .NET) da <https://godotengine.org/download>.

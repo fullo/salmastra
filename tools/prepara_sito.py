@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepara la grafica del sito (docs/sito/) dalle tavole del gioco. Uso: python3 tools/prepara_sito.py voci.json
+"""Prepara la grafica del sito (docs/site/) dalle tavole del gioco. Uso: python3 tools/prepara_sito.py voci.json
 
 voci.json è l'elenco VOCI di scripts/schede/bestiario.gd scritto con JSON.stringify.
 Tavole grandi in WebP con perdita; sprite in WebP senza perdita, alla misura del gioco.
@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 R = Path(__file__).resolve().parent.parent
-A, S = R / "assets", R / "docs/sito"
+A, S = R / "assets", R / "docs/site"
 MOSTRA = ["scarabeo", "falena", "cannoniere", "verme", "rondine", "corazza", "tessitore", "velaio"]
 
 
