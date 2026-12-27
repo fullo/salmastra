@@ -1,11 +1,11 @@
 {
+  const lingua = document.documentElement.lang;
   const passo = Math.min(3, Math.floor((innerWidth < 820 ? innerWidth - 60 : innerWidth * .4) / 196 * 4) / 4);  // due pose per riga
-  $("#mosse").innerHTML = [["nives-corsa", "Corre"], ["nives-rotola", "Rotola a sfera"], ["nives-corsa_spara", "Spara correndo"], ["nives-vittoria", "Alza la lanterna"]]
-    .map(([id, t]) => `<li>${figura(id, passo)}${t}</li>`).join("");
-  $("#armi").innerHTML = ARMI.map(a => `<li><img class="pixel" src="sprite/icona-${a.id}.webp" width="24" height="24" alt=""><h4>${a.nome}</h4><p>${a.testo}</p></li>`).join("");
+  $("#mosse").innerHTML = ["corsa", "rotola", "corsa_spara", "vittoria"].map((id, i) => `<li>${figura("nives-" + id, passo)}${MOSSE[i]}</li>`).join("");
+  $("#armi").innerHTML = ARMI.map(a => `<li><img class="pixel" src="${SITO}sprite/icona-${a.id}.webp" width="24" height="24" alt=""><h4>${a.nome}</h4><p>${a.testo}</p></li>`).join("");
   $("#verme").innerHTML = figura("verme", innerWidth > 1500 ? 4 : 3);
   $("#tappe").innerHTML = TAPPE.map(([n, d]) => `<li>${n} <span>${d}</span></li>`).join("");
-  $("#creature").innerHTML = CREATURE.map(c => `<article>${figura(c.id, 2)}<h4>${c.nome}</h4><p>${c.storia}</p></article>`).join("");
+  $("#creature").innerHTML = CREATURE.map(c => `<article>${figura(c.id, 2)}<h4>${c[lingua].nome}</h4><p>${c[lingua].storia}</p></article>`).join("");
   $("#filmati").innerHTML = FILMATI.map(filmato).join("");
   $("#schermate").innerHTML = SCHERMATE.map(s => schermata(s, s[0] === "salina" ? "grande" : "")).join("");
   $("#sistemi").innerHTML = SISTEMI.map(sistema).join("");

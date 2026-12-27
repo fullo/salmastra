@@ -1,4 +1,5 @@
 // Testi del sito. Raccontano solo il primo bioma: boss, biomi successivi, armi nascoste e finale si scoprono giocando.
+const MOSSE = ["Corre", "Rotola a sfera", "Spara correndo", "Alza la lanterna"];
 const TAPPE = [
   ["La Salina dei Relitti", "Dune di sale, navi in secca e, sotto, le vecchie miniere."],
   ["Il porto arenato", "Saline a terrazze, canali asciutti e gru ferme da secoli."],
@@ -30,3 +31,7 @@ const SISTEMI = [
 ];
 const COMANDI = [["", "Tastiera", "Joypad"], ["Correre", "A, D", "levetta"], ["Mirare", "W, S", "levetta"], ["Saltare, due volte", "Spazio", "A"], ["Sparare", "J", "X"], ["Rotolare a sfera", "K", "B"],
   ["Posare una mina", "S + J", "giù + X"], ["Mira ferma", "L", "dorsale destro"], ["Cambiare arma", "Q", "dorsale sinistro"], ["Lampo del faro", "E", "Y"], ["Pausa", "Esc", "Start"]];
+const DIRE = {
+  scaricaPer: "Scarica per", versione: "Versione", manca: "non ancora nella versione",
+  visore: "Schermata ingrandita", prima: "Precedente", dopo: "Successiva", chiudi: "Chiudi", media: "",
+};

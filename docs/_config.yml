@@ -1,0 +1,13 @@
+# Il sito (index.html, en/, sito/) sta in docs/ insieme ai documenti del gioco, che raccontano tutta la storia:
+# qui sotto si elencano le cose da NON pubblicare. Un documento .md nuovo è già escluso; una cartella o un'immagine
+# nuova in docs/ va aggiunta a mano.
+title: Salmastra
+exclude:
+  - "*.md"
+  - armi
+  - mostri
+  - boss.jpg
+  - mira-diagonale.jpg
+  - riferimento-stile.png
+  - rotolamento.jpg
+  - zona-di-prova.jpg

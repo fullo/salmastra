@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepara la grafica del sito (sito/) dalle tavole del gioco. Uso: python3 tools/prepara_sito.py voci.json
+"""Prepara la grafica del sito (docs/sito/) dalle tavole del gioco. Uso: python3 tools/prepara_sito.py voci.json
 
 voci.json è l'elenco VOCI di scripts/schede/bestiario.gd scritto con JSON.stringify.
 Tavole grandi in WebP con perdita; sprite in WebP senza perdita, alla misura del gioco.
@@ -8,12 +8,13 @@ Il sito non deve rovinare le scoperte: ci entra solo il primo bioma, senza boss.
 Schermate, filmati e arte/oltre.webp sono fotogrammi del gioco, presi a parte.
 """
 import json
+import re
 import sys
 from pathlib import Path
 from PIL import Image
 
 R = Path(__file__).resolve().parent.parent
-A, S = R / "assets", R / "sito"
+A, S = R / "assets", R / "docs/sito"
 MOSTRA = ["scarabeo", "falena", "cannoniere", "verme", "rondine", "corazza", "tessitore", "velaio"]
 
 
@@ -96,12 +97,16 @@ for da, a in [("rosa", "rosa"), ("dischi", "dischi"), ("fascio", "torcia")]:
     pixel(f"icone/{da}.png", f"sprite/icona-{a}")
 pixel("apertura/elmo.png", "sprite/elmo")
 
+# I testi inglesi delle creature sono quelli del gioco
+PO = (A / "lingue/en.po").read_text()
+INGLESE = {json.loads(f'"{a}"'): json.loads(f'"{b}"') for a, b in re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', PO, re.M)}
+
 voci = {v["id"]: v for v in json.loads(Path(sys.argv[1]).read_text())}
 creature = []
 for k in MOSTRA:
     v = voci[k]
     sprite[k] = striscia(v, k)
-    creature.append({"id": k, "nome": v["nome"], "storia": v["storia"]})
+    creature.append({"id": k, "it": {"nome": v["nome"], "storia": v["storia"]}, "en": {"nome": INGLESE[v["nome"]], "storia": INGLESE[v["storia"]]}})
 righe = ",\n".join("  " + json.dumps(c, ensure_ascii=False) for c in creature)
-(S / "creature.js").write_text("// Scritto da tools/prepara_sito.py: storie da scripts/schede/bestiario.gd; SPRITE = [larghezza, altezza, fotogrammi, al secondo]\n"
+(S / "creature.js").write_text("// Scritto da tools/prepara_sito.py: storie da scripts/schede/bestiario.gd e assets/lingue/en.po; SPRITE = [larghezza, altezza, fotogrammi, al secondo]\n"
                                f"const CREATURE = [\n{righe}\n];\nconst SPRITE = {json.dumps(sprite)};\n")
