@@ -45,6 +45,13 @@ const Calamita := preload("res://scripts/calamita.gd")
 @export var rimbalzo_resa := 0.8
 @export var velocita_colpo := 30.0 * U
 @export var mine_max := 3
+## Quanto dura la forma raccolta (Francesco): 15 secondi, che stando in piedi tornano tutti in 5. Oltre il tempo la
+## corazza toglie una casella di energia al secondo; quando ne resta una sola Nives deve rialzarsi, e non si
+## raccoglie più finché la corazza non è di nuovo carica. Da sola non uccide mai. Vedi docs/forma-raccolta.md.
+@export var sfera_durata := 15.0
+@export var sfera_ricarica := 5.0
+@export var sfera_ogni := 1.0  # secondi fra una casella persa e la successiva
+@export var sfera_preavviso := 3.0
 
 var limite_caduta := 25.0 * U
 const RAGGIO_SFERA := 16.0
@@ -62,6 +69,8 @@ const SALITA_LIBERA := 4.5 * U  # salendo più in fretta di così il secondo sal
 var raccolta := false
 var accovacciata := false
 var velocita_rotola := 0.0
+var sfera_resta := sfera_durata  # secondi di forma raccolta ancora a disposizione
+var sfera_bloccata := false  # tempo ed energia finiti: prima di raccogliersi la corazza deve ricaricarsi tutta
 var verso := 1
 var balzo_disponibile := true
 var colpo_a_terra := false
@@ -84,6 +93,9 @@ var _mine: Array[Node] = []
 var _t_balzo := 0.0
 var _t_salto_muro := 0.0
 var _t_trasforma := 0.0
+var _t_sforzo := 0.0  # oltre il tempo: quanto manca alla prossima casella persa
+var _da_ripremere := false  # rialzata a forza: il tasto ancora premuto non vale
+var _sfera_avvisata := false
 var _t_alzata := 0.0  # rialzarsi dalla sfera: la raccolta rigiocata al contrario
 var _schiaccia := Vector2.ONE  # schiacciamento e allungamento allo stacco e all'atterraggio
 var _in_piedi_a_terra := true
@@ -181,7 +193,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("lampo"):
 		lampo_del_faro()
 
+	_consuma_sfera(delta)
 	var vuole_rotolare := Input.is_action_pressed("rotola")
+	if not vuole_rotolare:
+		_da_ripremere = false
+	if sfera_bloccata and Input.is_action_just_pressed("rotola"):
+		Suoni.suona("tintinnio", -12.0, 0.6)
+	vuole_rotolare = vuole_rotolare and not sfera_bloccata and not _da_ripremere
 	if vuole_rotolare and not raccolta:
 		_raccogli()
 	elif not vuole_rotolare and raccolta and puo_alzarsi():
@@ -552,6 +570,45 @@ func _alzati() -> void:
 	_t_alzata = 5.0 / 24.0
 
 
+## Il tempo della forma raccolta: scende a sfera, torna in piedi.
+func _consuma_sfera(delta: float) -> void:
+	if not raccolta:
+		sfera_resta = minf(sfera_resta + delta * sfera_durata / sfera_ricarica, sfera_durata)
+		if sfera_resta >= sfera_durata:
+			sfera_bloccata = false
+		return
+	if sfera_bloccata:
+		return  # sotto una volta bassa: si rialza appena c'è posto, e intanto non perde altro
+	var prima := sfera_resta
+	sfera_resta = maxf(sfera_resta - delta, 0.0)
+	if sfera_resta > 0.0:
+		if sfera_resta <= sfera_preavviso and ceilf(sfera_resta) < ceilf(prima):
+			Suoni.suona("tintinnio", -8.0, 0.8)
+			if not _sfera_avvisata:
+				_sfera_avvisata = true
+				var hud: Variant = get_parent().get("hud")
+				if hud != null:
+					hud.suggerisci("La corazza non regge a lungo: rialzati, o perderai energia. In piedi si ricarica in 5 secondi.")
+		return
+	if prima > 0.0:
+		_t_sforzo = 0.0
+	_t_sforzo -= delta
+	if _t_sforzo > 0.0:
+		return
+	_t_sforzo = sfera_ogni
+	if Partita.sforzo():
+		Suoni.suona("ferita", -8.0, 1.2)
+		return
+	sfera_bloccata = true
+	_da_ripremere = true
+	Suoni.suona("tintinnio", -4.0, 0.5)
+
+
+func _ricarica_sfera() -> void:
+	sfera_resta = sfera_durata
+	sfera_bloccata = false
+
+
 ## C'è spazio per tornare in piedi? (nel cunicolo no)
 func puo_alzarsi() -> bool:
 	var q := PhysicsShapeQueryParameters2D.new()
@@ -872,6 +929,7 @@ func _fine_caduta() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	_t_colpita = 0.0
 	_blocco_input = 0.0
+	_ricarica_sfera()
 	if raccolta and (not Partita.sul_posto or puo_alzarsi()):
 		_alzati()
 
@@ -917,6 +975,9 @@ func _scegli_animazione() -> void:
 	_sprite.flip_h = verso < 0
 	_sprite.speed_scale = 1.0
 	_sprite.visible = not (_invulnerabile > 0.0 and int(_invulnerabile * 12.0) % 2 == 0)
+	# la corazza lampeggia di rosso negli ultimi secondi della forma raccolta, e più in fretta oltre il tempo
+	var rossa := raccolta and sfera_resta <= sfera_preavviso and fmod(_respiro, 0.4 if sfera_resta > 0.0 else 0.2) < (0.2 if sfera_resta > 0.0 else 0.1)
+	_sprite.self_modulate = Color(1.0, 0.45, 0.35) if rossa else Color.WHITE
 	if raccolta:
 		if _t_trasforma > 0.0:
 			_mostra("raccolta")

@@ -4,6 +4,7 @@ extends CanvasLayer
 ## nella zona di prova, i comandi.
 
 const Premio := preload("res://scripts/premio.gd")
+const SFERA := preload("res://assets/nives/rotola.png")
 
 var nives: Node
 var cartelli: Array = []
@@ -143,6 +144,12 @@ func _disegna() -> void:
 	var e := Partita.energia / Partita.ENERGIA_MAX
 	var col_e := Color(0.95, 0.75, 0.35) if e > 0.3 else Color(1.0, 0.35, 0.25)
 	_barra(Rect2(8, 4, 60, 7), e, col_e, Color(0.3, 0.12, 0.14), "energia", Partita.CASELLE)
+	# forma raccolta: quanto regge ancora la corazza
+	if nives != null and nives.get("sfera_resta") != null:
+		var lato := float(SFERA.get_height())
+		c.draw_texture_rect_region(SFERA, Rect2(75, 1, 13, 13), Rect2(0, 0, lato, lato))
+		var poca: bool = nives.sfera_bloccata or nives.sfera_resta <= nives.sfera_preavviso
+		_barra(Rect2(92, 5, 60, 4), nives.sfera_resta / nives.sfera_durata, Color(1.0, 0.35, 0.25) if poca else Color(0.85, 0.6, 0.4), Color(0.3, 0.12, 0.14), "lanterna")
 	# vite: scaglie della corazza
 	for i in mini(Partita.vite, 9):
 		c.draw_texture(Premio.icona("vita_piccola"), Vector2(6 + i * 11, 14))

@@ -2911,3 +2911,6 @@ msgstr "Hold Space to skip"
 
 msgid "Spazio: prosegui"
 msgstr "Space: continue"
+
+msgid "La corazza non regge a lungo: rialzati, o perderai energia. In piedi si ricarica in 5 secondi."
+msgstr "Your armour can't hold for long: stand up, or you'll lose energy. It recharges in 5 seconds while you stand."

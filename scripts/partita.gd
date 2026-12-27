@@ -278,6 +278,16 @@ func segno(k: float) -> float:
 	return 1.0 - smoothstep(SEGNO_FINO, SEGNO_SPARITO, k) if dura() else 1.0
 
 
+## La forma raccolta tenuta oltre il tempo toglie una casella, uguale in ogni modalità, ma lascia sempre l'ultima.
+## Ritorna false se non c'era più niente da togliere.
+func sforzo() -> bool:
+	if stato != Stato.GIOCO or energia <= CASELLA:
+		return false
+	energia = maxf(energia - CASELLA, CASELLA)
+	cambiato.emit()
+	return true
+
+
 ## Ritorna true se il colpo ha fatto perdere una vita.
 func danno(quanto: float, perche := "energia") -> bool:
 	if stato != Stato.GIOCO:

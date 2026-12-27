@@ -286,6 +286,8 @@ func _process(delta: float) -> void:
 	if _s != _riduzione * Opzioni.SCALE_PULSANTI[Opzioni.pulsanti]:
 		disponi(size, _libero, _riduzione)
 	if modo == "gioco":
+		if _rotola and _nives() != null and (_nives().sfera_bloccata or _nives()._da_ripremere):
+			_rotola = false  # rialzata a forza: il pulsante non resta premuto
 		_applica()
 	# si ridisegna solo quando qualcosa cambia
 	var ora := [modo, _uscita(), col_joypad]
