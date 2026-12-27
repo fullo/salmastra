@@ -1,0 +1,29 @@
+name: Sito
+# Pubblica la cartella sito/ su GitHub Pages. Parte solo se Pages è attivo nelle impostazioni (Source: GitHub Actions).
+on:
+  push:
+    branches: [main]
+    paths: ["sito/**", ".github/workflows/sito.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    if: github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblica.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: sito
+      - id: pubblica
+        uses: actions/deploy-pages@v4
