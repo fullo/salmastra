@@ -16,7 +16,7 @@ La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
 ![Il Paguro della Lente](docs/boss.jpg)
 
-Il sito del gioco, in italiano e in inglese, è in `docs/index.html` e `docs/site/`; `docs/_config.yml` tiene fuori dal sito gli altri documenti. Racconta solo il primo bioma, per non rovinare le scoperte.
+Il sito del gioco, in italiano e in inglese, è in `docs/index.html` e `docs/site/`; `docs/_config.yml` tiene fuori dal sito gli altri documenti. Racconta solo il primo bioma, per non rovinare le scoperte. A ogni release si aggiorna `ULTIMA` in `docs/site/sito.js`, che dà i collegamenti diretti ai file.
 
 ## Come provarlo
 

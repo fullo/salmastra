@@ -2,6 +2,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const SITO = new URL(".", document.currentScript.src).href;  // la cartella dei file, uguale per tutte le lingue
 const REPO = "fullo/salmastra", RILASCI = `https://github.com/${REPO}/releases`;
+// L'ultima versione pubblicata, con il peso in MB: i pulsanti portano subito a questi file. Aggiornarla a ogni release.
+const ULTIMA = "0.9.5", PESI = { macos: ["zip", 71], windows: ["zip", 62], linux: ["zip", 56], android: ["apk", 70] };
 const FERMO = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function figura(id, scala = 2) {
@@ -47,11 +49,13 @@ function mioSistema() {
   return /Android/.test(u) ? "android" : /iPhone|iPad/.test(u) || (/Mac/.test(u) && navigator.maxTouchPoints > 1) ? null
     : /Mac/.test(u) ? "macos" : /Windows/.test(u) ? "windows" : /Linux/.test(u) ? "linux" : null;
 }
-// I pulsanti portano alla pagina dei rilasci; se GitHub risponde, direttamente al file dell'ultima versione.
+const diretto = id => `${RILASCI}/download/${ULTIMA}/salmastra_${ULTIMA}_${id}.${PESI[id][0]}`;
+// Se GitHub risponde e c'è una versione più recente di ULTIMA, i pulsanti passano a quella.
 async function scarica() {
   const mio = mioSistema(), nome = SISTEMI.find(s => s.id === mio)?.nome;
   $$("[data-sistema]").forEach(a => a.classList.toggle("mio", a.dataset.sistema === mio));
   if (nome) $$("[data-mio]").forEach(a => { a.textContent = `${DIRE.scaricaPer} ${nome}`; });
+  $$("[data-versione]").forEach(e => { e.textContent = `${DIRE.versione} ${ULTIMA}`; });
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`);
     if (!r.ok) return;
@@ -66,7 +70,7 @@ async function scarica() {
         $("[data-peso]", b).textContent = f ? `${Math.round(f.size / 1e6)} MB` : `${DIRE.manca} ${tag_name}`;
       });
     }
-  } catch { /* restano i collegamenti alla pagina dei rilasci */ }
+  } catch { /* restano i file di ULTIMA */ }
 }
-const sistema = s => `<li data-sistema="${s.id}"><h3>${s.nome}</h3><p>${s.serve}</p><a class="tasto" href="${RILASCI}" target="_blank" rel="noopener">${DIRE.scaricaPer} ${s.nome}</a> <small data-peso></small><p class="nota">${s.note}</p></li>`;
+const sistema = s => `<li data-sistema="${s.id}"><h3>${s.nome}</h3><p>${s.serve}</p><a class="tasto" href="${diretto(s.id)}">${DIRE.scaricaPer} ${s.nome}</a> <small data-peso>${PESI[s.id][1]} MB</small><p class="nota">${s.note}</p></li>`;
 const avvia = () => { osserva(); galleria(); scarica(); };
