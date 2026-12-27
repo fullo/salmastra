@@ -680,7 +680,7 @@ func _physics_process(delta: float) -> void:
 	if x >= LANTERNA_BACINO:
 		_rosa_per_il_boss()
 	# scendendo nel bacino di carenaggio compare il suo quadro
-	sfondo.interno(clampf((x - 394.0) / 5.0, 0.0, 1.0))
+	sfondo.interno(_sfuma_fondale(delta, x > ARENA_X0 - ANTICIPO_ARENA))
 	_riarmo -= delta
 	var nel_bacino := nives.global_position.y > -(ARENA_Y + 0.5) * U
 	if _riarmo <= 0.0 and not combattimento and not vinto and nel_bacino and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():

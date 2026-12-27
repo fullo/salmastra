@@ -212,7 +212,7 @@ func _physics_process(delta: float) -> void:
 	if arena_x0 == INF:
 		return
 	if sfondo.has_method("sala"):
-		sfondo.sala(clampf((x - (arena_x0 - 8.0)) / 6.0, 0.0, 1.0), (arena_x0 + arena_x1) * 0.5 * U)
+		sfondo.sala(_sfuma_fondale(delta, x > arena_x0 - ANTICIPO_ARENA), (arena_x0 + arena_x1) * 0.5 * U)
 	_riarmo -= delta
 	if _riarmo <= 0.0 and not combattimento and not vinto and x > arena_x0 + ingresso_boss and x < arena_x1 and Partita.in_gioco():
 		_inizia_boss()

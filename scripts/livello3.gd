@@ -593,7 +593,7 @@ func _physics_process(delta: float) -> void:
 		Suoni.musica("tempesta")
 	# sul cassero, dietro l'arena, il ponte dell'ammiraglia
 	var sopra := nives.global_position.y < -(ARENA_Y - 3.0) * U
-	sfondo.ammiraglia(clampf((x - 541.0) / 5.0, 0.0, 1.0) if sopra else 0.0, 579.0 * U)
+	sfondo.ammiraglia(_sfuma_fondale(delta, sopra and x > 541.0), 579.0 * U)
 	_riarmo -= delta
 	var sul_cassero := nives.global_position.y < -(ARENA_Y - 0.5) * U
 	if _riarmo <= 0.0 and not combattimento and not vinto and sul_cassero and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():

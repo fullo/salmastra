@@ -514,7 +514,7 @@ func _physics_process(delta: float) -> void:
 	if Partita.in_gioco() and not combattimento and not vinto:
 		Suoni.musica("montagna")
 	_vento_e_lastre()
-	sfondo.sella(clampf((x - 530.0) / 10.0, 0.0, 1.0))
+	sfondo.sella(_sfuma_fondale(delta, x > 530.0))
 	_riarmo -= delta
 	var sulla_sella := nives.global_position.y < -(ARENA_Y - 0.5) * U and nives.global_position.y > -(ARENA_Y + 6.0) * U
 	if _riarmo <= 0.0 and not combattimento and not vinto and sulla_sella and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():

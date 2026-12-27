@@ -530,7 +530,7 @@ func _physics_process(delta: float) -> void:
 	var x := nives.global_position.x / U
 	if Partita.in_gioco() and not combattimento and not vinto:
 		Suoni.musica(musica_livello)
-	sfondo.arena(clampf((x - 488.0) / 8.0, 0.0, 1.0) * clampf((ARENA_X1 + 8.0 - x) / 6.0, 0.0, 1.0), (ARENA_X0 + ARENA_X1) * 0.5 * U)
+	sfondo.arena(_sfuma_fondale(delta, x > ARENA_X0 - ANTICIPO_ARENA and x < ARENA_X1 + 2.0), (ARENA_X0 + ARENA_X1) * 0.5 * U)
 	_riarmo -= delta
 	if _riarmo <= 0.0 and not combattimento and not vinto and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
 		_inizia_boss()

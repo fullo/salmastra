@@ -503,8 +503,7 @@ func _physics_process(delta: float) -> void:
 				m.position = f[0]
 				add_child(m)
 	# dietro l'arena, la prima cresta
-	var k := clampf((x - (ARENA_X0 - 14.0)) / 8.0, 0.0, 1.0)
-	sfondo.cresta(k, (ARENA_X0 + ARENA_X1) * 0.5 * U)
+	sfondo.cresta(_sfuma_fondale(delta, x > ARENA_X0 - ANTICIPO_ARENA), (ARENA_X0 + ARENA_X1) * 0.5 * U)
 	_riarmo -= delta
 	if _riarmo <= 0.0 and not combattimento and not vinto and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
 		_inizia_boss()

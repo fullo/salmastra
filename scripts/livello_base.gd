@@ -38,6 +38,15 @@ const PAVIMENTO_A_DITA := 56.0  # distanza minima dei piedi dal fondo dello sche
 var _alza := 0.0
 var _alza_meta := 0.0
 var _alza_in_arena := false
+const DISSOLVENZA := 2.5  # secondi per passare dal fondale del livello a quello dell'arena, e viceversa
+const ANTICIPO_ARENA := 17.0  # quante unità prima dell'arena comincia: di corsa finisce quando il boss si sveglia
+const PLANATA := 1.4  # secondi in cui l'inquadratura raggiunge i limiti nuovi (boss che si sveglia, boss sconfitto)
+var _k_fondale := -1.0  # -1: ancora da decidere
+var _nives_prima := Vector2.INF
+var _limiti_prima := Vector4.ZERO
+var _vista_prima := Vector2.ZERO
+var _stacco := Vector2.ZERO
+var _t_stacco := PLANATA
 
 
 static func u(x: float, y: float) -> Vector2:
@@ -49,6 +58,7 @@ func _ready() -> void:
 		Partita.nuova_partita()
 	sfondo = _crea_sfondo()
 	sfondo.process_mode = Node.PROCESS_MODE_ALWAYS
+	sfondo.process_priority = 110  # i piani si spostano quando l'inquadratura è decisa
 	add_child(sfondo)
 	_costruisci()
 	_rifinisci_blocchi()
@@ -112,12 +122,64 @@ func _segui(delta: float) -> void:
 	var meta := nives.global_position + Vector2(_anticipo, -1.6 * U)
 	_camera_vera = _camera_vera.lerp(meta, clampf(delta * 6.0, 0.0, 1.0))
 	var intera := (nives.global_position + Vector2(0.5, 0.5)).floor()
+	var riposta := camera.global_position != _camera_scritta
 	camera.global_position = intera + (_camera_vera - nives.global_position).round()
 	_camera_scritta = camera.global_position
-	camera.offset = Vector2(0, roundf(_alza_pavimento(delta)))
+	camera.offset = Vector2(0, roundf(_alza_pavimento(delta))) + _plana(delta, riposta).round()
 	if Effetti.scossa > 0.0:
 		camera.offset += Vector2(randf_range(-1, 1), randf_range(-1, 1)) * Effetti.scossa * 8.0
 		Effetti.scossa = maxf(Effetti.scossa - delta * 2.0, 0.0)
+
+
+## Quando un livello cambia i limiti della telecamera (l'arena si chiude, o si riapre) l'inquadratura salterebbe in un
+## fotogramma anche di 200 pixel, e con lei il fondale. Qui parte da dov'era e raggiunge il posto nuovo planando.
+## `riposta`: qualcuno ha spostato la telecamera (ripartenza da una lanterna), quindi lo stacco è voluto.
+func _plana(delta: float, riposta: bool) -> Vector2:
+	var nuovi := Vector4(camera.limit_left, camera.limit_top, camera.limit_right, camera.limit_bottom)
+	var vista := _vista_nei_limiti()
+	_t_stacco = minf(_t_stacco + delta, PLANATA)
+	if riposta:
+		_t_stacco = PLANATA
+	elif nuovi != _limiti_prima:
+		_stacco = _vista_prima + _resto_stacco() - vista
+		_t_stacco = 0.0
+	_limiti_prima = nuovi
+	_vista_prima = vista
+	return _resto_stacco()
+
+
+## I limiti possono cambiare anche fra un passo di fisica e il disegno (la fine di un boss la decide spesso un tween):
+## senza questo per un fotogramma si vedrebbe il salto.
+func _limiti_cambiati_dopo() -> void:
+	if Vector4(camera.limit_left, camera.limit_top, camera.limit_right, camera.limit_bottom) == _limiti_prima or camera.global_position != _camera_scritta:
+		return
+	camera.offset -= _resto_stacco().round()
+	camera.offset += _plana(0.0, false).round()
+
+
+func _resto_stacco() -> Vector2:
+	return _stacco * (1.0 - smoothstep(0.0, 1.0, _t_stacco / PLANATA))
+
+
+## Il centro dell'inquadratura dentro i limiti, come lo calcola Camera2D (senza offset).
+func _vista_nei_limiti() -> Vector2:
+	var mezza := get_viewport_rect().size * 0.5 / camera.zoom
+	var c := camera.global_position
+	c.x = minf(maxf(c.x, camera.limit_left + mezza.x), camera.limit_right - mezza.x)
+	c.y = maxf(minf(c.y, camera.limit_bottom - mezza.y), camera.limit_top + mezza.y)
+	return c
+
+
+## Quanto si vede il fondale dell'arena (da 0 a 1). Va chiamata a ogni passo: `dentro` dice da che parte sta Nives, poi
+## la dissolvenza va a tempo, così dura uguale di corsa e rotolando e non resta a metà se lei si ferma. Quando Nives
+## riparte da una lanterna o passa da una porta il fondale è subito quello giusto.
+func _sfuma_fondale(delta: float, dentro: bool) -> float:
+	var meta := 1.0 if dentro else 0.0
+	if _k_fondale < 0.0 or nives.global_position.distance_to(_nives_prima) > 3.0 * U:
+		_k_fondale = meta
+	_nives_prima = nives.global_position
+	_k_fondale = move_toward(_k_fondale, meta, delta / DISSOLVENZA)
+	return smoothstep(0.0, 1.0, _k_fondale)
 
 
 ## Sui telefoni in basso ci sono le armi da toccare. Dove la telecamera si ferma con il pavimento a filo dello schermo
@@ -141,9 +203,13 @@ class Operatore extends Node:
 	## Muove la telecamera dopo tutti gli altri nodi.
 	func _init() -> void:
 		process_physics_priority = 100
+		process_priority = 100
 
 	func _physics_process(delta: float) -> void:
 		get_parent()._segui(delta)
+
+	func _process(_delta: float) -> void:
+		get_parent()._limiti_cambiati_dopo()
 
 
 # --- Costruttori --------------------------------------------------------------

@@ -548,7 +548,7 @@ func _physics_process(delta: float) -> void:
 	if Partita.in_gioco() and not combattimento and not vinto:
 		Suoni.musica("grotta")
 	nives.limite_caduta = 30.0 * U
-	sfondo.sala(clampf((x - (ARENA_X0 - 8.0)) / 6.0, 0.0, 1.0), (ARENA_X0 + ARENA_X1) * 0.5 * U)
+	sfondo.sala(_sfuma_fondale(delta, x > ARENA_X0 - ANTICIPO_ARENA), (ARENA_X0 + ARENA_X1) * 0.5 * U)
 	_riarmo -= delta
 	if _riarmo <= 0.0 and not combattimento and not vinto and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():
 		_inizia_boss()

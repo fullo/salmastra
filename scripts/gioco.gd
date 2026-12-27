@@ -48,6 +48,7 @@ var menu: Menu
 var _sfondo: SfondoTitolo
 var _strato: CanvasLayer
 var _velo: ColorRect
+var _buio: ColorRect  # copre tutto fra una tappa e l'altra
 var _fascia: ColorRect
 var _titolo: Label
 var _testo: Label
@@ -145,6 +146,15 @@ func _crea_schermate() -> void:
 	_velo.size = Vector2(640, 360)
 	_velo.color = Color(0.1, 0.03, 0.08, 0.6)
 	_strato.add_child(_velo)
+	var sopra := CanvasLayer.new()
+	sopra.layer = 20
+	add_child(sopra)
+	_buio = ColorRect.new()
+	_buio.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_buio.color = Color(0.05, 0.015, 0.04, 0.0)
+	_buio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_buio.visible = false
+	sopra.add_child(_buio)
 	# fascia scura dietro i testi, sfumata in alto e in basso
 	_fascia = ColorRect.new()
 	_fascia.position = Vector2(0, 112)
@@ -337,7 +347,25 @@ func _prosegui() -> void:
 		var m := Mappa.new()
 		m.a = _stage + 1
 		await _mostra_quadro(m)
+	elif con_quadri:
+		await _al_buio()
 	_vai_allo_stage(_stage + 1)
+	if con_quadri:
+		_dal_buio()
+
+
+## Fra una tappa e l'altra lo sfondo non cambia di colpo: la tappa finita si spegne e la nuova si accende.
+func _al_buio() -> void:
+	_buio.visible = true
+	await create_tween().tween_property(_buio, "color:a", 1.0, 0.5).finished
+
+
+func _dal_buio() -> void:
+	_buio.visible = true
+	_buio.color.a = 1.0
+	var t := create_tween()
+	t.tween_property(_buio, "color:a", 0.0, 1.0)
+	t.tween_callback(_buio.hide)
 
 
 ## Mostra una scena a gioco fermo e aspetta che finisca; la toglie quando sotto c'è già quello che viene dopo.

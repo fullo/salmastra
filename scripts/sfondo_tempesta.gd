@@ -40,7 +40,8 @@ func polvere(k: float) -> void:
 			var base := Color(0.9, 0.84, 0.86) if p[1] == 0.25 else Color(1, 1, 1)
 			p[0].modulate = base.lerp(Color(1.0, 0.8, 0.58, 1.0 - quanto * 0.85), quanto)
 	if _ammiraglia:
-		_ammiraglia.modulate = Color(1, 1, 1).lerp(Color(1.0, 0.82, 0.62), k * 0.6)
+		var tinta := Color(1, 1, 1).lerp(Color(1.0, 0.82, 0.62), k * 0.6)
+		_ammiraglia.modulate = Color(tinta, _ammiraglia.modulate.a)  # la trasparenza è della dissolvenza
 
 
 ## Il ponte dell'ammiraglia dietro il cassero (k da 0 a 1), centrato sul punto centro_x.

@@ -708,7 +708,7 @@ func _physics_process(delta: float) -> void:
 	if Partita.in_gioco() and not combattimento and not vinto:
 		Suoni.musica("montagna")
 	# entrando nella stazione di vetta compare il suo interno
-	sfondo.interno(clampf((x - 388.0) / 6.0, 0.0, 1.0))
+	sfondo.interno(_sfuma_fondale(delta, x > ARENA_X0 - ANTICIPO_ARENA))
 	_riarmo -= delta
 	var dentro := nives.global_position.y > -(ARENA_Y + 3.0) * U
 	if _riarmo <= 0.0 and not combattimento and not vinto and dentro and x > ARENA_X0 + 1.5 and x < ARENA_X1 and Partita.in_gioco():

@@ -581,11 +581,10 @@ func _physics_process(delta: float) -> void:
 		# nelle dune la visuale si allarga con la velocità
 		meta = lerpf(1.0, 0.75, clampf((absf(nives.velocity.x) - 10.0 * U) / (12.0 * U), 0.0, 1.0))
 	_zoom = move_toward(_zoom, meta, delta * (0.6 if meta < _zoom else 0.4))
-	# in cima al faro il panorama della terrazza copre i piani lontani
-	var cc := camera.get_screen_center_position() / U
-	# solo in cima alla torre, all'altezza del pianerottolo (y 23): mentre si sale resta il cielo
-	var k_terrazza := clampf((cc.x - 652.0) / 10.0, 0.0, 1.0) * clampf((-cc.y - 19.0) / 4.0, 0.0, 1.0)
-	sfondo.terrazza(k_terrazza if cc.x < 724.0 else 0.0, 699.0 * U)
+	# solo in cima al faro, all'altezza del pianerottolo (y 23), il panorama della terrazza copre i piani lontani:
+	# mentre si sale resta il cielo
+	var in_cima := x > 656.0 and x < 724.0 and nives.global_position.y < -19.0 * U
+	sfondo.terrazza(_sfuma_fondale(delta, in_cima), 699.0 * U)
 	camera.zoom = Vector2(_zoom, _zoom)
 	# la torre gira mentre Nives sale
 	if torre:

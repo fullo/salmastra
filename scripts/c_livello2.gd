@@ -342,7 +342,7 @@ func _physics_process(delta: float) -> void:
 	# anche dopo una vita persa col boss: il tema riprende da qui
 	if Partita.in_gioco() and not combattimento and not vinto:
 		Suoni.musica("grotta")
-	sfondo.interno(clampf((x - 325.0) / 4.0, 0.0, 1.0) if x < 400.0 else 0.0)
+	sfondo.interno(_sfuma_fondale(delta, x > ARENA_X0 - ANTICIPO_ARENA and x < 400.0))
 	_riarmo -= delta
 	var dentro := nives.global_position.y > -(ARENA_Y + 4.0) * U
 	if _riarmo <= 0.0 and not combattimento and not vinto and dentro and x > ARENA_X0 + 1.2 and x < ARENA_X1 and Partita.in_gioco():

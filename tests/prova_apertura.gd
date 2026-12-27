@@ -79,7 +79,7 @@ func _initialize() -> void:
 	await _attendi(200)
 	_verifica("schermata di livello superato", gioco._vittoria_pronta and gioco._titolo.visible and not gioco._sfondo.visible)
 	await _premi("salto")
-	await _attendi(20)
+	await _attendi(50)  # mezzo secondo di buio fra le due tappe
 	_verifica("dentro il bioma si passa alla tappa seguente senza mappa", gioco._stage == 1 and Partita.in_gioco() and not paused and _aperto("res://scripts/mappa.gd") == null, gioco._stage)
 	gioco._vai_allo_stage(3)
 	await _attendi(20)
