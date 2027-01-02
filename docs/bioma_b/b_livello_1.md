@@ -27,7 +27,7 @@ Sta in alto sulla lastra, e tutto ciò che lancia rotola verso Nives.
 - **Massi**: scuote il guscio e li fa cadere; si saltano o si spaccano.
 - **Ghiaia**: sputa un ventaglio di sassi.
 - **Macina**: scende rotolando nel guscio e travolge chi resta a terra, anche a sfera; ci si ripara sul cornicione a sinistra.
-  Contro la parete si ribalta e scopre il cuore di cristallo, il punto debole.
+  Contro la parete si ribalta e scopre il cuore di cristallo, il punto debole; l'urto fa cadere due sassi, annunciati dalla loro ombra.
 
 ## Prove
 

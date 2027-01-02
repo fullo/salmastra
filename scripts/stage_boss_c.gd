@@ -51,7 +51,7 @@ func _costruisci() -> void:
 	_rett(660, 18, ARENA_X1 + 12, PAVIMENTO, "terra")
 	_rett(660, PAVIMENTO, 676, 60, "terra")
 	_rett(676, VOLTA, ARENA_X0, VOLTA + 6.0, "terra")
-	_fondo(676, PAVIMENTO, ARENA_X0, VOLTA, "terra", 0.3)
+	_sbreccia(_fondo(676, PAVIMENTO, ARENA_X0 - 0.4, VOLTA, "terra", 0.3), false, true)
 	var arrivo: AnimatedSprite2D = Grafica.sprite("galleria")
 	arrivo.position = u(679, PAVIMENTO)
 	arrivo.z_index = -3

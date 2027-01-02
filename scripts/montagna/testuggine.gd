@@ -14,6 +14,7 @@ signal sconfitta
 
 const U := 29.0
 const Masso := preload("res://scripts/montagna/masso.gd")
+const Costone := preload("res://scripts/montagna/costone.gd")
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const VITA := 110
 const RAGGIO_MACINA := 1.9 * U
@@ -299,14 +300,14 @@ func _ghiaia() -> void:
 	Suoni.suona("sputo" if ResourceLoader.exists("res://assets/suoni/sputo.wav") else "sparo_nemico", -4.0, 0.7)
 
 
+## Un sasso del costone, annunciato dalla sua ombra.
 func _sasso_dall_alto(x: float) -> void:
-	var p := ProiettileNemico.new()
-	p.aspetto = "sasso"
-	p.velocita = Vector2(0, 1.0 * U)
-	p.gravita = 22.0 * U
-	p.danno = 10.0
-	p.position = Vector2(x, global_position.y - 11.0 * U) - get_parent().global_position
-	get_parent().add_child(p)
+	var c := Costone.new()
+	c.livello = get_parent()
+	c.una_volta = true
+	c.scarto = c.periodo - 0.5  # mezzo secondo di sola ombra, poi cade
+	c.position = Vector2(x, global_position.y - 11.0 * U) - get_parent().global_position
+	get_parent().add_child(c)
 
 
 # --- Danni ------------------------------------------------------------------------------

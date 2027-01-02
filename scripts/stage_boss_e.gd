@@ -59,7 +59,7 @@ func _costruisci() -> void:
 	_rett(660, 18, ARENA_X0, PAVIMENTO, "metallo")
 	_rett(660, PAVIMENTO, 676, 60, "metallo")
 	_rett(676, VOLTA, ARENA_X0, VOLTA + 6.0, "metallo")
-	_fondo(676, PAVIMENTO, ARENA_X0, VOLTA, "metallo", 0.6)
+	_sbreccia(_fondo(676, PAVIMENTO, ARENA_X0 - 0.4, VOLTA, "metallo", 0.6), false, true)
 	_salvataggio(Vector2(690, PAVIMENTO))
 	_velo(ARENA_X0, PAVIMENTO)
 	_cartello(686, "Il cimitero delle macchine. L'ultima draga non si è mai fermata.")
