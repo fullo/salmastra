@@ -697,7 +697,7 @@ class SfondoPorto extends Sfondo:
 		super._ready()
 		_sostituisci(1, "saline", 0.16, 0.08, 10.0)
 		_sostituisci(2, "porto_gru", 0.4, 0.2, 90.0)
-		_sostituisci(3, "banchina", 1.25, 0.0, 205.0)
+		_sostituisci(3, "banchina", 1.05, 0.0, 205.0)
 		var sf := SpriteFrames.new()
 		sf.add_frame("default", load("res://assets/a_2_porto/fondali/bacino.png"))
 		_interno.get_child(0).sprite_frames = sf

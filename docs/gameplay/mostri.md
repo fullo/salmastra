@@ -93,7 +93,7 @@ Arriva in stormo da un lato dello schermo, scende in picchiata una volta sola e 
 
 L'armatura di un guardiano del porto. Dentro non c'è più nessuno, ma il turno non è mai finito.
 
-Lo scudo para i colpi davanti; battuto a terra, manda un'onda di sale. Senza scudo è più svelta e lancia dardi. Una mina vicina o un colpo a terra le strappano lo scudo. In alternativa passa alle sue spalle rotolando.
+Lo scudo para i colpi davanti; battuto a terra, manda un'onda di sale. Senza scudo è più svelta e lancia dardi. Una mina vicina o un colpo a terra le strappano lo scudo. Lo scudo respinge chi gli rotola contro, senza fargli male: per passare oltre, scavalcala.
 
 | | |
 |---|---|
@@ -606,7 +606,7 @@ Cieca, ti insegue sotto il pavimento, poi balza dove sente rumore e alla fine ca
 
 Fa rotolare la sabbia finché il fulmine non la fonde. Ogni estate la sfera è più grande, e lui cresce quanto basta per spingerla.
 
-Spinge una sfera di vetro che gli fa da scudo. Quando ti vede si impunta e te la calcia contro. Colpiscilo da dietro o dall'alto. Senza sfera è indifeso; mine e colpi a terra la spaccano.
+Spinge una sfera di vetro che gli fa da scudo e respinge chi gli rotola contro. Quando ti vede si impunta e te la calcia contro. Colpiscilo da dietro o dall'alto. Senza sfera è indifeso; mine e colpi a terra la spaccano.
 
 | | |
 |---|---|

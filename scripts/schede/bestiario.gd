@@ -53,7 +53,7 @@ const VOCI := [
 	{"id": "corazza", "nome": "Corazza vuota", "stage": 0, "script": M, "ritratto": ["a_1_salina/mostri/corazza/camminata.png", 8, 6],
 		"storia": "L'armatura di un guardiano del porto. Dentro non c'è più nessuno, ma il turno non è mai finito.",
 		"fa": "Lo scudo para i colpi davanti; battuto a terra, manda un'onda di sale. Senza scudo è più svelta e lancia dardi.",
-		"batte": "Una mina vicina o un colpo a terra le strappano lo scudo. In alternativa passa alle sue spalle rotolando."},
+		"batte": "Una mina vicina o un colpo a terra le strappano lo scudo. Lo scudo respinge chi gli rotola contro, senza fargli male: per passare oltre, scavalcala."},
 	{"id": "sentinella", "nome": "La Sentinella di Sale", "stage": 0, "boss": 1, "script": M, "specie": "corazza", "vita": 100, "ritratto": ["a_1_salina/mostri/sentinella/camminata.png", 8, 6],
 		"storia": "Doveva impedire a chiunque di salire al faro. Il sale l'ha fatta crescere, un anno dopo l'altro.",
 		"fa": "Una Corazza gigante. Il colpo di scudo manda un'onda da saltare. A metà energia chiama due scarabei.",
@@ -193,7 +193,7 @@ const VOCI := [
 	# --- Deserto di vetro ---
 	{"id": "stercorario", "nome": "Stercorario", "stage": 12, "script": DESERTO, "ritratto": ["d_1_deserto/nemici/stercorario/cammina.png", 4, 10],
 		"storia": "Fa rotolare la sabbia finché il fulmine non la fonde. Ogni estate la sfera è più grande, e lui cresce quanto basta per spingerla.",
-		"fa": "Spinge una sfera di vetro che gli fa da scudo. Quando ti vede si impunta e te la calcia contro.",
+		"fa": "Spinge una sfera di vetro che gli fa da scudo e respinge chi gli rotola contro. Quando ti vede si impunta e te la calcia contro.",
 		"batte": "Colpiscilo da dietro o dall'alto. Senza sfera è indifeso; mine e colpi a terra la spaccano."},
 	{"id": "locusta", "nome": "Locusta di vetro", "stage": 12, "script": DESERTO, "ritratto": ["d_1_deserto/nemici/locusta/ferma.png", 4, 6],
 		"storia": "Lo sciame passò sul deserto la notte in cui la sabbia fuse. Il vetro le colò addosso a strati: là dentro la locusta è ancora piccola.",

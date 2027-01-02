@@ -52,6 +52,12 @@ const IN_CORSA := 0.8  # quota di velocita_corsa da cui lo slancio conta
 @export var rimbalzo_soglia := 9.0 * U
 @export var rimbalzo_resa := 0.8
 @export var velocita_colpo := 30.0 * U
+## Contro uno scudo la sfera rimbalza via (docs/gameplay/forma-raccolta.md): più forte arriva, più lontano torna.
+@export var rimbalzo_scudo_min := 7.0 * U
+@export var rimbalzo_scudo_max := 11.0 * U
+@export var rimbalzo_scudo_resa := 0.6
+@export var rimbalzo_scudo_salto := 5.0 * U
+@export var rimbalzo_scudo_riparo := 0.5  # secondi in cui nemmeno l'onda dello scudo la ferisce
 @export var mine_max := 3
 ## Quanto dura la forma raccolta (Francesco): 15 secondi, che stando in piedi tornano tutti in 5. Oltre il tempo la
 ## corazza toglie una casella di energia al secondo; quando ne resta una sola Nives deve rialzarsi, e non si
@@ -70,6 +76,10 @@ const ALTEZZA_BASSA := 34.0  # da accovacciata
 ## margine su cui gli scontri sono stati tarati, per avere il tempo di impararne le mosse (Francesco).
 ## Vale per i grandi boss e per il bioma A; quelli di fine livello dei biomi B-E hanno la loro `durezza`.
 const DANNO_COI_BOSS := 0.5
+## La levetta si legge dall'angolo, non dai due assi separati: il pollice non è mai perfettamente dritto.
+const LEVETTA_MINIMA := 0.5  # sotto questa spinta (da 0 a 1) la levetta non mira e non accovaccia
+const GIU_LARGO := 50.0  # gradi dalla verticale entro cui la levetta vale Giù (accovacciarsi, mina)
+const MIRA_DRITTA := 28.0  # gradi da una parte e dall'altra delle quattro mire dritte; il resto è diagonale
 const TOCCO_MINA := 0.16  # Giù + Sparo: un tocco posa la mina, tenendo premuto si spara da accovacciata
 const SPINTA_ALTA := 0.8  # quota di velocita_balzo verso l'alto quando si preme solo avanti
 const SALITA_LIBERA := 4.5 * U  # salendo più in fretta di così il secondo salto vince sul salto dal muro
@@ -77,6 +87,8 @@ const SALITA_LIBERA := 4.5 * U  # salendo più in fretta di così il secondo sal
 var raccolta := false
 var accovacciata := false
 var velocita_rotola := 0.0
+var _t_respinta := 0.0
+var _respinta := 0.0  # velocità orizzontale del rimbalzo su uno scudo, da applicare al prossimo passo
 var sfera_resta := sfera_durata  # secondi di forma raccolta ancora a disposizione
 var sfera_bloccata := false  # tempo ed energia finiti: prima di raccogliersi la corazza deve ricaricarsi tutta
 var verso := 1
@@ -195,7 +207,7 @@ func _physics_process(delta: float) -> void:
 	if _blocco_input > 0.0:
 		ix = 0.0
 		_blocco_input -= delta
-	for t in ["_t_posa", "_ricarica", "_invulnerabile", "_salto_in_memoria", "_t_balzo", "_t_salto_muro", "_t_trasforma", "_t_impatto", "_t_colpita", "_t_alzata", "_t_partenza", "_t_atterra"]:
+	for t in ["_t_posa", "_ricarica", "_invulnerabile", "_salto_in_memoria", "_t_balzo", "_t_salto_muro", "_t_trasforma", "_t_impatto", "_t_colpita", "_t_alzata", "_t_partenza", "_t_atterra", "_t_respinta"]:
 		set(t, get(t) - delta)
 	if Input.is_action_just_pressed("salto"):
 		_salto_in_memoria = memoria_salto
@@ -261,7 +273,10 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 
 	_mira_ferma = Input.is_action_pressed("mira_ferma") and a_terra
 	# Giù da ferma: si accovaccia. Premendo Giù in corsa si continua a correre.
-	var giu := a_terra and iy < -0.5 and not _mira_ferma and _salto_in_memoria <= 0.0
+	var spinta := _spinta_comandi()
+	if _blocco_input > 0.0:
+		spinta.x = 0.0  # appena staccata dal muro i lati non contano
+	var giu := a_terra and _spinge_giu(spinta) and not _mira_ferma and _salto_in_memoria <= 0.0
 	_accovaccia(giu and (accovacciata or absf(ix) < 0.4))
 	var obiettivo := 0.0 if _mira_ferma or accovacciata else ix * velocita_corsa
 	# il vento della tempesta: in piedi frena (o spinge) la corsa
@@ -341,10 +356,11 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	velocity.y = minf(velocity.y, caduta_max)
 
 	# Mira in 8 direzioni. A terra, giù da solo non mira in basso (serve Mira ferma).
-	var my := iy
-	if a_terra and my < 0.0 and not _mira_ferma:
-		my = 0.0
-	mira = _direzione_8(ix, my)
+	mira = _mira_ad_angolo(spinta)
+	if a_terra and mira.y < 0.0 and not _mira_ferma:
+		mira = _direzione_8(mira.x, 0.0)
+	if giu and absf(ix) <= 0.3:
+		mira = Vector2.ZERO  # accovacciata, un po' di inclinazione all'indietro non la gira
 	if Comandi.mira_tocco != Vector2.ZERO and not (a_terra and giu):
 		mira = _mira_a_dito(Comandi.mira_tocco, ix, a_terra)
 	if mira == Vector2.ZERO:
@@ -441,6 +457,25 @@ func _direzione_8(x: float, y: float) -> Vector2:
 	var sx := 0.0 if absf(x) < 0.4 else signf(x)
 	var sy := 0.0 if absf(y) < 0.4 else signf(y)
 	return Vector2(sx, sy).normalized()
+
+
+## Dove spingono i comandi (y in su), senza la zona morta dei singoli assi. Con i tasti ogni verso vale 1.
+func _spinta_comandi() -> Vector2:
+	return Vector2(Input.get_action_raw_strength("destra") - Input.get_action_raw_strength("sinistra"),
+			Input.get_action_raw_strength("su") - Input.get_action_raw_strength("giu"))
+
+
+func _spinge_giu(v: Vector2) -> bool:
+	return v.length() >= LEVETTA_MINIMA and v.y < 0.0 and absf(v.x) <= -v.y * tan(deg_to_rad(GIU_LARGO))
+
+
+## Una delle 8 direzioni secondo l'angolo della spinta, o zero se è troppo debole.
+func _mira_ad_angolo(v: Vector2) -> Vector2:
+	if v.length() < LEVETTA_MINIMA:
+		return Vector2.ZERO
+	var stretto := tan(deg_to_rad(MIRA_DRITTA))
+	return Vector2(0.0 if absf(v.x) < absf(v.y) * stretto else signf(v.x),
+			0.0 if absf(v.y) < absf(v.x) * stretto else signf(v.y)).normalized()
 
 
 ## Sul telefono si mira senza muoversi e si corre da una parte sparando dall'altra. Correndo a terra valgono le
@@ -612,6 +647,7 @@ func _raccogli() -> void:
 
 func _alzati() -> void:
 	raccolta = false
+	_respinta = 0.0
 	colpo_a_terra = false
 	_forma_piedi.disabled = false
 	_forma_sfera.disabled = true
@@ -676,6 +712,11 @@ func puo_alzarsi() -> bool:
 
 func _fisica_raccolta(delta: float, ix: float) -> void:
 	var a_terra := is_on_floor()
+	if _respinta != 0.0:
+		a_terra = false  # si stacca da terra con un saltello
+		_coyote = 0.0
+		velocity = Vector2(_respinta, -rimbalzo_scudo_salto)
+		_respinta = 0.0
 	if a_terra:
 		if colpo_a_terra:
 			_atterraggio_colpo()
@@ -798,12 +839,32 @@ func sfonda(blocco: Node) -> void:
 ## Chiamata dai bersagli al contatto.
 func tocca_nemico(nemico: Node2D) -> void:
 	if raccolta:
+		if nemico.has_method("para_la_sfera") and nemico.para_la_sfera():
+			_rimbalza_sullo_scudo(nemico)
+			return
 		nemico.colpisci(10)  # immunità al contatto: in forma raccolta il danno lo subisce il nemico
 		return
 	if e_comune(nemico):
 		ferisci(Partita.CASELLA, nemico.global_position, true)
 		return
 	ferisci(nemico.get("danno_contatto") if nemico.get("danno_contatto") != null else 15.0, nemico.global_position)
+
+
+## Chi ha lo scudo respinge la sfera (Francesco, 2027-01-02): lui non perde energia e Nives nemmeno.
+## Il colpo a terra invece passa: è la mossa che lo scudo lo strappa.
+func _rimbalza_sullo_scudo(nemico: Node2D) -> void:
+	if colpo_a_terra:
+		return
+	var lato := signf(global_position.x - nemico.global_position.x)
+	if lato == 0.0:
+		lato = -verso
+	if _respinta != 0.0 or velocity.x * lato > U:
+		return  # se ne sta già andando
+	_respinta = lato * clampf(absf(velocity.x) * rimbalzo_scudo_resa, rimbalzo_scudo_min, rimbalzo_scudo_max)
+	_t_respinta = rimbalzo_scudo_riparo
+	_blocco_input = 0.25
+	Suoni.suona("parata", -2.0, 0.8)
+	Effetti.scintille(get_parent(), global_position + Vector2(-lato * RAGGIO_SFERA, -RAGGIO_SFERA), Color(1.0, 0.85, 0.55))
 
 
 ## I mostri comuni al contatto tolgono una casella intera di energia, sempre; i boss hanno la loro taratura.
@@ -814,7 +875,7 @@ func e_comune(nemico: Node2D) -> bool:
 ## Colpo subito da un nemico o da un proiettile: energia, spinta indietro, un attimo di invulnerabilità.
 ## `intero`: il danno non si dimezza nemmeno durante lo scontro con un boss.
 func ferisci(quanto: float, da: Vector2, intero := false) -> void:
-	if _invulnerabile > 0.0:
+	if _invulnerabile > 0.0 or _t_respinta > 0.0:
 		return
 	_invulnerabile = 1.0
 	_t_colpita = 0.3

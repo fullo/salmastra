@@ -23,6 +23,7 @@ func _initialize() -> void:
 	await _accovacciarsi()
 	await _secondo_salto()
 	await _bocca_del_fucile()
+	await _levetta_inclinata()
 	await _margine_coi_boss()
 	print("\nRISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "ERRORI", falliti])
 	quit(1 if falliti else 0)
@@ -114,6 +115,65 @@ func _margine_coi_boss() -> void:
 	finto.free()
 	_verifica("caduto il boss si torna al danno intero", not nives.contro_un_boss(), nives.contro_un_boss())
 	livello.hud.boss = null
+
+
+## Con la levetta il pollice non è mai dritto: qualche grado in avanti o indietro non deve cambiare il comando.
+func _levetta_inclinata() -> void:
+	# la mina: gradi dalla verticale (più: verso destra), e quanto è spinta la levetta
+	for spinta in [1.0, 0.7]:
+		for gradi in [0, 15, -15, 30, -30, 45, -45]:
+			await _metti(Vector2(-10, 0.05))
+			nives.verso = 1
+			await _leva(gradi - 90, spinta)
+			await _attendi(4)
+			Input.action_press("sparo"); await _attendi(4); Input.action_release("sparo"); await _attendi(3)
+			_verifica("levetta in giù a %d gradi, spinta %.1f: posa la mina" % [gradi, spinta], _mine() == 1 and _colpi().is_empty(), [_mine(), _colpi().size()])
+			if absi(gradi) <= 30:
+				_verifica("  e resta voltata dov'era", nives.verso == 1, nives.verso)
+			await _leva(0, 0.0)
+			await _attendi(140)
+	# accovacciarsi, anche con la levetta non a fondo
+	for spinta in [1.0, 0.7]:
+		for gradi in [0, 30, -30]:
+			await _metti(Vector2(-10, 0.05))
+			await _leva(gradi - 90, spinta)
+			await _attendi(6)
+			_verifica("levetta in giù a %d gradi, spinta %.1f: si accovaccia" % [gradi, spinta], nives.accovacciata and absf(nives.velocity.x) < 5.0, nives.velocity.x)
+			await _leva(0, 0.0)
+	# correndo col pollice un po' basso si spara in avanti, niente mine
+	for gradi in [-20, -35]:
+		await _metti(Vector2(-10, 0.05))
+		await _leva(gradi, 1.0)
+		await _attendi(10)
+		Input.action_press("sparo"); await _attendi(4); Input.action_release("sparo")
+		_verifica("in corsa con la levetta a %d gradi: spara, non posa mine" % gradi, _mine() == 0 and not _colpi().is_empty() and nives.mira == Vector2(1, 0), [_mine(), nives.mira])
+		await _leva(0, 0.0)
+	# mira ferma nelle 8 direzioni, con 15 gradi di errore da una parte e dall'altra
+	for ottavo in 8:
+		for errore in [-15, 0, 15]:
+			await _metti(Vector2(-10, 0.05))
+			Input.action_press("mira_ferma")
+			await _leva(ottavo * 45 + errore, 1.0)
+			await _attendi(4)
+			var attesa := Vector2.from_angle(ottavo * PI / 4.0)
+			_verifica("mira a %d gradi con errore di %d" % [ottavo * 45, errore], nives.mira.distance_to(attesa) < 0.01, nives.mira)
+			await _leva(0, 0.0)
+
+
+## Spinge la levetta sinistra: gradi da destra in senso antiorario, come sul cerchio.
+func _leva(gradi: float, spinta: float) -> void:
+	var v := Vector2.from_angle(deg_to_rad(gradi)) * spinta
+	for asse in [[JOY_AXIS_LEFT_X, v.x], [JOY_AXIS_LEFT_Y, -v.y]]:
+		var ev := InputEventJoypadMotion.new()
+		ev.axis = asse[0]
+		ev.axis_value = asse[1]
+		Input.parse_input_event(ev)
+	Input.flush_buffered_events()
+	await _attendi(1)
+
+
+func _mine() -> int:
+	return nives._mine.filter(func(m): return is_instance_valid(m)).size()
 
 
 func _bocca_del_fucile() -> void:
