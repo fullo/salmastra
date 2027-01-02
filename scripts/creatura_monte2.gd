@@ -63,6 +63,7 @@ const PORTATA := 2.3  # rocchetto: lunghezza del cavo (unità)
 func _ready() -> void:
 	add_to_group("bersaglio")
 	add_to_group("creatura")
+	LuceMostri.accendi(self, specie)
 	collision_layer = 4
 	collision_mask = 2
 	vita_max = Partita.vita_mostro(VITA[specie])
