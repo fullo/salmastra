@@ -226,6 +226,33 @@ EXTRA = {
 }
 
 
+def _arco_di_tubi(img):
+    """Nella tavola il tubo a T e quello verticale sono due pezzi staccati, e il primo resterebbe a mezz'aria.
+    Qui diventano una condotta sola: esce dal terreno, passa per la T e rientra nel terreno."""
+    t = img.copy()
+    ti = t.crop((1, 0, 50, 39))
+    ti.paste((0, 0, 0, 0), (35, 27, 49, 39))  # il gomito del tubo verticale non fa parte della T
+    tronco = t.crop((0, 27, 51, t.height))
+    tronco.paste((0, 0, 0, 0), (0, 0, 36, 12))  # la nuvola della T non fa parte del tronco
+    dritto = tronco.crop((0, 40, 51, 44))
+    ribaltato = dritto.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    alto = 70
+    sinistra = Image.new("RGBA", (51, alto))
+    sinistra.paste(tronco.crop((0, 0, 51, 40)), (0, 0))
+    destra = Image.new("RGBA", (51, alto))
+    destra.paste(tronco.crop((0, 0, 51, 17)), (0, 0))  # solo gomito e flangia, senza lo sfiato
+    for colonna, y0 in ((sinistra, 40), (destra, 17)):
+        for k, y in enumerate(range(y0, alto, 4)):
+            colonna.paste(ribaltato if k % 2 else dritto, (0, y))
+    destra = destra.crop((33, 0, 51, alto)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    # i pezzi si sovrappongono di un pixel, perché i bordi tagliati sono semitrasparenti
+    o = Image.new("RGBA", (49 + ti.width + destra.width, alto + 2))
+    o.paste(sinistra, (0, 2))
+    o.paste(destra, (49 + ti.width, 2))
+    o.alpha_composite(ti, (50, 1))
+    return o
+
+
 def scena():
     dest = OUT / "scena"
     dest.mkdir(parents=True, exist_ok=True)
@@ -250,7 +277,8 @@ def scena():
     a = np.asarray(Image.open(ORIG / "extra_oggetti.jpg").convert("RGB"))
     rgb, fg = key(a)
     for nome, box in EXTRA.items():
-        Image.fromarray(_riduci(_pezzo(rgb, fg, box, 2), 0.25, 32), "RGBA").save(dest / f"{nome}.png")
+        im = Image.fromarray(_riduci(_pezzo(rgb, fg, box, 2), 0.25, 32), "RGBA")
+        (_arco_di_tubi(im) if nome == "tubo_vapore" else im).save(dest / f"{nome}.png")
     print("scena: fatto")
 
 

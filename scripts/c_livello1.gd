@@ -129,7 +129,7 @@ func _zona1() -> void:
 	_oggetto("cassa_campo", Vector2(2.5, 0))
 	_oggetto("coperta", Vector2(4.5, 0))
 	_oggetto("piccone", Vector2(6.3, 0))
-	_oggetto("colonna", Vector2(10.5, 0))
+	_colonna(Vector2(10.5, 0), 6.8)
 	_punta(8, 6.8, 1)
 	_punta(13, 6.8, 3)
 	_cavernicolo("nottola", Vector2(18, 6.8))
@@ -184,8 +184,8 @@ func _zona2() -> void:
 	_soffitto(114, 150, 3.4)
 	_salvataggio(Vector2(114, -5))
 	_cartello(112, "Il grillo è cieco e salta verso l'ultimo rumore. Chi non spara passa inosservato.")
-	_oggetto("colonna", Vector2(118, -5))
-	_oggetto("colonna_rotta", Vector2(123, -5))
+	_colonna(Vector2(118, -5), 3.4)
+	_colonna(Vector2(123, -5), 3.4, true)
 	_cavernicolo("grillo", Vector2(121, -5))
 	_cristallo(125, -5)
 	_cavernicolo("nottola", Vector2(119.5, 3.4))
@@ -212,7 +212,7 @@ func _zona2() -> void:
 	_suolo(176, 200, -1.5, "roccia")
 	_soffitto(176, 206, 5.2)
 	_salvataggio(Vector2(178, -1.5))
-	_oggetto("colonna", Vector2(182, -1.5))
+	_colonna(Vector2(182, -1.5), 5.2)
 	_cavernicolo("chiocciola", Vector2(187, -1.5))
 	_cristallo(191, -1.5)
 	_cavernicolo("grillo", Vector2(194, -1.5))
@@ -277,7 +277,7 @@ func _zona4() -> void:
 	_soffitto(312, 360, 7)
 	_salvataggio(Vector2(311, -3))
 	_cristallo(316, -3)
-	_oggetto("colonna", Vector2(319, -3))
+	_colonna(Vector2(319, -3), 7)
 	_cassa(Vector2(319.5, 0.2), "energia")
 	# i pilastri spezzati sul baratro
 	_baratro(322, 350, -18)
@@ -293,7 +293,7 @@ func _zona4() -> void:
 	_soffitto(360, 390, 6.6)
 	_cavernicolo("grillo", Vector2(357, 0))
 	_cavernicolo("grillo", Vector2(362, 0))
-	_oggetto("colonna_rotta", Vector2(359, 0))
+	_colonna(Vector2(359, 0), 7, true)
 	# segreto 6: il pavimento crepato si sfonda con un colpo a terra; sotto, una camera
 	_rett(366, -0.9, 369.5, 0, "fragile")
 	_rett(369.5, -1.4, 375, 0, "roccia")
@@ -313,7 +313,7 @@ func _zona4() -> void:
 	_suolo(394, ARENA_X0, ARENA_Y, "roccia")
 	_salvataggio(Vector2(398, ARENA_Y))
 	_cassa(Vector2(396, ARENA_Y + 3.4), "energia")
-	_oggetto("colonna", Vector2(402, ARENA_Y))
+	_colonna(Vector2(402, ARENA_Y), 10.8)
 	_cartello(400, "Graffi lunghi sulla volta. Quando pianta le zampe, il cristallo sotto il ventre è a tiro.")
 
 
@@ -451,10 +451,45 @@ func _oggetto(nome: String, pos: Vector2) -> Sprite2D:
 	s.offset = Vector2(-s.texture.get_width() * 0.5, -s.texture.get_height() + 3)
 	s.position = u(pos.x, pos.y)
 	s.z_index = -3
-	if nome.begins_with("colonna"):
-		s.modulate = Color(0.62, 0.58, 0.7)  # le colonne stanno dietro al percorso
 	add_child(s)
 	return s
+
+
+## Colonna di sale dietro al percorso, dal suolo fino alla volta: il disegno è alto 4,5 unità e da solo si
+## fermerebbe a mezz'aria. Intera: il tratto dritto del fusto si ripete. Rotta: il pezzo di sopra pende dalla volta.
+func _colonna(pos: Vector2, volta: float, rotta := false) -> void:
+	var tex: Texture2D = load(OGG + ("colonna_rotta" if rotta else "colonna") + ".png")
+	var nodo := Node2D.new()
+	nodo.position = u(pos.x, pos.y) + Vector2(-tex.get_width() * 0.5, 3)
+	nodo.z_index = -3
+	nodo.modulate = Color(0.62, 0.58, 0.7)
+	add_child(nodo)
+	var cima := roundf((pos.y - volta) * U) - 11.0  # entra un po' nella roccia della volta
+	var alta := tex.get_height()
+	if rotta:
+		_fetta(nodo, tex, 0, 64, cima)
+		_fetta(nodo, tex, 64, alta, 64.0 - alta)
+		return
+	const DA := 41
+	const A := 86
+	_fetta(nodo, tex, 0, A, cima)
+	var y := cima + A
+	var fine := float(A - alta)  # da qui in giù c'è il piede
+	while y < fine:
+		var h := minf(A - DA, fine - y)
+		_fetta(nodo, tex, int(A - h), A, y)
+		y += h
+	_fetta(nodo, tex, A, alta, fine)
+
+
+func _fetta(nodo: Node2D, tex: Texture2D, da: int, a: int, y: float) -> void:
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.centered = false
+	s.region_enabled = true
+	s.region_rect = Rect2(0, da, tex.get_width(), a - da)
+	s.position.y = y
+	nodo.add_child(s)
 
 
 ## Stalattite ferma, solo decoro: bruna, mentre quelle che cadono sono chiare.

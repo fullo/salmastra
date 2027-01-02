@@ -304,9 +304,9 @@ func _decori() -> void:
 			["gruppo_1", 355, 4], ["geode_rotto", 383, -2], ["gruppo_2", 402, -2], ["gruppo_1", 451, 1],
 			["geode_rotto", 475.5, 3.6], ["gruppo_2", 536, ARENA_Y], ["gruppo_1", 543, ARENA_Y]]:
 		_cristalli(Vector2(d[1], d[2]), d[0])
-	_trave(Vector2(238, 3.6))
-	_trave(Vector2(372, 3.0), true)
-	_trave(Vector2(454, 5.0))
+	_trave(234.4, 0, 7.5)
+	_trave(375.6, -0.7, 6.5, true)
+	_trave(450.4, 1, 13)
 
 
 func _inizia_boss() -> void:
@@ -509,15 +509,37 @@ func _cristalli(pos: Vector2, nome: String) -> void:
 	add_child(s)
 
 
-## Trave di cristallo sullo sfondo (solo decoro).
-func _trave(pos: Vector2, specchia := false) -> void:
-	var s := Sprite2D.new()
-	s.texture = load(OGG + "trave.png")
-	s.position = u(pos.x, pos.y)
-	s.flip_h = specchia
-	s.z_index = -3
-	s.modulate = Color(0.42, 0.36, 0.5)
-	add_child(s)
+## Trave di cristallo sullo sfondo (solo decoro), dal suolo alla volta: x è lo spigolo del piede. Il disegno è
+## inclinato di 45 gradi: il pezzo di sotto sta fermo, quello di sopra scorre lungo la trave, in mezzo si ripete il fusto.
+func _trave(x: float, suolo: float, volta: float, specchia := false) -> void:
+	var tex: Texture2D = load(OGG + "trave.png")
+	var nodo := Node2D.new()
+	nodo.position = u(x, suolo) + Vector2(0, 8)  # gli attacchi entrano un po' nella roccia
+	nodo.scale.x = -1.0 if specchia else 1.0
+	nodo.z_index = -3
+	nodo.modulate = Color(0.42, 0.36, 0.5)
+	add_child(nodo)
+	var scorri := maxf(0.0, roundf((volta - suolo) * U + 16.0 - tex.get_height()))
+	const TAGLIO := -40.0  # distanza dall'angolo in alto a sinistra, misurata lungo la trave (x - y)
+	var pezzi := ceili(scorri / 60.0)
+	var passo := scorri / maxi(pezzi, 1)
+	_tratto_trave(nodo, tex, -400.0, TAGLIO, 0.0)
+	for i in pezzi:
+		_tratto_trave(nodo, tex, TAGLIO, TAGLIO + passo * 2.0, passo * i)
+	_tratto_trave(nodo, tex, TAGLIO, 400.0, scorri)
+
+
+func _tratto_trave(nodo: Node2D, tex: Texture2D, da: float, a: float, sposta: float) -> void:
+	var l := Vector2(tex.get_size())
+	var intero := PackedVector2Array([Vector2.ZERO, Vector2(l.x, 0), l, Vector2(0, l.y)])
+	var fascia := PackedVector2Array([Vector2(da - 400, -400), Vector2(a - 400, -400), Vector2(a + 400, 400), Vector2(da + 400, 400)])
+	for forma in Geometry2D.intersect_polygons(intero, fascia):
+		var p := Polygon2D.new()
+		p.texture = tex
+		p.polygon = forma
+		p.uv = forma
+		p.position = Vector2(sposta, -l.y - sposta)
+		nodo.add_child(p)
 
 
 const TER := "res://assets/c_3_geode/terreno/"

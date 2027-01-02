@@ -486,6 +486,11 @@ func _arredo(nome: String, x: float, y: float, z := -1) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = load(OGG_D3 + nome + ".png")
 	s.offset.y = -s.texture.get_height() * 0.5 + 3.0
+	if nome == "canna_rotta":
+		# nel disegno il pezzo di sopra è staccato e resterebbe a mezz'aria: si usa solo quello piantato a terra
+		s.region_enabled = true
+		s.region_rect = Rect2(0, 31, s.texture.get_width(), s.texture.get_height() - 31)
+		s.offset.y = -s.region_rect.size.y * 0.5 + 3.0
 	s.position = u(x, y)
 	s.z_index = z
 	s.modulate = Color(0.82, 0.74, 0.78)  # un po' smorzati: non sono piattaforme
