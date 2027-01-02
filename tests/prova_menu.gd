@@ -23,11 +23,21 @@ func _initialize() -> void:
 	await _apri_gioco()
 
 	# mai giocato: niente «Continua»
-	_verifica("mai giocato: Nuova partita, Opzioni, Esci", _nomi() == ["nuova", "opzioni", "chiedi_uscita"], _nomi())
+	_verifica("mai giocato: Nuova partita, Opzioni, Controlla aggiornamenti, Esci", _nomi() == ["nuova", "opzioni", "aggiornamenti", "chiedi_uscita"], _nomi())
 	await _premi("indietro")
 	_verifica("Esc nel titolo chiede se uscire, partendo dal no", gioco.menu.pagina == "chiedi_uscita" and _voce() == "indietro", gioco.menu.pagina)
 	await _premi("indietro")
 	_verifica("Esc torna al titolo", gioco.menu.pagina == "titolo", gioco.menu.pagina)
+
+	# aggiornamenti: solo un collegamento alla pagina dei download, nella lingua in uso
+	var aperti := []
+	gioco.menu.apri_indirizzo = func(indirizzo): aperti.append(indirizzo)
+	await _scegli("aggiornamenti")
+	TranslationServer.set_locale("en")
+	await _premi("conferma")
+	TranslationServer.set_locale("it")
+	_verifica("Controlla aggiornamenti apre la pagina dei download in italiano e in inglese", aperti == ["https://fullo.github.io/salmastra/#scarica", "https://fullo.github.io/salmastra/site/en.html#scarica"], aperti)
+	_verifica("e si resta nel titolo, con la versione scritta accanto", gioco.menu.pagina == "titolo" and gioco.menu.voci[gioco.menu.indice][1].ends_with(ProjectSettings.get_setting("application/config/version")), gioco.menu.voci)
 
 	# opzioni
 	await _scegli("opzioni")
@@ -85,7 +95,7 @@ func _initialize() -> void:
 	await _premi("pausa")
 	await _attendi(15)
 	await _scegli("titolo")
-	_verifica("dalla pausa al menu iniziale: ora c'è «Continua»", gioco.menu.pagina == "titolo" and _nomi() == ["continua", "ricomincia", "enciclopedia", "opzioni", "chiedi_uscita"], _nomi())
+	_verifica("dalla pausa al menu iniziale: ora c'è «Continua»", gioco.menu.pagina == "titolo" and _nomi() == ["continua", "ricomincia", "enciclopedia", "opzioni", "aggiornamenti", "chiedi_uscita"], _nomi())
 
 	# come riaprire il gioco: tutto da capo, resta solo il file
 	gioco.queue_free()

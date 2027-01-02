@@ -1518,6 +1518,9 @@ msgstr "Choose the boss"
 msgid "Opzioni"
 msgstr "Options"
 
+msgid "Controlla aggiornamenti  ·  %s"
+msgstr "Check for updates  ·  %s"
+
 msgid "Esci"
 msgstr "Quit"
 

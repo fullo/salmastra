@@ -20,6 +20,9 @@ const DUE_TOCCHI := ["arsenale", "metti_via", "modalita"]  # il primo tocco most
 
 const PaginaEnciclopedia := preload("res://scripts/schede/pagina_enciclopedia.gd")
 const ENCICLOPEDIA := ["enciclopedia", "Enciclopedia"]
+## Il gioco non si collega mai a internet: «Controlla aggiornamenti» apre nel browser la pagina dei download, e la
+## versione scritta accanto alla voce si confronta lì a occhio.
+const PAGINA_DOWNLOAD := {"it": "https://fullo.github.io/salmastra/#scarica", "en": "https://fullo.github.io/salmastra/site/en.html#scarica"}
 const Premio := preload("res://scripts/premio.gd")
 const PREGI := {
 	"rosa": "Schegge veloci, buone a ogni distanza.",
@@ -39,6 +42,7 @@ const TESTI_MODALITA := {
 const TESTO_RIPARTI := "Da capo, con le armi che hai trovato e i loro potenziamenti.\nQualcosa, lungo la strada, prima non potevi aprirlo."
 
 var scrivi: Callable  # gioco._schermata(titolo, testo, sotto, velo)
+var apri_indirizzo: Callable = OS.shell_open  # le prove lo sostituiscono, per non aprire il browser
 var pagina := ""
 var voci: Array = []  # [nome, testo]
 var indice := 0
@@ -109,7 +113,6 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 	var y := 190.0
 	match nome:
 		"titolo":
-			y = 184.0
 			var salvata := _testo_di("salvata")
 			voci = [["continua", tr("Continua  ·  ") + salvata], ["ricomincia", "Ricomincia da capo"]] if salvata != "" else [["nuova", "Nuova partita"]]
 			var boss: Array = dati.get("boss", [])
@@ -117,7 +120,9 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 				voci = [["nuova", tr("Comincia  ·  ") + tr(boss[dati["scelto"]])], ["scegli_boss", "Scegli il boss"]]
 			if not Schede.vuote():  # al primo avvio non c'è niente da leggere
 				voci.append(ENCICLOPEDIA)
-			voci += [["opzioni", "Opzioni"], ["chiedi_uscita", "Esci"]]
+			voci += [["opzioni", "Opzioni"], ["aggiornamenti", tr("Controlla aggiornamenti  ·  %s") % ProjectSettings.get_setting("application/config/version")],
+				["chiedi_uscita", "Esci"]]
+			y = 180.0 if voci.size() > 5 else 184.0  # con sei voci l'ultima sfiorerebbe i comandi in basso
 			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if not boss.is_empty() else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti,\nsale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
 		"modalita":
 			voci = Partita.MODALITA.keys().map(func(m): return ["modo_" + m, tr(Partita.MODALITA[m]["nome"]) + (tr("  (completata)") if m in dati["finite"] else "")])
@@ -167,7 +172,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			voci = [["indietro", "No, resta"], ["esci", "Sì, esci"]]
 			scrivi.call("USCIRE DAL GIOCO?", "", "", 0.7)
 	indice = clampi(da, 0, voci.size() - 1)
-	var passo := 17.0 if nome == "arsenale" else PASSO
+	var passo := 17.0 if nome == "arsenale" or (nome == "titolo" and voci.size() > 5) else PASSO
 	if Comandi.tocco:
 		# quanto basta per un dito, ma senza arrivare alla riga in basso
 		passo = minf(PASSO_A_DITA, (SOTTO_A_DITA - 4.0 - y) / voci.size())
@@ -351,6 +356,7 @@ func _conferma() -> void:
 		return
 	match voce:
 		"indietro": _torna()
+		"aggiornamenti": apri_indirizzo.call(PAGINA_DOWNLOAD["it" if TranslationServer.get_locale().begins_with("it") else "en"])
 		"armi_scelte":
 			if Partita.armi_portate().size() == Partita.ARMI_MAX:
 				Partita.arsenale_da_rifare = false
