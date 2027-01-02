@@ -48,7 +48,7 @@ func _costruisci() -> void:
 	_rett(660, 18, ARENA_X0, PAVIMENTO, "duna_sabbia")
 	_rett(660, PAVIMENTO, 676, 60, "duna_vetro")
 	_rett(676, VOLTA, ARENA_X0, VOLTA + 6.0, "duna_vetro")
-	_fondo(676, PAVIMENTO, ARENA_X0, VOLTA)
+	_sbreccia(_fondo(676, PAVIMENTO, ARENA_X0 - 0.4, VOLTA), false, true)
 	_salvataggio(Vector2(690, PAVIMENTO))
 	_velo(ARENA_X0, PAVIMENTO)
 	_cartello(686, "L'ultima duna. Il vetro scivola, la sabbia tiene; e qualcosa di grande striscia là fuori.")

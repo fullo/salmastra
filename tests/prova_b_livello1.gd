@@ -87,6 +87,15 @@ func _initialize() -> void:
 	_verifica("scuote il guscio e fa rotolare massi", massi, visti.keys())
 	_verifica("sputa la ghiaia", visti.has("ghiaia"), visti.keys())
 	_verifica("scende a macina e contro la parete si ribalta", boss.stato == "ribaltata", visti.keys())
+	var dall_urto := get_nodes_in_group("costone").filter(func(c): return c.una_volta)
+	_verifica("l'urto fa cadere due sassi con la loro ombra", dall_urto.size() == 2, dall_urto.size())
+	var ombra_urto := 0.0
+	for i in 60 * 3:
+		await physics_frame
+		for c in get_nodes_in_group("costone"):
+			if c.una_volta:
+				ombra_urto = maxf(ombra_urto, c.ombra())
+	_verifica("i due sassi toccano terra larghi quanto l'ombra e poi spariscono", ombra_urto > 0.93 and get_nodes_in_group("costone").filter(func(c): return c.una_volta).is_empty(), ombra_urto)
 	var energia_prima: float = Partita.energia
 	_verifica("sul cornicione la macina non arriva", Partita.energia >= energia_prima and Partita.vite == 3, [Partita.energia, Partita.vite])
 	var v0: int = boss.vita

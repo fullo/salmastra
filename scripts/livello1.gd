@@ -170,7 +170,7 @@ func _lezione_rotolamento() -> void:
 ## finiscono e non feriscono Nives, quindi si può riprovare quanto si vuole.
 func _lezione_mina() -> void:
 	_rett(117, 1, 125, 6.5, "sale")
-	_fondo(117, -3, 125, 1, "sale", 0.35)
+	_sbreccia(_fondo(117.4, -3, 124.6, 1, "sale", 0.35), true, true)
 	var muro: WeakRef = weakref(_rett(121, -3, 122.6, 1, "fragile_sale"))
 	_cartello(114, "Il sale incrinato si apre con una mina: tieni Giù e dai un tocco a J. Esplode dopo due secondi.")
 	_ombra("mina", Vector2(119.6, -3), func() -> bool: return muro.get_ref() == null)
@@ -253,8 +253,8 @@ func _zona2() -> void:
 	_piattaforma(294, 299.5, -0.4, "relitto")
 	_cartello(291, "Quella parete di sale luccica in modo strano: prova a colpirla.")
 	_falsa(300, -3, 301.5, -0.4)
-	_rett(300, -0.4, 318, 1.6, "sale")
-	_rett(310, -3, 318, -0.4, "sale")
+	_rett(300, -0.4, 310, 1.6, "sale")
+	_rett(310, -3, 318, 1.6, "sale")
 	_fondo(301.5, -3, 310, -0.4, "sale", 0.35)
 	_premio(Vector2(303.5, -2.3), "lente")
 	_segreto(Vector2(306.8, -3), "rupe", "rosa")
@@ -285,8 +285,11 @@ func _cabina_del_guardiano() -> void:
 
 func _zona3() -> void:
 	_rampa(Vector2(318, 1.6), Vector2(334, -12), 12.0, "sale")
-	_rett(330, -1, 462, 8, "miniera")
-	_fondo(326, -26, 466, -1, "miniera", 0.35)
+	# da fuori la miniera è una rupe di sale come il resto del paesaggio: la roccia viola comincia dove è già buio
+	_rett(330, -1, 342, 8, "sale")
+	_rett(342, -1, 450, 8, "miniera")
+	_rett(450, -1, 462, 8, "sale")
+	_sbreccia(_fondo(330.3, -26, 461.7, -1, "miniera", 0.35), true, true)
 	_suolo(334, 380, -12, "miniera")
 	_salvataggio(Vector2(348, -12))
 	_cristalli_luce(Vector2(340, -12))
@@ -324,7 +327,7 @@ func _zona3() -> void:
 	_cassa(Vector2(445, -11), "energia")
 	_cristalli_luce(Vector2(426, -14))
 	_cristalli_luce(Vector2(447, -14), 0.8)
-	_rampa(Vector2(450, -14), Vector2(466, -3), 12.0, "miniera")
+	_rampa(Vector2(450, -14), Vector2(466, -3), 12.0, "sale")
 
 
 # --- Zona 4: le dune del vento -------------------------------------------------------
