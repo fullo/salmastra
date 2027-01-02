@@ -87,6 +87,7 @@ class Fune extends Node2D:
 	var b := Vector2.ZERO
 	var sag := 20.0
 	var doppia := true  # due funi parallele (portante e traente)
+	var capi := Vector2(-INF, INF)  # x (pixel) fra cui si disegna: i suoi due sostegni. La curva resta quella da a a b
 
 	func _ready() -> void:
 		z_index = -2
@@ -100,9 +101,11 @@ class Fune extends Node2D:
 			l.width = 6.0 if off == 0.0 else 4.0
 			if off > 0.0:
 				l.default_color = Color(0.8, 0.76, 0.8)
+			var da := ((capi.x if is_finite(capi.x) else a.x) - a.x) / (b.x - a.x)
+			var fino := ((capi.y if is_finite(capi.y) else b.x) - a.x) / (b.x - a.x)
 			var n := maxi(int(absf(b.x - a.x) / 24.0), 8)
 			for k in n + 1:
-				l.add_point(Teleferica.punto(a, b, sag, float(k) / n) + Vector2(0, off) - position)
+				l.add_point(Teleferica.punto(a, b, sag, lerpf(da, fino, float(k) / n)) + Vector2(0, off) - position)
 			add_child(l)
 
 
@@ -248,9 +251,11 @@ class Vagone extends AnimatableBody2D:
 ## Pilone a traliccio: zoccolo, tronco ripetuto e testa con le ruote, dalla tavola di Francesco.
 ## Le traverse su cui si sale sono piattaforme del livello (travi di ferro).
 class Pilone extends Node2D:
+	const RULLI := 34.0  # pixel dalla cima della testa ai rulli su cui corre la fune
 	var alto := 10.0  # unità
 	var largo := 2.2  # unità, alla base (solo per chi lo costruisce)
 	var traverse: Array = []
+	var rulli: Array = []  # quote (unità sopra la base) di altre teste più in basso, per le funi che passano a mezza altezza
 
 	func _ready() -> void:
 		z_index = -2
@@ -258,7 +263,7 @@ class Pilone extends Node2D:
 		var base := Teleferica.tex("pilone_base")
 		var testa := Teleferica.tex("pilone_testa")
 		var mezzo := Teleferica.tex("pilone_mezzo")
-		var cima := -h - 18.0
+		var cima := -h - 18.0  # i rulli stanno 16 pixel sotto `alto`
 		var fine_testa := cima + testa.get_height() - 4.0
 		var inizio_base := -base.get_height() + 6.0
 		if inizio_base > fine_testa:
@@ -270,7 +275,10 @@ class Pilone extends Node2D:
 			r.position = Vector2(-mezzo.get_width() * 0.5, fine_testa - 2.0)
 			r.size = Vector2(mezzo.get_width(), inizio_base - fine_testa + 4.0)
 			add_child(r)
-		for d in [[base, Vector2(-base.get_width() * 0.5, -base.get_height() + 4.0)], [testa, Vector2(-testa.get_width() * 0.5, cima)]]:
+		var pezzi := [[base, Vector2(-base.get_width() * 0.5, -base.get_height() + 4.0)], [testa, Vector2(-testa.get_width() * 0.5, cima)]]
+		for q in rulli:
+			pezzi.append([testa, Vector2(-testa.get_width() * 0.5, -float(q) * U - RULLI)])
+		for d in pezzi:
 			var sp := Sprite2D.new()
 			sp.texture = d[0]
 			sp.centered = false

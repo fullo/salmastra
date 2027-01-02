@@ -21,7 +21,8 @@ var spento_per := 1.6
 var fase := 0.0
 var portata := 6.0 * U  # fin dove sente la sfera, verso il basso
 var largo := 1.7 * U  # mezza larghezza del campo in basso
-var catena := 5.0 * U  # quanto è lunga la catena disegnata
+var catena := 14.0 * U  # quanto è lunga la catena disegnata: esce sempre dall'alto dello schermo
+var binario := INF  # quota (unità) della trave a cui è appeso, se si vede: la catena finisce lì
 
 var acceso := true
 var tiene := false
@@ -138,7 +139,8 @@ func _draw() -> void:
 	# la catena fino al binario
 	var y := -h
 	var mh := float(_maglia.get_height())
-	while y > -h - catena:
+	var fine := maxf(-h - catena, -binario * U - global_position.y)
+	while y > fine:
 		draw_texture(_maglia, Vector2(roundf(-_maglia.get_width() * 0.5) + sx, y - mh + 2.0))
 		y -= mh - 2.0
 	draw_texture(tex, Vector2(roundf(-w * 0.5) + sx, -h))

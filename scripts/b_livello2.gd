@@ -283,14 +283,26 @@ func _vento() -> void:
 # --- Costruttori delle teleferiche ----------------------------------------------------
 
 ## Una fune da `da` ad `a` (unità) con la freccia `sag` (unità) al centro.
-func _fune(da: Vector2, a: Vector2, sag := 1.2, doppia := true) -> Dictionary:
+## Ogni fune va da un sostegno a un altro: `capi` sono le loro x, e fuori da lì non si disegna (se no finisce nel vuoto).
+func _fune(da: Vector2, a: Vector2, sag := 1.2, doppia := true, capi := Vector2(-INF, INF)) -> Dictionary:
 	var f := Teleferica.Fune.new()
 	f.a = u(da.x, da.y)
 	f.b = u(a.x, a.y)
 	f.sag = sag * U
 	f.doppia = doppia
+	f.capi = capi * U
 	add_child(f)
 	return {"a": f.a, "b": f.b, "sag": f.sag}
+
+
+## Quota (unità) della fune sopra la x data.
+func _quota_fune(f: Dictionary, x: float) -> float:
+	return -Teleferica.punto(f["a"], f["b"], f["sag"], Teleferica.t_di_x(f["a"], f["b"], x * U)).y / U
+
+
+## Pilone di sostegno, che non si scala: in testa ha i rulli all'altezza della fune. Va creato dopo la fune, che gli passa dietro.
+func _sostegno(f: Dictionary, x: float, y: float) -> void:
+	_pilone(x, y, _quota_fune(f, x) - y + 0.55, [])
 
 
 ## Quota (unità) del tetto di un vagone appeso alla fune quando sta sopra la x data.
@@ -318,11 +330,12 @@ func _vagone(f: Dictionary, stile: String, x0: float, x1: float, opzioni := {}) 
 
 ## Pilone a traliccio dalla base (x, y) alto `alto`: le traverse (quote sopra la base) sono
 ## piattaforme che si passano da sotto, per salire saltando.
-func _pilone(x: float, y: float, alto: float, traverse: Array, larghe := 3.0) -> void:
+func _pilone(x: float, y: float, alto: float, traverse: Array, larghe := 3.0, rulli := []) -> void:
 	var p := Teleferica.Pilone.new()
 	p.position = u(x, y)
 	p.alto = alto
 	p.traverse = traverse
+	p.rulli = rulli
 	add_child(p)
 	for q in traverse:
 		var w := larghe * 0.5
@@ -440,10 +453,12 @@ func _zona1() -> void:
 	_segreto(Vector2(34.5, 17.8), "spuntone_del_pilone", "dischi")
 	_premio(Vector2(36.3, 18.6), "punti")
 	_salvataggio(Vector2(50, 15))
-	_manica(59, 15)
+	_manica(61.5, 15)
 	_raffiche(50, 61, -1.0)  # sul bordo da cui si sale in cabina non soffia
 	# la prima cabina sopra il burrone, fino alla piattaforma di monte
-	fune1 = _fune(Vector2(58, 18.5), Vector2(104, 22.5), 1.6)
+	fune1 = _fune(Vector2(58, 18.5), Vector2(104, 22.5), 1.6, true, Vector2(58.6, 103.5))
+	_fune(Vector2(42, 17.4), Vector2(58.6, _quota_fune(fune1, 58.6)), 0.3)  # fra il pilone da scalare e la stazione
+	_sostegno(fune1, 58.6, 15)
 	var arrivo := _tetto(fune1, 95.0)
 	_vagone(fune1, "cabina", 67.4, 93.4, {"periodo": 10.0, "sosta": 1.6})
 	_cartello(60, "Sali sul tetto della cabina quando arriva al bordo.")
@@ -453,6 +468,7 @@ func _zona1() -> void:
 	# la piattaforma di monte e la discesa ripida
 	_rett(94.6, -26, 96, arrivo, "roccia")
 	_suolo(94.6, 110, arrivo, "roccia", arrivo + 26.0)
+	_sostegno(fune1, 103.5, arrivo)
 	_salvataggio(Vector2(99, arrivo))
 	_cartello(100, "La discesa è ripida. Raccolta a sfera prendi slancio e, in fondo, salta: il burrone è largo.")
 	_rampa(Vector2(110, arrivo), Vector2(124, arrivo - 14.0), 12.0, "roccia")
@@ -481,20 +497,22 @@ func _zona2() -> void:
 	_cartello(146, "Le funi sospese. Sotto c'è solo il vuoto: le benne reggono poco, non fermarti.")
 	_baratro(154.2, 262, -16)
 	# la cabina fino al primo pinnacolo
-	var f2 := _fune(Vector2(146, 7.4), Vector2(184, 7.8), 1.2)
+	var f2 := _fune(Vector2(146, 7.4), Vector2(184, 7.8), 1.2, true, Vector2(146, 180))
+	_sostegno(f2, 146.2, 4)
 	_vagone(f2, "cabina", 156.0, 175.6, {"periodo": 8.0, "sosta": 1.3})
 	_rett(154.2, -28, 155, 4, "roccia")
 	# il pinnacolo col pilone
 	var p1 := _tetto(f2, 177.0)
 	_rett(177, -28, 183, p1, "roccia")
-	_pilone(180, p1, 9.5, [2.4, 4.8, 7.2])
 	_gracchio(Vector2(172, 11))
 	# le benne: si rovesciano poco dopo che ci si sale; sopra corrono i manutentori
-	var f3 := _fune(Vector2(176, p1 + 9.0), Vector2(222, p1 + 7.0), 1.4)
+	var f3 := _fune(Vector2(176, p1 + 9.0), Vector2(222, p1 + 7.0), 1.4, true, Vector2(180, 216.5))
 	var alto := p1 + 7.2
 	for x in [187.5, 193.5, 199.5, 205.5, 211.5]:
 		_vagone(f3, "benna", x, x, {"fermo": true, "ribalta": true})
-	var f4 := _fune(Vector2(176, p1 + 13.0), Vector2(224, p1 + 13.0), 0.8, false)
+	var f4 := _fune(Vector2(176, p1 + 13.0), Vector2(224, p1 + 13.0), 0.8, false, Vector2(180, 216.5))
+	# la fune delle benne gli passa a mezza altezza, quella dei manutentori in testa
+	_pilone(180, p1, _quota_fune(f4, 180) - p1 + 0.55, [2.4, 4.8, 7.2], 3.0, [_quota_fune(f3, 180) - p1])
 	_manutentore(f4, 192, 186, 214)
 	_raffiche(184, 216, -1.0)
 	_cartello(181, "In cima al pilone, salta di benna in benna: si rovesciano poco dopo che ci sali.")
@@ -503,14 +521,15 @@ func _zona2() -> void:
 	_rett(214.5, -28, 221, p2, "roccia")
 	_salvataggio(Vector2(217.5, p2))
 	_manica(220, p2)
-	_pilone(216.5, p2, 9.0, [2.4, 4.8])
 	# segreto: sopra il pinnacolo un pianale dimenticato sulla fune alta, si raggiunge col balzo
-	var f5 := _fune(Vector2(205, p2 + 9.6), Vector2(232, p2 + 9.8), 0.5, false)
+	var f5 := _fune(Vector2(205, p2 + 9.6), Vector2(232, p2 + 9.8), 0.5, false, Vector2(216.5, 232))
 	_vagone(f5, "pianale", 219.2, 219.2, {"fermo": true})
 	_segreto(Vector2(219.8, _tetto(f5, 219.2, "pianale")), "pianale_dimenticato", "dischi")
 	# il pianale lungo, in discesa, fino alle creste
-	var f6 := _fune(Vector2(218, p2 + 4.2), Vector2(268, 9.6), 1.6)
+	var f6 := _fune(Vector2(218, p2 + 4.2), Vector2(268, 9.6), 1.6, true, Vector2(216.5, 263.6))
 	var fine6 := _tetto(f6, 258.0, "pianale")
+	_pilone(216.5, p2, _quota_fune(f5, 216.5) - p2 + 0.55, [2.4, 4.8])
+	_sostegno(f5, 232, -24)  # sale dal fondo del burrone
 	_vagone(f6, "pianale", 225.6, 258.0, {"periodo": 12.0, "sosta": 1.8})
 	_cartello(221, "Il pianale scende fino alle creste. Nel vento tieniti al centro.")
 	_raffiche(222, 260, -1.0)
@@ -519,6 +538,7 @@ func _zona2() -> void:
 	_gracchio(Vector2(250, 12))
 	_rett(261.8, -28, 263, fine6, "roccia")
 	_suolo(261.8, 272, fine6, "roccia", fine6 + 28.0)
+	_sostegno(f6, 263.6, fine6)
 
 
 # --- Zona 3: le creste del vento ------------------------------------------------------------
@@ -526,7 +546,7 @@ func _zona2() -> void:
 func _zona3() -> void:
 	var y0 := _quota_inizio_creste()
 	_salvataggio(Vector2(265, y0))
-	_manica(263.5, y0)
+	_manica(266.4, y0)
 	_maglio(268.0, y0, 4.0, 0.5)
 	_cartello(264, "Le creste del vento. Quando la manica si gonfia arriva la raffica: aspettala ferma su un piano sicuro e avanza nelle pause.")
 	_raffiche(262, 392, -1.0)
@@ -575,12 +595,12 @@ func _zona3() -> void:
 	while q < salita - 0.5:
 		traverse.append(q)
 		q += 2.4
-	_pilone(365, yc, salita + 1.0, traverse)
 	_rett(367.5, yc, 369, cima, "roccia")
 	_suolo(367.5, ARENA_X1, cima, "roccia", 14.0)
 	_salvataggio(Vector2(372, cima))
-	var f7 := _fune(Vector2(366, cima + 6.0), Vector2(394, cima + 6.0), 0.6, false)
-	_manutentore(f7, 380, 372, 391)
+	var f7 := _fune(Vector2(366, cima + 6.0), Vector2(394, cima + 6.0), 0.6, false, Vector2(366, 392.6))
+	_pilone(365, yc, _quota_fune(f7, 366) - yc + 0.55, traverse)
+	_manutentore(f7, 380, 372, 390)
 	_cassa(Vector2(377, cima + 2.6), "energia")
 	_oggetto("tubo_vapore", 386.0, cima)
 	_cartello(372, "La stazione di vetta. Dentro, qualcosa fa girare ancora la ruota dell'argano.")
@@ -636,7 +656,8 @@ func _arena() -> void:
 	_rett(ARENA_X1, ARENA_Y, ARENA_X1 + 12, ARENA_Y + 24, "roccia")
 	# le due funi di servizio su cui corre la Cabina Madre
 	var quota: float = ARENA_Y + CabinaMadre.FUNE_SU
-	_fune(Vector2(ARENA_X0 - 6.0, quota), Vector2(ARENA_X1 + 8.0, quota), 0.15)
+	var f := _fune(Vector2(ARENA_X0 - 6.0, quota), Vector2(ARENA_X1 + 8.0, quota), 0.15, true, Vector2(392.6, INF))
+	_sostegno(f, 392.6, ARENA_Y)  # prima dell'arena: regge anche la fune dei manutentori
 	# segreto: la vecchia biglietteria della stazione di valle, murata, a sinistra della partenza
 	_nicchia(-12, -8, 0, "biglietteria_murata", "rosa", 1.0)
 

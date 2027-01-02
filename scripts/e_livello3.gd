@@ -220,7 +220,7 @@ func _zona5() -> void:
 	_pressa(442, 14)
 	# il magnete della gru sale fino in cima; l'uscita è a metà, chi resta attaccato trova il segreto 6
 	_cartello(439, "Il magnete della gru sale fino in cima. Tu dove scendi?")
-	_magnete(448, 19, {"corsa": Vector2(0, 16), "velocita": 4.5, "aspetta_carico": true, "portata": 5.6 * U, "largo": 2.2 * U, "catena": 9.0 * U})
+	_magnete(448, 19, {"corsa": Vector2(0, 16), "velocita": 4.5, "aspetta_carico": true, "portata": 5.6 * U, "largo": 2.2 * U, "catena": 20.0 * U, "binario": 37.6})
 	_trave(452, 460, 23)
 	_trave(438, 445.4, 33)
 	_segreto(Vector2(439.6, 33), "e3_cima", "rosa")
