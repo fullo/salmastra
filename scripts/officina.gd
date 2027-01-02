@@ -1,6 +1,6 @@
 extends Area2D
 ## Officina nascosta (Francesco, 2026-12-24): un banco da lavoro dove Nives ricompone l'arsenale fra tutte le armi
-## trovate, quante volte vuole. Mai nel primo livello di un bioma. Vedi docs/arsenale.md.
+## trovate, quante volte vuole. Mai nel primo livello di un bioma. Vedi docs/gameplay/arsenale.md.
 ## Si crea con LivelloBase._officina(). È composta con oggetti delle tavole già in gioco.
 
 const U := 29.0

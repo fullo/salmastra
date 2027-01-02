@@ -1,6 +1,6 @@
 extends SceneTree
 ## Eco, Folgore e Calamita: la lezione, il passaggio obbligato verso il boss e il ritorno a piedi alle lanterne
-## (docs/armi-di-bioma.md). La Valanga ha la sua, prova_vasi.gd.
+## (docs/gameplay/armi-di-bioma.md). La Valanga ha la sua, prova_vasi.gd.
 ##   ARMA=eco|folgore|calamita godot --headless --path . --fixed-fps 60 -s tests/prova_armi_di_bioma.gd
 ## Senza ARMA le prova tutte; SOLO=ritorno salta il resto; TRACCIA=1 dice dove il ritorno rallenta.
 

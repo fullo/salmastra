@@ -30,12 +30,12 @@ const Traguardi := preload("res://scripts/traguardi.gd")
 @export var scena_livello := "res://scenes/livello1.tscn"
 ## Modalità «solo boss», accesa avviando il gioco con --boss: in sequenza restano i cinque stage dei mega boss
 ## e il finale. Non legge e non scrive la partita salvata. Con --boss=N (da 1 a 5) si parte dal boss N; nel menu si
-## può comunque sceglierne un altro. Vedi docs/solo-boss.md.
+## può comunque sceglierne un altro. Vedi docs/sviluppo/solo-boss.md.
 static var solo_boss := false
 const MUSICHE_BIOMI := ["salina", "montagna", "grotta", "deserto", "citta"]
 const NOMI_BOSS := ["Paguro della Lente", "Gipeto delle Frane", "Talpa della Stella", "Vipera Cornuta", "Piovra di Ruggine"]
 ## Con --livello=b3 «Nuova partita» comincia da quel livello (bioma a-e, tappa 1-4), senza toccare la partita salvata; --da=530 parte
-## dall'ultima lanterna prima di x 530, --arma dà anche l'arma del bioma. Per provare i livelli: docs/provare-un-livello.md.
+## dall'ultima lanterna prima di x 530, --arma dà anche l'arma del bioma. Per provare i livelli: docs/sviluppo/provare-un-livello.md.
 static var da_provare := {}
 ## Con --modalita «difficile» e «inferno» si possono scegliere anche senza aver finito il gioco (per provarle).
 static var modalita_aperte := false

@@ -1,5 +1,5 @@
 extends SceneTree
-## L'inerzia a terra (docs/inerzia.md): chi cammina si ferma lì, chi corre o rotola un passo dopo, di più da difficile in su.
+## L'inerzia a terra (docs/gameplay/inerzia.md): chi cammina si ferma lì, chi corre o rotola un passo dopo, di più da difficile in su.
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_inerzia.gd
 
 const U := 29.0

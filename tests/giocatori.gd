@@ -1,7 +1,7 @@
 extends SceneTree
 ## Tre giocatori simulati percorrono un livello vero, dalla partenza alla soglia dell'arena, con creature e
 ## pericoli svegli: dicono dove si perde energia, dove si muore e quanto ci si mette. Vale per ogni livello
-## fatto con LivelloBase. I boss hanno le loro prove (docs/modalita.md dice quali).
+## fatto con LivelloBase. I boss hanno le loro prove (docs/gameplay/modalita.md dice quali).
 ##   STAGE=b_livello1 PROFILO=negato|medio|esperto SEME=1 godot --headless --path . --fixed-fps 60 -s tests/giocatori.gd
 ##   ARMI, ARMA: vedi tests/corredo.gd.  LIMITE: secondi di gioco (900).  TRACCIA=1: ogni ferita e ogni aiuto.
 ##   PACIFICO=1: non combatte mai.  ARMI consigliate: livello2 "rosa:2,dischi:1,fascio:1", livello3 "rosa:3,dischi:2,fascio:1".

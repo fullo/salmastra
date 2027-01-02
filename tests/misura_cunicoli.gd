@@ -1,6 +1,6 @@
 extends SceneTree
 ## Tutti i passaggi in cui si sta solo in forma raccolta, tappa per tappa, con quanto ci vuole ad attraversarli:
-## devono restare ben sotto i 15 secondi della corazza (docs/forma-raccolta.md).
+## devono restare ben sotto i 15 secondi della corazza (docs/gameplay/forma-raccolta.md).
 ##   STAGE=c_livello1 godot --headless --path . --fixed-fps 60 -s tests/misura_cunicoli.gd
 ## La velocità di confronto è 6 unità al secondo: un terzo della massima, sotto quella della corsa.
 

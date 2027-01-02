@@ -1,5 +1,5 @@
 extends SceneTree
-## Che cosa cambia, a ogni livello, in Torcia, Eco, Folgore e Calamita (docs/armi.md).
+## Che cosa cambia, a ogni livello, in Torcia, Eco, Folgore e Calamita (docs/gameplay/armi.md).
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_armi_livelli.gd
 
 const U := 29.0

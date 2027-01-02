@@ -1,11 +1,11 @@
 extends SceneTree
-## Riscrive la guida ai mostri: docs/mostri.md, i ritratti in docs/mostri/ e la pagina docs/mostri/schema.html.
+## Riscrive la guida ai mostri: docs/gameplay/mostri.md, i ritratti in docs/gameplay/mostri/ e la pagina docs/gameplay/mostri/schema.html.
 ## Testi, punti ferita e presenze vengono da scripts/schede/bestiario.gd, le armi da scripts/dati_armi.gd.
 ##   godot --headless --path . -s tools/guida_mostri.gd
 
 const Dati := preload("res://scripts/dati_armi.gd")
 const Bestiario := preload("res://scripts/schede/bestiario.gd")
-const USCITA := "res://docs/mostri/"
+const USCITA := "res://docs/gameplay/mostri/"
 const INIZIO := """# I mostri di Salmastra
 
 Tutti i mostri e i boss, bioma per bioma. È la stessa scheda dell'enciclopedia di gioco, già completa.
@@ -57,7 +57,7 @@ func _initialize() -> void:
 				html += "<div><dt>%s</dt><dd>%s</dd></div>" % r
 			html += "</dl></div></article>"
 	md += "\n---\n\nPagina scritta da `tools/guida_mostri.gd` a partire da `scripts/schede/bestiario.gd` e `scripts/dati_armi.gd`: si corregge lì.\n"
-	_scrivi("res://docs/mostri.md", md)
+	_scrivi("res://docs/gameplay/mostri.md", md)
 	_scrivi(USCITA + "schema.html", """<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>I mostri di Salmastra</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">

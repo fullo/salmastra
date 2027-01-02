@@ -1,5 +1,5 @@
 extends Node2D
-## Passaggio obbligato verso il boss di fine bioma, per le armi che non rompono ma azionano (docs/armi-di-bioma.md):
+## Passaggio obbligato verso il boss di fine bioma, per le armi che non rompono ma azionano (docs/gameplay/armi-di-bioma.md):
 ## - Folgore: una porta di pietra con davanti la sua folgorite spenta, come quella de Le Dune Lucide;
 ## - Calamita: una saracinesca, come quella de I Tetti Sepolti.
 ## Ferma Nives e non gli spari. I vasi e i cristalli, che invece si rompono, sono in vaso.gd.

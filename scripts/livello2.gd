@@ -54,7 +54,7 @@ func _costruisci() -> void:
 	_lanterne()
 
 
-## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
+## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
 	_lanterna(Vector2(273, -0.6), "lanterna_canale", "rosa")
 	_lanterna_nel_blocco(Vector2(263.75, -0.3), "lanterna_argine", "dischi", "fragile")

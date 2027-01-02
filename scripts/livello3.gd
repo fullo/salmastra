@@ -5,7 +5,7 @@ extends LivelloBase
 ##   3. Il ponte di catene         (x 330..470)  crepacci tra pennoni e catene, vento che butta giù
 ##   4. L'ammiraglia               (x 470..566)  si sale lungo la fiancata fino al cassero
 ## Poi l'arena della Manta della tempesta sul cassero dell'ammiraglia (x 566..592, quota 14).
-## Design in docs/livello3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
+## Design in docs/bioma_a/a_livello_3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
 
 const Bufera := preload("res://scripts/bufera.gd")
 const Creatura3 := preload("res://scripts/creatura3.gd")
@@ -49,7 +49,7 @@ func _costruisci() -> void:
 	_lanterne()
 
 
-## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
+## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
 	_lanterna(Vector2(188, 0.9), "lanterna_stiva", "rosa", "catena", 0.9)
 	_lanterna_nel_blocco(Vector2(258.75, 3), "lanterna_fiancata", "dischi", "fragile")

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Prova del limite di quattro armi: la scelta alla quinta raccolta, l'arsenale da ricomporre dopo il boss di ogni
-## bioma, il salvataggio e la Torcia a metà danno (docs/arsenale.md).
+## bioma, il salvataggio e la Torcia a metà danno (docs/gameplay/arsenale.md).
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_arsenale.gd
 
 const FILE := "user://prova_arsenale.cfg"

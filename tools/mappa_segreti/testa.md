@@ -2,7 +2,7 @@
 
 Dove mettere i segreti nuovi nei 15 livelli, quelli da aprire con le armi e quelli per chi ricomincia a gioco finito.
 Votata da Francesco il 2 gennaio 2027. **È un progetto: nel gioco ci sono solo le lezioni, i passaggi
-obbligati e il ritorno a piedi, descritti in docs/armi-di-bioma.md.** Lì ci sono anche i posti definitivi, a volte diversi da questi.
+obbligati e il ritorno a piedi, descritti in [armi-di-bioma.md](armi-di-bioma.md).** Lì ci sono anche i posti definitivi, a volte diversi da questi.
 
 Versione da esplorare, con filtri e ingrandimento: [mappa-segreti/index.html](mappa-segreti/index.html), da aprire in locale.
 
@@ -11,8 +11,8 @@ Versione da esplorare, con filtri e ingrandimento: [mappa-segreti/index.html](ma
 - **Ricominciare a gioco finito.** Si riparte da capo, a un livello superiore, con le armi trovate e al livello raggiunto.
 - **Premi della ripartenza.** I pezzi delle armi che prima mancavano, oppure energia e punti.
 - **Arma del bioma obbligatoria.** Per finire un bioma bisogna averne completato l'arma: Torcia nel mare prosciugato (già
-  così, docs/velo-d-ombra.md), Valanga in montagna, Eco nella grotta, Folgore nel deserto, Calamita in città. Nel terzo
-  livello un passaggio, prima del boss, si apre solo con quell'arma. Cambia la regola di docs/arsenale.md, per cui solo la Torcia è obbligatoria.
+  così, [velo-d-ombra.md](velo-d-ombra.md)), Valanga in montagna, Eco nella grotta, Folgore nel deserto, Calamita in città. Nel terzo
+  livello un passaggio, prima del boss, si apre solo con quell'arma. Cambia la regola di [arsenale.md](arsenale.md), per cui solo la Torcia è obbligatoria.
 - **Lezione di ogni arma nuova.** Come all'inizio del gioco, l'ombra di Nives mostra che cosa fa l'arma, su un oggetto uguale a
   quelli che si incontreranno dopo.
 - **Nessuno resta bloccato.** Nel terzo livello, se mancano pezzi, le lanterne col premio mandano un bagliore (solo luce, nessun

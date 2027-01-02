@@ -1,4 +1,4 @@
-# Testi inglesi di Salmastra: a sinistra (msgid) la frase italiana scritta nel codice. Vedi docs/lingue.md.
+# Testi inglesi di Salmastra: a sinistra (msgid) la frase italiana scritta nel codice. Vedi docs/sviluppo/lingue.md.
 msgid ""
 msgstr ""
 "Language: en\n"

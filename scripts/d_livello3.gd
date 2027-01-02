@@ -6,7 +6,7 @@ extends LivelloDeserto
 ##   4. Le lenti         (x 300..396)  raggi che spazzano il suolo, ripari, vetro da spaccare con la luce
 ##   5. La navata        (x 396..500)  la salita di corrente in corrente e la lunga discesa
 ## Poi l'arena della Mantide di Vetro (x 500..528, quota -1). Vinta, la parete di destra va in frantumi.
-## Design in docs/d_livello3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
+## Design in docs/bioma_d/d_livello_3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
 
 const CreaturaVento := preload("res://scripts/deserto3/creatura_vento.gd")
 const Corrente := preload("res://scripts/deserto3/corrente.gd")
@@ -60,7 +60,7 @@ func _costruisci() -> void:
 	_lanterne()
 
 
-## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
+## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
 	_lanterna(Vector2(469, 14.0), "lanterna_vetrata", "rosa")  # la più vicina al boss, per chi torna indietro
 	_lanterna_nel_blocco(Vector2(419.25, 14.2), "lanterna_navata", "dischi", "fragile_d3")

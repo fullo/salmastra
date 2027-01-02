@@ -1,6 +1,6 @@
 class_name DatiArmi
 extends RefCounted
-## Che cosa fanno le armi di Nives, livello per livello: è la fonte unica di docs/armi.md (tools/guida_armi.gd) e
+## Che cosa fanno le armi di Nives, livello per livello: è la fonte unica di docs/gameplay/armi.md (tools/guida_armi.gd) e
 ## delle schede dentro il gioco. I valori veri stanno negli script delle armi: chi li cambia aggiorna anche queste
 ## righe e rilancia tests/prova_armi_livelli.gd e tools/guida_armi.gd.
 ##

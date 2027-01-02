@@ -1,5 +1,5 @@
 extends SceneTree
-## L'avvio con --livello, --da e --arma (docs/provare-un-livello.md).
+## L'avvio con --livello, --da e --arma (docs/sviluppo/provare-un-livello.md).
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_avvio_livello.gd
 
 const U := 29.0

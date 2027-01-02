@@ -1,5 +1,5 @@
 extends SceneTree
-## Nei salti l'inquadratura segue Nives solo in parte (docs/telecamera.md).
+## Nei salti l'inquadratura segue Nives solo in parte (docs/gameplay/telecamera.md).
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_telecamera.gd
 const U := 29.0
 var falliti := 0

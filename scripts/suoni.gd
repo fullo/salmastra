@@ -4,7 +4,7 @@ extends Node
 ##
 ## La musica nasce durante il gioco (scripts/musica/): ai livelli basta `Suoni.musica("grotta")`.
 ## Il resto lo legge da solo: nemici vicini, fase del boss, energia bassa, vento, segreti e lanterne.
-## Istruzioni complete in docs/musica.md.
+## Istruzioni complete in docs/gameplay/musica.md.
 
 const Motore := preload("res://scripts/musica/motore.gd")
 const RAGGIO_NEMICI := 440.0  # poco oltre il bordo dello schermo

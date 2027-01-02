@@ -1,5 +1,5 @@
 extends SceneTree
-## Il velo d'ombra davanti ai boss (docs/velo-d-ombra.md), in tutte le tappe o solo in STAGE=<scena>:
+## Il velo d'ombra davanti ai boss (docs/gameplay/velo-d-ombra.md), in tutte le tappe o solo in STAGE=<scena>:
 ##   STAGE=b_livello1 godot --headless --path . --fixed-fps 60 -s tests/prova_velo.gd
 ## Senza la Torcia non si passa nemmeno saltando e col salto dal muro; l'Eco non lo apre; la Torcia sì, e il boss si sveglia.
 

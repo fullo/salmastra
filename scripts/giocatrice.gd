@@ -22,7 +22,7 @@ const Calamita := preload("res://scripts/calamita.gd")
 @export var gravita := 34.0 * U
 @export var caduta_max := 24.0 * U
 @export var velocita_balzo := 11.5 * U  # secondo salto dei propulsori, in 8 direzioni
-## L'inerzia a terra (docs/inerzia.md): chi corre o si rialza dal rotolamento si ferma un passo dopo, chi cammina si
+## L'inerzia a terra (docs/gameplay/inerzia.md): chi corre o si rialza dal rotolamento si ferma un passo dopo, chi cammina si
 ## ferma lì, con accel_terra. "partenza" e "freno" in pixel/s²; da difficile in su il peso è quello realistico.
 const INERZIA := {
 	"leggera": {"partenza": 50.0 * U, "freno": 38.0 * U},
@@ -55,7 +55,7 @@ const IN_CORSA := 0.8  # quota di velocita_corsa da cui lo slancio conta
 @export var mine_max := 3
 ## Quanto dura la forma raccolta (Francesco): 15 secondi, che stando in piedi tornano tutti in 5. Oltre il tempo la
 ## corazza toglie una casella di energia al secondo; quando ne resta una sola Nives deve rialzarsi, e non si
-## raccoglie più finché la corazza non è di nuovo carica. Da sola non uccide mai. Vedi docs/forma-raccolta.md.
+## raccoglie più finché la corazza non è di nuovo carica. Da sola non uccide mai. Vedi docs/gameplay/forma-raccolta.md.
 @export var sfera_durata := 15.0
 @export var sfera_ricarica := 5.0
 @export var sfera_ogni := 1.0  # secondi fra una casella persa e la successiva

@@ -3,9 +3,9 @@
 #   tools/costruisci.sh VERSIONE CARTELLA_DI_USCITA
 # Lavora su una copia del progetto, dove alza la compressione WebP delle immagini (resta senza perdita: i pixel sono
 # identici) senza far reimportare tutto a chi sviluppa.
-# Motori su misura (facoltativi), senza 3D e senza i moduli che il gioco non usa: vedi docs/peso-e-build.md.
+# Motori su misura (facoltativi), senza 3D e senza i moduli che il gioco non usa: vedi docs/sviluppo/peso-e-build.md.
 #   MOTORE_WINDOWS=... MOTORE_LINUX=... percorsi dei modelli di esportazione; se mancano si usano quelli ufficiali.
-# Android (facoltativo): CHIAVE_ANDROID=... e PASSWORD_ANDROID=... la chiave di firma; vedi docs/android.md.
+# Android (facoltativo): CHIAVE_ANDROID=... e PASSWORD_ANDROID=... la chiave di firma; vedi docs/sviluppo/android.md.
 set -euo pipefail
 versione=$1
 uscita=$(realpath -m "$2")

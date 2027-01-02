@@ -8,7 +8,7 @@ extends LivelloBase
 ##   5. La discesa        (x 474..548)  tornanti verso l'ultima sella
 ## Poi l'arena della Salamandra di Brina sull'ultima sella (x 548..574, quota -34); vinta, la
 ## cresta di destra si apre sulla discesa finale verso la bocca della grotta (laggiù, lontana).
-## Design in docs/b_livello3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
+## Design in docs/bioma_b/b_livello_3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
 
 const Creatura := preload("res://scripts/b3_creatura.gd")
 const Cornice := preload("res://scripts/b3_cornice.gd")
@@ -64,7 +64,7 @@ func _costruisci() -> void:
 	_lanterne()
 
 
-## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
+## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
 	_lanterna(Vector2(116.5, 4.6), "lanterna_sella", "rosa")
 	_lanterna_nel_blocco(Vector2(187.4, 7.85), "lanterna_volta", "dischi", "fragile_neve")

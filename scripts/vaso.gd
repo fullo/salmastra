@@ -2,7 +2,7 @@ extends Area2D
 ## Oggetto che una sola arma tocca, e rompe: il vaso della Valanga, il cristallo muto dell'Eco (Francesco, 2027-01-02). Gli
 ## altri colpi ci passano attraverso. Due forme, da LivelloBase:
 ## - _vaso(): un segreto. Non ferma Nives e, rotto, vale come uno scrigno.
-## - _vaso_grande(): il passaggio obbligato verso il boss di fine bioma, sotto un arco di roccia. Vedi docs/armi-di-bioma.md.
+## - _vaso_grande(): il passaggio obbligato verso il boss di fine bioma, sotto un arco di roccia. Vedi docs/gameplay/armi-di-bioma.md.
 
 const U := 29.0
 const Premio := preload("res://scripts/premio.gd")

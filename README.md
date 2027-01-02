@@ -6,15 +6,15 @@ Il gioco è diviso in biomi; ognuno ha tre livelli, ciascuno con un boss interme
 
 | Bioma | Livello 1 | Livello 2 | Livello 3 | Stage del boss |
 |---|---|---|---|---|
-| A, il mare prosciugato | La Salina dei Relitti (Sentinella di Sale) | Il porto arenato (Scolopendra di Quarzo) | La flotta nella tempesta (Manta della tempesta) | Paguro della Lente |
-| B, la montagna | I Tornanti (Testuggine della Frana) | Le Teleferiche (Cabina Madre) | La Cresta Bianca (Salamandra di Brina) | Gipeto delle Frane |
-| C, la grotta | La Gola Buia (Opilione delle Volte) | Il Bosco Pallido (Agarico Vecchio) | Il Geode (Cervo Volante di Quarzo) | Talpa della Stella |
-| D, il deserto di vetro | Le Dune Lucide (Formicaleone) | Il Bosco dei Fulmini (Scorpione Parafulmine) | La Cattedrale del Vento (Mantide di Vetro) | Vipera Cornuta |
-| E, la città riemersa | I Tetti Sepolti (Battitore d'Ore) | Le Condotte (Siluro) | Il Cantiere (Gru) | Piovra di Ruggine |
+| [A](docs/bioma_a.md), il mare prosciugato | La Salina dei Relitti (Sentinella di Sale) | Il porto arenato (Scolopendra di Quarzo) | La flotta nella tempesta (Manta della tempesta) | Paguro della Lente |
+| [B](docs/bioma_b.md), la montagna | I Tornanti (Testuggine della Frana) | Le Teleferiche (Cabina Madre) | La Cresta Bianca (Salamandra di Brina) | Gipeto delle Frane |
+| [C](docs/bioma_c.md), la grotta | La Gola Buia (Opilione delle Volte) | Il Bosco Pallido (Agarico Vecchio) | Il Geode (Cervo Volante di Quarzo) | Talpa della Stella |
+| [D](docs/bioma_d.md), il deserto di vetro | Le Dune Lucide (Formicaleone) | Il Bosco dei Fulmini (Scorpione Parafulmine) | La Cattedrale del Vento (Mantide di Vetro) | Vipera Cornuta |
+| [E](docs/bioma_e.md), la città riemersa | I Tetti Sepolti (Battitore d'Ore) | Le Condotte (Siluro) | Il Cantiere (Gru) | Piovra di Ruggine |
 
-La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
+Le lettere portano al progetto di ogni bioma. La sequenza è in `ECOSISTEMI`, in `scripts/gioco.gd`.
 
-![Il Paguro della Lente](docs/boss.jpg)
+![Il Paguro della Lente](docs/immagini/boss.jpg)
 
 Il sito del gioco, in italiano e in inglese, è in `docs/index.html` e `docs/site/`; `docs/_config.yml` tiene fuori dal sito gli altri documenti. Racconta solo il primo bioma, per non rovinare le scoperte. A ogni release si aggiorna `ULTIMA` in `docs/site/sito.js`, che dà i collegamenti diretti ai file.
 
@@ -48,7 +48,7 @@ Il sito del gioco, in italiano e in inglese, è in `docs/index.html` e `docs/sit
 
 - I menu si usano con frecce o W/S, Invio o Spazio, Esc per tornare indietro; oppure col joypad (croce o levetta, A, B) o col mouse.
 - **Menu iniziale**: se c'è una partita salvata, «Continua» la riprende e «Ricomincia da capo» la cancella (chiede conferma); poi «Opzioni» ed «Esci».
-- **Opzioni**: comandi (tastiera, joypad o entrambi), musica, effetti sonori, finestra o tutto schermo, lingua (italiano o inglese, docs/lingue.md). Restano salvate.
+- **Opzioni**: comandi (tastiera, joypad o entrambi), musica, effetti sonori, finestra o tutto schermo, lingua (italiano o inglese, docs/sviluppo/lingue.md). Restano salvate.
 - **Esc durante il gioco** apre la pausa: riprendi, torna all'ultima lanterna, opzioni, menu iniziale, esci dal gioco.
 - Il gioco salva da solo a ogni lanterna, segreto, vita persa e stage superato, e quando si esce. Riprendendo si riparte dall'ultima lanterna con vite, punteggio, tempo, armi, pezzi e segreti; premi e casse già presi non tornano, i nemici sì.
 - I file sono `partita.cfg` e `opzioni.cfg` nella cartella dei dati utente di Godot (`user://`).
@@ -56,35 +56,25 @@ Il sito del gioco, in italiano e in inglese, è in `docs/index.html` e `docs/sit
 ## Regole
 
 - **Vite** (3, una in più ogni 50.000 punti) ed **energia**; contro i boss i colpi tolgono metà; il contatto con un mostro comune toglie sempre una delle cinque caselle di energia. A energia finita, o cadendo in un baratro, si perde una vita: Nives si accascia, compare la schermata «Nives è caduta» e si continua dall'ultima **lanterna** accesa. Nello **scontro con un boss**, invece, finché restano vite Nives si rialza sul posto (dopo un baratro, sull'ultimo punto sicuro) con l'energia piena e tre secondi di invulnerabilità: il boss conserva energia e fase. Lo scontro ricomincia solo quando le vite finiscono.
-- **Forma raccolta**: immune al contatto, ma regge 15 secondi; in piedi si ricarica tutta in 5. Oltre il tempo toglie una casella di energia al secondo e, quando ne resta una, Nives è costretta a rialzarsi (docs/forma-raccolta.md).
-- **Inerzia**: correndo ci si ferma un passo dopo, camminando subito; da difficile in su il peso è realistico (docs/inerzia.md).
-- **Telecamera**: nei salti segue Nives solo in parte, di più col doppio salto, per non dare nausea (docs/telecamera.md).
+- **Forma raccolta**: immune al contatto, ma regge 15 secondi; in piedi si ricarica tutta in 5. Oltre il tempo toglie una casella di energia al secondo e, quando ne resta una, Nives è costretta a rialzarsi (docs/gameplay/forma-raccolta.md).
+- **Inerzia**: correndo ci si ferma un passo dopo, camminando subito; da difficile in su il peso è realistico (docs/gameplay/inerzia.md).
+- **Telecamera**: nei salti segue Nives solo in parte, di più col doppio salto, per non dare nausea (docs/gameplay/telecamera.md).
 - **Rosa di schegge**: cinque livelli, da un colpo a cinque; il quinto si apre solo dal secondo bioma (`SCHEGGE_ROSA` in `scripts/partita.gd`). Prima della Scolopendra tre segreti la potenziano sempre, e a chi li salta la lanterna del bacino la porta comunque al terzo livello. Le altre armi hanno tre livelli.
 - **Continue** illimitati: si riparte dall'ultima lanterna con le vite piene e il punteggio azzerato.
 - **Tempo** di 15 minuti; quello avanzato diventa un bonus alla fine, al massimo i due quinti dei punti di una tappa (gli altri tre vengono dai mostri).
-- **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti; dalla grotta in poi può farlo anche in certe officine nascoste. La Torcia, una volta trovata, resta sempre con lei: scioglie il velo d'ombra davanti a ogni boss (docs/velo-d-ombra.md). In fondo a ogni altro bioma serve anche l'arma di quel bioma (docs/armi-di-bioma.md); le altre non sono obbligatorie (docs/arsenale.md). Segreti nuovi e ripartenza a gioco finito, ancora da sviluppare: [mappa dei segreti](docs/mappa-segreti.md).
-  Che cosa fa ogni arma, livello per livello: [guida alle armi](docs/armi.md). Tutti i mostri e i boss: [guida ai mostri](docs/mostri.md).
+- **Arsenale**: Nives porta al massimo quattro armi. Trovata la quinta sceglie quale mettere via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate, coi loro potenziamenti; dalla grotta in poi può farlo anche in certe officine nascoste. La Torcia, una volta trovata, resta sempre con lei: scioglie il velo d'ombra davanti a ogni boss (docs/gameplay/velo-d-ombra.md). In fondo a ogni altro bioma serve anche l'arma di quel bioma (docs/gameplay/armi-di-bioma.md); le altre non sono obbligatorie (docs/gameplay/arsenale.md). Segreti nuovi e ripartenza a gioco finito, ancora da sviluppare: [mappa dei segreti](docs/gameplay/mappa-segreti.md).
+  Che cosa fa ogni arma, livello per livello: [guida alle armi](docs/gameplay/armi.md). Tutti i mostri e i boss: [guida ai mostri](docs/gameplay/mostri.md).
 - **Casse** di potenziamento da aprire sparando o rotolandoci contro: Rosa di schegge, Torcia, Dischi rimbalzanti (la Rosa fino al livello 5, le altre fino al 3), energia, Lampi, vite, punti.
-- **Difficile e inferno**: due modalità che si aprono finendo il gioco (docs/modalita.md).
+- **Difficile e inferno**: due modalità che si aprono finendo il gioco (docs/gameplay/modalita.md).
 - **Cinque frammenti di lente** nascosti nel livello: raccolti tutti, la lanterna di Nives dura di più.
 
-## Il livello: la Salina dei Relitti
+## Documenti
 
-1. **L'approdo nelle dune**: corsa, prima arma, la duna da scendere rotolando, le due lezioni (il varco basso da passare a sfera, il sale incrinato da aprire con una mina), la coffa di un albero spezzato.
-2. **Il cimitero di navi**: ponti marci da sfondare col colpo a terra, la "Clementina" con il pozzo che scende sotto la sabbia, una parete falsa e la galleria verso la cabina nascosta del guardiano.
-3. **Le miniere di sale**: buio, la Torcia che fa luce e attira le falene, un cunicolo da fare rotolando, un muro di sale da aprire con una mina.
-4. **Le dune del vento**: tempesta di sabbia a cicli (il vento spinge chi sta in piedi, la sfera resiste meglio), crepacci da saltare con lo slancio, il Verme, la Corazza vuota.
-5. **La torre del faro**: la spirale intorno alla torre che ruota, fino al pianerottolo.
+- [Gameplay](docs/gameplay.md): movimenti, armi, segreti, mostri, difficoltà, musica.
+- Biomi: [A, il mare prosciugato](docs/bioma_a.md), [B, la montagna](docs/bioma_b.md), [C, la grotta](docs/bioma_c.md), [D, il deserto di vetro](docs/bioma_d.md), [E, la città riemersa](docs/bioma_e.md). Ognuno porta ai suoi livelli e ai prompt delle immagini.
+- [Sviluppo](docs/sviluppo.md): build, Android, lingue, prove.
 
-Sul pianerottolo, davanti alla porta della lanterna, la **Sentinella di Sale**: una Corazza vuota gigante. Lo scudo para i colpi di fronte; un colpo a terra vicino glielo strappa e la stordisce, ma dopo qualche secondo il sale lo ricompone. A metà energia chiama due scarabei. Abbattuta, la porta si apre e il livello è superato.
-
-Nello stage del boss, la lanterna del faro e il **Paguro della Lente**:
-
-- **Fase 1**: carica laterale (dopo l'urto contro la parete resta stordito e il corpo si colpisce), mortai di cristallo (la lente è scoperta mentre spara), chela radente (si passa sotto solo rotolando).
-- **Fase 2**: si ritira nella tempesta. Il pugno dell'ancora resta piantato e si colpisce; le falene che evoca, senza la Torcia, tornano alla sua lente e la feriscono; l'onda di sabbia si salta.
-- **Fase 3**: il guscio si spacca, cadono due pilastri, il paguro si aggrappa alla parete. Il raggio della lente si evita dietro i pilastri, e subito dopo la lente è fragile. A vita finita cade a terra: il colpo finale è un **colpo a terra sulla lente**.
-
-Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro riprende dalla fase raggiunta.
+Nella radice di `docs/` stanno solo gli indici `.md`, il sito (`index.html`) e `_config.yml`, che serve a GitHub Pages; tutto il resto va nelle cartelle. Una cartella nuova va aggiunta in `docs/_config.yml`, altrimenti finisce sul sito.
 
 ## Grafica e suoni
 
@@ -93,15 +83,15 @@ Se Nives perde una vita durante lo scontro, l'arena si riapre e il paguro ripren
 - **Fondali**: le tavole originali in `assets/fondali/originali/`, ripulite e rese continue da `tools/prepara_fondali.py` (cielo animato, mese con il faro, scheletri di navi, relitti, primo piano; l'interno del faro è il fondale dell'arena).
 - **Terreno**: blocchi di sabbia, sale, relitti e pietra disegnati da shader (`shaders/roccia.gdshader`); la torre ruota con `shaders/torre.gdshader`.
 - **Suoni**: effetti sintetizzati da zero da `tools/genera_suoni*.py` (nessun campione esterno). Per rifarli: `python3 tools/genera_suoni.py`.
-- **Musica**: nasce durante la partita, nota per nota, e cambia con nemici, boss, energia, vento e segreti (`scripts/musica/`, istruzioni in `docs/musica.md`).
+- **Musica**: nasce durante la partita, nota per nota, e cambia con nemici, boss, energia, vento e segreti (`scripts/musica/`, istruzioni in `docs/gameplay/musica.md`).
 
 ## Come è fatto
 
 - `scenes/main.tscn` / `scripts/gioco.gd`: carica gli stage in sequenza, salva e riprende la partita. `scripts/menu.gd`: i menu. `scripts/opzioni.gd`: opzioni (autoload). `scripts/progressi.gd`: il file di salvataggio.
 - `scripts/livello_base.gd`: costruttori comuni (terreno, piattaforme, rampe, nemici, casse, lanterne, segreti, baratri).
-- `scripts/c_livello1.gd`, `scripts/grotta/`: il bioma C, la grotta (progetto in `docs/bioma-c.md`).
+- `scripts/c_livello1.gd`, `scripts/grotta/`: il bioma C, la grotta (progetto in `docs/bioma_c.md`).
 - `scripts/d_livello1.gd`, `scripts/deserto/formicaleone.gd`: «Le Dune Lucide», primo livello del deserto di vetro; prova `tests/prova_d_livello1.gd`.
-- `scripts/deserto/`, `scripts/folgore.gd`: parti comuni del bioma D, il deserto di vetro (progetto in `docs/bioma-d.md`).
+- `scripts/deserto/`, `scripts/folgore.gd`: parti comuni del bioma D, il deserto di vetro (`docs/bioma_d/d_parti_comuni.md`).
 - `scripts/livello1.gd`: il livello 1 e l'arena del boss. `scripts/paguro.gd`: il boss.
 - `scripts/giocatrice.gd`: movimento, armi e animazioni di Nives (valori in unità, U = 29 pixel).
 - `scripts/mostro.gd`: comportamenti delle creature. `scripts/partita.gd`: regole (autoload). `scripts/suoni.gd`: effetti e musica (autoload).

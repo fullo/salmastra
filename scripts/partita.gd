@@ -43,11 +43,11 @@ const DI_ARMI := {"fascio": "della Torcia", "valanga": "della Valanga", "eco": "
 ## dichiara quali armi "si possono trovare" da lì in poi (LivelloBase.armi_da_trovare).
 const ARMI_INIZIALI := ["rosa", "dischi"]
 ## Nives porta con sé al massimo quattro armi (Francesco, 2026-12-24). Trovata la quinta, sceglie subito quale mettere
-## via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate. Vedi docs/arsenale.md.
+## via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate. Vedi docs/gameplay/arsenale.md.
 const ARMI_MAX := 4
 ## La Torcia, una volta trovata, resta sempre con Nives: apre la strada ai boss (Francesco, 2027-01-02). Conta fra le quattro.
 const ARMA_FISSA := "fascio"
-const ARMI_DI_BIOMA := {"valanga": "b_livello", "eco": "c_livello", "folgore": "d_livello", "calamita": "e_livello"}  # docs/armi-di-bioma.md
+const ARMI_DI_BIOMA := {"valanga": "b_livello", "eco": "c_livello", "folgore": "d_livello", "calamita": "e_livello"}  # docs/gameplay/armi-di-bioma.md
 ## La Rosa di schegge ha cinque livelli, uno per colpo; le altre armi tre (Francesco). Nel primo bioma si ferma al
 ## IV: il V, coi cinque colpi, si apre dalla montagna in poi, dove la Rosa vale sempre almeno il III.
 const LIVELLI_ROSA := 5
@@ -73,7 +73,7 @@ const LIVELLO_APPENA_TROVATA := {"fascio": 2, "valanga": 1, "eco": 2, "folgore":
 
 ## Modalità di gioco. «Difficile» e «inferno» si aprono finendo il gioco (scripts/traguardi.gd). Numeri di Francesco
 ## per la difficile: mostri più veloci del 10%, energia doppia, «un po' più danno». Nell'inferno i mostri corrono
-## uguale, l'energia è tripla e ogni ferita è mortale (danno_mostro). Vedi docs/modalita.md.
+## uguale, l'energia è tripla e ogni ferita è mortale (danno_mostro). Vedi docs/gameplay/modalita.md.
 const MODALITA := {
 	"normale": {"nome": "Normale", "ritmo": 1.0, "vita": 1, "danno": 1.0},
 	"difficile": {"nome": "Difficile", "ritmo": 1.1, "vita": 2, "danno": 1.25},

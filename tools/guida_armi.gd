@@ -1,5 +1,5 @@
 extends SceneTree
-## Riscrive la guida alle armi (docs/armi.md e i dati di docs/armi/schema.html) da scripts/dati_armi.gd.
+## Riscrive la guida alle armi (docs/gameplay/armi.md e i dati di docs/gameplay/armi/schema.html) da scripts/dati_armi.gd.
 ##   godot --headless --path . -s tools/guida_armi.gd
 ##   node tools/guida_armi.js      (rifà i disegni)
 
@@ -28,7 +28,7 @@ L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella in
 immune alla Torcia non sente affatto la luce. Le macchine ne sentono al massimo metà, perché il metallo la riflette. Le altre fanno il
 danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
 che ci rimbalza sopra. Fanno eccezione il Geode e la Chiocciola lucerna: l'Eco li ferisce il doppio anche da chiusi. Il
-Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Solo la Torcia è obbligatoria, per raggiungere i boss (docs/velo-d-ombra.md).
+Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Solo la Torcia è obbligatoria, per raggiungere i boss ([velo-d-ombra.md](velo-d-ombra.md)).
 
 Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché sono riparati:
 
@@ -74,10 +74,10 @@ func _initialize() -> void:
 				t += "| **%s**%s | %s | %s | %s |\n" % [voci[id]["nome"], " (boss)" if voci[id].has("boss") else "",
 					Dati.CONTRO[id].get("guscio", ""), _elenco(c["migliori"]), ", ".join(c["inefficaci"].map(func(a): return CORTI[a] + (" (immune)" if a in c["immuni"] else "")))]
 	t += "\n---\n\nPagina scritta da `tools/guida_armi.gd` a partire da `scripts/dati_armi.gd`: si corregge lì.\n"
-	_scrivi("res://docs/armi.md", t)
-	var h := FileAccess.get_file_as_string("res://docs/armi/schema.html")
+	_scrivi("res://docs/gameplay/armi.md", t)
+	var h := FileAccess.get_file_as_string("res://docs/gameplay/armi/schema.html")
 	var i := h.find("/*DATI*/") + 8
-	_scrivi("res://docs/armi/schema.html", h.left(i) + JSON.stringify(Dati.ARMI, "", false) + h.substr(h.find("/*FINE*/")))
+	_scrivi("res://docs/gameplay/armi/schema.html", h.left(i) + JSON.stringify(Dati.ARMI, "", false) + h.substr(h.find("/*FINE*/")))
 	quit()
 
 

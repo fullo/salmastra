@@ -7,7 +7,7 @@ extends LivelloBase
 ##   5. Il cuore del geode (x 404..500)  la traversata lunga, contro il tempo
 ## Poi l'arena del Cervo Volante di Quarzo (x 500..528, quota -1). Vinto, la parete di destra va in
 ## frantumi e apre il passaggio verso il Muro di Luce.
-## Design in docs/c_livello3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
+## Design in docs/bioma_c/c_livello_3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
 
 const Creatura := preload("res://scripts/c3_creatura.gd")
 const Diapason := preload("res://scripts/c3_diapason.gd")
@@ -61,7 +61,7 @@ func _costruisci() -> void:
 	_lanterne()
 
 
-## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
+## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
 	_lanterna_nel_blocco(Vector2(121.5, 8.25), "lanterna_murata", "dischi", "fragile_c3")
 	_lanterna(Vector2(97.5, 9.6), "lanterna_alta", "energia", "catena", 3.4)  # in alto, fuori portata

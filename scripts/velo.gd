@@ -1,7 +1,7 @@
 extends StaticBody2D
 ## Velo d'ombra davanti all'arena di ogni boss (Francesco, 2027-01-02: la Torcia è «necessaria sempre» per raggiungere i
 ## boss). Chiude la strada finché la Torcia non accende la lanterna che gli pende davanti; poi si dissolve e, nella
-## stessa tappa, non torna più. L'Eco non basta. Si crea con LivelloBase._velo(). Vedi docs/velo-d-ombra.md.
+## stessa tappa, non torna più. L'Eco non basta. Si crea con LivelloBase._velo(). Vedi docs/gameplay/velo-d-ombra.md.
 
 const U := 29.0
 const LARGO := 1.0  # in unità

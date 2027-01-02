@@ -1,5 +1,5 @@
 extends SceneTree
-## Prova automatica della lingua inglese (docs/lingue.md):
+## Prova automatica della lingua inglese (docs/sviluppo/lingue.md):
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_lingua.gd
 ## Ogni testo che si legge nel gioco deve avere la sua traduzione in assets/lingue/en.po: chi aggiunge una scritta in
 ## italiano e si dimentica dell'inglese lo scopre qui.

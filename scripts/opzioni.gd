@@ -4,7 +4,7 @@ extends Node
 
 const COMANDI := ["entrambi", "tastiera", "joypad"]
 const NOMI_COMANDI := {"entrambi": "Tastiera e joypad", "tastiera": "Tastiera", "joypad": "Joypad"}
-## I testi nel codice sono in italiano; le altre lingue stanno in assets/lingue (docs/lingue.md).
+## I testi nel codice sono in italiano; le altre lingue stanno in assets/lingue (docs/sviluppo/lingue.md).
 const LINGUE := {"it": "Italiano", "en": "English"}
 const SCALE_PULSANTI := {"piccoli": 0.85, "medi": 1.0, "grandi": 1.2}
 

@@ -6,7 +6,7 @@ extends LivelloCitta
 ##   4. Lo scafo       (x 306..405)  la nave mai finita: cani di guardia, catene che cedono
 ##   5. La grande gru  (x 405..540)  la salita, il braccio sospeso, la discesa nel bacino
 ## Poi l'arena della Gru (x 540..568, quota -1). Vinta, la chiusa di destra cede.
-## Design in docs/e_livello3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
+## Design in docs/bioma_e/e_livello_3.md. Coordinate in unità (U = 29 px), Y verso l'alto.
 
 const CreaturaCantiere := preload("res://scripts/citta3/creatura_cantiere.gd")
 const Nastro := preload("res://scripts/citta3/nastro.gd")
@@ -300,7 +300,7 @@ func _physics_process(delta: float) -> void:
 
 # --- Lanterne segrete e nemici comuni della città --------------------------------------------------------
 
-## Tutte facoltative: si accendono solo con la Torcia (docs/lanterne-segrete.md).
+## Tutte facoltative: si accendono solo con la Torcia (docs/gameplay/lanterne-segrete.md).
 func _lanterne() -> void:
 	_lanterna(Vector2(521, 6.6), "e3_lanterna_bacino", "dischi")  # la più vicina al boss, per chi torna indietro
 	_lanterna_nel_blocco(Vector2(171, 9), "e3_lanterna_murata", "rosa", "fragile_e3", 2.0)

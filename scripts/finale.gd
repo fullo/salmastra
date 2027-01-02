@@ -1,7 +1,7 @@
 extends Node2D
 ## La scena finale: la Piovra blocca l'ultima draga e l'acqua torna, poca, in tutte le regioni.
 ## Parte quando lo stage del boss chiama Partita.vinci(); alla fine dei titoli di coda, o se si
-## saltano, emette "finito". Progetto: docs/bioma-e.md, «L'animazione di fine gioco».
+## saltano, emette "finito". Progetto: docs/bioma_e/e_finale.md.
 ##
 ## Tutto dipende solo dal tempo trascorso: ogni quadro ha una funzione che riceve i suoi secondi e
 ## dispone le figure. Così si può saltare a un istante qualunque (vai_a) senza ripetere il resto.

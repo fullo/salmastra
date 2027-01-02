@@ -5,7 +5,7 @@
     python3 tools/genera_suoni.py effetti    # solo gli effetti
 
 Scrive assets/suoni/<nome>.wav (22050 Hz mono 16 bit). La musica non passa più da qui: nasce durante il
-gioco da scripts/musica/ (vedi docs/musica.md). La classe Brano resta per provare un'idea fuori dal gioco.
+gioco da scripts/musica/ (vedi docs/gameplay/musica.md). La classe Brano resta per provare un'idea fuori dal gioco.
 Nessun campione esterno: solo oscillatori, rumore e inviluppi, con semi fissi
 (lo stesso comando produce sempre gli stessi file).
 """

@@ -1,5 +1,5 @@
 extends SceneTree
-## I vasi che solo la Valanga rompe, la sua lezione e il passaggio obbligato della montagna (docs/armi-di-bioma.md).
+## I vasi che solo la Valanga rompe, la sua lezione e il passaggio obbligato della montagna (docs/gameplay/armi-di-bioma.md).
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_vasi.gd
 
 const U := 29.0

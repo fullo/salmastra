@@ -1,4 +1,4 @@
-# Scrive docs/mappa-segreti.md e le piante segnate, dai dati di prepara.py
+# Scrive docs/gameplay/mappa-segreti.md e le piante segnate, dai dati di prepara.py
 import json,sys,os
 from PIL import Image,ImageDraw
 D=sys.argv[1]; ic=sys.argv[2]
