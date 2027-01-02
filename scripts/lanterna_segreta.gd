@@ -8,8 +8,8 @@ extends Area2D
 const U := 29.0
 const Premio := preload("res://scripts/premio.gd")
 const Segreto := preload("res://scripts/segreto.gd")
-const SPENTA := preload("res://assets/mostri3/fanale/spento.png")
-const ACCESA := preload("res://assets/mostri3/fanale/acceso.png")
+const SPENTA := preload("res://assets/a_3_tempesta/mostri/fanale/spento.png")
+const ACCESA := preload("res://assets/a_3_tempesta/mostri/fanale/acceso.png")
 const TEMPO_LUCE := 0.35  # secondi nella luce della Torcia per accenderla
 const TOLLERANZA := 16.0  # pixel fra il centro del raggio e il vetro
 const PREAVVISO := 0.9  # secondi fra le braci e la comparsa dei mostri

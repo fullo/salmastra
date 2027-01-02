@@ -3,7 +3,7 @@ extends Node2D
 ## per il lungo pendio, seguendo il terreno; accelera fino a una velocità che di corsa non si
 ## regge, ma raccolta a sfera in discesa sì. Chi viene raggiunto perde una vita e riparte
 ## dall'ultima lanterna (prima della valanga). Si ferma e si sfalda contro lo sperone in x_fine.
-## Disegno: fronte e corpo dalle strisce di assets/b3/valanga (provvisorie, finché non arriva la
+## Disegno: fronte e corpo dalle strisce di assets/b_3_cresta/valanga (provvisorie, finché non arriva la
 ## tavola di Francesco), più massi che rotolano davanti.
 
 signal raggiunta
@@ -34,7 +34,7 @@ func _ready() -> void:
 	add_to_group("valanga")
 	z_index = 3
 	var sf := SpriteFrames.new()
-	var tex: Texture2D = load("res://assets/b3/valanga/fronte.png")
+	var tex: Texture2D = load("res://assets/b_3_cresta/valanga/fronte.png")
 	sf.set_animation_speed("default", 12.0)
 	for i in 4:
 		var at := AtlasTexture.new()
@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 
 func _masso() -> void:
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/b3/valanga/masso.png")
+	s.texture = load("res://assets/b_3_cresta/valanga/masso.png")
 	s.scale = Vector2.ONE * randf_range(0.6, 1.1)
 	s.position = Vector2(x + 0.5 * U, y - 12.0)
 	add_child(s)
@@ -142,7 +142,7 @@ func _masso() -> void:
 ## Il corpo della valanga, dietro il fronte fino al bordo sinistro dello schermo.
 class Corpo extends Node2D:
 	var valanga: Node
-	var tex: Texture2D = load("res://assets/b3/valanga/corpo.png")  # tenuta: caricata in _draw si disegna bianca
+	var tex: Texture2D = load("res://assets/b_3_cresta/valanga/corpo.png")  # tenuta: caricata in _draw si disegna bianca
 
 	func _process(_d: float) -> void:
 		queue_redraw()

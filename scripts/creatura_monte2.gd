@@ -1,7 +1,7 @@
 extends Area2D
 ## Creature nuove delle teleferiche (bioma B, livello 2). Stessa interfaccia delle altre
 ## (mostro.gd, creatura_porto.gd): gruppi "bersaglio" e "creatura", colpisci(), urto(),
-## attivo, specie, danno_contatto. Sprite dalle tavole di Francesco (assets/monte2, rivolti a sinistra).
+## attivo, specie, danno_contatto. Sprite dalle tavole di Francesco (assets/b_2_monte, rivolti a sinistra).
 ##   Manutentore: drone di riparazione appeso a una fune. Scorre avanti e indietro; quando Nives
 ##     gli passa sotto si ferma, l'occhio si accende e lascia cadere un bullone rovente
 ##     (un segno a terra mostra dove). Si colpisce sempre.

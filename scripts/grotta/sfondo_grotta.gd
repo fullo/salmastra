@@ -1,6 +1,6 @@
 class_name SfondoGrotta
 extends Sfondo
-## Sfondo del livello 1 del bioma C (la grotta), dalle tavole approvate da Francesco (assets/grotta/originali,
+## Sfondo del livello 1 del bioma C (la grotta), dalle tavole approvate da Francesco (assets/c_1_grotta/originali,
 ## preparate da tools/prepara_grotta.py): il buio lontano, le colonne di sale e, davanti a tutto, una bassa
 ## fila di stalagmiti. Nell'arena dell'Opilione compare la sala delle volte.
 
@@ -15,16 +15,16 @@ func _ready() -> void:
 	_terrazza = CanvasLayer.new()
 	_terrazza.visible = false
 	add_child(_terrazza)
-	_piano(-10, "grotta/buio", 0.05, 0.03, -40.0)
-	_piano(-9, "grotta/colonne", 0.2, 0.06, -40.0)
-	_piano(2, "grotta/primo_piano", 1.05, 0.0, DAVANTI_Y)
+	_piano(-10, "c_1_grotta/fondali/buio", 0.05, 0.03, -40.0)
+	_piano(-9, "c_1_grotta/fondali/colonne", 0.2, 0.06, -40.0)
+	_piano(2, "c_1_grotta/fondali/primo_piano", 1.05, 0.0, DAVANTI_Y)
 	_davanti = _piani[-1][0]
 	_interno = CanvasLayer.new()
 	_interno.layer = -6
 	_interno.visible = false
 	add_child(_interno)
 	_sala = Sprite2D.new()
-	_sala.texture = load("res://assets/fondali/grotta/arena.png")
+	_sala.texture = load("res://assets/c_1_grotta/fondali/arena.png")
 	_sala.centered = false
 	_interno.add_child(_sala)
 

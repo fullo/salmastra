@@ -1,8 +1,8 @@
 extends RefCounted
 ## Grafica della Piovra di Ruggine e del Cimitero delle Macchine, dalle tavole ritagliate da
-## tools/ritaglia_piovra.py (assets/piovra): strisce di fotogrammi, effetti, aspetto dei proiettili.
+## tools/ritaglia_piovra.py (assets/e_4_piovra): strisce di fotogrammi, effetti, aspetto dei proiettili.
 
-const CARTELLA := "res://assets/piovra/"
+const CARTELLA := "res://assets/e_4_piovra/"
 static var _man := {}
 static var _immagini := {}  # chi disegna in _draw() deve tenere viva la texture
 

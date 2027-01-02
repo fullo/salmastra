@@ -1,5 +1,5 @@
 extends RefCounted
-## Grafica del Gipeto delle Frane dalle tavole di Francesco (assets/gipeto, ritagliate da
+## Grafica del Gipeto delle Frane dalle tavole di Francesco (assets/b_4_gipeto, ritagliate da
 ## tools/ritaglia_gipeto.py): strisce di fotogrammi, effetti e aspetto dei proiettili.
 
 static var _man := {}
@@ -7,7 +7,7 @@ static var _man := {}
 
 static func manifesto() -> Dictionary:
 	if _man.is_empty():
-		_man = JSON.parse_string(FileAccess.get_file_as_string("res://assets/gipeto/gipeto.json"))
+		_man = JSON.parse_string(FileAccess.get_file_as_string("res://assets/b_4_gipeto/gipeto.json"))
 	return _man
 
 
@@ -17,7 +17,7 @@ static func strisce(nomi: Array) -> SpriteFrames:
 	var man := manifesto()
 	for nome in nomi:
 		var a: Dictionary = man[nome]
-		var tex: Texture2D = load("res://assets/gipeto/" + a["file"])
+		var tex: Texture2D = load("res://assets/b_4_gipeto/" + a["file"])
 		sf.add_animation(nome)
 		sf.set_animation_speed(nome, a["fps"])
 		sf.set_animation_loop(nome, a["loop"])
@@ -32,7 +32,7 @@ static func strisce(nomi: Array) -> SpriteFrames:
 
 ## Un effetto della tavola che si gioca una volta e sparisce.
 static func effetto(padre: Node, nome: String, pos: Vector2, scala := 1.0) -> void:
-	if not ResourceLoader.exists("res://assets/gipeto/gipeto.json"):
+	if not ResourceLoader.exists("res://assets/b_4_gipeto/gipeto.json"):
 		return
 	var s := AnimatedSprite2D.new()
 	s.sprite_frames = strisce([nome])
@@ -47,7 +47,7 @@ static func effetto(padre: Node, nome: String, pos: Vector2, scala := 1.0) -> vo
 
 ## Mette ai proiettili comuni l'aspetto della tavola del gipeto (penna, sasso, onda di polvere).
 static func veste(p: Node2D, nome: String) -> void:
-	if not ResourceLoader.exists("res://assets/gipeto/gipeto.json"):
+	if not ResourceLoader.exists("res://assets/b_4_gipeto/gipeto.json"):
 		return
 	p.ready.connect(func():
 		var vecchio: Node = p.get("_sprite")

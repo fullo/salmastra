@@ -1,14 +1,14 @@
 """Prepara la grafica comune del bioma D (il deserto di vetro) e del suo livello 1 («Le Dune Lucide»)
-dalle tavole approvate da Francesco (assets/deserto/originali).
+dalle tavole approvate da Francesco (assets/d_1_deserto/originali).
 
 Uso: python3 tools/prepara_deserto.py
 
 Uscite:
-- assets/deserto/nemici/<specie>/*.png e animazioni.json (stercorario, sfera, locusta, geco; verso sinistra)
-- assets/deserto/terreno/: cima e riempimento di vetro, sabbia, fragile, fondo; lastre; terreno.json
-- assets/deserto/oggetti/: bandiera, vento, onda, decori, folgorite, porta, pezzi e arco della Folgore
-- assets/deserto/formicaleone/: le pose del boss, la zolla di sabbia, lo spruzzo, l'imbuto
-- assets/fondali/deserto/: cielo, dune, primo_piano, arena
+- assets/d_1_deserto/nemici/<specie>/*.png e animazioni.json (stercorario, sfera, locusta, geco; verso sinistra)
+- assets/d_1_deserto/terreno/: cima e riempimento di vetro, sabbia, fragile, fondo; lastre; terreno.json
+- assets/d_1_deserto/oggetti/: bandiera, vento, onda, decori, folgorite, porta, pezzi e arco della Folgore
+- assets/d_1_deserto/formicaleone/: le pose del boss, la zolla di sabbia, lo spruzzo, l'imbuto
+- assets/d_1_deserto/fondali/: cielo, dune, primo_piano, arena
 Le coordinate sono quelle delle tavole viste a 2000 pixel di larghezza (nemici: 1344, a misura vera).
 """
 from pathlib import Path
@@ -19,8 +19,8 @@ from PIL import Image
 from scipy import ndimage
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/deserto/originali"
-OUT = RADICE / "assets/deserto"
+ORIG = RADICE / "assets/d_1_deserto/originali"
+OUT = RADICE / "assets/d_1_deserto"
 
 _spec = importlib.util.spec_from_file_location("prepara_grotta", RADICE / "tools/prepara_grotta.py")
 pg = importlib.util.module_from_spec(_spec)
@@ -261,7 +261,7 @@ def formicaleone():
 # --- Fondali ---------------------------------------------------------------------------------------------
 
 def fondali():
-    dest = RADICE / "assets/fondali/deserto"
+    dest = RADICE / "assets/d_1_deserto/fondali"
     for nome, h, colori, luce in [("cielo", 440, 56, 0.8), ("dune", 440, 56, 0.66), ("primo-piano", 360, 24, 0.75)]:
         a = np.asarray(Image.open(ORIG / f"fondale-{nome}.jpg").convert("RGB"))
         a = np.dstack([a, np.full(a.shape[:2], 255, np.uint8)]) if nome == "cielo" else carica(f"fondale-{nome}.jpg")

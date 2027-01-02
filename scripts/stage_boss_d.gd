@@ -39,7 +39,7 @@ func _crea_sfondo() -> Node:
 func _costruisci() -> void:
 	partenza = Vector2(684, PAVIMENTO)
 	for nome in ["vetro", "sabbia"]:
-		materiali["duna_" + nome] = ["res://assets/vipera/arena/", nome, nome, 5.0]
+		materiali["duna_" + nome] = ["res://assets/d_4_vipera/arena/", nome, nome, 5.0]
 	lucidi.append("duna_vetro")
 	tratto_cartelli = 22.0
 	# la telecamera tiene il pavimento ben sopra la barra del boss: i segnali a terra restano visibili

@@ -29,9 +29,9 @@ func _ready() -> void:
 	floor_snap_length = 6.0
 	floor_max_angle = deg_to_rad(50.0)
 	# la palla disegnata da Francesco (tavola degli oggetti della montagna), girata mentre rotola
-	if ResourceLoader.exists("res://assets/montagna/oggetti/valanga_1.png"):
+	if ResourceLoader.exists("res://assets/b_1_montagna/oggetti/valanga_1.png"):
 		_sprite = Sprite2D.new()
-		_sprite.texture = load("res://assets/montagna/oggetti/valanga_1.png")
+		_sprite.texture = load("res://assets/b_1_montagna/oggetti/valanga_1.png")
 		_sprite.scale = Vector2.ONE * (2.4 * raggio / float(_sprite.texture.get_width()))
 		add_child(_sprite)
 	var f := CollisionShape2D.new()

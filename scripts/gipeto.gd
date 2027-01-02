@@ -66,7 +66,7 @@ var _cristallo: Area2D
 var _corpo: Area2D
 var _urto: Area2D
 var _segnale: Segnale
-var _sprite: AnimatedSprite2D  # le tavole di Francesco (assets/gipeto); senza, il disegno provvisorio
+var _sprite: AnimatedSprite2D  # le tavole di Francesco (assets/b_4_gipeto); senza, il disegno provvisorio
 var _misure := {}
 var _cristalli := {}  # animazione -> posizione del cristallo in ogni fotogramma (o null)
 
@@ -91,7 +91,7 @@ func _ready() -> void:
 	add_child(_urto)
 	vita_max = Partita.vita_mostro(VITA_FASI[fase])
 	vita = vita_max
-	if ResourceLoader.exists("res://assets/gipeto/gipeto.json"):
+	if ResourceLoader.exists("res://assets/b_4_gipeto/gipeto.json"):
 		_sprite = AnimatedSprite2D.new()
 		_sprite.speed_scale = Partita.ritmo
 		_sprite.sprite_frames = _fotogrammi()
@@ -1077,7 +1077,7 @@ class Masso extends Area2D:
 	var _vista: AnimatedSprite2D
 
 	func _ready() -> void:
-		if ResourceLoader.exists("res://assets/gipeto/gipeto.json"):
+		if ResourceLoader.exists("res://assets/b_4_gipeto/gipeto.json"):
 			_vista = AnimatedSprite2D.new()
 			_vista.speed_scale = Partita.ritmo
 			_vista.sprite_frames = Grafica.strisce(["masso"])

@@ -1,7 +1,7 @@
 extends Node2D
 ## La Manta della tempesta: boss intermedio del livello 3, a una sola fase.
 ## Una manta enorme di sabbia compatta che nuota nella bufera sopra il ponte dell'ammiraglia.
-## Animata a pezzi (corpo, due ali, coda, occhio, branchie) dalle immagini di assets/mostri3/manta.
+## Animata a pezzi (corpo, due ali, coda, occhio, branchie) dalle immagini di assets/a_3_tempesta/mostri/manta.
 ## Il punto debole sono le branchie luminose sul ventre: si aprono (con l'anello di segnale)
 ## solo durante la pioggia di meduse e il battito d'ali.
 ## Mosse, a giro:
@@ -51,7 +51,7 @@ var _area_corpo: Area2D
 var _area_branchie: Area2D
 var _vinta := false
 
-const PERCORSO := "res://assets/mostri3/manta/"
+const PERCORSO := "res://assets/a_3_tempesta/mostri/manta/"
 
 
 func _ready() -> void:

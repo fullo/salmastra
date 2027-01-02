@@ -520,8 +520,8 @@ func _trave(pos: Vector2, specchia := false) -> void:
 	add_child(s)
 
 
-const TER := "res://assets/c3/terreno/"
-const OGG := "res://assets/c3/oggetti/"
+const TER := "res://assets/c_3_geode/terreno/"
+const OGG := "res://assets/c_3_geode/oggetti/"
 ## materiale del gioco -> [cima, riempimento]
 const MATERIALI := {"geode": ["geode", "geode"], "agata": ["agata", "agata"],
 	"fragile_c3": ["fragile_c3", "fragile_c3"], "parete_c3": ["fragile_c3", "fragile_c3"]}
@@ -608,7 +608,7 @@ func _physics_process(delta: float) -> void:
 
 
 ## Sfondo: l'interno del geode, le travi di cristallo, le punte in primo piano; nell'arena la sala con
-## la luce che scende (assets/c3/fondali, da tools/ritaglia_c3.py).
+## la luce che scende (assets/c_3_geode/fondali, da tools/ritaglia_c3.py).
 class SfondoGeode extends Sfondo:
 	var _sala: CanvasLayer
 	var _centro := 0.0
@@ -629,12 +629,12 @@ class SfondoGeode extends Sfondo:
 		_sala.visible = false
 		add_child(_sala)
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/c3/fondali/arena.png")
+		s.texture = load("res://assets/c_3_geode/fondali/arena.png")
 		s.centered = false
 		s.position.y = -32.0
 		_sala.add_child(s)
 		_strato(2, "primo_piano", 1.05, 0.0)
-		var h: float = load("res://assets/c3/fondali/primo_piano.png").get_height()
+		var h: float = load("res://assets/c_3_geode/fondali/primo_piano.png").get_height()
 		_piani[-1][4] = 360.0 - h * 0.5
 		_piani[-1][0].modulate = Color(0.5, 0.42, 0.55)
 
@@ -642,7 +642,7 @@ class SfondoGeode extends Sfondo:
 		var cl := CanvasLayer.new()
 		cl.layer = livello
 		add_child(cl)
-		var tex: Texture2D = load("res://assets/c3/fondali/%s.png" % nome)
+		var tex: Texture2D = load("res://assets/c_3_geode/fondali/%s.png" % nome)
 		var nodo := Node2D.new()
 		cl.add_child(nodo)
 		var sp := Sprite2D.new()

@@ -51,7 +51,7 @@ def ingrandisci(im, larghezza):
 
 def quadro(soggetto):
     tavola, ritaglio, larghezza, dove = SOGGETTI[soggetto]
-    cielo = Image.open(os.path.join(RADICE, "assets/fondali/originali/cielo.jpg")).convert("RGB")
+    cielo = Image.open(os.path.join(RADICE, "assets/a_1_salina/fondali/originali/cielo.jpg")).convert("RGB")
     s = cielo.height / 122
     lato = 112 * s
     cx = 215 * s  # a sinistra del sole, che dietro la figura si leggerebbe come una macchia

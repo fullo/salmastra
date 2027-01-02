@@ -4,7 +4,7 @@ extends Node2D
 ## `verso` è il lato da cui esce la fiamma. Con `spento` non soffia mai.
 
 const U := 29.0
-const TEX := "res://assets/e3/oggetti/"
+const TEX := "res://assets/e_3_cantiere/oggetti/"
 const PREAVVISO := 0.8
 const SOFFIA := 1.1
 const LUNGA := 100.0  # pixel della fiamma, dal centro del forno

@@ -1,6 +1,6 @@
 extends Node2D
 ## Il Cervo Volante di Quarzo: boss intermedio del Geode (bioma C, livello 3), a una fase.
-## Pose intere dalla tavola dei momenti (assets/c3/cervo, da tools/ritaglia_c3.py), ali e schegge
+## Pose intere dalla tavola dei momenti (assets/c_3_geode/cervo, da tools/ritaglia_c3.py), ali e schegge
 ## dalla tavola dei pezzi. Una regola sola: quando le elitre sono aperte il geode sul dorso è scoperto
 ## (con l'anello di segnale) e prende danno; altrove la corazza para i colpi.
 ## Mosse, a giro, tra un passo e l'altro verso Nives:
@@ -18,7 +18,7 @@ const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const VITA := 150
 const MOSSE := ["carica", "schegge", "carica", "volo"]
-const PERCORSO := "res://assets/c3/cervo/"
+const PERCORSO := "res://assets/c_3_geode/cervo/"
 const QUOTA_VOLO := 5.6 * U
 ## animazione -> [fotogrammi al secondo, in ciclo]
 const ANIMAZIONI := {"cammina": [8.0, true], "carica": [13.0, true], "incastrato": [4.0, false], "aperto": [6.0, true], "sconfitta": [2.4, false]}
@@ -514,7 +514,7 @@ class Scheggia extends "res://scripts/proiettile_nemico.gd":
 		var sf := SpriteFrames.new()
 		sf.set_animation_speed("default", 12.0)
 		for i in 3:
-			sf.add_frame("default", load("res://assets/c3/cervo/scheggia_%d.png" % i))
+			sf.add_frame("default", load("res://assets/c_3_geode/cervo/scheggia_%d.png" % i))
 		var s := AnimatedSprite2D.new()
 		s.speed_scale = Partita.ritmo
 		s.sprite_frames = sf

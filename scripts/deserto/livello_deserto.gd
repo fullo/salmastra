@@ -12,8 +12,8 @@ const Raffiche := preload("res://scripts/deserto/raffiche.gd")
 const Bandiera := preload("res://scripts/deserto/bandiera.gd")
 const Folgorite := preload("res://scripts/deserto/folgorite.gd")
 const Creatura := preload("res://scripts/deserto/creatura_deserto.gd")
-const TER := "res://assets/deserto/terreno/"
-const OGG := "res://assets/deserto/oggetti/"
+const TER := "res://assets/d_1_deserto/terreno/"
+const OGG := "res://assets/d_1_deserto/oggetti/"
 
 ## materiale -> [cartella, cima, riempimento, righe della cima sopra il bordo]
 var materiali := {

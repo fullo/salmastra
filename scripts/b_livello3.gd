@@ -405,7 +405,7 @@ func _blocco(centro: Vector2, misura: Vector2, tipo := "sabbia", angolo := 0.0) 
 	return b
 
 
-## Materiali della cresta: lo shader della roccia con le tavole di Francesco (assets/b3/terreno,
+## Materiali della cresta: lo shader della roccia con le tavole di Francesco (assets/b_3_cresta/terreno,
 ## da tools/ritaglia_b3.py): neve sulla roccia, lastre vetrate, neve fragile sui blocchi
 ## incrinati. I colori freddi restano per gli spigoli e le sporgenze disegnati dallo shader.
 func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
@@ -446,8 +446,8 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	return mat
 
 
-const TER_B3 := "res://assets/b3/terreno/"
-const OGG_B3 := "res://assets/b3/oggetti/"
+const TER_B3 := "res://assets/b_3_cresta/terreno/"
+const OGG_B3 := "res://assets/b_3_cresta/oggetti/"
 ## materiale del gioco -> [cima, riempimento] nelle tavole della cresta
 const MATERIALI_B3 := {"neve": ["neve", "neve"], "ghiaccio": ["lastra", "lastra"], "fragile_neve": ["fragile_neve", "fragile_neve"]}
 static var _info_b3 := {}
@@ -466,7 +466,7 @@ func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro
 	return poli
 
 
-## Oggetto di scena dalla tavola di Francesco (assets/b3/oggetti): base in pos (unità).
+## Oggetto di scena dalla tavola di Francesco (assets/b_3_cresta/oggetti): base in pos (unità).
 func _oggetto(nome: String, pos: Vector2, z := -1, specchia := false, tinta := Color(1, 1, 1)) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = load(OGG_B3 + nome + ".png")
@@ -552,7 +552,7 @@ func _vento_e_lastre() -> void:
 
 ## Sfondo della cresta: cielo al crepuscolo, vette lontane, creste vicine, primo piano di brina;
 ## sull'ultima sella compare il suo fondale con la grotta laggiù. Fondali di Francesco
-## (assets/b3/fondali, da tools/ritaglia_b3.py).
+## (assets/b_3_cresta/fondali, da tools/ritaglia_b3.py).
 class SfondoCresta extends Sfondo:
 	var _sella: CanvasLayer
 
@@ -571,7 +571,7 @@ class SfondoCresta extends Sfondo:
 		_sella.visible = false
 		add_child(_sella)
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/b3/fondali/sella.png")
+		s.texture = load("res://assets/b_3_cresta/fondali/sella.png")
 		s.centered = false
 		s.position = Vector2(-400, 0)
 		_sella.add_child(s)
@@ -582,7 +582,7 @@ class SfondoCresta extends Sfondo:
 		var cl := CanvasLayer.new()
 		cl.layer = livello
 		add_child(cl)
-		var tex: Texture2D = load("res://assets/b3/fondali/%s.png" % nome)
+		var tex: Texture2D = load("res://assets/b_3_cresta/fondali/%s.png" % nome)
 		var nodo := Node2D.new()
 		cl.add_child(nodo)
 		var sp := Sprite2D.new()
@@ -593,7 +593,7 @@ class SfondoCresta extends Sfondo:
 		sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
 		nodo.add_child(sp)
 		_fondo_piano(nodo, tex)
-		muovi_cielo(sp, "res://assets/b3/fondali/" + nome)
+		muovi_cielo(sp, "res://assets/b_3_cresta/fondali/" + nome)
 		_piani.append([nodo, fx, fy, float(tex.get_width()), quota])
 
 	## Il fondale dell'ultima sella (k da 0 a 1).

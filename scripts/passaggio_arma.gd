@@ -27,7 +27,7 @@ func _ready() -> void:
 		add_child(bersaglio)
 		return
 	var porta := Sprite2D.new()
-	porta.texture = load("res://assets/deserto/oggetti/porta.png")
+	porta.texture = load("res://assets/d_1_deserto/oggetti/porta.png")
 	porta.hframes = 3
 	porta.offset.y = -porta.texture.get_height() * 0.5 + 1.0
 	porta.z_index = -1

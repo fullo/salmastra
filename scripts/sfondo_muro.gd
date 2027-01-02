@@ -27,7 +27,7 @@ func _ready() -> void:
 
 func _fondale(nome: String) -> Sprite2D:
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/talpa/%s.png" % nome)
+	s.texture = load("res://assets/c_4_talpa/%s.png" % nome)
 	s.centered = false
 	s.position = centro - Vector2(s.texture.get_width() * 0.5, PAVIMENTO_NEL_FONDALE)
 	s.z_index = -8

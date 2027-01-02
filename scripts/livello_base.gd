@@ -444,11 +444,11 @@ func _piattaforma(x0: float, x1: float, y: float, tipo := "relitto") -> StaticBo
 	forma.one_way_collision = true
 	forma.one_way_collision_margin = 6.0
 	var nome: String = TAVOLE.get(tipo, "")
-	if nome != "" and ResourceLoader.exists("res://assets/scenario/terreno/%s_piattaforma.png" % nome):
+	if nome != "" and ResourceLoader.exists("res://assets/a_1_salina/terreno/%s_piattaforma.png" % nome):
 		# la piattaforma disegnata da Francesco, in tre parti (estremità e centro ripetuto)
 		var poli: Polygon2D = corpo.get_meta("blocco")
 		corpo.remove_meta("blocco")  # niente sporgenze né massi: ha già le sue estremità
-		var tex: Texture2D = load("res://assets/scenario/terreno/%s_piattaforma.png" % nome)
+		var tex: Texture2D = load("res://assets/a_1_salina/terreno/%s_piattaforma.png" % nome)
 		var mat: ShaderMaterial = poli.material
 		mat.set_shader_parameter("piattaforma", true)
 		mat.set_shader_parameter("tex_cima", tex)
@@ -465,8 +465,8 @@ const TAVOLE := {"sale": "sale", "sabbia": "sale", "relitto": "relitto", "minier
 static var _info_tavole := {}
 
 static func _tavole() -> Dictionary:
-	if _info_tavole.is_empty() and FileAccess.file_exists("res://assets/scenario/terreno/terreno.json"):
-		_info_tavole = JSON.parse_string(FileAccess.get_file_as_string("res://assets/scenario/terreno/terreno.json"))
+	if _info_tavole.is_empty() and FileAccess.file_exists("res://assets/a_1_salina/terreno/terreno.json"):
+		_info_tavole = JSON.parse_string(FileAccess.get_file_as_string("res://assets/a_1_salina/terreno/terreno.json"))
 	return _info_tavole
 
 
@@ -516,9 +516,9 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	var nome: String = TAVOLE.get(tipo, "")
 	if nome != "" and _tavole().has(nome):
 		mat.set_shader_parameter("usa_tavole", true)
-		mat.set_shader_parameter("tex_cima", load("res://assets/scenario/terreno/%s_cima.png" % nome))
+		mat.set_shader_parameter("tex_cima", load("res://assets/a_1_salina/terreno/%s_cima.png" % nome))
 		var pieno := "fragile_sale" if tipo == "fragile_sale" else nome
-		mat.set_shader_parameter("tex_pieno", load("res://assets/scenario/terreno/%s_pieno.png" % pieno))
+		mat.set_shader_parameter("tex_pieno", load("res://assets/a_1_salina/terreno/%s_pieno.png" % pieno))
 		mat.set_shader_parameter("cima_bordo", float(_tavole()[nome]["cima_bordo"]))
 	_materiali[chiave] = mat
 	return mat
@@ -839,11 +839,11 @@ class Cristalli extends Node2D:
 			Scenario.disegna(self, "cristalli_piccoli", 0, Vector2(0, 2), Color.WHITE, scala * 1.3)
 
 
-## Oggetto di scena dalla tavola dei decori di Francesco (assets/scenario/decori), appoggiato
+## Oggetto di scena dalla tavola dei decori di Francesco (assets/a_1_salina/decori), appoggiato
 ## sul terreno in x (unità) a quota y. Davanti=true lo mette davanti al percorso (primo piano).
 func _decoro(nome: String, x: float, y: float, scala := 0.8, specchia := false, davanti := false) -> Sprite2D:
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/scenario/decori/%s.png" % nome)
+	s.texture = load("res://assets/a_1_salina/decori/%s.png" % nome)
 	s.offset = Vector2(0, -s.texture.get_height() * 0.5 + 3)
 	s.position = u(x, y)
 	s.scale = Vector2(scala, scala)

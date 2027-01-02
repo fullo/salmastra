@@ -1,6 +1,6 @@
 # Bioma E: le parti comuni nel codice
 
-Stanno in `scripts/citta/` e `scripts/calamita.gd`; la grafica in `assets/citta/` (ritaglio:
+Stanno in `scripts/citta/` e `scripts/calamita.gd`; la grafica in `assets/e_1_citta/` (ritaglio:
 `tools/prepara_citta.py`), i suoni da `tools/genera_suoni_citta.py`. Prova: `tests/prova_citta.gd`; esempio
 minimo di livello: `tests/campo_citta.gd`.
 

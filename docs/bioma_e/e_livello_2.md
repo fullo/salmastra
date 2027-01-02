@@ -1,7 +1,7 @@
 # Bioma E, livello 2: Le Condotte
 
 `scenes/e_livello2.tscn`, `scripts/e_livello2.gd`; oggetti, creature e boss in `scripts/condotte/`; grafica in
-`assets/condotte/` (ritaglio: `tools/ritaglia_condotte.py`), suoni e musica da `tools/genera_suoni_condotte.py`.
+`assets/e_2_condotte/` (ritaglio: `tools/ritaglia_condotte.py`), suoni e musica da `tools/genera_suoni_condotte.py`.
 
 - **Zone**: La cisterna asciutta (x -14..108), I grandi tubi (108..211), La sala delle pompe (211..309); poi la vasca di
   raccolta (320..341) col boss. Ogni mossa nuova si vede prima dove sbagliare non costa una vita.

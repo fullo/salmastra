@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ritaglia le tavole del Gipeto delle Frane e dell'arena della vetta (immagini di Francesco,
-assets/gipeto/originali) in strisce di fotogrammi per Godot, più assets/gipeto/gipeto.json.
+assets/b_4_gipeto/originali) in strisce di fotogrammi per Godot, più assets/b_4_gipeto/gipeto.json.
 
   python3 tools/ritaglia_gipeto.py
 
@@ -16,8 +16,8 @@ from PIL import Image
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
-ORIG = os.path.join(RADICE, "assets/gipeto/originali")
-OUT = os.path.join(RADICE, "assets/gipeto")
+ORIG = os.path.join(RADICE, "assets/b_4_gipeto/originali")
+OUT = os.path.join(RADICE, "assets/b_4_gipeto")
 
 
 def senza_verde(img):

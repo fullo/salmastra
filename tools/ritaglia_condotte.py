@@ -2,12 +2,12 @@
 
 Uso: python3 tools/ritaglia_condotte.py   (poi: godot --headless --path . --import)
 
-Originali in assets/condotte/originali. Usa gli strumenti di tools/ritaglia_grotta2.py. Scrive:
-- assets/condotte/<creatura>/<animazione>.png e assets/condotte/animazioni.json: anguilla, patella,
+Originali in assets/e_2_condotte/originali. Usa gli strumenti di tools/ritaglia_grotta2.py. Scrive:
+- assets/e_2_condotte/<creatura>/<animazione>.png e assets/e_2_condotte/animazioni.json: anguilla, patella,
   siluro (rivolti a sinistra) e gli oggetti animati (bocchetta, valvola, manometro, bocca, finestra,
   paratoia, sbuffi di vapore).
-- assets/condotte/scena/*.png: mattoni, tubi, passerelle, pareti di fondo, decori.
-- assets/condotte/fondali/*.png: condotte, tubi, primo piano, arena.
+- assets/e_2_condotte/scena/*.png: mattoni, tubi, passerelle, pareti di fondo, decori.
+- assets/e_2_condotte/fondali/*.png: condotte, tubi, primo piano, arena.
 
 Il Siluro usa le pose di siluro-momenti (22): la tavola dei pezzi (21) mostra un altro pesce e resta di
 riserva. Le palle di fuoco disegnate accanto alla patella sono tolte: nel gioco sono proiettili veri.
@@ -23,8 +23,8 @@ RADICE = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("ritaglia_grotta2", RADICE / "tools/ritaglia_grotta2.py")
 g = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(g)
-g.ORIG = RADICE / "assets/condotte/originali"
-g.OUT = OUT = RADICE / "assets/condotte"
+g.ORIG = RADICE / "assets/e_2_condotte/originali"
+g.OUT = OUT = RADICE / "assets/e_2_condotte"
 apri, pulisci, rimpicciolisci, scrivi = g.apri, g.pulisci, g.rimpicciolisci, g.scrivi
 
 TUBO = 0.22  # il tubo della tavola (200 pixel) diventa di 44: la sfera di Nives ci sta giusta

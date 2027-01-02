@@ -1,5 +1,5 @@
 extends Area2D
-## Creature del Cantiere (bioma E, livello 3), strisce in assets/e3/mostri (rivolte a sinistra).
+## Creature del Cantiere (bioma E, livello 3), strisce in assets/e_3_cantiere/mostri (rivolte a sinistra).
 ## Rispondono come le altre: colpisci(), urto(), gruppi "bersaglio" e "creatura", tocca_nemico().
 ##   Cane tenaglia: sta di guardia seduto; vista Nives si alza, corre e balza. Se il morso va a vuoto le
 ##     tenaglie restano piantate nel terreno: per un po' non morde e i colpi gli fanno il doppio.
@@ -76,7 +76,7 @@ func _ready() -> void:
 
 static func _carica() -> Dictionary:
 	if _manifesto.is_empty():
-		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/e3/mostri/animazioni.json"))
+		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/e_3_cantiere/mostri/animazioni.json"))
 	return _manifesto
 
 
@@ -87,7 +87,7 @@ static func fotogrammi(nome: String) -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	for anim in d["animations"]:
 		var a: Dictionary = d["animations"][anim]
-		var tex: Texture2D = load("res://assets/e3/mostri/" + a["file"])
+		var tex: Texture2D = load("res://assets/e_3_cantiere/mostri/" + a["file"])
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, a["fps"])
 		sf.set_animation_loop(anim, a["loop"])

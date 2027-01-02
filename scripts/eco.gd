@@ -25,7 +25,7 @@ func _ready() -> void:
 	rotation = direzione.angle()
 	z_index = 2
 	_onda = Sprite2D.new()
-	_onda.texture = load("res://assets/grotta/oggetti/eco.png")
+	_onda.texture = load("res://assets/c_1_grotta/oggetti/eco.png")
 	_onda.hframes = 4
 	_onda.scale = Vector2.ONE * (0.9 + 0.2 * livello)
 	add_child(_onda)
@@ -94,7 +94,7 @@ class Impatto extends Sprite2D:
 	var _t := 0.0
 
 	func _ready() -> void:
-		texture = load("res://assets/grotta/oggetti/eco_impatto.png")
+		texture = load("res://assets/c_1_grotta/oggetti/eco_impatto.png")
 		hframes = 3
 		scale = Vector2(0.7, 0.7)
 

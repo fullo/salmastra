@@ -517,8 +517,8 @@ func _corrente_ferro(x0: float, x1: float, y: float) -> void:
 	add_child(t)
 
 
-const TER_E3 := "res://assets/e3/terreno/"
-const OGG_E3 := "res://assets/e3/oggetti/"
+const TER_E3 := "res://assets/e_3_cantiere/terreno/"
+const OGG_E3 := "res://assets/e_3_cantiere/oggetti/"
 static var _info := {}
 
 
@@ -529,7 +529,7 @@ static func _terreno() -> Dictionary:
 
 
 ## Sfondo: la notte, il cantiere con le gru, i rottami in primo piano; nell'arena il bacino di carenaggio
-## (assets/e3/fondali, da tools/ritaglia_e3.py).
+## (assets/e_3_cantiere/fondali, da tools/ritaglia_e3.py).
 class SfondoCantiere extends Sfondo:
 	var _bacino: CanvasLayer
 	var _centro := 0.0
@@ -551,12 +551,12 @@ class SfondoCantiere extends Sfondo:
 		_bacino.visible = false
 		add_child(_bacino)
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/e3/fondali/arena.png")
+		s.texture = load("res://assets/e_3_cantiere/fondali/arena.png")
 		s.centered = false
 		s.position.y = -34.0
 		_bacino.add_child(s)
 		_strato(2, "primo_piano", 1.05, 0.0, 0.0)
-		var h: float = load("res://assets/e3/fondali/primo_piano.png").get_height()
+		var h: float = load("res://assets/e_3_cantiere/fondali/primo_piano.png").get_height()
 		_piani[-1][4] = 360.0 - h * 0.42
 		_piani[-1][0].modulate = Color(0.6, 0.55, 0.62)
 
@@ -564,7 +564,7 @@ class SfondoCantiere extends Sfondo:
 		var cl := CanvasLayer.new()
 		cl.layer = livello
 		add_child(cl)
-		var tex: Texture2D = load("res://assets/e3/fondali/%s.png" % nome)
+		var tex: Texture2D = load("res://assets/e_3_cantiere/fondali/%s.png" % nome)
 		var nodo := Node2D.new()
 		cl.add_child(nodo)
 		var sp := Sprite2D.new()
@@ -576,7 +576,7 @@ class SfondoCantiere extends Sfondo:
 		nodo.add_child(sp)
 		if fy > 0.0:
 			_fondo_piano(nodo, tex)
-		muovi_cielo(sp, "res://assets/e3/fondali/" + nome, 0.0, true)
+		muovi_cielo(sp, "res://assets/e_3_cantiere/fondali/" + nome, 0.0, true)
 		_piani.append([nodo, fx, fy, float(tex.get_width()), quota])
 
 	## Il bacino della Gru (k da 0 a 1), centrato su `centro` (pixel del livello).

@@ -1,14 +1,14 @@
-"""Prepara la grafica del bioma B (montagna) dalle immagini di Francesco in assets/montagna/originali.
+"""Prepara la grafica del bioma B (montagna) dalle immagini di Francesco in assets/b_1_montagna/originali.
 
 Uso: python3 tools/prepara_montagna.py   (i nemici comuni li ritaglia tools/ritaglia_montagna.py)
 
 Uscite:
-- assets/fondali/montagna/*.png: cielo, catena lontana, pendii coi tornanti, rocce vicine,
+- assets/b_1_montagna/fondali/*.png: cielo, catena lontana, pendii coi tornanti, rocce vicine,
   cresta (fondo dell'arena della Testuggine). Strisce ripetibili in orizzontale.
-- assets/montagna/terreno/<materiale>_cima.png, _pieno.png e terreno.json, lette da
+- assets/b_1_montagna/terreno/<materiale>_cima.png, _pieno.png e terreno.json, lette da
   shaders/roccia.gdshader come le tavole dei livelli del bioma A: roccia (cima di sale),
   sentiero (terra battuta), frana (terreno crepato che cede), muro (muretto a secco), fondo scuro.
-- assets/montagna/testuggine/: pezzi e momenti della Testuggine della Frana.
+- assets/b_1_montagna/testuggine/: pezzi e momenti della Testuggine della Frana.
 Le tavole di terreno sono griglie di 8 colonne (7 righe la roccia, 6 il sentiero).
 """
 from pathlib import Path
@@ -19,8 +19,8 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/montagna/originali"
-OUT = RADICE / "assets/montagna"
+ORIG = RADICE / "assets/b_1_montagna/originali"
+OUT = RADICE / "assets/b_1_montagna"
 
 _spec = importlib.util.spec_from_file_location("prepara_livello3", RADICE / "tools/prepara_livello3.py")
 p3 = importlib.util.module_from_spec(_spec)
@@ -124,7 +124,7 @@ def fondali():
     src = (RADICE / "tools/prepara_fondali.py").read_text().split("\nfor nome, (h, colori")[0]
     f = {"__file__": str(RADICE / "tools/prepara_fondali.py")}
     exec(compile(src, "prepara_fondali.py", "exec"), f)
-    dest = RADICE / "assets/fondali/montagna"
+    dest = RADICE / "assets/b_1_montagna/fondali"
     dest.mkdir(parents=True, exist_ok=True)
     for nome, (file, h, colori, scuro, k, verde) in FONDALI.items():
         img = Image.open(ORIG / file)

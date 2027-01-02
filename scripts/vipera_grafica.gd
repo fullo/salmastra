@@ -1,8 +1,8 @@
 extends RefCounted
 ## Grafica della Vipera Cornuta e della sua arena, dalle tavole ritagliate da
-## tools/ritaglia_vipera.py (assets/vipera): strisce di fotogrammi, effetti, aspetto dei proiettili.
+## tools/ritaglia_vipera.py (assets/d_4_vipera): strisce di fotogrammi, effetti, aspetto dei proiettili.
 
-const CARTELLA := "res://assets/vipera/"
+const CARTELLA := "res://assets/d_4_vipera/"
 static var _man := {}
 
 

@@ -78,9 +78,19 @@ Nella radice di `docs/` stanno solo gli indici `.md`, il sito (`index.html`) e `
 
 ## Grafica e suoni
 
-- **Nives** e le **creature** usano le tavole generate a partire dai loro design (originali in `assets/nives/originali/` e `assets/mostri/`), ritagliate con `tools/ritaglia_sprite.py` (poi, nell'ordine, `tools/ritaglia_pose.py` e `tools/componi_pose.py`, che compone le pose di tiro mancanti e misura la bocca del fucile), `tools/ritaglia_mostri.py` e `tools/ritaglia_paguro.py`.
+Le cartelle di `assets/` si chiamano `bioma_tappa_nome`, con le tappe da 1 a 3 per i livelli e 4 per lo stage del boss: `b_2_monte` è il bioma B, livello 2. La cartella del livello 1 contiene anche ciò che serve a tutto il bioma (nemici comuni, terreno). Senza lettera quello che non appartiene a un bioma: `nives`, `apertura`, `icone`, `icona`, `suoni`, `caratteri`, `lingue`. Dentro ognuna, `originali/` resta fuori dalle build.
+
+| | Livello 1 e parti comuni | Livello 2 | Livello 3 | Stage del boss |
+|---|---|---|---|---|
+| A | `a_1_salina` | `a_2_porto` | `a_3_tempesta` | `a_4_faro` |
+| B | `b_1_montagna` | `b_2_monte` | `b_3_cresta` | `b_4_gipeto` |
+| C | `c_1_grotta` | `c_2_bosco` | `c_3_geode` | `c_4_talpa` |
+| D | `d_1_deserto` | `d_2_fulmini` | `d_3_cattedrale` | `d_4_vipera` |
+| E | `e_1_citta` | `e_2_condotte` | `e_3_cantiere` | `e_4_piovra`, poi `e_finale` |
+
+- **Nives** e le **creature** usano le tavole generate a partire dai loro design (originali in `assets/nives/originali/` e `assets/a_1_salina/mostri/`), ritagliate con `tools/ritaglia_sprite.py` (poi, nell'ordine, `tools/ritaglia_pose.py` e `tools/componi_pose.py`, che compone le pose di tiro mancanti e misura la bocca del fucile), `tools/ritaglia_mostri.py` e `tools/ritaglia_paguro.py`.
 - **Colori dei colpi**: ambra e ottone quelli di Nives, rubino quelli dei nemici (`tools/ricolora_colpi.py`, da lanciare dopo i ritagli dei mostri).
-- **Fondali**: le tavole originali in `assets/fondali/originali/`, ripulite e rese continue da `tools/prepara_fondali.py` (cielo animato, mese con il faro, scheletri di navi, relitti, primo piano; l'interno del faro è il fondale dell'arena).
+- **Fondali**: le tavole originali in `assets/a_1_salina/fondali/originali/`, ripulite e rese continue da `tools/prepara_fondali.py` (cielo animato, mese con il faro, scheletri di navi, relitti, primo piano; l'interno del faro è il fondale dell'arena).
 - **Terreno**: blocchi di sabbia, sale, relitti e pietra disegnati da shader (`shaders/roccia.gdshader`); la torre ruota con `shaders/torre.gdshader`.
 - **Suoni**: effetti sintetizzati da zero da `tools/genera_suoni*.py` (nessun campione esterno). Per rifarli: `python3 tools/genera_suoni.py`.
 - **Musica**: nasce durante la partita, nota per nota, e cambia con nemici, boss, energia, vento e segreti (`scripts/musica/`, istruzioni in `docs/gameplay/musica.md`).

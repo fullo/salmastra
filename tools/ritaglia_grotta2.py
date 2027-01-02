@@ -2,12 +2,12 @@
 
 Uso: python3 tools/ritaglia_grotta2.py   (poi: godot --headless --path . --import)
 
-Originali in assets/grotta2/originali. Scrive:
-- assets/grotta2/<creatura>/<animazione>.png e assets/grotta2/animazioni.json (vescia, larva, agarico
+Originali in assets/c_2_bosco/originali. Scrive:
+- assets/c_2_bosco/<creatura>/<animazione>.png e assets/c_2_bosco/animazioni.json (vescia, larva, agarico
   e gli oggetti animati: cappelli, sfiatatoio, nube, semi, polvere). Tutte rivolte a sinistra: la
   tavola della vescia guarda a destra e viene specchiata cella per cella.
-- assets/grotta2/scena/*.png: terreno, tronchi, mensole, radici, decori.
-- assets/grotta2/fondali/*.png: caverna, funghi, primo piano, arena.
+- assets/c_2_bosco/scena/*.png: terreno, tronchi, mensole, radici, decori.
+- assets/c_2_bosco/fondali/*.png: caverna, funghi, primo piano, arena.
 
 Le nubi e le luci delle tavole sfumano nel verde: con `severo` si scartano i pixel mescolati, così
 non resta l'alone. Il soffio dell'Agarico è tagliato al bordo della cella: si usano solo le prime tre
@@ -22,8 +22,8 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/grotta2/originali"
-OUT = RADICE / "assets/grotta2"
+ORIG = RADICE / "assets/c_2_bosco/originali"
+OUT = RADICE / "assets/c_2_bosco"
 
 _spec = importlib.util.spec_from_file_location("ritaglia_porto", RADICE / "tools/ritaglia_porto.py")
 _rp = importlib.util.module_from_spec(_spec)

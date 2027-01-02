@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Ritaglia le tavole della Piovra di Ruggine e del Cimitero delle Macchine (assets/piovra/originali,
-approvate da Francesco) in strisce di fotogrammi per Godot, più assets/piovra/piovra.json.
+"""Ritaglia le tavole della Piovra di Ruggine e del Cimitero delle Macchine (assets/e_4_piovra/originali,
+approvate da Francesco) in strisce di fotogrammi per Godot, più assets/e_4_piovra/piovra.json.
 
   python3 tools/ritaglia_piovra.py
 
@@ -18,7 +18,7 @@ import ritaglia_talpa as t
 from ritaglia_gipeto import componenti
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(os.path.dirname(QUI), "assets/piovra")
+OUT = os.path.join(os.path.dirname(QUI), "assets/e_4_piovra")
 ORIG = os.path.join(OUT, "originali")
 t.OUT = OUT
 SCALA = 0.62  # la Piovra

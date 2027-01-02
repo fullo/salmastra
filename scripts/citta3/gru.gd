@@ -1,6 +1,6 @@
 extends Node2D
 ## La Gru: boss intermedio del Cantiere (bioma E, livello 3), a una fase. Uccello e macchina insieme.
-## Pose intere dalle tavole dei momenti (assets/e3/gru, da tools/ritaglia_e3.py).
+## Pose intere dalle tavole dei momenti (assets/e_3_cantiere/gru, da tools/ritaglia_e3.py).
 ## Una regola sola: quando il becco resta piantato a terra il forno alla base del collo è aperto e basso
 ## (con l'anello di segnale), e prende danno; in ogni altro momento la corazza para i colpi.
 ## Mosse, a giro, tra un passo e l'altro:
@@ -18,7 +18,7 @@ const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const VITA := 280
 const TETTO := 44
 const MOSSE := ["penne", "becco", "gancio", "becco"]
-const PERCORSO := "res://assets/e3/gru/"
+const PERCORSO := "res://assets/e_3_cantiere/gru/"
 ## animazione -> [fotogrammi al secondo, in ciclo]
 const ANIMAZIONI := {"cammina": [8.0, true], "ali": [6.0, false], "lancia": [6.0, false], "mira": [4.0, false],
 	"piega": [4.0, false], "becca": [16.0, false], "piantata": [3.0, true], "cala": [4.0, false], "sconfitta": [2.6, false]}
@@ -524,7 +524,7 @@ class Penna extends "res://scripts/proiettile_nemico.gd":
 			if f is CollisionShape2D:
 				f.shape.radius = 7.0
 		_s = Sprite2D.new()
-		_s.texture = load("res://assets/e3/gru/penna.png")
+		_s.texture = load("res://assets/e_3_cantiere/gru/penna.png")
 		_s.rotation = -PI * 0.5  # la punta, disegnata a sinistra, guarda in basso
 		_s.position.y = -14.0
 		add_child(_s)

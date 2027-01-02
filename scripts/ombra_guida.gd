@@ -5,10 +5,10 @@ extends Node2D
 
 const U := 29.0
 const COLORE := Color(1.0, 0.78, 0.42)
-const PALLA := preload("res://assets/montagna/oggetti/valanga_1.png")
-const ONDA := preload("res://assets/grotta/oggetti/eco.png")
-const ARCO := preload("res://assets/deserto/oggetti/arco.png")
-const CALAMITA := preload("res://assets/citta/oggetti/calamita.png")
+const PALLA := preload("res://assets/b_1_montagna/oggetti/valanga_1.png")
+const ONDA := preload("res://assets/c_1_grotta/oggetti/eco.png")
+const ARCO := preload("res://assets/d_1_deserto/oggetti/arco.png")
+const CALAMITA := preload("res://assets/e_1_citta/oggetti/calamita.png")
 const PASSI := {
 	"rotola": [
 		["ferma", 0.7, 0.0, ""],

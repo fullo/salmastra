@@ -204,15 +204,15 @@ class Nido extends Node2D:
 			rotto = v
 			_t_rotto = 0.0
 			if _vista:
-				_vista.texture = load("res://assets/gipeto/arena/nido_rotto.png")
+				_vista.texture = load("res://assets/b_4_gipeto/arena/nido_rotto.png")
 	var _t_rotto := 0.0
 	var _vista: Sprite2D
 
 	func _ready() -> void:
-		if ResourceLoader.exists("res://assets/gipeto/arena/nido.png"):
+		if ResourceLoader.exists("res://assets/b_4_gipeto/arena/nido.png"):
 			# il nido di Francesco: intero, poi spaccato che scivola giù e svanisce
 			_vista = Sprite2D.new()
-			_vista.texture = load("res://assets/gipeto/arena/nido_rotto.png" if rotto else "res://assets/gipeto/arena/nido.png")
+			_vista.texture = load("res://assets/b_4_gipeto/arena/nido_rotto.png" if rotto else "res://assets/b_4_gipeto/arena/nido.png")
 			_vista.position.y = -_vista.texture.get_height() * 0.12
 			add_child(_vista)
 
@@ -264,7 +264,7 @@ class Frana extends Node2D:
 		queue_redraw()
 
 	func _draw() -> void:
-		var file := "res://assets/gipeto/arena/frana_%d.png" % crollo
+		var file := "res://assets/b_4_gipeto/arena/frana_%d.png" % crollo
 		if ResourceLoader.exists(file):
 			var tex: Texture2D = load(file)
 			var s := 0.72

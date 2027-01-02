@@ -1,6 +1,6 @@
 class_name Sfondo
 extends Node
-## Sfondo della Salina a piani di parallasse, dai fondali di Francesco (assets/fondali,
+## Sfondo della Salina a piani di parallasse, dai fondali di Francesco (assets/a_1_salina/fondali,
 ## preparati da tools/prepara_fondali.py). Dal più lontano: cielo al tramonto con le nuvole che scorrono,
 ## orizzonte con le mese e il faro spento, scheletri di navi, relitti di bronzo con cristalli,
 ## e la striscia di rocce con catene in primo piano, bassa e scura.
@@ -17,30 +17,30 @@ var _terrazza_x := 0.0  # punto del livello (pixel) in cui il sole sta al centro
 
 
 func _ready() -> void:
-	var cielo := _vivo(-10, "cielo", "sgombro", "cielo_salina", ["nuvole", "cumuli", "davanti"])
+	var cielo := _vivo(-10, "a_1_salina/fondali/cielo", "sgombro", "cielo_salina", ["nuvole", "cumuli", "davanti"])
 	cielo.get_child(0).position.y = -70.0  # il sole resta sopra l'orizzonte delle mese
-	_piano(-9, "mese_e_faro", 0.02, 0.03, -110.0)
-	_piano(-8, "scheletri", 0.16, 0.08, -55.0)
-	_piano(-7, "relitti", 0.4, 0.2, 80.0)
+	_piano(-9, "a_1_salina/fondali/mese_e_faro", 0.02, 0.03, -110.0)
+	_piano(-8, "a_1_salina/fondali/scheletri", 0.16, 0.08, -55.0)
+	_piano(-7, "a_1_salina/fondali/relitti", 0.4, 0.2, 80.0)
 	_piani[-1][0].modulate = Color(0.86, 0.8, 0.84)  # un po' smorzati, per staccarli dal piano di gioco
 	_dietro = get_children()
-	_interno = _vivo(-6, "interno_faro", "fermo", "interno_faro", ["spento", "polvere"])
+	_interno = _vivo(-6, "a_4_faro/interno_faro", "fermo", "interno_faro", ["spento", "polvere"])
 	_interno.visible = false
 	_terrazza = CanvasLayer.new()
 	_terrazza.layer = -6
 	_terrazza.visible = false
 	add_child(_terrazza)
 	var pan := Sprite2D.new()
-	pan.texture = load("res://assets/fondali/terrazza.png")
+	pan.texture = load("res://assets/a_1_salina/fondali/terrazza.png")
 	pan.centered = false
 	_terrazza.add_child(pan)
-	_piano(2, "primo_piano", 1.05, 0.0, 205.0)
+	_piano(2, "a_1_salina/fondali/primo_piano", 1.05, 0.0, 205.0)
 
 
-## Un quadro fermo che uno shader anima senza mai farlo ricominciare: assets/fondali/<nome>/<base>.png e le altre
+## Un quadro fermo che uno shader anima senza mai farlo ricominciare: assets/<nome>/<base>.png e le altre
 ## `tavole`, preparate da tools/cielo_salina.py e tools/interno_faro.py.
 func _vivo(strato: int, nome: String, base: String, ombra: String, tavole: Array) -> CanvasLayer:
-	var dir := "res://assets/fondali/%s/" % nome
+	var dir := "res://assets/%s/" % nome
 	var cl := CanvasLayer.new()
 	cl.layer = strato
 	add_child(cl)
@@ -63,7 +63,7 @@ func _piano(strato: int, nome: String, fx: float, fy: float, quota: float) -> vo
 	var cl := CanvasLayer.new()
 	cl.layer = strato
 	add_child(cl)
-	var tex: Texture2D = load("res://assets/fondali/%s.png" % nome)
+	var tex: Texture2D = load("res://assets/%s.png" % nome)
 	var nodo := Node2D.new()
 	cl.add_child(nodo)
 	var sp := Sprite2D.new()
@@ -74,7 +74,7 @@ func _piano(strato: int, nome: String, fx: float, fy: float, quota: float) -> vo
 	sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
 	nodo.add_child(sp)
 	_fondo_piano(nodo, tex)
-	muovi_cielo(sp, "res://assets/fondali/" + nome)
+	muovi_cielo(sp, "res://assets/" + nome)
 	_piani.append([nodo, fx, fy, float(tex.get_width()), quota])
 
 

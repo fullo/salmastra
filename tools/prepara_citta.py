@@ -1,14 +1,14 @@
 """Prepara la grafica comune del bioma E (la città riemersa) e del suo livello 1 («I Tetti Sepolti»)
-dalle tavole approvate da Francesco (assets/citta/originali).
+dalle tavole approvate da Francesco (assets/e_1_citta/originali).
 
 Uso: python3 tools/prepara_citta.py
 
 Uscite:
-- assets/citta/nemici/<specie>/*.png e animazioni.json (piccione, topo, vapore, ragno, gargolla; verso sinistra)
-- assets/citta/terreno/: cima e riempimento di terrazza, tegole, fragile, fondo, muro; solai; terreno.json
-- assets/citta/oggetti/: ruota a sfera, ponte, saracinesca, contrappeso, lampione, decori, Calamita
-- assets/citta/battitore/: pose del Battitore d'Ore, campana, onda, schegge del pavimento
-- assets/fondali/citta/: cielo, tetti, primo_piano, arena
+- assets/e_1_citta/nemici/<specie>/*.png e animazioni.json (piccione, topo, vapore, ragno, gargolla; verso sinistra)
+- assets/e_1_citta/terreno/: cima e riempimento di terrazza, tegole, fragile, fondo, muro; solai; terreno.json
+- assets/e_1_citta/oggetti/: ruota a sfera, ponte, saracinesca, contrappeso, lampione, decori, Calamita
+- assets/e_1_citta/battitore/: pose del Battitore d'Ore, campana, onda, schegge del pavimento
+- assets/e_1_citta/fondali/: cielo, tetti, primo_piano, arena
 Le coordinate sono quelle delle tavole viste a 1360 pixel di larghezza (nemici e boss) o a 1557 (terreno, oggetti).
 """
 from pathlib import Path
@@ -19,8 +19,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/citta/originali"
-OUT = RADICE / "assets/citta"
+ORIG = RADICE / "assets/e_1_citta/originali"
+OUT = RADICE / "assets/e_1_citta"
 
 _spec = importlib.util.spec_from_file_location("prepara_deserto", RADICE / "tools/prepara_deserto.py")
 pd = importlib.util.module_from_spec(_spec)
@@ -301,7 +301,7 @@ def battitore():
 # --- Fondali ---------------------------------------------------------------------------------------------
 
 def fondali():
-    dest = RADICE / "assets/fondali/citta"
+    dest = RADICE / "assets/e_1_citta/fondali"
     for nome, h, colori, luce in [("cielo", 440, 56, 0.86), ("tetti", 400, 56, 0.6), ("primo-piano", 360, 24, 0.75)]:
         a = np.asarray(Image.open(ORIG / f"fondale-{nome}.jpg").convert("RGB"))
         a = np.dstack([a, np.full(a.shape[:2], 255, np.uint8)]) if nome == "cielo" else carica(f"fondale-{nome}.jpg")

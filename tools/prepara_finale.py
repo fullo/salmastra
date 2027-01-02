@@ -1,9 +1,9 @@
 """Prepara la grafica della scena finale (scenes/finale.tscn) dalle tavole 47-67 del bioma E e da alcune
-tavole dello stage del boss (assets/finale/originali, ricompresse; le intere stanno nella cartella del progetto).
+tavole dello stage del boss (assets/e_finale/originali, ricompresse; le intere stanno nella cartella del progetto).
 
 Uso: python3 tools/prepara_finale.py
 
-Uscite in assets/finale/:
+Uscite in assets/e_finale/:
 - quadri/<nome>_prima.png e _dopo.png: le coppie asciutto/acqua, 720x360 (la draga 1040x520)
 - quadri/<nome>_corso.png: la mappa che dice allo shader quando l'acqua arriva in ogni punto
   (rosso e blu = distanza dalla sorgente seguendo l'acqua, alto e basso; verde = è acqua)
@@ -18,8 +18,8 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/finale/originali"
-OUT = RADICE / "assets/finale"
+ORIG = RADICE / "assets/e_finale/originali"
+OUT = RADICE / "assets/e_finale"
 
 _spec = importlib.util.spec_from_file_location("prepara_grotta", RADICE / "tools/prepara_grotta.py")
 pg = importlib.util.module_from_spec(_spec)

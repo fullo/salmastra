@@ -5,7 +5,7 @@ extends AnimatableBody2D
 ## La posizione è il centro della superficie su cui si sta in piedi.
 
 const U := 29.0
-const TEX := "res://assets/e3/oggetti/"
+const TEX := "res://assets/e_3_cantiere/oggetti/"
 const REGGE := 0.65
 
 var corsa := Vector2.ZERO

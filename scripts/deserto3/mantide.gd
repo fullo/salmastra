@@ -1,6 +1,6 @@
 extends Node2D
 ## La Mantide di Vetro: boss intermedio della Cattedrale del Vento (bioma D, livello 3), a una fase.
-## Pose intere dalla tavola dei momenti (assets/d3/mantide, da tools/ritaglia_d3.py).
+## Pose intere dalla tavola dei momenti (assets/d_3_cattedrale/mantide, da tools/ritaglia_d3.py).
 ## Una regola sola: ad ali aperte il cuore arancio nel petto è scoperto (con l'anello di segnale) e prende
 ## danno; ad ali chiuse la corazza para i colpi.
 ## Mosse, a giro, tra un passo e l'altro verso Nives:
@@ -20,7 +20,7 @@ const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const VITA := 270
 const TETTO := 44  # danno massimo per ogni apertura: poi richiude le ali, e lo scontro mostra tutte le mosse
 const MOSSE := ["lame", "raffica", "fendente", "raffica", "salto"]
-const PERCORSO := "res://assets/d3/mantide/"
+const PERCORSO := "res://assets/d_3_cattedrale/mantide/"
 ## animazione -> [fotogrammi al secondo, in ciclo]
 const ANIMAZIONI := {"cammina": [9.0, true], "alza": [6.0, false], "fendente": [9.0, false], "ali": [6.0, false],
 	"raffica": [14.0, true], "colpita": [4.0, false], "sconfitta": [2.6, false]}
@@ -444,7 +444,7 @@ class Lama extends "res://scripts/proiettile_nemico.gd":
 		sf.set_animation_speed("default", 12.0)
 		sf.set_animation_loop("default", true)
 		for i in [0, 1, 2, 1]:
-			sf.add_frame("default", load("res://assets/d3/mantide/lama_%d.png" % i))
+			sf.add_frame("default", load("res://assets/d_3_cattedrale/mantide/lama_%d.png" % i))
 		var s := AnimatedSprite2D.new()
 		s.speed_scale = Partita.ritmo
 		s.sprite_frames = sf

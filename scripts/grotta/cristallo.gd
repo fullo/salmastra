@@ -27,7 +27,7 @@ func _ready() -> void:
 	f.position.y = -17
 	add_child(f)
 	_sprite = Sprite2D.new()
-	_sprite.texture = load("res://assets/grotta/oggetti/cristallo.png")
+	_sprite.texture = load("res://assets/c_1_grotta/oggetti/cristallo.png")
 	_sprite.hframes = 4
 	_sprite.offset.y = -_sprite.texture.get_height() * 0.5 + 2
 	add_child(_sprite)

@@ -1,8 +1,8 @@
 extends RefCounted
 ## Grafica della Talpa della Stella e della sua arena, dalle tavole ritagliate da
-## tools/ritaglia_talpa.py (assets/talpa): strisce di fotogrammi, effetti, aspetto dei proiettili.
+## tools/ritaglia_talpa.py (assets/c_4_talpa): strisce di fotogrammi, effetti, aspetto dei proiettili.
 
-const CARTELLA := "res://assets/talpa/"
+const CARTELLA := "res://assets/c_4_talpa/"
 static var _man := {}
 
 

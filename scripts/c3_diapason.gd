@@ -28,7 +28,7 @@ func _ready() -> void:
 	f.position.y = -40
 	add_child(f)
 	_sprite = Sprite2D.new()
-	_sprite.texture = load("res://assets/c3/oggetti/diapason.png")
+	_sprite.texture = load("res://assets/c_3_geode/oggetti/diapason.png")
 	_sprite.region_enabled = true
 	_sprite.region_rect = Rect2(Vector2.ZERO, _misura())
 	_sprite.offset.y = -_misura().y * 0.5 + 1.0

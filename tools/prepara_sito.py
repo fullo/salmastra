@@ -70,7 +70,7 @@ nives = scontorna(O + "02_titolo_primo-piano.jpg", "nives", 1920)
 scritta = scontorna(O + "03_titolo_scritta.jpg", "scritta", 1800)
 
 # Il fondale della Salina, con gli strati del gioco sovrapposti
-F = A / "fondali"
+F = A / "a_1_salina/fondali"
 c = Image.new("RGBA", (960, 360))
 cielo = Image.open(F / "cielo/00.png").convert("RGBA")
 for x in range(0, 960, cielo.width):

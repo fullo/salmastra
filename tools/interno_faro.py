@@ -2,7 +2,7 @@
 schermo da sinistra a destra e i cristalli pulsano (shaders/interno_faro.gdshader).
 
 Uso: python3 tools/interno_faro.py. Poi: godot --headless --path . --import
-Scrive in assets/fondali/interno_faro/:
+Scrive in assets/a_4_faro/interno_faro/:
 - fermo.png: la sala del primo fotogramma, senza polvere e coi cristalli accesi
 - spento.png: solo i cristalli, com'erano nell'ultimo fotogramma (spenti)
 - polvere.png: la nuvola di polvere dell'ultimo fotogramma e una sua variante, su una striscia di 1440 pixel
@@ -14,14 +14,14 @@ from scipy import ndimage as nd
 from cieli_mossi import RADICE
 from cielo_salina import fotogramma
 
-FUORI = RADICE / "fondali/interno_faro"
+FUORI = RADICE / "a_4_faro/interno_faro"
 LARGA = 1440
 NUVOLA = (130, 115, 435, 212)  # dove sta la polvere nell'ultimo fotogramma
 FINESTRA = (181, 191)  # colonne delle finestre dentro il riquadro: lì la polvere non si legge e si ricava dai lati
 
 
 def main():
-    gif = Image.open(RADICE / "fondali/originali/interno_faro.gif")
+    gif = Image.open(RADICE / "a_4_faro/originali/interno_faro.gif")
     a = fotogramma(gif, 0)
     z = np.mean([fotogramma(gif, i) for i in range(gif.n_frames - 3, gif.n_frames)], axis=0)
     h, w, _ = a.shape

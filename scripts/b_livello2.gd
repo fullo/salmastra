@@ -10,7 +10,7 @@ extends LivelloBase
 ##                                           lungo, l'ultimo pilone fino alla terrazza di vetta
 ## Poi la stazione di vetta (x 396..422) con la Cabina Madre, a una sola fase.
 ## Le raffiche (Teleferica.Raffiche) soffiano a cicli: le maniche a vento le annunciano.
-## Grafica dalle tavole di Francesco (assets/monte2, ritagliate da tools/ritaglia_monte2.py).
+## Grafica dalle tavole di Francesco (assets/b_2_monte, ritagliate da tools/ritaglia_monte2.py).
 ## Prove: tests/prova_b_livello2.gd, tests/prova_b_boss2.gd; partita dimostrativa tests/video_b2.gd.
 
 const CabinaMadre := preload("res://scripts/cabina_madre.gd")
@@ -79,7 +79,7 @@ func inizio() -> void:
 # --- Materiali: le tavole di roccia di Francesco ---------------------------------------------
 # I blocchi nascono col materiale dello shader comune (tinto di grigio violaceo, resta per ciò che
 # non si veste); a livello costruito prendono i terreni ritagliati da tools/ritaglia_monte2.py
-# (assets/monte2/scena): riempimento ripetuto in due varianti, cima con la neve che sporge, lati
+# (assets/b_2_monte/scena): riempimento ripetuto in due varianti, cima con la neve che sporge, lati
 # sbriciolati dove il blocco è scoperto, qualche decoro sopra. Le collisioni non cambiano.
 # Stesso metodo del livello 2 del bioma A (livello2.gd).
 
@@ -720,7 +720,7 @@ func _physics_process(delta: float) -> void:
 ## Sfondo provvisorio della montagna (tools/genera_monte2_provvisorio.py): cielo d'alta quota,
 ## vette lontane, impianti minerari; l'interno della stazione di vetta è il quadro dell'arena.
 class SfondoMonte extends Sfondo:
-	const DIR := "res://assets/monte2/fondali/"
+	const DIR := "res://assets/b_2_monte/fondali/"
 
 	func _ready() -> void:
 		super._ready()

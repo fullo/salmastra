@@ -1,5 +1,5 @@
 extends Area2D
-## Creature della Cattedrale del Vento (bioma D, livello 3), strisce in assets/d3/mostri (rivolte a sinistra).
+## Creature della Cattedrale del Vento (bioma D, livello 3), strisce in assets/d_3_cattedrale/mostri (rivolte a sinistra).
 ## Rispondono come le altre: colpisci(), urto(), gruppi "bersaglio" e "creatura", tocca_nemico().
 ##   Libellula: sta sospesa; vista Nives sale (più in fretta dentro una corrente), si ferma un attimo,
 ##     poi scende in picchiata dritta sul punto in cui Nives si trovava e risale. In picchiata non sterza.
@@ -71,7 +71,7 @@ func _ready() -> void:
 
 static func _carica() -> Dictionary:
 	if _manifesto.is_empty():
-		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/d3/mostri/animazioni.json"))
+		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/d_3_cattedrale/mostri/animazioni.json"))
 	return _manifesto
 
 
@@ -82,7 +82,7 @@ static func fotogrammi(nome: String) -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	for anim in d["animations"]:
 		var a: Dictionary = d["animations"][anim]
-		var tex: Texture2D = load("res://assets/d3/mostri/" + a["file"])
+		var tex: Texture2D = load("res://assets/d_3_cattedrale/mostri/" + a["file"])
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, a["fps"])
 		sf.set_animation_loop(anim, a["loop"])
@@ -314,7 +314,7 @@ class Scheggia extends "res://scripts/proiettile_nemico.gd":
 		super._ready()
 		_sprite.visible = false
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/d3/mostri/rotolacampo/scheggia_%d.png" % quale)
+		s.texture = load("res://assets/d_3_cattedrale/mostri/rotolacampo/scheggia_%d.png" % quale)
 		s.scale = Vector2(1.4, 1.4)
 		add_child(s)
 

@@ -2,23 +2,23 @@ class_name Folgoriti
 extends RefCounted
 ## Oggetti del Bosco dei Fulmini (bioma D, livello 2): saette annunciate, alberi che le attirano, mucchi di
 ## sabbia che il fulmine fonde in piattaforme di vetro, porte di folgorite, il temporale che insegue Nives.
-## Grafica dalle tavole approvate da Francesco (assets/vetro2, ritagliate da tools/ritaglia_vetro2.py).
+## Grafica dalle tavole approvate da Francesco (assets/d_2_fulmini, ritagliate da tools/ritaglia_vetro2.py).
 ## Sono classi interne: d_livello2.gd le crea coi suoi costruttori. Misure in pixel, Y in basso.
 ## Ciò che un fulmine accende ha il metodo accendi().
 
 const U := 29.0
-const CARTELLA := "res://assets/vetro2/"
+const CARTELLA := "res://assets/d_2_fulmini/"
 const LONTANO := 17.0 * U  # oltre questa distanza da Nives le saette non si disegnano e non si sentono
 static var _manifesto := {}
 static var _cache := {}
 
 
-## Un elemento di scena (assets/vetro2/scena).
+## Un elemento di scena (assets/d_2_fulmini/scena).
 static func tex(nome: String) -> Texture2D:
 	return load(CARTELLA + "scena/" + nome + ".png")
 
 
-## Le animazioni di una creatura o di un gruppo di oggetti (assets/vetro2/animazioni.json).
+## Le animazioni di una creatura o di un gruppo di oggetti (assets/d_2_fulmini/animazioni.json).
 static func fotogrammi(nome: String) -> SpriteFrames:
 	if _cache.has(nome):
 		return _cache[nome]

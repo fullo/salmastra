@@ -11,8 +11,8 @@ const Opilione := preload("res://scripts/grotta/opilione.gd")
 const Cristallo := preload("res://scripts/grotta/cristallo.gd")
 const Stalattite := preload("res://scripts/grotta/stalattite.gd")
 const Buio := preload("res://scripts/buio.gd")
-const TER := "res://assets/grotta/terreno/"
-const OGG := "res://assets/grotta/oggetti/"
+const TER := "res://assets/c_1_grotta/terreno/"
+const OGG := "res://assets/c_1_grotta/oggetti/"
 
 const ARENA_X0 := 406.0
 const ARENA_X1 := 428.5

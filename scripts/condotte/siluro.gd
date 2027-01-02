@@ -10,7 +10,7 @@ extends Node2D
 ## Una mina lasciata a terra durante il risucchio finisce inghiottita: gli fa male e lo tiene gonfio più a lungo.
 ## È un aiuto, non serve per vincere.
 ## Atterra sempre lontano dalle pareti: non può inchiodare Nives.
-## Sprite: assets/condotte/siluro (rivolto a sinistra).
+## Sprite: assets/e_2_condotte/siluro (rivolto a sinistra).
 
 signal sconfitta
 

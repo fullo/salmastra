@@ -19,7 +19,7 @@ func _ready() -> void:
 	f.position.y = 10
 	add_child(f)
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/citta/oggetti/ponte.png")
+	s.texture = load("res://assets/e_1_citta/oggetti/ponte.png")
 	s.position.y = s.texture.get_height() * 0.5 - 2
 	s.z_index = -1
 	add_child(s)

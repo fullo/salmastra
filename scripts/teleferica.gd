@@ -3,7 +3,7 @@ extends RefCounted
 ## Oggetti delle teleferiche abbandonate (bioma B, livello 2 «Le Teleferiche»): funi, vagoni
 ## appesi (cabine, benne, pianali) che fanno da piattaforme mobili, piloni a traliccio,
 ## raffiche di vento d'alta quota con le maniche a vento che le annunciano.
-## Grafica dalle tavole di Francesco (assets/monte2/scena, ritagliate da tools/ritaglia_monte2.py).
+## Grafica dalle tavole di Francesco (assets/b_2_monte/scena, ritagliate da tools/ritaglia_monte2.py).
 ## Sono classi interne: b_livello2.gd le crea con i suoi costruttori. Pixel, Y in basso.
 
 const U := 29.0
@@ -18,17 +18,17 @@ const APPESO := {"cabina": 1.25, "benna": 1.3, "pianale": 1.95}
 const LARGO := {"cabina": 2.7, "benna": 1.8, "pianale": 3.8}
 
 
-const CARTELLA := "res://assets/monte2/"
+const CARTELLA := "res://assets/b_2_monte/"
 static var _manifesto := {}
 static var _cache := {}
 
 
-## Un elemento di scena ritagliato dalle tavole di Francesco (assets/monte2/scena).
+## Un elemento di scena ritagliato dalle tavole di Francesco (assets/b_2_monte/scena).
 static func tex(nome: String) -> Texture2D:
 	return load(CARTELLA + "scena/" + nome + ".png")
 
 
-## Le animazioni di una creatura (assets/monte2/animazioni.json, strisce rivolte a sinistra).
+## Le animazioni di una creatura (assets/b_2_monte/animazioni.json, strisce rivolte a sinistra).
 static func fotogrammi(nome: String) -> SpriteFrames:
 	if _cache.has(nome):
 		return _cache[nome]

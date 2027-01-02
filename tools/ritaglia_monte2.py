@@ -2,17 +2,17 @@
 
 Uso: python3 tools/ritaglia_monte2.py
 
-Originali in assets/monte2/originali (copie anche in /mnt/project-files/salmastra/montagna/livello2/originali).
+Originali in assets/b_2_monte/originali (copie anche in /mnt/project-files/salmastra/montagna/livello2/originali).
 
 Mostri e boss (manutentore, rocchetto, cabina madre, proiettili): le tavole di Gemini hanno una
 griglia regolare (passo misurato a mano qui sotto). Ogni cella resta intera, così la posizione
 della figura nella cella non balla da un fotogramma all'altro; sotto il verde, riduzione alla
 misura del gioco e una tavolozza comune per creatura. Nelle tavole con la fune disegnata
 (manutentore, cabina) la fune si toglie fuori dal carrello: nel gioco la disegna il codice.
-Scrive assets/monte2/<nome>/<animazione>.png e assets/monte2/animazioni.json.
+Scrive assets/b_2_monte/<nome>/<animazione>.png e assets/b_2_monte/animazioni.json.
 
 Elementi di scena (tavola_roccia.jpg, tavola_teleferica.jpg): riempimenti ripetibili della roccia,
-cime, bordi, decori, vagoni, piloni, funi, passerelle e oggetti in assets/monte2/scena/.
+cime, bordi, decori, vagoni, piloni, funi, passerelle e oggetti in assets/b_2_monte/scena/.
 
 Fondali (sfondo verde): cielo, vette, impianti in strisce ripetibili 1440x360; la stazione di
 vetta diventa il quadro fisso dell'arena (640x360, la parte centrale con la ruota dell'argano).
@@ -26,8 +26,8 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/monte2/originali"
-OUT = RADICE / "assets/monte2"
+ORIG = RADICE / "assets/b_2_monte/originali"
+OUT = RADICE / "assets/b_2_monte"
 
 _spec = importlib.util.spec_from_file_location("ritaglia_porto", RADICE / "tools/ritaglia_porto.py")
 _rp = importlib.util.module_from_spec(_spec)

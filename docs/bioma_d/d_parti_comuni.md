@@ -1,6 +1,6 @@
 # Bioma D: le parti comuni nel codice
 
-Stanno in `scripts/deserto/` e `scripts/folgore.gd`; la grafica in `assets/deserto/` (ritaglio:
+Stanno in `scripts/deserto/` e `scripts/folgore.gd`; la grafica in `assets/d_1_deserto/` (ritaglio:
 `tools/prepara_deserto.py`), i suoni da `tools/genera_suoni_deserto.py`. Prova: `tests/prova_deserto.gd`;
 esempio minimo di livello: `tests/campo_deserto.gd`.
 

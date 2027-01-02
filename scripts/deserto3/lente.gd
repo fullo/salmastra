@@ -27,8 +27,8 @@ var _brace: Texture2D
 
 func _ready() -> void:
 	add_to_group("lente")
-	_tex = load("res://assets/d3/oggetti/lente.png")
-	_brace = load("res://assets/d3/oggetti/brace.png")
+	_tex = load("res://assets/d_3_cattedrale/oggetti/lente.png")
+	_brace = load("res://assets/d_3_cattedrale/oggetti/brace.png")
 	_t = fase
 	collision_mask = 0
 	collision_layer = 0

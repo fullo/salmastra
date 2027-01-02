@@ -10,7 +10,7 @@ var _tex: Texture2D
 
 func _ready() -> void:
 	add_to_group("punte")
-	_tex = load("res://assets/c3/oggetti/%s.png" % ("punte_volta" if volta else "punte"))
+	_tex = load("res://assets/c_3_geode/oggetti/%s.png" % ("punte_volta" if volta else "punte"))
 	collision_layer = 0
 	collision_mask = 2
 	var f := CollisionShape2D.new()

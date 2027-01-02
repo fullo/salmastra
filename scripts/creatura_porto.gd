@@ -1,5 +1,5 @@
 extends Area2D
-## Creature nuove del porto arenato (livello 2), con le strisce di assets/porto.
+## Creature nuove del porto arenato (livello 2), con le strisce di assets/a_2_porto.
 ## Stessa interfaccia delle creature del livello 1 (mostro.gd): gruppi "bersaglio" e "creatura",
 ## colpisci(), urto(), attivo, specie, danno_contatto.
 ##   Tessitore: ragno di sale appeso a un filo sotto travi e gru. Quando Nives passa sotto,
@@ -71,7 +71,7 @@ func _ready() -> void:
 
 static func _carica() -> Dictionary:
 	if _manifesto.is_empty():
-		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/porto/animazioni.json"))
+		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/a_2_porto/animazioni.json"))
 	return _manifesto
 
 
@@ -83,7 +83,7 @@ static func fotogrammi(nome: String) -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	for anim in d["animations"]:
 		var a: Dictionary = d["animations"][anim]
-		var tex: Texture2D = load("res://assets/porto/" + a["file"])
+		var tex: Texture2D = load("res://assets/a_2_porto/" + a["file"])
 		var fw: int = a.get("frame_w", d["frame_w"])
 		var fh: int = a.get("frame_h", d["frame_h"])
 		sf.add_animation(anim)

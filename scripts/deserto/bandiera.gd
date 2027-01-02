@@ -6,7 +6,7 @@ var _t := randf() * 3.0
 
 
 func _ready() -> void:
-	texture = load("res://assets/deserto/oggetti/bandiera.png")
+	texture = load("res://assets/d_1_deserto/oggetti/bandiera.png")
 	hframes = 4
 	z_index = -2
 	add_to_group("bandiera")

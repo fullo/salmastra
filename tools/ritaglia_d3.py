@@ -1,4 +1,4 @@
-"""Ritaglia le tavole del livello 3 del bioma D («La Cattedrale del Vento») e scrive assets/d3.
+"""Ritaglia le tavole del livello 3 del bioma D («La Cattedrale del Vento») e scrive assets/d_3_cattedrale.
 
 Uso: python3 tools/ritaglia_d3.py [cartella con originali/]
 (predefinita: /mnt/project-files/salmastra/bioma-d/livello3). Poi: godot --headless --path . --import
@@ -6,11 +6,11 @@ Uso: python3 tools/ritaglia_d3.py [cartella con originali/]
 Le tavole originali restano nella cartella del progetto, non nel repository.
 
 Uscite:
-- assets/d3/fondali/{tramonto,arcate,primo_piano,arena}.png
-- assets/d3/mostri/<specie>/<animazione>.png e animazioni.json (Libellula, Rotolacampo; a sinistra)
-- assets/d3/mantide/: strisce della Mantide di Vetro, lame di vento e mantide.json
-- assets/d3/terreno/: cime, riempimenti, piattaforma, volta e terreno.json
-- assets/d3/oggetti/: bocche d'aria, vortice, vele, lenti, canne, colonne, archi, bandiera
+- assets/d_3_cattedrale/fondali/{tramonto,arcate,primo_piano,arena}.png
+- assets/d_3_cattedrale/mostri/<specie>/<animazione>.png e animazioni.json (Libellula, Rotolacampo; a sinistra)
+- assets/d_3_cattedrale/mantide/: strisce della Mantide di Vetro, lame di vento e mantide.json
+- assets/d_3_cattedrale/terreno/: cime, riempimenti, piattaforma, volta e terreno.json
+- assets/d_3_cattedrale/oggetti/: bocche d'aria, vortice, vele, lenti, canne, colonne, archi, bandiera
 """
 from pathlib import Path
 import json
@@ -25,7 +25,7 @@ import ritaglia_c3 as base  # noqa: E402
 from prepara_livello3 import riduci, ripetibile, affianca, bordo_pieno  # noqa: E402
 from ritaglia_b3 import pulisci, striscia, salva_png, ripetibile_alfa  # noqa: E402
 
-D3 = Path(__file__).resolve().parent.parent / "assets/d3"
+D3 = Path(__file__).resolve().parent.parent / "assets/d_3_cattedrale"
 base.FONTE = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/salmastra/bioma-d/livello3") / "originali"
 
 

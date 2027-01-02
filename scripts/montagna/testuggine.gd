@@ -49,7 +49,7 @@ func _ready() -> void:
 	add_to_group("boss")
 	vita_max = Partita.vita_mostro(vita_max)
 	vita = vita_max
-	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/montagna/testuggine/animazioni.json"))
+	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/b_1_montagna/testuggine/animazioni.json"))
 	var d: Dictionary = man["testuggine"]
 	var sf := SpriteFrames.new()
 	sf.remove_animation("default")
@@ -57,7 +57,7 @@ func _ready() -> void:
 		var a: Dictionary = d["animations"][anim]
 		if anim in ["ghiaia", "polvere"]:
 			continue
-		var tex: Texture2D = load("res://assets/montagna/" + a["file"])
+		var tex: Texture2D = load("res://assets/b_1_montagna/" + a["file"])
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, a["fps"])
 		sf.set_animation_loop(anim, a["loop"])

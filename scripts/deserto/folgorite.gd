@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_to_group("folgorite")
 	z_index = -1
 	_sprite = Sprite2D.new()
-	_sprite.texture = load("res://assets/deserto/oggetti/folgorite.png")
+	_sprite.texture = load("res://assets/d_1_deserto/oggetti/folgorite.png")
 	_sprite.hframes = 4
 	_sprite.offset.y = -_sprite.texture.get_height() * 0.5 + 2
 	add_child(_sprite)

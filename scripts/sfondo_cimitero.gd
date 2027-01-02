@@ -26,7 +26,7 @@ func _ready() -> void:
 	r.color = Color(0.13, 0.1, 0.17)
 	fondo.add_child(r)
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/piovra/fondale_cimitero.png")
+	s.texture = load("res://assets/e_4_piovra/fondale_cimitero.png")
 	s.centered = false
 	s.position = centro - Vector2(s.texture.get_width() * 0.5, PAVIMENTO_NEL_FONDALE)
 	s.z_index = -9
@@ -38,7 +38,7 @@ func _ready() -> void:
 	telaio.modulate = Color(0.78, 0.72, 0.8)  # è lontana: un po' più scura di ciò che sta davanti
 	add_child(telaio)
 	_ruota = Sprite2D.new()
-	_ruota.texture = load("res://assets/piovra/draga/ruota.png")
+	_ruota.texture = load("res://assets/e_4_piovra/draga/ruota.png")
 	telaio.add_child(_ruota)
 	_luci = Luci.new()
 	_luci.position = s.position

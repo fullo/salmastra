@@ -19,8 +19,8 @@ var _impatto: Texture2D
 func _ready() -> void:
 	add_to_group("colpo_folgore")
 	z_index = 2
-	_arco = load("res://assets/deserto/oggetti/arco.png")
-	_impatto = load("res://assets/deserto/oggetti/arco_impatto.png")
+	_arco = load("res://assets/d_1_deserto/oggetti/arco.png")
+	_impatto = load("res://assets/d_1_deserto/oggetti/arco_impatto.png")
 
 
 func portata() -> float:

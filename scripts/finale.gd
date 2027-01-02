@@ -9,8 +9,8 @@ extends Node2D
 
 signal finito
 
-const Q := "res://assets/finale/quadri/"
-const F := "res://assets/finale/figure/"
+const Q := "res://assets/e_finale/quadri/"
+const F := "res://assets/e_finale/figure/"
 const ACQUA := preload("res://shaders/acqua_finale.gdshader")
 const TENUTA := 1.0  # secondi di tasto premuto per saltare
 const TASTI_SALTO := ["salto", "pausa", "sparo"]

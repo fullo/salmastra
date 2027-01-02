@@ -1,9 +1,9 @@
 """Disegna i cristalli che solo l'Eco frantuma (scripts/vaso.gd): un fascio di lame fredde e opache, con tre archi chiari incisi
-che ricordano la sua onda. Uso: python3 tools/disegna_cristalli_eco.py. Uscite: assets/grotta/oggetti/muto.png, muto_grande.png."""
+che ricordano la sua onda. Uso: python3 tools/disegna_cristalli_eco.py. Uscite: assets/c_1_grotta/oggetti/muto.png, muto_grande.png."""
 import math, random
 from pathlib import Path
 from PIL import Image
-DOVE = Path(__file__).resolve().parent.parent / "assets/grotta/oggetti"
+DOVE = Path(__file__).resolve().parent.parent / "assets/c_1_grotta/oggetti"
 TONI = [(30, 30, 58), (46, 54, 92), (66, 84, 128), (96, 122, 164), (138, 166, 198), (190, 212, 228)]
 BORDO = (16, 14, 32)
 SEGNO = (240, 226, 255)

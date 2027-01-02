@@ -1,20 +1,20 @@
 """Ritaglia le tavole di Francesco per il livello 3 del bioma B («La Cresta Bianca»), in
-assets/b3/originali, e sostituisce la grafica provvisoria di tools/genera_provvisori_b3.py
+assets/b_3_cresta/originali, e sostituisce la grafica provvisoria di tools/genera_provvisori_b3.py
 (stessi nomi di file: va lanciato DOPO quello script).
 
 Uso: python3 tools/ritaglia_b3.py
 
 Uscite:
-- assets/b3/fondali/{cielo,vette,creste,primo_piano,sella}.png
-- assets/b3/mostri/<specie>/<animazione>.png e animazioni.json (Slittone, Mantice, soffio,
+- assets/b_3_cresta/fondali/{cielo,vette,creste,primo_piano,sella}.png
+- assets/b_3_cresta/mostri/<specie>/<animazione>.png e animazioni.json (Slittone, Mantice, soffio,
   Pendente; tutti rivolti a sinistra, ogni specie con una sola misura di fotogramma)
-- assets/b3/salamandra/: strisce intere della Salamandra (cammina, carica, soffio, coda,
+- assets/b_3_cresta/salamandra/: strisce intere della Salamandra (cammina, carica, soffio, coda,
   sconfitta) con salamandra.json (misura, gola e bocca nel fotogramma), più fiato, scheggia
   e blocco dalla tavola dei pezzi
-- assets/b3/valanga/{fronte,corpo,masso}.png (fotogrammi da 128x128)
-- assets/b3/terreno/: cima e riempimento di neve, lastre e neve fragile, piattaforma, cornici
+- assets/b_3_cresta/valanga/{fronte,corpo,masso}.png (fotogrammi da 128x128)
+- assets/b_3_cresta/terreno/: cima e riempimento di neve, lastre e neve fragile, piattaforma, cornici
   (intera e incrinata) e terreno.json
-- assets/b3/oggetti/<nome>.png e oggetti.json: oggetti di scena della cresta
+- assets/b_3_cresta/oggetti/<nome>.png e oggetti.json: oggetti di scena della cresta
 """
 from pathlib import Path
 import json
@@ -29,10 +29,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prepara_livello3 import chiave, riduci, ripetibile, affianca, bordo_pieno  # noqa: E402
 
 RADICE = Path(__file__).resolve().parent.parent
-B3 = RADICE / "assets/b3"
+B3 = RADICE / "assets/b_3_cresta"
 ORIG = B3 / "originali"
 
-# file caricati da Francesco (2026-12-21) -> nome in assets/b3/originali
+# file caricati da Francesco (2026-12-21) -> nome in assets/b_3_cresta/originali
 CARICATI = {
     "Gemini_Generated_Image_4d2c0f5aecc62a81.jpeg": "cielo.jpg",
     "Gemini_Generated_Image_4d2c0f5aecc62a81(1).jpeg": "vette.jpg",

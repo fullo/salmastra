@@ -33,7 +33,7 @@ func _ready() -> void:
 		return
 	if aspetto == "bullone":
 		var b := Sprite2D.new()
-		b.texture = load("res://assets/citta/nemici/bullone.png")
+		b.texture = load("res://assets/e_1_citta/nemici/bullone.png")
 		add_child(b)
 		create_tween().set_loops().tween_property(b, "rotation", TAU, 0.6).from(0.0)
 		return
@@ -67,13 +67,13 @@ static func _frames() -> SpriteFrames:
 	if not _fotogrammi.is_empty():
 		return _fotogrammi["sf"]
 	var sf := SpriteFrames.new()
-	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/mostri/animazioni.json"))
+	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/a_1_salina/mostri/animazioni.json"))
 	var fonti := {"cristallo": ["cannoniere", "proiettile"], "dardo": ["effetti", "dardo"], "onda": ["effetti", "onda"],
 		"cristallo_grande": ["effetti", "cristallo_grande"]}
 	for nome in fonti:
 		var d: Dictionary = man[fonti[nome][0]]
 		var a: Dictionary = d["animations"][fonti[nome][1]]
-		var tex: Texture2D = load("res://assets/mostri/" + a["file"])
+		var tex: Texture2D = load("res://assets/a_1_salina/mostri/" + a["file"])
 		sf.add_animation(nome)
 		sf.set_animation_speed(nome, a["fps"])
 		sf.set_animation_loop(nome, true)

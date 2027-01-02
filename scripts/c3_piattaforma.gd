@@ -23,7 +23,7 @@ func _ready() -> void:
 	add_to_group("piattaforma_risonante")
 	add_to_group("risonante")
 	if _dati.is_empty():
-		_dati = JSON.parse_string(FileAccess.get_file_as_string("res://assets/c3/oggetti/oggetti.json"))
+		_dati = JSON.parse_string(FileAccess.get_file_as_string("res://assets/c_3_geode/oggetti/oggetti.json"))
 	var d: Dictionary = _dati["piattaforme"][misura]
 	_forma = CollisionShape2D.new()
 	var r := RectangleShape2D.new()
@@ -35,7 +35,7 @@ func _ready() -> void:
 	_forma.disabled = true
 	add_child(_forma)
 	_sprite = Sprite2D.new()
-	_sprite.texture = load("res://assets/c3/oggetti/piattaforma_%s.png" % misura)
+	_sprite.texture = load("res://assets/c_3_geode/oggetti/piattaforma_%s.png" % misura)
 	_sprite.region_enabled = true
 	_sprite.centered = false
 	_sprite.position = Vector2(-_largo() * 0.5, -float(d["piano"]))

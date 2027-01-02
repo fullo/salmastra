@@ -4,11 +4,11 @@ extends Area2D
 ## Si crea con LivelloBase._officina(). È composta con oggetti delle tavole già in gioco.
 
 const U := 29.0
-const CASSA := preload("res://assets/citta/oggetti/cassa_campo.png")
-const MAPPA := preload("res://assets/citta/oggetti/mappa.png")
-const PICCONE := preload("res://assets/grotta/oggetti/piccone.png")
-const LANTERNA := preload("res://assets/grotta/oggetti/lanterna.png")
-const ARMA := preload("res://assets/grotta/oggetti/eco_arma.png")
+const CASSA := preload("res://assets/e_1_citta/oggetti/cassa_campo.png")
+const MAPPA := preload("res://assets/e_1_citta/oggetti/mappa.png")
+const PICCONE := preload("res://assets/c_1_grotta/oggetti/piccone.png")
+const LANTERNA := preload("res://assets/c_1_grotta/oggetti/lanterna.png")
+const ARMA := preload("res://assets/c_1_grotta/oggetti/eco_arma.png")
 
 var trovata := false
 var _t := 0.0

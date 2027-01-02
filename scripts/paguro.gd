@@ -1,6 +1,6 @@
 extends Node2D
 ## Il Paguro della Lente, boss del livello 1, in tre fasi.
-## Usa le tavole di Francesco (assets/mostri/paguro): animazioni intere per il corpo,
+## Usa le tavole di Francesco (assets/a_4_faro/paguro): animazioni intere per il corpo,
 ## e i pezzi separati per la lente che vola via, l'ancora piantata e i frammenti del guscio.
 ##   Fase 1, arena di sale: carica laterale (dopo l'urto resta stordito), mortai di cristallo
 ##     (la lente è scoperta mentre spara), chela radente (si passa sotto solo rotolando).
@@ -99,12 +99,12 @@ func _ready() -> void:
 
 
 func _fotogrammi() -> SpriteFrames:
-	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/mostri/animazioni.json"))
+	var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/a_4_faro/animazioni.json"))
 	var d: Dictionary = man["paguro"]["animations"]
 	var sf := SpriteFrames.new()
 	for nome in d:
 		var a: Dictionary = d[nome]
-		var tex: Texture2D = load("res://assets/mostri/" + a["file"])
+		var tex: Texture2D = load("res://assets/a_4_faro/" + a["file"])
 		sf.add_animation(nome)
 		sf.set_animation_speed(nome, a["fps"])
 		sf.set_animation_loop(nome, a["loop"])
@@ -441,7 +441,7 @@ func _inizia_fase3() -> void:
 func _frammenti_guscio() -> void:
 	for i in 4:
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/mostri/paguro/pezzi/frammento_%d.png" % (i + 1))
+		s.texture = load("res://assets/a_4_faro/paguro/pezzi/frammento_%d.png" % (i + 1))
 		get_parent().add_child(s)
 		s.global_position = global_position + Vector2(randf_range(-40, 40), -120)
 		var meta := s.global_position + Vector2(randf_range(-260, 160), 120 + randf_range(0, 40))
@@ -651,7 +651,7 @@ func _finale() -> void:
 	await get_tree().create_timer(1.4).timeout
 	# la lente torna al faro: vola verso l'alto, poi tutto si illumina
 	var l := Sprite2D.new()
-	l.texture = load("res://assets/mostri/paguro/pezzi/lente.png")
+	l.texture = load("res://assets/a_4_faro/paguro/pezzi/lente.png")
 	get_parent().add_child(l)
 	l.global_position = _lente.global_position
 	var tw := l.create_tween()
@@ -788,7 +788,7 @@ class Chela extends Area2D:
 		f.position.y = -(1.3 + 0.95) * U
 		add_child(f)
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/mostri/paguro/pezzi/chela_piccola_aperta.png")
+		s.texture = load("res://assets/a_4_faro/paguro/pezzi/chela_piccola_aperta.png")
 		s.flip_h = dir > 0.0
 		s.position.y = -2.2 * U
 		add_child(s)

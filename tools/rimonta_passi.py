@@ -203,11 +203,11 @@ def mantide():
         zp.disegna(tela, t, su)
         zd.disegna(tela, t, su)
         fr.append(tela)
-    return fr, A / "d3/mantide/cammina.png", 241, 181
+    return fr, A / "d_3_cattedrale/mantide/cammina.png", 241, 181
 
 
 def scorpione():
-    c = cella(A / "vetro2/originali/scorpione-momenti.jpg", 50, 57, 436, 340)
+    c = cella(A / "d_2_fulmini/originali/scorpione-momenti.jpg", 50, 57, 436, 340)
     z1 = dict(coscia=[(262, 250), (274, 247), (287, 250), (288, 262), (276, 264), (262, 268), (250, 264)],
               stinco=[(270, 256), (280, 249), (287, 251), (296, 280), (296, 295), (292, 324), (279, 324), (280, 296), (276, 276)],
               piede=[(278, 318), (293, 318), (298, 330), (296, 334), (285, 334), (277, 322)])
@@ -238,7 +238,7 @@ def scorpione():
         for z in zampe:
             z.disegna(tela, t, su)
         fr.append(tela)
-    return fr, A / "vetro2/scorpione/cammina.png", 240, 187
+    return fr, A / "d_2_fulmini/scorpione/cammina.png", 240, 187
 
 
 NIVES_SCALA = 60 / 108  # come in ritaglia_pose.py: 60 pixel in piedi
@@ -266,7 +266,7 @@ def due_gambe(c, togli, vicina, lontana, bacino, n=8, scossa=1.6):
 
 
 def corazza():
-    c = cella(A / "mostri/originali/corazza-tavola-A.jpg", 71, 183, 150, 122)
+    c = cella(A / "a_1_salina/mostri/originali/corazza-tavola-A.jpg", 71, 183, 150, 122)
     gamba = dict(coscia=[(86, 76), (104, 82), (108, 92), (106, 99), (96, 99), (87, 90)],
                  stinco=[(95, 93), (101, 90), (107, 92), (110, 98), (113, 104), (116, 113), (103, 115), (100, 107), (95, 101)],
                  piede=[(101, 111), (117, 111), (119, 122), (101, 122)])
@@ -277,12 +277,12 @@ def corazza():
     l.piede_da = np.array((63.0, 112.0))
     togli = [[(86, 82), (92, 78), (96, 84), (107, 87), (112, 98), (122, 122), (98, 122), (86, 92)],
              [(61, 86), (66, 80), (73, 78), (74, 90), (72, 122), (46, 122), (46, 109), (58, 105), (61, 98)]]
-    return due_gambe(c, togli, v, l, [(66, 78), (100, 78), (104, 88), (88, 92), (66, 90)], scossa=1.0), A / "mostri/corazza/camminata.png", 80, 63
+    return due_gambe(c, togli, v, l, [(66, 78), (100, 78), (104, 88), (88, 92), (66, 90)], scossa=1.0), A / "a_1_salina/mostri/corazza/camminata.png", 80, 63
 
 
 def sentinella():
     c = np.zeros((210, 244, 4), np.uint8)
-    q = cella(A / "mostri/originali/sentinella-tavola.jpg", 428, 247, 244, 210)[:, ::-1]
+    q = cella(A / "a_1_salina/mostri/originali/sentinella-tavola.jpg", 428, 247, 244, 210)[:, ::-1]
     c[:] = q
     gamba = dict(coscia=[(126, 134), (137, 142), (152, 148), (150, 158), (138, 168), (118, 160), (118, 152)],
                  stinco=[(116, 153), (124, 150), (131, 151), (136, 160), (139, 172), (138, 192), (120, 192), (121, 172), (116, 164)],
@@ -291,7 +291,7 @@ def sentinella():
     v = Zampa(c, **gamba, punti=punti, fase=0.0, ampiezza=22, alzata=12, verso=1, anca=(143, 140), riposo=(140, 190), piega=-0.3)
     l = Zampa(c, **gamba, punti=punti, fase=0.5, ampiezza=22, alzata=12, verso=1, scuro=BUIO, anca=(127, 140), riposo=(126, 190), piega=-0.3)
     togli = [[(128, 133), (136, 142), (157, 149), (162, 156), (190, 180), (186, 209), (100, 209), (105, 185), (113, 156), (116, 148), (122, 148)]]
-    return due_gambe(c, togli, v, l, [(118, 128), (140, 128), (154, 146), (146, 158), (120, 156)], scossa=1.5), A / "mostri/sentinella/camminata.png", 155, 133
+    return due_gambe(c, togli, v, l, [(118, 128), (140, 128), (154, 146), (146, 158), (120, 156)], scossa=1.5), A / "a_1_salina/mostri/sentinella/camminata.png", 155, 133
 
 
 def corazza_senza_scudo():
@@ -304,11 +304,11 @@ def corazza_senza_scudo():
     l = Zampa(c, **gamba, punti=punti, fase=0.5, ampiezza=25, alzata=14, verso=1, scuro=BUIO, anca=(120, 204), riposo=(126, 267), piega=-0.3)
     togli = [[(102, 210), (112, 195), (120, 196), (124, 219), (139, 219), (149, 192), (160, 190), (173, 209), (200, 211), (240, 250), (240, 292), (100, 292)]]
     return due_gambe(c, togli, v, l, [(104, 190), (190, 190), (190, 212), (170, 226), (115, 222)], scossa=1.8), \
-        A / "mostri/corazza_senza_scudo/camminata.png", 71, 70
+        A / "a_1_salina/mostri/corazza_senza_scudo/camminata.png", 71, 70
 
 
 def sentinella_senza_scudo():
-    c = cella(A / "mostri/originali/sentinella-tavola.jpg", 205, 1415, 244, 210)[:, ::-1].copy()
+    c = cella(A / "a_1_salina/mostri/originali/sentinella-tavola.jpg", 205, 1415, 244, 210)[:, ::-1].copy()
     gamba = dict(coscia=[(113, 148), (125, 134), (127, 146), (139, 149), (138, 158), (125, 172), (103, 160), (103, 153)],
                  stinco=[(100, 153), (110, 150), (118, 154), (120, 163), (124, 172), (119, 194), (100, 194), (101, 165)],
                  piede=[(82, 194), (90, 190), (100, 188), (119, 191), (117, 210), (82, 210)])
@@ -317,12 +317,12 @@ def sentinella_senza_scudo():
     l = Zampa(c, **gamba, punti=punti, fase=0.5, ampiezza=22, alzata=12, verso=1, scuro=BUIO, anca=(113, 141), riposo=(111, 191), piega=-0.3)
     togli = [[(95, 146), (102, 148), (109, 147), (124, 128), (128, 132), (131, 146), (150, 149), (165, 185), (165, 210), (80, 210), (80, 185)]]
     return due_gambe(c, togli, v, l, [(98, 126), (128, 126), (148, 146), (136, 158), (102, 152)], scossa=1.5), \
-        A / "mostri/sentinella_senza_scudo/camminata.png", 155, 133
+        A / "a_1_salina/mostri/sentinella_senza_scudo/camminata.png", 155, 133
 
 
 def gargolla():
     """Quattro zampe corte e un passo pesante: una sola zampa in aria per volta. Ogni zampa è un pezzo solo."""
-    c = cella(A / "citta/originali/gargolla-tavola.jpg", 1393, 686, 372, 251)
+    c = cella(A / "e_1_citta/originali/gargolla-tavola.jpg", 1393, 686, 372, 251)
     zampe = [  # contorno, spalla, dove poggia, riposo, fase, davanti al corpo
         ([(200, 205), (230, 205), (230, 232), (212, 251), (189, 251), (195, 232), (201, 222)], (214, 208), (205, 246), (212, 246), 0.5, False),
         ([(100, 200), (125, 198), (128, 214), (106, 222), (104, 251), (73, 251), (73, 222), (86, 206)], (112, 205), (90, 246), (112, 246), 0.75, False),
@@ -347,7 +347,7 @@ def gargolla():
                     dx, dy = passo(t + fase, 26, 13, 0.7)
                     posa(tela, stacca(c, q), (spalla, piede), (np.array(spalla) + su, (riposo[0] + dx, riposo[1] + dy)))
         fr.append(tela)
-    return fr, A / "citta/nemici/gargolla/cammina.png", 86, 58
+    return fr, A / "e_1_citta/nemici/gargolla/cammina.png", 86, 58
 
 
 # Corsa di Nives, un ciclo in 12 pose: caviglia rispetto all'anca (x in avanti, y in giù) e inclinazione del piede in gradi.

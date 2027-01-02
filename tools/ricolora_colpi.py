@@ -9,9 +9,9 @@ import numpy as np
 from PIL import Image
 
 FILE = [
-    "mostri/cannoniere/proiettile", "mostri/cannoniere/impatto",
-    "mostri/effetti/cristallo_grande", "mostri/effetti/cristallo_piccolo", "mostri/effetti/dardo", "mostri/effetti/scintilla",
-    "mostri/paguro/impatto_mortaio", "porto/scolopendra/scheggia", "porto/scolopendra/scoppio",
+    "a_1_salina/mostri/cannoniere/proiettile", "a_1_salina/mostri/cannoniere/impatto",
+    "a_1_salina/mostri/effetti/cristallo_grande", "a_1_salina/mostri/effetti/cristallo_piccolo", "a_1_salina/mostri/effetti/dardo", "a_1_salina/mostri/effetti/scintilla",
+    "a_4_faro/paguro/impatto_mortaio", "a_2_porto/scolopendra/scheggia", "a_2_porto/scolopendra/scoppio",
 ]
 DA, A = (185.0, 288.0), (318.0, 338.0)  # intervallo di tinta in gradi: prima, dopo
 

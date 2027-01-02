@@ -10,9 +10,9 @@ const Segreto := preload("res://scripts/segreto.gd")
 const SogliaArma := preload("res://scripts/soglia_arma.gd")
 ## Per ogni arma: i disegni piccolo e grande, lo strato di collisione (fra i colpi lo guarda solo quell'arma), il suono, i colori.
 const FORME := {
-	"valanga": {"piccolo": preload("res://assets/montagna/oggetti/vaso.png"), "grande": preload("res://assets/montagna/oggetti/vaso_grande.png"),
+	"valanga": {"piccolo": preload("res://assets/b_1_montagna/oggetti/vaso.png"), "grande": preload("res://assets/b_1_montagna/oggetti/vaso_grande.png"),
 		"strato": 16, "suono": ["schianto", -4.0, 1.3], "scoppio": Color(0.8, 0.5, 0.33), "scintille": Color(0.9, 0.68, 0.46)},
-	"eco": {"piccolo": preload("res://assets/grotta/oggetti/muto.png"), "grande": preload("res://assets/grotta/oggetti/muto_grande.png"),
+	"eco": {"piccolo": preload("res://assets/c_1_grotta/oggetti/muto.png"), "grande": preload("res://assets/c_1_grotta/oggetti/muto_grande.png"),
 		"strato": 32, "suono": ["cristallo", 0.0, 0.7], "scoppio": Color(0.55, 0.7, 0.86), "scintille": Color(0.8, 0.9, 1.0)},
 }
 

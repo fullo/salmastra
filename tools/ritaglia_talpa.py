@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Ritaglia le tavole della Talpa della Stella e della sua arena (assets/talpa/originali, approvate
-da Francesco) in strisce di fotogrammi per Godot, più assets/talpa/talpa.json.
+"""Ritaglia le tavole della Talpa della Stella e della sua arena (assets/c_4_talpa/originali, approvate
+da Francesco) in strisce di fotogrammi per Godot, più assets/c_4_talpa/talpa.json.
 
   python3 tools/ritaglia_talpa.py
 
@@ -17,7 +17,7 @@ from PIL import Image
 from ritaglia_gipeto import componenti
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(os.path.dirname(QUI), "assets/talpa")
+OUT = os.path.join(os.path.dirname(QUI), "assets/c_4_talpa")
 ORIG = os.path.join(OUT, "originali")
 
 

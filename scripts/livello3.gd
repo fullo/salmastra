@@ -482,7 +482,7 @@ func _palo(x: float, y0: float, y1: float, vela := -1) -> void:
 	v.offset.y = v.texture.get_height() * 0.5 - 4.0
 
 
-## Oggetto di scena dalle tavole di Francesco (assets/livello3/oggetti): base in pos.
+## Oggetto di scena dalle tavole di Francesco (assets/a_3_tempesta/oggetti): base in pos.
 func _oggetto(nome: String, pos: Vector2, z := -1, specchia := false, tinta := Color(1, 1, 1)) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = load(OGG + nome + ".png")
@@ -511,8 +511,8 @@ func _ringhiera(x0: float, x1: float, y: float) -> void:
 
 # --- Materiali dalle tavole del livello 3 ----------------------------------------------------
 
-const TER := "res://assets/livello3/terreno/"
-const OGG := "res://assets/livello3/oggetti/"
+const TER := "res://assets/a_3_tempesta/terreno/"
+const OGG := "res://assets/a_3_tempesta/oggetti/"
 ## materiale del gioco -> [cima, riempimento] nelle tavole del livello 3
 const MATERIALI3 := {
 	"sabbia": ["duna", "duna"], "sale": ["duna", "duna"], "relitto": ["scafo", "scafo"],

@@ -11,7 +11,7 @@ extends Node2D
 const U := 29.0
 const PREAVVISO := 0.7
 const SPINTA := 95.0 * U  # accelerazione, gravità compresa
-const TEX := "res://assets/d3/oggetti/"
+const TEX := "res://assets/d_3_cattedrale/oggetti/"
 
 var altezza := 8.0 * U
 var larghezza := 2.7 * U

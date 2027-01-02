@@ -1,5 +1,5 @@
 extends Area2D
-## Creature della Cresta Bianca (bioma B, livello 3), animate con le strisce di assets/b3/mostri
+## Creature della Cresta Bianca (bioma B, livello 3), animate con le strisce di assets/b_3_cresta/mostri
 ## (rivolte a sinistra). Rispondono come le altre: colpisci(), urto(), gruppi "bersaglio" e
 ## "creatura", contatto con Nives tramite tocca_nemico().
 ##   Slittone: scarabeo-slitta. In piano cammina piano; su un pendio ritira le zampe e scivola
@@ -91,7 +91,7 @@ func _ready() -> void:
 
 static func _carica() -> Dictionary:
 	if _manifesto.is_empty():
-		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/b3/mostri/animazioni.json"))
+		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/b_3_cresta/mostri/animazioni.json"))
 	return _manifesto
 
 
@@ -102,7 +102,7 @@ static func _fotogrammi(nome: String) -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	for anim in d["animations"]:
 		var a: Dictionary = d["animations"][anim]
-		var tex: Texture2D = load("res://assets/b3/mostri/" + a["file"])
+		var tex: Texture2D = load("res://assets/b_3_cresta/mostri/" + a["file"])
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, a["fps"])
 		sf.set_animation_loop(anim, a["loop"])
