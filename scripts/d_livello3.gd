@@ -250,6 +250,7 @@ func _zona5() -> void:
 # --- Arena della Mantide -----------------------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
 	var x := ARENA_X0
 	for c in CHIAZZE:
 		_vetro(x, c[0], ARENA_Y)

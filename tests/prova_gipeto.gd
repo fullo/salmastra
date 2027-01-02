@@ -15,6 +15,7 @@ var Partita: Node:
 func _initialize() -> void:
 	liv = load("res://scenes/stage_boss_b.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	await _prove()
@@ -235,6 +236,7 @@ func _prove() -> void:
 	Partita.nuova_partita()
 	liv = load("res://scenes/stage_boss_b.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	nives._invulnerabile = 999.0

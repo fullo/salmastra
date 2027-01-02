@@ -3,6 +3,7 @@ extends SceneTree
 func _initialize():
 	var liv = load("res://tests/campo_deserto.gd").new()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	for i in 10: await physics_frame
 	var punti := [["-9", "0", ""], ["20", "0", ""], ["38", "0", "vento"], ["66", "2.5", ""], ["100", "4", ""], ["114", "4", "folgore"]]
 	var k := 0

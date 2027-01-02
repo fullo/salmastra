@@ -34,6 +34,7 @@ func _tappa(nome: String, dati: Array) -> void:
 	var partita := root.get_node("Partita")
 	var liv: Node2D = load("res://scenes/%s.tscn" % nome).instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	partita.stato = partita.Stato.GIOCO
 	await physics_frame
 	var n = liv.nives

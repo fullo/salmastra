@@ -4,6 +4,7 @@ extends SceneTree
 func _initialize():
 	var liv = load(OS.get_environment("SCENA") if OS.get_environment("SCENA") != "" else "res://scenes/livello1.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	for i in 10: await physics_frame
 	var punti := []
 	for a in OS.get_cmdline_user_args():

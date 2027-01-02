@@ -13,6 +13,7 @@ func _initialize() -> void:
 	seed(int(OS.get_environment("SEME")) if OS.get_environment("SEME") != "" else 3)
 	liv = load("res://scenes/c_livello2.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(30)
 	nives = liv.nives
 	Partita.vita_persa.connect(func(): _cadute.append(snappedf(P().x, 0.1)))

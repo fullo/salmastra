@@ -14,6 +14,7 @@ var Partita: Node:
 func _initialize() -> void:
 	liv = load("res://scenes/stage_boss_a.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	await _prove()

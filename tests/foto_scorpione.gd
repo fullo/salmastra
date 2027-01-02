@@ -5,6 +5,7 @@ const U := 29.0
 func _initialize():
 	var liv = load("res://scenes/d_livello2.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	for i in 10: await physics_frame
 	var Partita = root.get_node("/root/Partita")
 	liv.nives.global_position = Vector2(336 * U, -15.1 * U)

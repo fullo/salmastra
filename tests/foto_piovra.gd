@@ -10,6 +10,7 @@ var k := 0
 func _initialize():
 	liv = load("res://scenes/stage_boss_e.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _passa(30)
 	_metti(690.0)
 	await _passa(60)

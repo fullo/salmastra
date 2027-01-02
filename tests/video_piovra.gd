@@ -40,6 +40,7 @@ func _initialize() -> void:
 	Partita.nuova_partita()
 	liv = load("res://scenes/stage_boss_e.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	Partita.vita_persa.connect(func(): vite_perse += 1)

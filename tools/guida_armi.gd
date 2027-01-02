@@ -28,7 +28,7 @@ L'arma adatta fa il doppio del danno, contro i boss una volta e mezza. Quella in
 immune alla Torcia non sente affatto la luce. Le macchine ne sentono al massimo metà, perché il metallo la riflette. Le altre fanno il
 danno normale. Contro chi ha un riparo conta solo il riparo: è adatta l'arma che lo supera o lo consuma, inadatta quella
 che ci rimbalza sopra. Fanno eccezione il Geode e la Chiocciola lucerna: l'Eco li ferisce il doppio anche da chiusi. Il
-Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Nessuna arma è mai obbligatoria.
+Geode si incontra prima di trovare l'Eco: fino ad allora lo si colpisce quando si apre, o con una mina. Solo la Torcia è obbligatoria, per raggiungere i boss (docs/velo-d-ombra.md).
 
 Alcuni mostri si riparano dietro uno scudo o chiudendosi in un guscio. Finché sono riparati:
 

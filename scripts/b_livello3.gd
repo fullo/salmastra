@@ -301,6 +301,7 @@ func _zona5() -> void:
 # --- Arena della Salamandra -------------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
 	# la cresta di destra: dopo la vittoria si apre sulla discesa finale
 	_cresta_destra = _rett(ARENA_X1, ARENA_Y, ARENA_X1 + 6, ARENA_Y + 14, "neve")
 	_rampa(Vector2(ARENA_X1, ARENA_Y), Vector2(ARENA_X1 + 22, ARENA_Y - 8), 12.0, "neve")

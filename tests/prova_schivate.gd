@@ -26,6 +26,7 @@ func _initialize() -> void:
 func _paguro() -> void:
 	liv = load("res://scenes/stage_boss_a.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	Partita.nuova_partita()
@@ -112,6 +113,7 @@ func _posto_libero(b: Node, ombre: Array) -> float:
 func _scolopendra() -> void:
 	liv = load("res://scenes/livello2.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	for c in liv.get_children():

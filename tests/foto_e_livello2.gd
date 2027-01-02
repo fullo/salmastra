@@ -5,6 +5,7 @@ extends SceneTree
 func _initialize():
 	var liv = load("res://scenes/e_livello2.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	for i in 10: await physics_frame
 	root.get_node("/root/Partita").process_mode = Node.PROCESS_MODE_DISABLED
 	if "boss" in OS.get_cmdline_user_args():

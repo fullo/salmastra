@@ -599,6 +599,7 @@ func _rosa_per_il_boss() -> void:
 # --- Il bacino di carenaggio e il boss -------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, 0, -ARENA_Y)  # si tira dalla banchina, prima dei gradoni
 	# gradoni del bacino per scendere
 	_suolo(398, ARENA_X1, ARENA_Y, "pietra", 8.0)
 	_rett(398, -3, 400, 0, "pietra")
