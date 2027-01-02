@@ -256,6 +256,7 @@ func _tana() -> void:
 # --- Lo spiazzo e il boss -------------------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
 	_rett(ARENA_X1, ARENA_Y - 40, ARENA_X1 + 12, ARENA_Y + 26, "sabbia")
 	for x in [ARENA_X0 + 2.0, ARENA_X1 - 2.0]:
 		var a := Folgoriti.Albero.new()

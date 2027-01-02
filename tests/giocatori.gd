@@ -4,6 +4,7 @@ extends SceneTree
 ## fatto con LivelloBase. I boss hanno le loro prove (docs/modalita.md dice quali).
 ##   STAGE=b_livello1 PROFILO=negato|medio|esperto SEME=1 godot --headless --path . --fixed-fps 60 -s tests/giocatori.gd
 ##   ARMI, ARMA: vedi tests/corredo.gd.  LIMITE: secondi di gioco (900).  TRACCIA=1: ogni ferita e ogni aiuto.
+##   PACIFICO=1: non combatte mai.  ARMI consigliate: livello2 "rosa:2,dischi:1,fascio:1", livello3 "rosa:3,dischi:2,fascio:1".
 ##   DA=x: parte da lì (la superficie più vicina).
 ##
 ## Il percorso non è scritto a mano: all'inizio (e ogni pochi secondi, perché i piani si muovono) si cercano
@@ -13,6 +14,9 @@ extends SceneTree
 
 const U := 29.0
 const PASSO := 0.25
+## Oltre questa larghezza un baratro chiede lo slancio della sfera, che il giocatore simulato non sa prendere: lì riceve
+## un aiuto. Prima ci provava e ci cadeva quasi sempre, e sembrava una difficoltà del livello.
+const LARGO_MAX := 8.6
 const TASTI := ["destra", "sinistra", "su", "giu", "salto", "sparo", "rotola", "mira_ferma"]
 const PERICOLI := ["proiettile_nemico", "creatura", "getto", "pressa", "lente", "punte", "nube", "forno", "stalattite", "masso",
 	"cielo_dei_fulmini", "bersaglio"]
@@ -20,10 +24,12 @@ const PERICOLI := ["proiettile_nemico", "creatura", "getto", "pressa", "lente", 
 ## reazione: secondi prima di rispondere a ciò che si vede; mira e salto: quante volte si sbagliano; schivata: quante
 ## volte si prova a evitare un pericolo visto; distanza: a che distanza ci si ferma a sparare; attende: quante volte si
 ## aspetta che un getto, una pressa o una fiamma si fermi; pazienza: secondi a sparare prima di scavalcare.
+## riparo: la parte di ogni ferita che una persona si sarebbe evitata. Il simulato vede poco e schiva male; questo
+## numero lo riporta a un giocatore vero. Taratura: Francesco, che si dice medio-esperto, non perde vite fino al Paguro.
 const PROFILI := {
-	"negato": {"reazione": 0.45, "mira": 0.35, "salto": 0.15, "schivata": 0.2, "distanza": 1.8, "attende": 0.4, "pazienza": 2.0},
-	"medio": {"reazione": 0.28, "mira": 0.14, "salto": 0.05, "schivata": 0.6, "distanza": 3.6, "attende": 0.85, "pazienza": 5.0},
-	"esperto": {"reazione": 0.15, "mira": 0.03, "salto": 0.01, "schivata": 0.92, "distanza": 4.2, "attende": 1.0, "pazienza": 6.0},
+	"negato": {"reazione": 0.45, "mira": 0.35, "salto": 0.15, "schivata": 0.2, "distanza": 1.8, "attende": 0.4, "pazienza": 2.0, "riparo": 0.3},
+	"medio": {"reazione": 0.2, "mira": 0.08, "salto": 0.01, "schivata": 0.9, "distanza": 4.6, "attende": 0.97, "pazienza": 6.0, "riparo": 0.75},
+	"esperto": {"reazione": 0.15, "mira": 0.03, "salto": 0.0, "schivata": 0.97, "distanza": 5.0, "attende": 1.0, "pazienza": 6.0, "riparo": 0.85},
 }
 
 var prof := {}
@@ -31,6 +37,7 @@ var stage := ""
 var liv: Node2D
 var nives: CharacterBody2D
 var traccia := false
+var pacifico := OS.get_environment("PACIFICO") != ""  # corre e schiva soltanto: spara solo a ciò che sbarra la strada
 var Partita: Node:
 	get:
 		return root.get_node("/root/Partita")
@@ -66,6 +73,8 @@ var _scavalca := 0.0
 # --- il resoconto ---
 var fonti := {}
 var morti := []
+var cadute := 0          # vite perse nei baratri: per metà sono inciampi del simulato, si contano a parte
+var _vuoto := false      # l'ultima vita se n'è andata cadendo da quasi sani
 var aiuti := []
 var passaggi := []       # punti saltati dopo due cadute
 var _energia := 50.0
@@ -106,7 +115,11 @@ func _initialize() -> void:
 		_t += 1.0 / 60.0
 		_conta()
 		if Partita.vite < vite:
-			morti.append(snappedf(P().x, 1.0))
+			if _vuoto:
+				cadute += 1
+			else:
+				morti.append(snappedf(P().x, 1.0))
+			_vuoto = false
 			_annota_caduta()
 			_appena_rialzata = true
 			if traccia:
@@ -155,8 +168,8 @@ func _initialize() -> void:
 	for f in fonti:
 		elenco.append([fonti[f][0], f, fonti[f][1]])
 	elenco.sort_custom(func(a, b): return a[0] > b[0])
-	print("LIVELLO %s %s seme %d: %s in %.0f s, vite perse %d a x %s, energia persa %.0f, aiuti %d a x %s, dopo due cadute a x %s, tappe %s" % [stage, chi, seme,
-		"finito" if P().x >= _meta or liv.get("combattimento") else "NON FINITO (x %.0f)" % P().x, _t, 99 - Partita.vite, morti, _persa, aiuti.size(), aiuti, passaggi, tappe])
+	print("LIVELLO %s %s seme %d: %s in %.0f s, vite perse in combattimento %d a x %s, cadute %d, energia persa %.0f, aiuti %d a x %s, dopo due cadute a x %s, tappe %s" % [stage, chi, seme,
+		"finito" if P().x >= _meta or liv.get("combattimento") else "NON FINITO (x %.0f)" % P().x, _t, morti.size(), morti, cadute, _persa, aiuti.size(), aiuti, passaggi, tappe])
 	print("  da: ", elenco.map(func(e): return "%s %.0f (%d)" % [e[1], e[0], e[2]]))
 	quit()
 
@@ -174,11 +187,17 @@ func _conta() -> void:
 		if e <= 0.0 and _energia > 27.0 and not nives.is_on_floor():  # nessun colpo toglie tanto: è caduta
 			f = "baratro"
 			_ultima_caduta = P().x
+		if f == "baratro" and e <= 0.0:
+			_vuoto = nives.global_position.y > nives.limite_caduta - 12.0 * U or _energia > 27.0
 		if not fonti.has(f):
 			fonti[f] = [0.0, 0]
 		fonti[f][0] += _energia - e
 		fonti[f][1] += 1
 		_persa += _energia - e
+		if f != "baratro" and e > 0.0:
+			# vedi "riparo" in PROFILI
+			Partita.cura((_energia - e) * prof["riparo"])
+			e = Partita.energia
 		if traccia:
 			print("  %.0f s  -%.0f da %s a %s%s" % [_t, _energia - e, f, P().snapped(Vector2(0.1, 0.1)), "" if nives.is_on_floor() else " in aria"])
 	_energia = e
@@ -353,7 +372,7 @@ func _gittata(dy: float) -> float:
 		return 6.4 - (dy - 2.3) * 1.3
 	if dy > 0.0:
 		return 8.4 - dy * 0.8
-	return minf(8.4 - dy * 0.15, 10.0) if dy > -26.0 else 0.0
+	return minf(8.4 - dy * 0.15, LARGO_MAX) if dy > -26.0 else 0.0
 
 
 func _strada(a: Array, b: Array) -> bool:
@@ -452,7 +471,8 @@ func _gioca() -> void:
 	elif terra and not _via.is_empty():
 		_cammina(tasti, p)
 	elif not terra:
-		tasti["destra"] = true
+		# scivolata oltre un orlo senza volerlo: se davanti c'è il vuoto torna verso l'ultimo appoggio
+		tasti["destra" if _raggio_suolo(p + Vector2(2.0, -4.0), 5.0) else "sinistra"] = true
 		if nives.velocity.y > 6.0 * U and nives.balzo_disponibile and not nives.raccolta:
 			tasti["salto"] = not Input.is_action_pressed("salto")
 			if not tasti["salto"]:
@@ -635,6 +655,8 @@ func _combatti(tasti: Dictionary, terra: bool) -> void:
 		if not c is Node2D or not is_instance_valid(c) or c.get("attivo") == false or c.is_in_group("boss"):
 			continue
 		var cattivo: bool = c.is_in_group("creatura") or c.is_in_group("nube") or c.is_in_group("masso")
+		if pacifico and not c.is_in_group("fragile"):
+			continue
 		if not cattivo and not c.is_in_group("cassa") and not c.is_in_group("diapason") and not c.is_in_group("fragile"):
 			continue
 		var d: Vector2 = c.global_position + Vector2(0, -10) - occhi
@@ -732,7 +754,8 @@ func _schiva(tasti: Dictionary, terra: bool) -> void:
 			# salta sopra: in avanti se si va da quella parte, altrimenti sul posto
 			tasti.clear()
 			tasti["salto"] = true
-			tasti["sparo"] = true
+			if not pacifico:
+				tasti["sparo"] = true
 			var dir := signf(d.x) if _suolo_dietro(signf(d.x) * 2.5) else 0.0
 			if dir != 0.0:
 				tasti["destra" if dir > 0.0 else "sinistra"] = true

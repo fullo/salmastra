@@ -25,6 +25,7 @@ func _initialize() -> void:
 	seed(int(seme) if seme != "" else 1)
 	liv = load("res://scenes/c_livello2.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	for c in liv.get_children():

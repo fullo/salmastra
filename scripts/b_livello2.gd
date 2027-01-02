@@ -631,6 +631,7 @@ func _quota_fine_discesa() -> float:
 # --- La stazione di vetta e il boss -------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
 	_rett(ARENA_X1, ARENA_Y, ARENA_X1 + 12, ARENA_Y + 24, "roccia")
 	# le due funi di servizio su cui corre la Cabina Madre
 	var quota: float = ARENA_Y + CabinaMadre.FUNE_SU

@@ -60,6 +60,7 @@ const RIPOSO := {"scarabeo": "camminata", "falena": "volo", "cannoniere": "attes
 func _ready() -> void:
 	add_to_group("bersaglio")
 	add_to_group("creatura")
+	LuceMostri.accendi(self, specie)
 	collision_layer = 4
 	collision_mask = 2
 	_dati = _carica()[specie]

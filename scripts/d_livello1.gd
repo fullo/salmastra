@@ -211,6 +211,7 @@ func _zona4() -> void:
 # --- L'imbuto del Formicaleone ----------------------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ORLO)
 	_suolo(ARENA_X0, ARENA_X0 + 2.6, ORLO, "sabbia")
 	_rampa(Vector2(ARENA_X0 + 2.6, ORLO), Vector2(ARENA_X0 + 9.0, ARENA_Y), 12.0, "sabbia")
 	_suolo(ARENA_X0 + 9.0, ARENA_X1 - 9.0, ARENA_Y, "sabbia")

@@ -365,6 +365,7 @@ func _zona4() -> void:
 # --- Arena della Manta ----------------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
 	_rett(ARENA_X1, ARENA_Y, ARENA_X1 + 12, ARENA_Y + 30, "relitto")
 	# parapetto al centro: riparo dal vento del battito d'ali
 	_rett(578.5, ARENA_Y, 579.5, ARENA_Y + 1.0, "relitto")

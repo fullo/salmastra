@@ -9,6 +9,7 @@ var k := 0
 func _initialize():
 	liv = load("res://scenes/stage_boss_a.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	for i in 10: await physics_frame
 	liv.nives._invulnerabile = 9999.0
 	_metti(718.0)

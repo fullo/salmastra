@@ -3,6 +3,7 @@ extends SceneTree
 func _initialize():
 	var liv = load("res://scenes/c_livello1.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	for i in 5: await physics_frame
 	var n = liv.nives
 	n.global_position = Vector2(412 * 29, -4 * 29 - 2)

@@ -19,6 +19,7 @@ var Partita: Node:
 func _initialize() -> void:
 	liv = load("res://scenes/e_livello1.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	var parte := OS.get_environment("PARTE")

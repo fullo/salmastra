@@ -243,6 +243,7 @@ func _zona5() -> void:
 # --- Arena della Gru ------------------------------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
 	arena_x0 = ARENA_X0
 	arena_x1 = ARENA_X1
 	arena_y = ARENA_Y

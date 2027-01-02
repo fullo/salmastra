@@ -13,10 +13,9 @@ Regola di Francesco (24 dicembre 2026): Nives porta quattro armi, così ogni par
   asciutta, stiva). Nei primi due biomi non ce ne sono: le armi sono al massimo quattro e Nives le porta già tutte.
 - **Armi messe via**: conservano i potenziamenti. Una cassa che le riguarda potenzia l'arma in mano, come per le armi
   non ancora trovate.
-- **Nessuna arma è obbligatoria**: ogni boss si batte con qualunque arsenale. Colpo a terra e mine ci sono sempre.
-- **Torcia**: conta fra le quattro e fa metà del danno che faceva fino alla 0.8. Chi la mette via
-  rinuncia a parte delle lanterne segrete: è voluto. Con l'Eco può accendere solo quelle entro 6 unità (8 al livello III), e in cambio porta
-  un'arma che fa più danno. Se ne colpisce una, l'aiuto glielo ricorda.
+- **Torcia**: conta fra le quattro e, una volta trovata, non si mette via: apre la strada a ogni boss (Francesco,
+  2 gennaio 2027; docs/velo-d-ombra.md). Fa metà del danno che faceva fino alla 0.8.
+- **Nessun'altra arma è obbligatoria**: ogni boss si batte con qualunque arsenale. Colpo a terra e mine ci sono sempre.
 
 ## Nel codice
 

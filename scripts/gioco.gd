@@ -593,7 +593,7 @@ func _su_livello_superato() -> void:
 	_vittoria_pronta = true
 	get_tree().paused = true
 	Suoni.musica("vittoria")
-	var bonus_tempo := int(Partita.tempo) * 50
+	var bonus_tempo := Partita.bonus_tempo()
 	var ultimo := _stage + 1 >= sequenza().size()
 	var nome: String = livello.get("nome_livello") if livello.get("nome_livello") else "Livello"
 	_schermata("IL FARO È ACCESO" if livello.has_method("faro_acceso") else "LIVELLO SUPERATO",

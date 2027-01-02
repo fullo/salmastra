@@ -425,9 +425,18 @@ func _rampa_sottile(da: Vector2, a: Vector2) -> void:
 	forma.one_way_collision_margin = 8.0
 
 
+## Il velo davanti alla Sentinella chiede la Torcia. A chi arriva senza, accanto al velo si apre una galleria che torna
+## alla rupe: da lì in avanti ci sono quattro segreti, e per la Torcia ne bastano tre.
+func _ritorno_ai_segreti() -> void:
+	var p := _passaggio(Vector2(682, 23), Vector2(296, -3))
+	p.se_manca = "fascio"
+
+
 # --- Pianerottolo e arena del boss ------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
+	_ritorno_ai_segreti()
 	_rett(664, 21, ARENA_X1 + 2.0, 23, "pietra")
 	_piattaforma(657.5, 663.5, 21.4, "pietra")
 	_salvataggio(Vector2(676, 23))

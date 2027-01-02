@@ -339,6 +339,7 @@ func _zona4() -> void:
 # --- Arena della Testuggine ----------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y0)
 	# la lastra sale verso destra; in fondo la parete della cresta
 	_rampa(Vector2(ARENA_X0, ARENA_Y0), Vector2(ARENA_X1, ARENA_Y1), 12.0, "roccia")
 	_rett(ARENA_X1, ARENA_Y1, ARENA_X1 + 12, ARENA_Y1 + 30, "roccia")

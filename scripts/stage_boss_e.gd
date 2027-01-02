@@ -61,6 +61,7 @@ func _costruisci() -> void:
 	_rett(676, VOLTA, ARENA_X0, VOLTA + 6.0, "metallo")
 	_fondo(676, PAVIMENTO, ARENA_X0, VOLTA, "metallo", 0.6)
 	_salvataggio(Vector2(690, PAVIMENTO))
+	_velo(ARENA_X0, PAVIMENTO)
 	_cartello(686, "Il cimitero delle macchine. L'ultima draga non si è mai fermata.")
 	cartelli[-1][2] = (ARENA_X0 + 1.0) * U
 	_arredo("mucchio_1", 680.5, false, 0.75)

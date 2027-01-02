@@ -15,6 +15,7 @@ var Partita: Node:
 func _initialize() -> void:
 	liv = load("res://scenes/livello2.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	# le creature restano ferme durante queste prove: si prova solo il percorso

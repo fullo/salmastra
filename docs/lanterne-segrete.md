@@ -8,8 +8,9 @@ in vista, nascoste nei blocchi da distruggere, o in alto dove Nives non arriva m
   dicembre 2026). Gli altri colpi le fanno tintinnare.
 - Se Nives non ha ancora la Torcia, il primo colpo su una lanterna in ogni livello fa comparire in alto l'aiuto «Forse
   ti serve una torcia per accenderla: torna più tardi.» (richiesta di Francesco, 24 dicembre 2026).
-- Se porta l'Eco, l'aiuto dice di avvicinarsi. Se invece la Torcia l'ha trovata ma messa via (docs/arsenale.md), l'aiuto gli ricorda proprio questo.
-- Sono **sempre facoltative**: la Torcia si può non avere, quindi nessun passaggio obbligato le richiede.
+- Se porta l'Eco, l'aiuto dice di avvicinarsi.
+- Sono **sempre facoltative**: nel primo livello la Torcia si può non avere ancora. La strada verso i boss la chiude un'altra
+  lanterna, quella del velo d'ombra (docs/velo-d-ombra.md).
 - Quelle col premio contano fra i segreti del livello e ne seguono la regola (`Partita.scopri_segreto`): danno il
   pezzo d'arma mancante, altrimenti il loro premio. Il premio vola da Nives, anche da dove non si arriva.
 - Quelle coi mostri non contano fra i segreti; battuti tutti i mostri, arriva comunque un premio.

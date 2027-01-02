@@ -1257,9 +1257,6 @@ msgstr "Maybe you need a torch to light it: come back later."
 msgid "L'onda dell'Eco può accenderla, se le arrivi vicino."
 msgstr "The Echo's wave can light it, if you get close."
 
-msgid "Ci vorrebbe la Torcia, ma l'hai messa via."
-msgstr "You would need the Torch, but you put it away."
-
 msgid "La luce ha svegliato qualcosa!"
 msgstr "The light woke something up!"
 
@@ -2914,3 +2911,13 @@ msgstr "Space: continue"
 
 msgid "La corazza non regge a lungo: rialzati, o perderai energia. In piedi si ricarica in 5 secondi."
 msgstr "Your armour can't hold for long: stand up, or you'll lose energy. It recharges in 5 seconds while you stand."
+
+#. velo.gd
+msgid "Un velo d'ombra chiude la strada: accendi la sua lanterna con la Torcia (Q cambia arma)."
+msgstr "A veil of shadow blocks the way: light its lantern with the Torch (Q switches weapon)."
+
+msgid "Solo la luce della Torcia scioglie questo velo. Ne hai %d pezzi su %d: gli altri sono nei segreti, alle tue spalle."
+msgstr "Only the light of the Torch dissolves this veil. You have %d of its %d pieces: the rest are in the secrets behind you."
+
+msgid "La Torcia resta con Nives: apre la strada ai boss."
+msgstr "The Torch stays with Nives: it opens the way to the bosses."

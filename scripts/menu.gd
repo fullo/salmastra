@@ -153,7 +153,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			_descrivi(clampi(da, 0, voci.size() - 1))
 		"metti_via":
 			y = 176.0
-			voci = Partita.armi_portate().map(func(a): return [a, _riga_arma(a)])
+			voci = Partita.armi_portate().filter(func(a): return a != Partita.ARMA_FISSA).map(func(a): return [a, _riga_arma(a)])
 			if da < 0:
 				da = voci.map(func(v): return v[0]).find(Partita.arma)
 			_descrivi(clampi(da, 0, voci.size() - 1))
@@ -204,6 +204,9 @@ func _tocca_arma(a: String) -> void:
 	if pagina == "metti_via":
 		_via = a
 		_entra("conferma_via")
+		return
+	if a == Partita.ARMA_FISSA and Partita.porta(a):
+		scrivi.call("ARSENALE", "La Torcia resta con Nives: apre la strada ai boss.", PREGI[a], 0.8)
 		return
 	if Partita.porta(a):
 		if Partita.armi_portate().size() <= 1:

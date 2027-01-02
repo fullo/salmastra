@@ -8,6 +8,7 @@ var k := 0
 func _initialize():
 	liv = load("res://scenes/d_livello3.tscn").instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(10)
 	root.get_node("/root/Partita").energia = 5000.0
 	liv.nives.global_position = Vector2(502.5 * U, 0.9 * U)

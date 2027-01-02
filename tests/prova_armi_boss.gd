@@ -51,6 +51,7 @@ func _scontro(stage: String, arma: String, fasi: int) -> Dictionary:
 	Partita.arma = arma
 	liv = load("res://scenes/%s.tscn" % stage).instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	Partita.stato = Partita.Stato.GIOCO
 	nives = liv.nives

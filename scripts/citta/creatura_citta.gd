@@ -56,6 +56,7 @@ const BOCCA := {"topo": Vector2(22, -15), "gargolla": Vector2(26, -29)}
 func _ready() -> void:
 	add_to_group("bersaglio")
 	add_to_group("creatura")
+	LuceMostri.accendi(self, specie)
 	add_to_group("creatura_citta")
 	collision_layer = 4
 	collision_mask = 2

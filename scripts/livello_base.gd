@@ -16,6 +16,7 @@ const Falsa := preload("res://scripts/falsa.gd")
 const Passaggio := preload("res://scripts/passaggio.gd")
 const Stormo := preload("res://scripts/stormo.gd")
 const Segreto := preload("res://scripts/segreto.gd")
+const Velo := preload("res://scripts/velo.gd")
 const Lanterna := preload("res://scripts/lanterna_segreta.gd")
 const BloccoLanterna := preload("res://scripts/blocco_lanterna.gd")
 
@@ -98,8 +99,20 @@ func _ready() -> void:
 ## Dice a Partita quanti segreti ha il livello e quali armi vi si ricompongono.
 ## Va richiamata anche dopo Partita.nuova_partita() (dalla schermata del titolo).
 func registra_in_partita() -> void:
+	Partita.punti_mostri = _valore_dei_mostri()
 	var segreti := get_children().filter(func(n): return n.is_in_group("segreto") or n.is_in_group("lanterna_con_premio")).size()
 	Partita.inizia_livello(scene_file_path if scene_file_path != "" else String(name), segreti, armi_da_trovare)
+
+
+## I punti che si fanno abbattendo tutti i mostri comuni del livello, stormi compresi.
+func _valore_dei_mostri() -> int:
+	var n := 0
+	for c in get_children():
+		if c is Stormo:
+			n += c.quante * Mostro.PUNTI["rondine"]
+		elif c.is_in_group("creatura") and c.get("specie") != null and c.get("sentinella") != true:
+			n += c.PUNTI.get(c.specie, 0)
+	return n
 
 
 ## Da ridefinire: costruisce il livello.
@@ -650,6 +663,17 @@ func _lanterna_mostri(pos: Vector2, mostri: Array, premio := "energia", appesa :
 	l.position = u(pos.x, pos.y)
 	add_child(l)
 	return l
+
+
+## Velo d'ombra sulla soglia dell'arena: lo scioglie solo la Torcia (vedi velo.gd). `x0` è l'inizio dell'arena: il velo
+## sta dove poi si chiude il cancello. `y` è il pavimento da cui si tira,
+## `scende` quanto più in basso arriva quello dell'arena.
+func _velo(x0: float, y: float, scende := 0.0) -> Node2D:
+	var v := Velo.new()
+	v.scende = scende
+	v.position = u(x0 - 0.5, y)
+	add_child(v)
+	return v
 
 
 ## Officina nascosta: un banco dove ricomporre l'arsenale (vedi officina.gd). Mai nel primo livello di un bioma.
