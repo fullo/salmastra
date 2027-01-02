@@ -325,6 +325,7 @@ func _zona1() -> void:
 	_rett(-20, -12, -12, 24, "sale")
 	_suolo(-14, 14, 0)
 	_salvataggio(Vector2(-3, 0))
+	_officina(Vector2(5, 0), true)
 	_cartello(-6, "Le saline del porto. Le vasche sono secche: la crosta di sale regge un attimo e poi cede.")
 	_vasca(14, 22, 0)
 	_creatura("geode", Vector2(18, -2))

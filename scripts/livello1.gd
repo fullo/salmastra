@@ -130,6 +130,7 @@ func _zona1() -> void:
 	_suolo(-14, 30, 0)
 	_scrigno_nella_parete()
 	_salvataggio(Vector2(-3, 0))
+	_officina(Vector2(7, 0), true)
 	_cartello(-6, "Corri, salta (più a lungo tieni Spazio, più in alto) e spara con J. Tieni L per mirare da fermo in 8 direzioni.")
 	_cassa(Vector2(8, 3.2), "lampo")  # la Rosa cresce più avanti: qui si parte con un colpo solo
 	_piattaforma(12, 16, 2.5)

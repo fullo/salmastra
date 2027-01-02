@@ -103,6 +103,7 @@ func _zona1() -> void:
 	_rett(-20, -12, -12, 24, "roccia")
 	_suolo(-14, 18, 0, "sentiero")
 	_salvataggio(Vector2(-3, 0))
+	_officina(Vector2(5, 0), true)
 	_cartello(-6, "I Tornanti: il sentiero sale dai relitti alle prime creste. In discesa la sfera (K) prende slancio.")
 	_cartello(5, "Qui si ricompone la Valanga: tre pezzi nei segreti. Spara palle pesanti che rotolano giù per i pendii.")
 	_montanaro("ariete", Vector2(13, 0), {"raggio_pascolo": 3.0})

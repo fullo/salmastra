@@ -13,6 +13,10 @@ La Torcia è a parte (Francesco, 2 gennaio 2027): serve sempre, quindi ha un tas
   deserto di vetro e città riemersa, sempre in una stanza che è già un segreto (tronco cavo, pareti false, fontana
   asciutta, stiva). Fino alla grotta le armi sono al massimo quattro e Nives le
   porta già tutte: lì l'officina serve solo a chi ricomincerà con le armi trovate.
+- **Officine in vista** (Francesco, 2 gennaio 2027): all'inizio di ogni livello del mare prosciugato e della montagna, poco dopo la
+  prima lanterna. Sono spente e mute finché Nives porta già tutte le sue armi, cioè per tutta la prima partita; si accendono quando ne
+  possiede più di quattro, quindi ricominciando con le armi trovate ([ripartenza.md](ripartenza.md)). Negli altri biomi non ci sono: quelle
+  nascoste restano un premio per chi esplora.
 - **Armi messe via**: conservano i potenziamenti. Una cassa che le riguarda potenzia l'arma in mano, come per le armi
   non ancora trovate.
 - **Torcia**: si tiene premuto I (o F) sulla tastiera, LT (L2) sul joypad, il pulsante con la lanterna sui telefoni, e si usa
@@ -31,14 +35,14 @@ La Torcia è a parte (Francesco, 2 gennaio 2027): serve sempre, quindi ha un tas
 - Salvataggio: `messe_via` e `arsenale_da_rifare` sono in `DA_CONSERVARE`. Una partita della 0.8 con più di quattro armi
   fa ricomporre l'arsenale alla ripresa; in una di quando la Torcia occupava un posto, quel posto lo riprende un'arma messa via.
 - Schermate: pagine `arsenale`, `metti_via` e `conferma_via` di `menu.gd`, con tastiera, joypad o mouse.
-- Officina: `LivelloBase._officina(pos)`, `officina.gd`. Mettila in una stanza nascosta, sul pavimento.
+- Officina: `LivelloBase._officina(pos)`, `officina.gd`. Mettila in una stanza nascosta, sul pavimento. Con `true` come secondo argomento è quella in vista, spenta finché non serve.
 - Solo boss (`--boss`): dal quarto boss in poi si sceglie l'arsenale prima dello scontro, con una proposta già pronta.
 - Chi aggiunge un'arma: una riga in `PREGI` (`menu.gd`) e la gemma in `Premio.gemma`.
 
 ## Prove
 
 - `tests/prova_arsenale.gd`: regole, schermate, salvataggio, danno della Torcia. Foto: `tests/foto_arsenale.gd`.
-- `tests/prova_officine.gd`: dove sono le officine, che ci si arrivi a piedi e che il cambio si possa rifare.
+- `tests/prova_officine.gd`: dove sono le officine, che quelle in vista restino spente finché non servono, che ci si arrivi a piedi e che il cambio si possa rifare.
 - `STAGE=<scena> tests/prova_armi_boss.gd`: un giocatore automatico affronta il boss con un'arma sola alla volta. In ogni
   fase devono poterlo ferire almeno quattro armi su sette, così qualunque arsenale ne contiene una; nel mare
   prosciugato devono bastare sia la Rosa sia i Dischi. Verifica che i colpi arrivino a segno, non quanto è difficile

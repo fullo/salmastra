@@ -38,7 +38,7 @@ meccanismo muove qualcosa nella stessa inquadratura, così si capisce che cosa s
 - **Meccanismi della Folgore** (`scripts/argano.gd`, `LivelloBase._argano`): accanto c'è la stessa folgorite della lezione nelle Dune
   Lucide, che ogni tanto fa una scintilla.
 - **Grate** (`scripts/grata.gd`, `LivelloBase._grata`): la stessa della città, sopra un vano in cui lo scrigno si intravede. Aperta, resta aperta.
-- Per aprirli tutti servono quattro armi: Valanga, Eco, Folgore e Calamita. Nel primo bioma non ci sono officine, quindi conta la scelta iniziale.
+- Servono quattro armi: Valanga, Eco, Folgore e Calamita. All'inizio di ogni livello dei primi due biomi un'officina permette di cambiarle ([arsenale.md](arsenale.md)).
 
 ## Prove
 

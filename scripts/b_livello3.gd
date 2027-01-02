@@ -125,6 +125,7 @@ func _zona1() -> void:
 	_rett(-20, -12, -12, 24, "neve")
 	_suolo(-14, 10, 0, "neve")
 	_salvataggio(Vector2(-3, 0))
+	_officina(Vector2(5, 0), true)
 	_cartello(-6, "La Cresta Bianca: la cima più alta, tutta sale gelato. Gli Slittoni scivolano giù dai pendii a testa bassa: saltali, o aspettali in fondo.")
 	_rampa(Vector2(10, 0), Vector2(18, 4), 12.0, "neve")
 	_suolo(18, 26, 4, "neve")

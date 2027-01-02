@@ -101,6 +101,7 @@ func _zona1() -> void:
 	_rett(-20, -12, -12, 24, "sale")
 	_suolo(-14, 40, 0)
 	_salvataggio(Vector2(-3, 0))
+	_officina(Vector2(7, 0), true)
 	_cartello(-6, "La grande bufera arriva a ondate: quando soffia, la sabbia nasconde tutto e il vento spinge. Raccolta a sfera (K) resisti meglio.")
 	_palo(14, 0, 8)
 	_fanale(Vector2(15.2, 6.0), 1.6)

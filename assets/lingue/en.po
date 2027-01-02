@@ -1596,8 +1596,8 @@ msgstr "PUT IT AWAY?"
 msgid "Potrai riprenderla, coi suoi potenziamenti, solo in un'officina nascosta."
 msgstr "You can take it back, with its upgrades, only in a hidden workshop."
 
-msgid "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina nascosta."
-msgstr "You can take it back, with its upgrades, after the biome's boss\nor in a hidden workshop."
+msgid "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina."
+msgstr "You can take it back, with its upgrades, after the biome's boss\nor in a workshop."
 
 msgid "No, resta"
 msgstr "No, stay"
@@ -1629,8 +1629,8 @@ msgstr "Tap again to choose"
 msgid "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta."
 msgstr "Weapons you put away keep their upgrades: from now on you can take them back only in a hidden workshop."
 
-msgid "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina nascosta."
-msgstr "Weapons you put away keep their upgrades: take them back after the biome's boss or in a hidden workshop."
+msgid "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina."
+msgstr "Weapons you put away keep their upgrades: take them back after the biome's boss or in a workshop."
 
 msgid "ARSENALE"
 msgstr "ARSENAL"

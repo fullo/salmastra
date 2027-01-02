@@ -815,8 +815,10 @@ func _velo(x0: float, y: float, scende := 0.0) -> Node2D:
 
 
 ## Officina nascosta: un banco dove ricomporre l'arsenale (vedi officina.gd). Mai nel primo livello di un bioma.
-func _officina(pos: Vector2) -> Node2D:
+## `in_vista`: quella all'inizio dei livelli dei primi due biomi, spenta finché non serve.
+func _officina(pos: Vector2, in_vista := false) -> Node2D:
 	var o: Node2D = load("res://scripts/officina.gd").new()
+	o.in_vista = in_vista
 	o.position = u(pos.x, pos.y)
 	add_child(o)
 	return o

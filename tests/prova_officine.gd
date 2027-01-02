@@ -1,11 +1,13 @@
 extends SceneTree
-## Prova delle officine nascoste: una nei livelli 2 e 3 dei biomi C, D, E, mai nei primi livelli; dallo scrigno della
+## Prova delle officine: in vista all'inizio dei livelli dei biomi A e B, spente finché non c'è da scegliere; nascoste nei livelli
+## 2 e 3 dei biomi C, D, E; dallo scrigno della
 ## stessa stanza ci si arriva a piedi, Su apre l'arsenale, e si può rifare.
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_officine.gd
 ## Con FOTO=1 (e un video vero, senza --headless) salva /tmp/officina_*.png.
 
 const U := 29.0
 const CON := ["c_livello2", "c_livello3", "d_livello2", "d_livello3", "e_livello2", "e_livello3"]
+const IN_VISTA := ["livello1", "livello2", "livello3", "b_livello1", "b_livello2", "b_livello3"]
 var falliti := 0
 var gioco: Node
 var Partita: Node:
@@ -26,7 +28,7 @@ func _initialize() -> void:
 		gioco._vai_allo_stage(i)
 		await _attendi(15)
 		var officine := get_nodes_in_group("officina").filter(func(n): return not n.is_queued_for_deletion())
-		_verifica("%s: officine" % nome, officine.size() == (1 if nome in CON else 0), officine.size())
+		_verifica("%s: officine" % nome, officine.size() == (1 if nome in CON + IN_VISTA else 0), officine.size())
 		if not officine.is_empty():
 			await _prova(nome, officine[0])
 	print("RISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "FALLITO", falliti])
@@ -48,7 +50,7 @@ func _prova(nome: String, o: Node2D) -> void:
 	# dallo scrigno della stanza al banco, camminando
 	var scrigni := get_nodes_in_group("segreto").filter(func(s): return not s.is_queued_for_deletion() and absf(s.global_position.y - o.global_position.y) < 5.0)
 	scrigni.sort_custom(func(a, b): return absf(a.global_position.x - o.global_position.x) < absf(b.global_position.x - o.global_position.x))
-	nives.global_position = scrigni[0].global_position + Vector2(0, -2)
+	nives.global_position = (o.global_position + Vector2(-9 * U, -30)) if o.in_vista else scrigni[0].global_position + Vector2(0, -2)
 	nives.velocity = Vector2.ZERO
 	Partita.armi_da_assemblare = []
 	await _attendi(20)
@@ -67,14 +69,18 @@ func _prova(nome: String, o: Node2D) -> void:
 		await physics_frame
 	_rilascia()
 	await _attendi(40)
-	_verifica("%s: dallo scrigno al banco a piedi" % nome, o.trovata and nives.is_on_floor() and nives.global_position.distance_to(o.global_position) < 40.0, (nives.global_position - o.global_position).round())
+	_verifica("%s: ci si arriva a piedi" % nome, o.trovata != o.in_vista and nives.is_on_floor() and nives.global_position.distance_to(o.global_position) < 40.0, (nives.global_position - o.global_position).round())
 	if OS.has_environment("FOTO"):
 		await _attendi(60)
 		root.get_viewport().get_texture().get_image().save_png("/tmp/officina_%s.png" % nome)
 	await _premi("su")
 	await _attendi(15)
 	_verifica("%s: con quattro armi non c'è niente da scegliere" % nome, not paused and not gioco.menu.aperto(), gioco.menu.pagina)
+	if o.in_vista:
+		_verifica("%s: spenta e muta" % nome, o.spenta() and not o.is_in_group("luce") and not "Officina" in str(gioco.livello.hud.get("_suggerimento")), gioco.livello.hud.get("_suggerimento"))
 	_equipaggia(7)
+	await _attendi(5)
+	_verifica("%s: con sei armi è accesa" % nome, not o.spenta() and o.trovata and o.is_in_group("luce"), o.get_groups())
 	var altra := "calamita" if nome.begins_with("d_") else "folgore"  # nel deserto la Folgore non si rimette via
 	for giro in 2:
 		await _premi("su")

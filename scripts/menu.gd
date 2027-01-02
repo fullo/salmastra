@@ -162,7 +162,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			_descrivi(clampi(da, 0, voci.size() - 1))
 		"conferma_via":
 			voci = [["via_si", "Sì, mettila via"], ["indietro", "No, scegli un'altra"]]
-			scrivi.call("METTERLA VIA?", "%s\n%s" % [tr(Partita.NOMI_ARMI[_via]), tr("Potrai riprenderla, coi suoi potenziamenti, solo in un'officina nascosta." if Partita.ultimo_bioma else "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina nascosta.")], "", 0.75)
+			scrivi.call("METTERLA VIA?", "%s\n%s" % [tr(Partita.NOMI_ARMI[_via]), tr("Potrai riprenderla, coi suoi potenziamenti, solo in un'officina nascosta." if Partita.ultimo_bioma else "Potrai riprenderla, coi suoi potenziamenti, dopo il boss del bioma\no in un'officina.")], "", 0.75)
 		"chiedi_uscita":
 			voci = [["indietro", "No, resta"], ["esci", "Sì, esci"]]
 			scrivi.call("USCIRE DAL GIOCO?", "", "", 0.7)
@@ -196,7 +196,7 @@ func _descrivi(i: int) -> void:
 	if pagina == "modalita":
 		scrivi.call("MODALITÀ", TESTO_RIPARTI if voci[i][0] == "ricomincia_con_armi" else TESTI_MODALITA.get(voci[i][0].trim_prefix("modo_"), ""), "Tocca di nuovo per scegliere" if Comandi.tocco else "", 0.7)
 		return
-	var pregio: String = PREGI.get(voci[i][0], "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta." if Partita.ultimo_bioma else "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina nascosta.")
+	var pregio: String = PREGI.get(voci[i][0], "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta." if Partita.ultimo_bioma else "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina.")
 	if pagina == "arsenale":
 		scrivi.call("ARSENALE", "Nives porta quattro armi. Quali, da qui in poi?", pregio, 0.8)
 	else:

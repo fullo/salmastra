@@ -440,6 +440,7 @@ func _zona1() -> void:
 	_suolo(-14, 16, 0, "roccia")
 	_oggetto("cancello_lucchetto", 1.5, 0)
 	_salvataggio(Vector2(-3, 0))
+	_officina(Vector2(5, 0), true)
 	_cartello(-6, "La teleferica della miniera sale fino alla vetta. Le funi reggono ancora: le cabine vanno e vengono.")
 	# segreto: la biglietteria murata, nel fianco del primo rilievo
 	_rocchetto(10, 0, 4, 15)
