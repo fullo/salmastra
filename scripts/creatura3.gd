@@ -5,7 +5,7 @@ extends Area2D
 ##   Velaio: granchio di sale con un brandello di vela. Con la calma cammina; con la bufera apre
 ##     la vela e corre nel verso del vento, più veloce e più pericoloso.
 ##   Razza di sabbia: plana ondeggiando attorno al suo posto; quando Nives è vicina scende in
-##     picchiata. Con la bufera si lascia portare dal vento e attacca più spesso.
+##     picchiata, poi torna alla sua quota. Con la bufera si lascia portare dal vento e attacca più spesso.
 ##   Medusa di polvere: va alla deriva col vento salendo e scendendo piano; toccata o colpita
 ##     scoppia e ferisce chi è vicino, creature comprese.
 
@@ -28,6 +28,7 @@ var deriva_max := 10.0  # in unità: quanto la medusa si allontana dal suo posto
 var _sprite: AnimatedSprite2D
 var _forma: CollisionShape2D
 var _origine := Vector2.ZERO
+var _quota := 0.0  # altezza di partenza della razza
 var _t := 0.0
 var _dir := -1.0
 var _stato := ""
@@ -41,6 +42,8 @@ const VITA := {"velaio": 4, "razza": 2, "medusa": 1}
 const PUNTI := {"velaio": 250, "razza": 200, "medusa": 150}
 const DANNO := {"velaio": 14.0, "razza": 10.0, "medusa": 16.0}
 const RIPOSO := {"velaio": "camminata", "razza": "volo", "medusa": "deriva"}
+const SOPRA_SUOLO := 2.5  # in unità: la razza plana almeno così alta sul terreno
+const MEZZA_RAZZA := Vector2(16, 10)
 const FINE := {"velaio": "distruzione", "razza": "distruzione", "medusa": "scoppio"}
 
 
@@ -74,6 +77,7 @@ func _ready() -> void:
 	add_child(_forma)
 	body_entered.connect(_su_corpo)
 	_origine = position
+	_quota = position.y
 	_t = randf() * 6.0
 	_anima(RIPOSO[specie])
 
@@ -191,11 +195,21 @@ func _razza(delta: float) -> void:
 			# planata a otto attorno al suo posto, spostata dal vento
 			_origine.x += v * 0.12 * delta
 			_origine.x = clampf(_origine.x, position.x - 12.0 * U, position.x + 12.0 * U)
+			_origine.y = _quota
+			# dove il terreno sale (rampe, ponti) la quota sale con lui
+			var sotto := Volo.suolo(self, global_position, global_position + Vector2(0, (SOPRA_SUOLO + 1.5) * U))
+			if not sotto.is_empty():
+				_origine.y = minf(_quota, position.y + sotto["position"].y - global_position.y - SOPRA_SUOLO * U)
 			var meta := _origine + Vector2(sin(_t * 0.9) * 3.5 * U, sin(_t * 1.8) * 0.9 * U)
 			var passo := meta - position
 			if absf(passo.x) > 0.5:
 				_dir = signf(passo.x)
-			position += passo.limit_length(6.0 * U * delta)
+			passo = passo.limit_length(6.0 * U * delta)
+			var libero := Volo.passo(self, passo, MEZZA_RAZZA)
+			position += libero
+			if passo.x != 0.0 and libero.x == 0.0:
+				# un muro: il giro si sposta dalla parte libera
+				_origine.x -= signf(passo.x) * 3.0 * U * delta
 			var d := _nives.global_position + Vector2(0, -0.8 * U) - global_position
 			var pronta := _ricarica <= 0.0 and d.length() < 8.0 * U and d.y > -1.0 * U
 			if pronta:
@@ -205,12 +219,14 @@ func _razza(delta: float) -> void:
 				_attesa = 0.9
 				Suoni.suona("stormo", -10.0, 0.7)
 		"picchiata":
-			position += _vel_picchiata * delta
+			var tuffo := Volo.passo(self, _vel_picchiata * delta, MEZZA_RAZZA)
+			position += tuffo
+			if tuffo.y == 0.0:
+				_vel_picchiata.y = minf(_vel_picchiata.y, 0.0)  # sfiora il suolo e risale
 			_vel_picchiata.y -= 9.0 * U * delta  # risale alla fine della picchiata
 			if _attesa <= 0.0:
 				_anima("volo")
 				_ricarica = 1.4 if absf(v) > 4.0 * U else 2.6
-				_origine.y = position.y + 1.5 * U
 				_origine.x = position.x
 		"colpita":
 			if not _sprite.is_playing():
