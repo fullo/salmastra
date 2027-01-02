@@ -312,6 +312,16 @@ func _pendente(delta: float) -> void:
 			_sprite.position.y = -float(_carica()["pendente"]["frame_h"]) * 0.5
 			_anima("cammina")
 		"cammina":
+			# i piedi seguono la neve, anche in pendenza; se il suolo manca, cade
+			var sotto := _suolo(0.0)
+			if sotto.is_empty():
+				_vy = minf(_vy + 34.0 * U * delta, 24.0 * U)
+				position.y += _vy * delta
+				if position.y > _origine.y + 40.0 * U:
+					queue_free()
+				return
+			_vy = 0.0
+			global_position.y = sotto[0].y
 			if _attesa <= 0.0:
 				_attesa = 0.8
 				_dir = signf(d.x) if d.x != 0.0 else _dir
@@ -320,6 +330,9 @@ func _pendente(delta: float) -> void:
 				_dir = -_dir
 				return
 			position.x += _dir * 0.6 * U * PESI_PENDENTE[_sprite.frame % 6] * delta
+			var dopo := _suolo(0.0)
+			if not dopo.is_empty():
+				global_position.y = dopo[0].y
 		"colpito":
 			if not _sprite.is_playing():
 				_anima("cammina")
