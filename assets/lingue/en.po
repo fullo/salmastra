@@ -2920,11 +2920,14 @@ msgid "Solo la luce della Torcia scioglie questo velo. Ne hai %d pezzi su %d: gl
 msgstr "Only the light of the Torch dissolves this veil. You have %d of its %d pieces: the rest are in the secrets behind you."
 
 #. vaso.gd
-msgid "Un vaso troppo pesante per gli altri colpi: fagli rotolare addosso la Valanga (Q cambia arma)."
-msgstr "This jar is too heavy for your other shots: roll the Avalanche into it (Q switches weapon)."
+msgid "Fai rotolare la Valanga contro il vaso: è la sola che lo rompe (Q cambia arma)."
+msgstr "Roll the Avalanche into the jar: nothing else can break it (Q switches weapon)."
 
-msgid "Solo la Valanga rompe questo vaso. Ne hai %d pezzi su %d: torna indietro, le lanterne spente brillano."
-msgstr "Only the Avalanche breaks this jar. You have %d of its %d pieces: go back, the unlit lanterns are glowing."
+msgid "Da qui non si passa ancora. Torna indietro: le lanterne spente brillano."
+msgstr "There is no way through yet. Go back: the unlit lanterns are glowing."
+
+msgid "La Valanga resta con Nives finché è in montagna."
+msgstr "The Avalanche stays with Nives while she is in the mountains."
 
 msgid "La Torcia resta con Nives: apre la strada ai boss."
 msgstr "The Torch stays with Nives: it opens the way to the bosses."

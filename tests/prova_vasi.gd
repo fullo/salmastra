@@ -16,7 +16,7 @@ func _initialize() -> void:
 	await _lezione()
 	await _passaggio_obbligato()
 	await _ritorno_a_piedi()
-	_partite_di_prima()
+	_arsenale()
 	print("PROVA VASI: %s" % ("tutto bene" if falliti == 0 else "%d falliti" % falliti))
 	quit(falliti)
 
@@ -31,14 +31,22 @@ func _lezione() -> void:
 	await _metti(Vector2(264.5, 10))
 	await _attendi(5)
 	_verifica("senza la Valanga il vaso segreto tace", not "Valanga" in liv.hud._suggerimento and not "Avalanche" in liv.hud._suggerimento, liv.hud._suggerimento)
+	var x0: float = vaso.global_position.x
+	Input.action_press("destra")
+	for i in 60:
+		await physics_frame
+	_lascia()
+	_verifica("Nives passa attraverso il vaso segreto", nives.global_position.x > x0 + U, nives.global_position.x / U)
+	await _metti(Vector2(264.5, 10))
 	_impugna("rosa")
-	var suona := false
+	var oltre := false
 	Input.action_press("sparo")
 	for i in 40:
 		await physics_frame
-		suona = suona or vaso._muto > 0.0
+		for c in liv.get_children():
+			oltre = oltre or c.get("arma") == "rosa" and c.global_position.x > x0 + U
 	_lascia()
-	_verifica("colpito dalla Rosa suona soltanto", suona and not vaso.rotto, suona)
+	_verifica("le schegge della Rosa passano attraverso", oltre, oltre)
 	for arma in ["rosa", "dischi", "fascio", "eco", "folgore", "calamita"]:
 		await _spara(arma, 50)
 		_verifica("%s non lo rompe" % arma, is_instance_valid(vaso) and not vaso.rotto, "rotto")
@@ -74,7 +82,8 @@ func _passaggio_obbligato() -> void:
 		lontano = maxf(lontano, nives.global_position.x)
 	_lascia()
 	_verifica("senza la Valanga non si passa", lontano < vaso.global_position.x, lontano / U)
-	_verifica("dice quanti pezzi mancano", "0" in liv.hud._suggerimento and "3" in liv.hud._suggerimento, liv.hud._suggerimento)
+	var detto: String = liv.hud._suggerimento
+	_verifica("dice di tornare indietro, senza spiegare il vaso", detto != "" and not ["Valanga", "Avalanche", "vaso", "jar"].any(func(p): return p in detto), detto)
 	await _metti(Vector2(537.5, -34))
 	await _spara("rosa", 60)
 	_verifica("la Rosa non lo rompe", not vaso.rotto, "rotto")
@@ -125,14 +134,14 @@ func _ritorno_a_piedi() -> void:
 	_verifica("tornando la valanga non riparte e non si perdono vite", liv.valanga.finita and Partita.vite == vite, Partita.vite)
 
 
-func _partite_di_prima() -> void:
-	for caso in [["b_livello3", false], ["stage_boss_b", true], ["c_livello1", true], ["e_livello2", true]]:
-		Partita.nuova_partita()
-		Partita.livello_corrente = "res://scenes/%s.tscn" % caso[0]
-		var d: Dictionary = Partita.istantanea()
-		Partita.nuova_partita()
-		Partita.ripristina(d)
-		_verifica("partita salvata in %s senza Valanga: %s" % [caso[0], "la riceve" if caso[1] else "la cerca ancora"], Partita.possiede("valanga") == caso[1], Partita.armi_possedute)
+func _arsenale() -> void:
+	_impugna("valanga")
+	_impugna("eco")
+	Partita.metti_via("valanga")
+	_verifica("in montagna la Valanga non si mette via", Partita.porta("valanga"), Partita.messe_via)
+	Partita.livello_corrente = "res://scenes/c_livello1.tscn"
+	Partita.metti_via("valanga")
+	_verifica("nella grotta sì", not Partita.porta("valanga"), Partita.messe_via)
 
 
 func _carica(scena: String) -> void:

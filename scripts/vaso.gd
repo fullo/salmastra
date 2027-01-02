@@ -1,6 +1,6 @@
 extends Area2D
-## Vaso pesante: lo rompe solo una palla della Valanga (Francesco, 2027-01-02). Gli altri colpi, le mine e il colpo a terra
-## lo fanno suonare e basta: non è nel gruppo "fragile". Due forme, da LivelloBase:
+## Vaso pesante: lo tocca solo una palla della Valanga, e lo rompe (Francesco, 2027-01-02). Gli altri colpi ci passano
+## attraverso. Due forme, da LivelloBase:
 ## - _vaso(): un segreto. Non ferma Nives e, rotto, vale come uno scrigno.
 ## - _vaso_grande(): il passaggio obbligato verso il boss di fine bioma, sotto un arco di roccia. Vedi docs/armi-di-bioma.md.
 
@@ -11,14 +11,13 @@ const PICCOLO := preload("res://assets/montagna/oggetti/vaso.png")
 const GRANDE := preload("res://assets/montagna/oggetti/vaso_grande.png")
 const ARMA := "valanga"
 const ID_GRANDE := "vaso_grande"  # in Partita.presi_livello: già rotto
+const STRATO := 16  # strato di collisione dei vasi: lo guarda solo valanga.gd
 const AVVISO := 6.0  # unità: da qui dice che cosa serve
 
 var id := ""  # vuoto = vaso grande
 var premio := "energia"
 var rotto := false
-var _tinta := 0.0
 var _avvisato := false
-var _muto := 0.0
 var _nives: Node2D
 var _tex: Texture2D
 
@@ -26,7 +25,7 @@ var _tex: Texture2D
 func _ready() -> void:
 	_tex = GRANDE if id == "" else PICCOLO
 	add_to_group("vaso_obbligatorio" if id == "" else "vaso_segreto")
-	collision_layer = 4
+	collision_layer = STRATO
 	collision_mask = 0
 	z_index = 1
 	var f := CollisionShape2D.new()
@@ -37,16 +36,13 @@ func _ready() -> void:
 	add_child(f)
 	if id == "":
 		var muro := StaticBody2D.new()
+		muro.collision_layer = 8  # ferma Nives ma non gli spari
 		muro.collision_mask = 0
 		muro.add_child(f.duplicate())
 		add_child(muro)
 
 
-func _process(delta: float) -> void:
-	_muto = maxf(_muto - delta, 0.0)
-	if _tinta > 0.0:
-		_tinta = maxf(_tinta - delta, 0.0)
-		queue_redraw()
+func _process(_delta: float) -> void:
 	if rotto:
 		return
 	if Partita.presi_livello.has(ID_GRANDE) if id == "" else Partita.segreti_livello.has(id):
@@ -65,34 +61,21 @@ func _process(delta: float) -> void:
 		_avvisato = false
 
 
-## Il vaso grande dice sempre che cosa manca. Quello segreto tace finché Nives non ha la Valanga: chi non la conosce non
-## deve capire a che cosa serve (Francesco).
+## Dei vasi non si spiega niente finché la Valanga non è completa (Francesco). Prima di allora quello segreto tace e quello
+## grande dice solo che si deve tornare indietro.
 func _di_che_cosa_serve() -> void:
 	var hud: Variant = get_parent().get("hud")
 	if hud == null:
 		return
 	if Partita.porta(ARMA):
-		hud.suggerisci("Un vaso troppo pesante per gli altri colpi: fagli rotolare addosso la Valanga (Q cambia arma).")
+		hud.suggerisci("Fai rotolare la Valanga contro il vaso: è la sola che lo rompe (Q cambia arma).")
 	elif id == "":
-		hud.suggerisci(tr("Solo la Valanga rompe questo vaso. Ne hai %d pezzi su %d: torna indietro, le lanterne spente brillano.") % [
-			Partita.pezzi.get(ARMA, 0), Partita.PEZZI_ARMI[ARMA]], 9.0)
+		hud.suggerisci("Da qui non si passa ancora. Torna indietro: le lanterne spente brillano.", 9.0)
 
 
-## Chiamata da DatiArmi.colpisci(): qui conta quale arma è, non quanto danno fa.
-func colpita_da(arma: String) -> void:
-	if arma == ARMA:
-		rompi()
-	else:
-		colpisci(0)
-
-
+## Ci arriva solo la Valanga: è l'unica che guarda STRATO.
 func colpisci(_danno: int) -> void:
-	if rotto or _muto > 0.0:
-		return
-	_muto = 0.25
-	_tinta = 0.1
-	Suoni.suona("parata", -10.0, 0.7)
-	queue_redraw()
+	rompi()
 
 
 func rompi() -> void:
@@ -129,4 +112,4 @@ func _dai_premio() -> void:
 
 
 func _draw() -> void:
-	draw_texture(_tex, Vector2(-_tex.get_width() * 0.5, -_tex.get_height() + 1).round(), Color(1.5, 1.4, 1.3) if _tinta > 0.0 else Color.WHITE)
+	draw_texture(_tex, Vector2(-_tex.get_width() * 0.5, -_tex.get_height() + 1).round())

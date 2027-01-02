@@ -41,7 +41,7 @@ func _ready() -> void:
 	add_child(f)
 	_area = Area2D.new()
 	_area.collision_layer = 0
-	_area.collision_mask = 4
+	_area.collision_mask = 4 | 16  # 16: i vasi, che tocca solo lei (vaso.gd)
 	var f2 := CollisionShape2D.new()
 	var c2 := CircleShape2D.new()
 	c2.radius = raggio + 3.0
