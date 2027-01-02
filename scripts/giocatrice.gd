@@ -131,6 +131,7 @@ var _sprite: AnimatedSprite2D
 var _misure := {}
 var _fascio: Node2D
 var _t_vittoria := 0.0  # da quanto alza il fucile, a livello superato
+var _forma_ferma := 0  # fotogrammi, dopo uno spostamento di colpo, in cui non cambia forma (vedi _fine_caduta)
 var _caduta := -1.0  # secondi da quando si accascia (-1: è in piedi)
 
 
@@ -210,7 +211,9 @@ func _physics_process(delta: float) -> void:
 	if sfera_bloccata and Input.is_action_just_pressed("rotola"):
 		Suoni.suona("tintinnio", -12.0, 0.6)
 	vuole_rotolare = vuole_rotolare and not sfera_bloccata and not _da_ripremere
-	if vuole_rotolare and not raccolta:
+	if _forma_ferma > 0:
+		_forma_ferma -= 1
+	elif vuole_rotolare and not raccolta:
 		_raccogli()
 	elif not vuole_rotolare and raccolta and puo_alzarsi():
 		_alzati()
@@ -979,8 +982,11 @@ func _fine_caduta() -> void:
 	_t_colpita = 0.0
 	_blocco_input = 0.0
 	_ricarica_sfera()
-	if raccolta and (not Partita.sul_posto or puo_alzarsi()):
-		_alzati()
+	# Il motore fisico sposta davvero il corpo solo al passo seguente: cambiare forma adesso la accenderebbe ancora
+	# in fondo al baratro, che la conterebbe come una caduta nuova (Nives riprecipitava dalla lanterna attraverso il
+	# pavimento). Se era raccolta si alza da sé appena la forma è di nuovo libera.
+	_forma_ferma = 2
+	colpo_a_terra = false
 
 
 func riparti() -> void:

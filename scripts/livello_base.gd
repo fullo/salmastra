@@ -805,8 +805,11 @@ func _baratro(x0: float, x1: float, y: float) -> void:
 	f.shape = r
 	a.add_child(f)
 	a.position = u((x0 + x1) * 0.5, y)
+	a.add_to_group("baratro")
+	var bocca := Rect2(u(x0 - 1.0, y + 1.5), Vector2((x1 - x0 + 2.0) * U, 6.0 * U))
 	a.body_entered.connect(func(b):
-		if b.is_in_group("giocatrice"):
+		# il segnale può arrivare in ritardo, a pausa finita, quando Nives è già tornata alla lanterna
+		if b.is_in_group("giocatrice") and bocca.has_point(b.position):
 			Suoni.suona("caduta")
 			Partita.precipita())
 	add_child(a)
