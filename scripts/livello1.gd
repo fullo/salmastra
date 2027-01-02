@@ -5,7 +5,7 @@ extends LivelloBase
 ##                                              il pozzo della "Clementina" (ramo che salta le miniere)
 ##   3. Le miniere di sale        (x 318..466)  buio, Torcia, cunicoli, muro da aprire con una mina
 ##   4. Le dune del vento         (x 466..650)  tempesta di sabbia, slancio, Verme, Corazza vuota
-##   5. La torre del faro         (x 650..705)  spirale intorno alla torre che ruota, pianerottolo
+##   5. La torre del faro         (x 650..705)  spirale intorno alla torre, pianerottolo
 ## Sul pianerottolo, davanti alla porta della lanterna, la Sentinella di Sale (boss intermedio).
 ## Il Paguro della Lente sta nello stage del boss dell'ecosistema A (stage_boss_a.gd).
 ## Coordinate in unità (U = 29 px), Y verso l'alto.
@@ -14,6 +14,7 @@ const Buio := preload("res://scripts/buio.gd")
 const OmbraGuida := preload("res://scripts/ombra_guida.gd")
 const Tempesta := preload("res://scripts/tempesta.gd")
 
+const TORRE_SCORRE := 0.7  # quanto scorrono i mattoni della torre rispetto al terreno
 const ARENA_X0 := 686.0  # pianerottolo del faro: arena della Sentinella
 const ARENA_X1 := 712.0  # la porta della lanterna
 const ARENA_Y := 23.0
@@ -595,9 +596,10 @@ func _physics_process(delta: float) -> void:
 	var in_cima := x > 656.0 and x < 724.0 and nives.global_position.y < -19.0 * U
 	sfondo.terrazza(_sfuma_fondale(delta, in_cima), 699.0 * U)
 	camera.zoom = Vector2(_zoom, _zoom)
-	# la torre gira mentre Nives sale
+	# i mattoni della torre stanno poco più lontano del percorso: girando con Nives correvano il triplo del terreno e
+	# davano il mal di mare (Francesco, 2027-01-02). La quota non li muove.
 	if torre:
-		torre.material.set_shader_parameter("giro", nives.global_position.x / U * 0.09 + nives.global_position.y / U * -0.05)
+		torre.material.set_shader_parameter("scorri", -roundf(camera.get_screen_center_position().x * (1.0 - TORRE_SCORRE)))
 	var sul_pianerottolo := nives.global_position.y < -20.5 * U
 	_riarmo -= delta
 	if combattimento and (not is_instance_valid(sentinella) or not sentinella.attivo):
