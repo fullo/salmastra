@@ -75,7 +75,7 @@ func _ready() -> void:
 	_forma.shape = r
 	_forma.position.y = -r.size.y * 0.5 if a_terra else -4.0 if specie == "medusa" else 0.0
 	add_child(_forma)
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_origine = position
 	_quota = position.y
 	_t = randf() * 6.0
@@ -144,7 +144,8 @@ func _physics_process(delta: float) -> void:
 		"medusa": _medusa(delta)
 	_sprite.flip_h = _dir > 0.0
 	for b in get_overlapping_bodies():
-		_su_corpo(b)
+		if Sagoma.tocca(self, b):
+			_su_corpo(b)
 
 
 # --- Velaio ------------------------------------------------------------------------

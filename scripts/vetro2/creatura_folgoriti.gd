@@ -50,7 +50,7 @@ func _ready() -> void:
 	danno_contatto = DANNO[specie]
 	_casa = position
 	_suolo = position.y
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	match specie:
 		"istrice":
 			_sprite = Folgoriti.sprite(self, "istrice", "cammina", 2.0)
@@ -100,7 +100,8 @@ func _physics_process(delta: float) -> void:
 		"tarantola": _tarantola(delta)
 	if attivo:
 		for b in get_overlapping_bodies():
-			_su_corpo(b)
+			if Sagoma.tocca(self, b):
+				_su_corpo(b)
 
 
 func _dist() -> Vector2:

@@ -115,7 +115,7 @@ func _ready() -> void:
 	_forma.shape = r
 	_forma.position.y = -r.size.y * 0.5
 	add_child(_forma)
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_t = randf() * 4.0
 	match specie:
 		"stercorario":
@@ -227,7 +227,8 @@ func _physics_process(delta: float) -> void:
 			_geco(delta)
 	if monitoring and _stato != "attesa" and _stato != "nascosto":
 		for b in get_overlapping_bodies():
-			_su_corpo(b)
+			if Sagoma.tocca(self, b):
+				_su_corpo(b)
 
 
 # --- Terreno ------------------------------------------------------------------------

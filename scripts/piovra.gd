@@ -106,6 +106,7 @@ func _ready() -> void:
 	cerchio.radius = 29.0
 	_cuore = _area(cerchio, "cristallo")
 	_corpo = _area(RectangleShape2D.new(), "corpo")
+	Sagoma.segui(_corpo, _sprite, func(): return cristallo_aperto)
 	_urto = Area2D.new()
 	_urto.collision_layer = 0
 	_urto.collision_mask = 2
@@ -185,7 +186,7 @@ func _physics_process(delta: float) -> void:
 	_parti()
 	if _contatto:
 		for b in _urto.get_overlapping_bodies():
-			if b.is_in_group("giocatrice") and not b.raccolta:
+			if b.is_in_group("giocatrice") and not b.raccolta and Sagoma.tocca(self, b):
 				b.ferisci(20.0, global_position + Vector2(0, -40))
 
 

@@ -330,7 +330,7 @@ func _su_contatto(b: Node) -> void:
 	if stato == "sconfitta" or stato == "entrata" or not b.has_method("ferisci") or not b.is_in_group("giocatrice"):
 		return
 	# raccolta a sfera Nives non si fa male, ma non ferisce la manta
-	if b.raccolta:
+	if b.raccolta or not Sagoma.tocca(self, b):
 		return
 	b.ferisci(20.0, global_position)
 

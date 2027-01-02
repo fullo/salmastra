@@ -92,6 +92,7 @@ func _ready() -> void:
 	_cristallo = _area(Vector2(54, 54), true, "cristallo")
 	_cristallo.add_to_group("luce")  # nella fase 2 la stella fa luce
 	_corpo = _area(Vector2(100, 74), false, "corpo")
+	Sagoma.segui(_corpo, _sprite, func(): return cristallo_aperto)
 	_urto = Area2D.new()
 	_urto.collision_layer = 0
 	_urto.collision_mask = 2
@@ -180,7 +181,7 @@ func _physics_process(delta: float) -> void:
 	_parti()
 	if _contatto:
 		for b in _urto.get_overlapping_bodies():
-			if b.is_in_group("giocatrice") and not b.raccolta:
+			if b.is_in_group("giocatrice") and not b.raccolta and Sagoma.tocca(self, b):
 				b.ferisci(20.0, global_position + Vector2(0, -40))
 	if stato == "sfinito" and _t > 0.6:
 		var n := _nives

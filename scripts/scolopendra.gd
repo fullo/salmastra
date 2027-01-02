@@ -96,6 +96,7 @@ func _parte(sf: SpriteFrames, anim: String, indice: int) -> Parte:
 	c.radius = TESTA_CHIUSA if indice == 0 else 12.0
 	f.shape = c
 	p.add_child(f)
+	Sagoma.segui(p, p.sprite, func(): return aperta)
 	p.z_index = 2 if indice == 0 else 1
 	add_child(p)
 	return p
@@ -410,7 +411,7 @@ func _contatto() -> void:
 		return
 	for p in [_testa] + _parti:
 		if p.attivo and p.global_position.distance_to(_nives.global_position + Vector2(0, -0.9 * U)) < 1.05 * U:
-			if not _nives.raccolta:
+			if not _nives.raccolta and Sagoma.tocca(self, _nives):
 				_nives.ferisci(18.0, p.global_position)
 			return
 

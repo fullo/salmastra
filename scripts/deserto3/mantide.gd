@@ -88,11 +88,12 @@ func _ready() -> void:
 	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = sf
 	_sprite.centered = false
-	_sprite.offset = -piedi
+	_sprite.offset = -piedi + Vector2(0, 2)  # le zampe toccano terra
 	_pezzi.add_child(_sprite)
 	Passo.lega(_sprite, "mantide")
 	_sprite.play("cammina")
 	_area_corpo = _area(Rect2(-34, -56, 82, 48), "corpo")
+	Sagoma.segui(_area_corpo, _sprite, func(): return cuore_scoperto)
 	# il cuore, più generoso del disegno: lo prendono i salti, la mira in diagonale e il ventaglio da lontano
 	var c := Vector2(info["cuore"][0], info["cuore"][1]) - piedi
 	_area_cuore = _area(Rect2(c - Vector2(34, 32), Vector2(62, 66)), "cuore")
@@ -362,6 +363,8 @@ func ferisci(danno: int, parte: String) -> void:
 func _su_contatto(b: Node) -> void:
 	if stato in ["sconfitta", "entrata"] or not b.is_in_group("giocatrice") or b.raccolta:
 		return  # a sfera si passa tra le zampe
+	if not Sagoma.tocca(self, b, _area_corpo):
+		return
 	b.ferisci(16.0, global_position)
 
 

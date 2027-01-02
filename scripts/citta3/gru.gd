@@ -101,6 +101,7 @@ func _ready() -> void:
 	_area_zampe = _area(Rect2(-46, -44, 96, 42), "corpo")
 	_area_zampe.collision_layer = 0  # i colpi passano tra le zampe
 	_area_corpo = _area(Rect2(-46, -132, 104, 66), "corpo")
+	Sagoma.segui(_area_corpo, _sprite, func(): return forno_aperto)
 	_area_corpo.collision_mask = 0
 	# il forno, più generoso del disegno: arriva in basso fin dove pende lo sportello, e lo prendono i salti,
 	# la mira in diagonale e chi spara da sotto
@@ -173,7 +174,7 @@ func _physics_process(delta: float) -> void:
 	_pezzi.scale.x = -_dir
 	if _cammina_ora:
 		for b in _area_zampe.get_overlapping_bodies():
-			if b.is_in_group("giocatrice") and not b.raccolta:
+			if b.is_in_group("giocatrice") and not b.raccolta and Sagoma.tocca(self, b):
 				b.ferisci(14.0, global_position)
 	queue_redraw()
 

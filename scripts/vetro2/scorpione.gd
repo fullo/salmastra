@@ -64,6 +64,7 @@ func _ready() -> void:
 	_sprite.speed_scale = Partita.ritmo
 	Passo.lega(_sprite, "scorpione")
 	_corpo = _parte(false, Vector2(110, 70), Vector2(0, -38))
+	Sagoma.segui(_corpo, _sprite, func(): return aperto)
 	_bulbo = _parte(true, Vector2(40, 46), Vector2.ZERO)
 	_segnale = Segnale.new()
 	_segnale.boss = self
@@ -295,7 +296,7 @@ func _contatto() -> void:
 		return
 	var p := _nives.global_position
 	var mezza := 62.0 if stato == "pinze" else 38.0
-	if absf(p.x - position.x) < mezza + 9.0 and p.y > suolo - 78.0:
+	if absf(p.x - position.x) < mezza + 9.0 and p.y > suolo - 78.0 and Sagoma.tocca(self, _nives):
 		_nives.ferisci(16.0, Vector2(position.x, suolo - 40.0))
 
 

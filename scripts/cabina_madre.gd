@@ -386,7 +386,7 @@ func _contatto() -> void:
 	var p: Vector2 = _nives.global_position + Vector2(0, -0.9 * U)
 	var c := centro()
 	var giu := (ALTA * 0.5 + BRACCIA) * U
-	if absf(p.x - c.x) < LARGA * 0.5 * U + 6.0 and p.y > c.y - ALTA * 0.5 * U - 4.0 and p.y < c.y + giu + 0.9 * U:
+	if absf(p.x - c.x) < LARGA * 0.5 * U + 6.0 and p.y > c.y - ALTA * 0.5 * U - 4.0 and p.y < c.y + giu + 0.9 * U and Sagoma.tocca(self, _nives):
 		_nives.ferisci(18.0, c)
 
 

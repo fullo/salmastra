@@ -75,6 +75,7 @@ func _ready() -> void:
 	_fronte.visible = false
 	_fronte.z_index = -3
 	_corpo = _parte(false, Vector2(150, 70), Vector2(0, -36))
+	Sagoma.segui(_corpo, _sprite, func(): return aperto)
 	_sacca = _parte(true, Vector2(62, 84), Vector2.ZERO)
 	_segnale = Segnale.new()
 	_segnale.boss = self
@@ -330,7 +331,7 @@ func _contatto() -> void:
 		return
 	var p := _nives.global_position
 	var mezza := 44.0 if stato in ["gonfio", "gonfia", "sgonfia"] else 62.0
-	if absf(p.x - position.x) < mezza + 9.0 and p.y > suolo - 78.0:
+	if absf(p.x - position.x) < mezza + 9.0 and p.y > suolo - 78.0 and Sagoma.tocca(self, _nives):
 		_nives.ferisci(14.0, Vector2(position.x, suolo - 40.0))
 
 

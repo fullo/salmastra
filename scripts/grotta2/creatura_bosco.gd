@@ -45,7 +45,7 @@ func _ready() -> void:
 	vita_max = Partita.vita_mostro(VITA[specie])
 	vita = vita_max
 	danno_contatto = DANNO[specie]
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	if specie == "vescia":
 		_sprite = Bosco.sprite(self, "vescia", "cammina")
 		_sprite.speed_scale = Partita.ritmo
@@ -93,7 +93,8 @@ func _physics_process(delta: float) -> void:
 		_larva(delta)
 	if attivo:
 		for b in get_overlapping_bodies():
-			_su_corpo(b)
+			if Sagoma.tocca(self, b):
+				_su_corpo(b)
 
 
 # --- Vescia ------------------------------------------------------------------------

@@ -38,6 +38,7 @@ var _sprite: AnimatedSprite2D
 var _testa: Area2D
 var _cuore: Area2D
 var _corpo: Area2D
+var _misura_corpo: RectangleShape2D
 var _nives: Node2D
 var _t_stato := 0.0
 var _mossa := 0
@@ -84,7 +85,9 @@ func _ready() -> void:
 	_cuore = _zona(Vector2(56, 34), Vector2(0, -40), "cuore")
 	_corpo = _zona(Vector2(110, 64), Vector2(4, -36), "guscio")
 	_corpo.collision_mask = 2
+	_misura_corpo = (_corpo.get_child(0) as CollisionShape2D).shape
 	_corpo.body_entered.connect(_tocca)
+	Sagoma.segui(_corpo, _sprite, func(): return _testa.monitorable or _cuore.monitorable)
 	_sprite.play("risveglio")
 	_sprite.pause()
 	_sprite.frame = 0
@@ -151,7 +154,11 @@ func _aggiorna_zone() -> void:
 	var lato := 1.0 if _sprite.flip_h else -1.0
 	_testa.position = Vector2(56.0 * lato, -52)
 	if stato in ["chiusura", "rotola", "ribalta", "torna"]:
-		_corpo.position = Vector2(0, -RAGGIO_MACINA)
+		_corpo.position = Vector2(6.0 * lato, -RAGGIO_MACINA)  # il guscio tondo, non la polvere che si lascia dietro
+		_misura_corpo.size.x = 96.0
+	else:
+		_misura_corpo.size.x = 110.0
+		_corpo.position = Vector2(-4.0 * lato, -36)
 
 
 func _physics_process(delta: float) -> void:
@@ -319,7 +326,7 @@ func _sasso_dall_alto(x: float) -> void:
 # --- Danni ------------------------------------------------------------------------------
 
 func _tocca(b: Node) -> void:
-	if stato in ["dorme", "sconfitta"] or not b.is_in_group("giocatrice"):
+	if stato in ["dorme", "sconfitta"] or not b.is_in_group("giocatrice") or not Sagoma.tocca(self, b, _corpo):
 		return
 	if stato == "rotola":
 		b.ferisci(32.0, global_position + Vector2(0, -RAGGIO_MACINA))  # la macina travolge anche a sfera

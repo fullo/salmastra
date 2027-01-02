@@ -32,6 +32,7 @@ stanno nel [README](../README.md).
 
 - [Animazioni](gameplay/animazioni.md): come si tengono fluide.
 - [Mostri leggibili](gameplay/leggibilita-mostri.md): perché non si confondano con lo sfondo.
+- [Zone dei mostri](gameplay/zone-dei-mostri.md): dove feriscono, dove si colpiscono, come poggiano a terra.
 - [Fondali delle arene](gameplay/fondali-arene.md): il passaggio dal livello al boss, e ritorno.
 - [Titolo, apertura e mappa](gameplay/titolo-apertura-mappa.md).
 - [Musica](gameplay/musica.md): cambia col gioco.

@@ -98,6 +98,7 @@ func _ready() -> void:
 		_sprite.scale = Vector2(SCALA, SCALA)
 		add_child(_sprite)
 		move_child(_sprite, 0)
+		Sagoma.segui(_corpo, _sprite, func(): return cristallo_aperto)
 	_segnale = Segnale.new()
 	_segnale.boss = self
 	add_child(_segnale)
@@ -242,7 +243,7 @@ func _physics_process(delta: float) -> void:
 	# contatto: in piedi fa male, in forma raccolta Nives è immune; da piantato o sfinito non fa male
 	if _contatto and not (stato in ["piantato", "piantato3", "sfinito", "inciampa"]):
 		for b in _urto.get_overlapping_bodies():
-			if b.is_in_group("giocatrice") and not b.raccolta:
+			if b.is_in_group("giocatrice") and not b.raccolta and Sagoma.tocca(self, b):
 				b.ferisci(20.0, global_position + Vector2(0, -40))
 	# sfinito: solo travolgerlo a sfera, di slancio, lo abbatte
 	if stato == "sfinito" and _t > 0.6:

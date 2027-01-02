@@ -62,7 +62,7 @@ func _ready() -> void:
 	f.shape = r
 	f.position.y = 0.0 if specie == "libellula" else -17.0
 	add_child(f)
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_origine = position
 	_attesa = randf_range(0.3, 0.9)
 	_dir = verso if verso != 0.0 else -1.0
@@ -124,7 +124,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		_rotolacampo(delta, d)
 	for b in get_overlapping_bodies():
-		_su_corpo(b)
+		if Sagoma.tocca(self, b):
+			_su_corpo(b)
 
 
 func _raggio(da: Vector2, a: Vector2) -> Dictionary:

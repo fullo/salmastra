@@ -40,6 +40,7 @@ var boss: Node = null  # falene evocate dal Paguro: senza la Torcia tornano alla
 var _sprite: AnimatedSprite2D
 var _passo: Passo
 var _forma: CollisionShape2D
+const ALTO_VERME := {"uscita": [34.0, 50.0, 60.0, 68.0, 70.0], "rientro": [62.0, 50.0, 36.0, 24.0]}  # per fotogramma
 var _dati: Dictionary
 var _origine := Vector2.ZERO
 var _t := 0.0
@@ -76,6 +77,8 @@ func _ready() -> void:
 		nome_boss = "La Sentinella di Sale"
 		scale = Vector2(2.0, 2.0)
 	_sprite = AnimatedSprite2D.new()
+	if sentinella:
+		Sagoma.appoggia(_sprite, ["camminata", "colpo_di_scudo", "pugno_a_terra"])
 	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _fotogrammi(specie)
 	add_child(_sprite)
@@ -94,7 +97,7 @@ func _ready() -> void:
 	_forma.shape = r
 	_forma.position.y = -r.size.y * 0.5 if a_terra else 0.0
 	add_child(_forma)
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_origine = position
 	_t = randf() * 6.0
 	if specie == "verme":
@@ -199,9 +202,15 @@ func _physics_process(delta: float) -> void:
 	_sprite.flip_h = _dir > 0.0
 	if specie == "verme":
 		_forma.position.x = _dir * 14.0
+		# il riquadro cresce e cala col corpo che si vede; sotto la sabbia i colpi passano
+		var alto: float = ALTO_VERME[_stato][mini(_sprite.frame, ALTO_VERME[_stato].size() - 1)] if ALTO_VERME.has(_stato) else 70.0
+		(_forma.shape as RectangleShape2D).size.y = alto
+		_forma.position.y = -alto * 0.5
+		collision_layer = 4 if _esposto else 0
 	if _esposto:
 		for b in get_overlapping_bodies():
-			_su_corpo(b)
+			if Sagoma.tocca(self, b):
+				_su_corpo(b)
 
 
 # --- Camminatori: si girano davanti ai muri e ai bordi ------------------------

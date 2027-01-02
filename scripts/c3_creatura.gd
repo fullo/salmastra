@@ -69,8 +69,10 @@ func _ready() -> void:
 	r.size = Vector2(46, 20) if specie == "lepisma" else Vector2(36, 48)
 	_forma.shape = r
 	_forma.position.y = -12.0 if specie == "lepisma" else 34.0
+	if specie == "campana":
+		_sprite.position.x = 18.0  # nella tavola la campana sta a sinistra del centro: qui torna sotto il suo appiglio
 	add_child(_forma)
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_origine = position
 	_superficie0 = superficie
 	_attesa = randf_range(0.3, 1.0)
@@ -135,7 +137,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		_campana(d)
 	for b in get_overlapping_bodies():
-		_su_corpo(b)
+		if Sagoma.tocca(self, b):
+			_su_corpo(b)
 
 
 # --- Lepisma ----------------------------------------------------------------------------

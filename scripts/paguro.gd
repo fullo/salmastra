@@ -71,9 +71,11 @@ func _ready() -> void:
 	_sprite = AnimatedSprite2D.new()
 	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _fotogrammi()
+	Sagoma.appoggia(_sprite, ["f1_attesa", "f1_carica", "f1_mortai", "f1_chela_radente", "f1_stordito"])
 	add_child(_sprite)
 	_lente = _area(Vector2(56, 56), true, "lente")
 	_corpo = _area(Vector2(150, 90), false, "corpo")
+	Sagoma.segui(_corpo, _sprite, func(): return lente_aperta)
 	_urto = Area2D.new()
 	_urto.collision_layer = 0
 	_urto.collision_mask = 2
@@ -197,7 +199,7 @@ func _physics_process(delta: float) -> void:
 	# da stordito non fa male: chi è finito contro di lui vicino alla parete ha il tempo di colpirlo
 	if _contatto and not stato.begins_with("stordit"):
 		for b in _urto.get_overlapping_bodies():
-			if b.is_in_group("giocatrice") and not b.raccolta:
+			if b.is_in_group("giocatrice") and not b.raccolta and Sagoma.tocca(self, b):
 				b.ferisci(22.0, global_position + Vector2(0, -30))
 
 

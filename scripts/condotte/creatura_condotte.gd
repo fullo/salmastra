@@ -41,7 +41,7 @@ func _ready() -> void:
 	vita = vita_max
 	danno_contatto = DANNO[specie]
 	leggero = specie == "anguilla"
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	if specie == "anguilla":
 		var t := Sprite2D.new()  # la bocca da cui sbuca: resta anche quando l'anguilla se n'è andata
 		t.texture = Condotte.tex("tubo_sx")
@@ -85,7 +85,8 @@ func _physics_process(delta: float) -> void:
 		_patella()
 	if attivo:
 		for b in get_overlapping_bodies():
-			_su_corpo(b)
+			if Sagoma.tocca(self, b):
+				_su_corpo(b)
 
 
 func _dist() -> Vector2:

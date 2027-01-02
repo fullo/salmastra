@@ -105,6 +105,7 @@ func _ready() -> void:
 	_sprite.play("cammina")
 	_area_corpo = _area(Rect2(-70, -60, 82, 52), "corpo")
 	_area_dorso = _area(Rect2(12, -62, 74, 50), "corpo")
+	Sagoma.segui(_area_dorso, _sprite, func(): return geode_scoperto)
 	# il geode, un po' più generoso del disegno: anche un tiro orizzontale da dietro lo prende
 	_area_geode = _area(Rect2(16, -104, 78, 72), "geode")
 	_area_geode.collision_mask = 0
@@ -433,6 +434,8 @@ func _su_contatto(b: Node) -> void:
 		return
 	if b.raccolta and stato != "carica":
 		return  # a sfera si passa tra le zampe, ma la carica travolge
+	if not Sagoma.tocca(self, b, _area_corpo) and not Sagoma.tocca(self, b, _area_dorso):
+		return
 	b.ferisci(24.0 if stato in ["carica", "tuffo"] else 12.0, global_position)
 
 

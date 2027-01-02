@@ -131,7 +131,7 @@ func scoperto() -> bool:
 
 
 func _aggiorna_zone() -> void:
-	_corpo.position = Vector2(4.0, -10.0).rotated(_giro)
+	_corpo.position = Vector2(-4.0 if _verso > 0.0 else 4.0, -10.0).rotated(_giro)
 	_cristallo.position = Vector2(6.0, 24.0)
 	_cristallo.set_deferred("monitorable", stato in ["piantato", "passeggia"])
 	_corpo.set_deferred("monitorable", not _vinta)

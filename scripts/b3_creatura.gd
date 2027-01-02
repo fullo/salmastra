@@ -72,7 +72,7 @@ func _ready() -> void:
 	_forma.shape = r
 	_forma.position.y = r.size.y * 0.5 + 2.0 if specie == "pendente" else -r.size.y * 0.5
 	add_child(_forma)
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_origine = position
 	_t = randf() * 6.0
 	_attesa = randf_range(0.5, 1.5)
@@ -142,7 +142,8 @@ func _physics_process(delta: float) -> void:
 		"pendente": _pendente(delta)
 	_sprite.flip_h = _dir > 0.0
 	for b in get_overlapping_bodies():
-		_su_corpo(b)
+		if Sagoma.tocca(self, b):
+			_su_corpo(b)
 
 
 # --- Terreno sotto i piedi ---------------------------------------------------------

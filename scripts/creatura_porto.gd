@@ -54,7 +54,7 @@ func _ready() -> void:
 	var r := RectangleShape2D.new()
 	add_child(_forma)
 	_forma.shape = r
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_t = randf() * 4.0
 	if specie == "tessitore":
 		r.size = Vector2(24, 22)
@@ -123,7 +123,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		_geode(delta)
 	for b in get_overlapping_bodies():
-		_su_corpo(b)
+		if Sagoma.tocca(self, b):
+			_su_corpo(b)
 
 
 # --- Tessitore ------------------------------------------------------------------

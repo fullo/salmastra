@@ -131,6 +131,7 @@ func _ready() -> void:
 	get_parent().add_child.call_deferred(_campana)
 	tree_exiting.connect(_campana.queue_free)
 	_corazza = _zona(Vector2(60, 124), "corazza")
+	Sagoma.segui(_corazza, _sprite, func(): return scoperto())
 	_quadrante = _zona(Vector2(44, 46), "quadrante")
 	# il martello piantato fa da gradino: da lì si spara dritto nel quadrante
 	_gradino = StaticBody2D.new()
@@ -277,7 +278,7 @@ func _scorre(x: float, velocita: float, delta: float) -> bool:
 ## Il carrello in movimento ferisce chi gli sta davanti in piedi.
 func _tocca(danno: float) -> void:
 	var d := _nives.global_position - position
-	if absf(d.x) < 38.0 and d.y > -120.0 and not _nives.raccolta:
+	if absf(d.x) < 38.0 and d.y > -120.0 and not _nives.raccolta and Sagoma.tocca(self, _nives):
 		_nives.ferisci(danno, position)
 
 

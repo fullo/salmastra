@@ -60,6 +60,7 @@ func _ready() -> void:
 	Passo.lega(_sprite, "agarico")
 	_sprite.centered = false
 	_corpo = _parte(false, Vector2(54, 74), Vector2(0, -37))
+	Sagoma.segui(_corpo, _sprite, func(): return aperto)
 	_lamelle = _parte(true, Vector2(112, 58), Vector2(0, -LAMELLE_Y))
 	_segnale = Segnale.new()
 	_segnale.boss = self
@@ -261,7 +262,7 @@ func _contatto() -> void:
 	if _nives.raccolta:
 		return
 	var p := _nives.global_position
-	if absf(p.x - position.x) < 27.0 + 9.0 and p.y > suolo - 100.0:
+	if absf(p.x - position.x) < 27.0 + 9.0 and p.y > suolo - 100.0 and Sagoma.tocca(self, _nives):
 		_nives.ferisci(16.0, Vector2(position.x, suolo - 40.0))
 
 

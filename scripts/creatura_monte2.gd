@@ -73,7 +73,7 @@ func _ready() -> void:
 	var r := RectangleShape2D.new()
 	_forma.shape = r
 	add_child(_forma)
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_t = randf() * 3.0
 	if specie == "manutentore":
 		# la ruota del carrello sta sulla fune, il corpo pende sotto
@@ -128,7 +128,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		_rocchetto(delta)
 	for b in get_overlapping_bodies():
-		_su_corpo(b)
+		if Sagoma.tocca(self, b):
+			_su_corpo(b)
 	_anima()
 	Vista.ridisegna(self, 900.0)
 

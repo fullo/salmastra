@@ -69,7 +69,7 @@ func _ready() -> void:
 	f.shape = r
 	f.position.y = -r.size.y * 0.5 - 1.0
 	add_child(f)
-	body_entered.connect(_su_corpo)
+	Sagoma.segui(self)
 	_origine = position
 	_anima(RIPOSO[specie])
 
@@ -135,7 +135,8 @@ func _physics_process(delta: float) -> void:
 	_cadi(delta)
 	if not scoperta():
 		for b in get_overlapping_bodies():
-			_su_corpo(b)
+			if Sagoma.tocca(self, b):
+				_su_corpo(b)
 	_sprite.flip_h = _dir > 0.0
 	if specie == "rana":
 		queue_redraw()
