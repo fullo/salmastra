@@ -67,6 +67,14 @@ func _ready() -> void:
 			at.atlas = tex
 			at.region = Rect2(i * a["frame_w"], 0, a["frame_w"], a["frame_h"])
 			sf.add_frame(anim, at)
+	# si abbassa nel guscio e si rialza con le pose del risveglio, tutte con le zampe a terra: quella della tavola
+	# «chiusura» ha una zampa alzata e, tenuta ferma fra un rotolamento e l'altro, sembrava una scivolata
+	for mossa in [["abbassa", [4, 3, 2], 8.0], ["alza", [2, 3, 4], 5.0]]:
+		sf.add_animation(mossa[0])
+		sf.set_animation_speed(mossa[0], mossa[2])
+		sf.set_animation_loop(mossa[0], false)
+		for i in mossa[1]:
+			sf.add_frame(mossa[0], sf.get_frame_texture("risveglio", i))
 	_sprite = AnimatedSprite2D.new()
 	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = sf
@@ -210,21 +218,19 @@ func _physics_process(delta: float) -> void:
 				# e far scorrere la posa d'attesa la faceva strisciare sul pendio
 				_cambia("torna")
 				_sprite.flip_h = true
-				_anima("chiusura")
+				_anima("abbassa")
 				_aggiorna_zone()
 		"torna":
-			if _sprite.animation == "chiusura" and _sprite.is_playing():
-				pass
-			else:
+			if _t_stato > 1.0:
 				if _sprite.animation != "rotola":
 					_anima("rotola")
 				position.x += 6.0 * U * delta
 				if position.x >= x_casa:
 					position.x = x_casa
 					_cambia("rialza")
-					_sprite.play_backwards("chiusura")
+					_anima("alza")
 		"rialza":
-			if not _sprite.is_playing():
+			if _t_stato > 1.0:
 				_sprite.flip_h = false
 				_cambia("attesa")
 				_anima("attesa")
@@ -264,7 +270,7 @@ func _prossima_mossa() -> void:
 		"macina":
 			_sprite.flip_h = false
 			_cambia("chiusura")
-			_anima("chiusura")
+			_anima("abbassa")
 
 
 func _massi() -> void:

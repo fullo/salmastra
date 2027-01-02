@@ -108,10 +108,18 @@ func _initialize() -> void:
 	boss.colpo("guscio", 5)
 	_verifica("il guscio para", boss.vita == v0, boss.vita)
 	# a terra, senza riparo, la macina travolge anche a sfera
+	var scivola := {}  # si sposta solo rotolando: in ogni altra posa sembrerebbe scivolare
+	var prima: float = boss.global_position.x
 	for i in 60 * 10:
 		await physics_frame
+		if absf(boss.global_position.x - prima) > 0.1 and boss._sprite.animation != "rotola" and boss.stato != "rialza":
+			scivola[boss._sprite.animation] = true
+		if boss._sprite.animation == "chiusura":
+			scivola["zampa alzata"] = true
+		prima = boss.global_position.x
 		if boss.stato == "attesa":
 			break
+	_verifica("risale rotolando, mai scivolando con una zampa alzata", scivola.is_empty(), scivola.keys())
 	_verifica("si rimette in piedi e torna su", boss.stato == "attesa", boss.stato)
 	v0 = boss.vita
 	boss.colpo("testa", 3)
