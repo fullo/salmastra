@@ -208,6 +208,9 @@ static func moltiplicatore(id: String, arma: String, boss := false) -> float:
 
 ## Il colpo di un'arma di Nives. Ritorna false se è rimbalzato sul guscio: il Disco allora non si consuma.
 static func colpisci(b: Object, danno: int, arma: String) -> bool:
+	if b.has_method("colpita_da"):  # cose che rispondono a un'arma sola (vaso.gd)
+		b.colpita_da(arma)
+		return true
 	if "boss" in b and not "specie" in b and not is_instance_valid(b.boss):
 		return true  # pezzo rimasto in giro dopo che il suo boss è sparito (vita persa in quell'istante)
 	var id := id_di(b)

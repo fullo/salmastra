@@ -94,6 +94,7 @@ func _initialize() -> void:
 	var seme := int(OS.get_environment("SEME")) if OS.get_environment("SEME") != "" else 1
 	seed(seme)
 	liv = load("res://scenes/%s.tscn" % stage).instantiate()
+	preload("res://tests/senza_velo.gd").togli(liv)  # velo e vaso grande chiedono un'arma: qui si misura la strada
 	root.add_child(liv)
 	await _attendi(20)
 	nives = liv.nives

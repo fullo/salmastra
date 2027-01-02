@@ -17,6 +17,7 @@ const Passaggio := preload("res://scripts/passaggio.gd")
 const Stormo := preload("res://scripts/stormo.gd")
 const Segreto := preload("res://scripts/segreto.gd")
 const Velo := preload("res://scripts/velo.gd")
+const Vaso := preload("res://scripts/vaso.gd")
 const Lanterna := preload("res://scripts/lanterna_segreta.gd")
 const BloccoLanterna := preload("res://scripts/blocco_lanterna.gd")
 
@@ -28,6 +29,7 @@ var cartelli: Array = []
 var ricompaiono := false  # nella zona di prova le creature tornano dopo 3 secondi
 var partenza := Vector2.ZERO  # in unità
 var limiti := Rect2(-100000, -100000, 200000, 200000)  # limiti della telecamera, in pixel
+var arma_obbligatoria := ""  # l'arma del bioma che apre la strada al boss: finché manca, le lanterne spente brillano
 var armi_da_trovare: Array = []  # armi i cui pezzi si trovano nei segreti da questo livello in poi
 var massi := true  # massi di sale sugli spigoli del terreno (nel deserto di vetro no)
 var massi_viola := false  # nella grotta i massi sugli spigoli sono grigio-viola come la roccia
@@ -100,7 +102,7 @@ func _ready() -> void:
 ## Va richiamata anche dopo Partita.nuova_partita() (dalla schermata del titolo).
 func registra_in_partita() -> void:
 	Partita.ripartisci_punti(_valore_dei_mostri(), scene_file_path.get_file().get_basename())
-	var segreti := get_children().filter(func(n): return n.is_in_group("segreto") or n.is_in_group("lanterna_con_premio")).size()
+	var segreti := get_children().filter(func(n): return n.is_in_group("segreto") or n.is_in_group("lanterna_con_premio") or n.is_in_group("vaso_segreto")).size()
 	Partita.inizia_livello(scene_file_path if scene_file_path != "" else String(name), segreti, armi_da_trovare)
 
 
@@ -663,6 +665,34 @@ func _lanterna_mostri(pos: Vector2, mostri: Array, premio := "energia", appesa :
 	l.position = u(pos.x, pos.y)
 	add_child(l)
 	return l
+
+
+## Vaso segreto che solo la Valanga rompe (vedi vaso.gd). `pos` è il punto a terra. Conta fra i segreti del livello.
+func _vaso(pos: Vector2, id: String, premio := "energia") -> Node2D:
+	var v := Vaso.new()
+	v.id = id
+	v.premio = premio
+	v.position = u(pos.x, pos.y)
+	add_child(v)
+	return v
+
+
+## Passaggio obbligato: il vaso grande sotto un arco di roccia largo `largo` e troppo alto per scavalcarlo. Chi arriva senza
+## la Valanga rifà il livello al contrario, a piedi: la strada del ritorno deve restare percorribile (tests/prova_vasi.gd).
+func _vaso_grande(pos: Vector2, tipo: String, largo := 2.6) -> Node2D:
+	arma_obbligatoria = Vaso.ARMA
+	_rett(pos.x - largo * 0.5, pos.y + 4.9, pos.x + largo * 0.5, pos.y + 31.0, tipo)
+	return _vaso(pos, "")
+
+
+## L'ombra guida che mostra un'arma nuova: compare solo quando Nives l'ha con sé, e sparisce a cosa fatta.
+func _lezione_arma(arma: String, pos: Vector2, imparata: Callable) -> void:
+	var o: Node2D = load("res://scripts/ombra_guida.gd").new()
+	o.mossa = arma
+	o.quando = func() -> bool: return Partita.porta(arma)
+	o.imparata = imparata
+	o.position = u(pos.x, pos.y)
+	add_child(o)
 
 
 ## Velo d'ombra sulla soglia dell'arena: lo scioglie solo la Torcia (vedi velo.gd). `x0` è l'inizio dell'arena: il velo

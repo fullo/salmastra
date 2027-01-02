@@ -15,7 +15,8 @@ Regola di Francesco (24 dicembre 2026): Nives porta quattro armi, così ogni par
   non ancora trovate.
 - **Torcia**: conta fra le quattro e, una volta trovata, non si mette via: apre la strada a ogni boss (Francesco,
   2 gennaio 2027; docs/velo-d-ombra.md). Fa metà del danno che faceva fino alla 0.8.
-- **Nessun'altra arma è obbligatoria**: ogni boss si batte con qualunque arsenale. Colpo a terra e mine ci sono sempre.
+- **La Valanga** serve per arrivare al boss in fondo alla montagna (docs/armi-di-bioma.md).
+- **Nessun'altra arma è obbligatoria**, e ogni boss si batte con qualunque arsenale. Colpo a terra e mine ci sono sempre.
 
 ## Nel codice
 

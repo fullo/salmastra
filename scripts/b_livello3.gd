@@ -68,7 +68,7 @@ func _costruisci() -> void:
 func _lanterne() -> void:
 	_lanterna(Vector2(116.5, 4.6), "lanterna_sella", "rosa")
 	_lanterna_nel_blocco(Vector2(187.4, 7.85), "lanterna_volta", "dischi", "fragile_neve")
-	_lanterna(Vector2(161.3, 9.9), "lanterna_cornici", "energia")  # sopra il vuoto, dal pilastro dopo le cornici
+	_lanterna(Vector2(504.5, -22.8), "lanterna_discesa", "energia")  # la più vicina al boss, per chi torna indietro
 	_lanterna_mostri(Vector2(483.5, -20.4), [[_creatura, "slittone", Vector2(487.5, -25), {}],
 		[_montanaro, "gracchio", Vector2(480.5, -25), {"quota_volo": 5.0}]], "lampo")
 
@@ -292,8 +292,11 @@ func _zona5() -> void:
 	_fondo(532, ARENA_Y - 3.0, 534.5, ARENA_Y - 0.6, "neve", 0.35)
 	_segreto(Vector2(533.25, ARENA_Y - 3.0), "b3_nicchia", "dischi")
 	_suolo(534.5, ARENA_X1, ARENA_Y, "neve")
-	_salvataggio(Vector2(539, ARENA_Y))
+	_salvataggio(Vector2(537.6, ARENA_Y))
 	_montanaro("ariete", Vector2(536, ARENA_Y))
+	# il passaggio obbligato: chi non ha la Valanga torna indietro a piedi a cercarne i pezzi
+	var vaso: WeakRef = weakref(_vaso_grande(Vector2(540.5, ARENA_Y), "neve"))
+	_lezione_arma("valanga", Vector2(535.5, ARENA_Y), func() -> bool: return vaso.get_ref() == null)
 	_cassa(Vector2(543, ARENA_Y + 1.8), "energia")
 	_cartello(538, "L'ultima sella. Laggiù, lontana, la bocca della grotta.")
 

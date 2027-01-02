@@ -1,7 +1,8 @@
 # Mappa dei segreti: progetto
 
 Dove mettere i segreti nuovi nei 15 livelli, quelli da aprire con le armi e quelli per chi ricomincia a gioco finito.
-Votata da Francesco il 2 gennaio 2027. **È un progetto: niente di ciò che segue è ancora nel gioco.**
+Votata da Francesco il 2 gennaio 2027. **È un progetto: nel gioco c'è solo la parte della montagna
+descritta in docs/armi-di-bioma.md.**
 
 Versione da esplorare, con filtri e ingrandimento: [mappa-segreti/index.html](mappa-segreti/index.html), da aprire in locale.
 
@@ -31,13 +32,13 @@ Versione da esplorare, con filtri e ingrandimento: [mappa-segreti/index.html](ma
 - **I terzi livelli vanno resi percorribili nei due sensi.** Prova del 2 gennaio 2027: un giocatore automatico molto semplice, senza
   nemici, parte dal boss, corre a sinistra e salta. Si ferma qui, e da questi punti si comincia a controllare (una persona
   potrebbe passare dove lui non riesce):
-  - *La Cresta Bianca*: risale tutto fino al crepaccio della valanga (x 424).
+  - *La Cresta Bianca*: si percorre tutta. Il crepaccio lo fermava solo perché la valanga ripartiva: corretto.
   - *Il Geode*: si ferma alla traversata lunga (x 412-446). I diapason che fanno suonare i cristalli stanno solo dal lato di
     andata: ne servono anche dall'altro, qui e nelle traversate precedenti.
   - *La Cattedrale del Vento*: risale la vetrata e la navata, si ferma nella zona delle lenti (x 349).
   - *Il Cantiere*: risale il bacino e la gru, si ferma allo squarcio con le catene che cedono (x 366-382).
 - **Il ritorno è lungo.** La lanterna più vicina al boss dista circa 360 unità nella Cresta Bianca, 375 nel Geode, 80 nella Cattedrale e 235 nel
-  Cantiere; Nives ne corre 7,5 al secondo. Nei primi due conviene spostare una lanterna nell'ultimo terzo del livello.
+  Cantiere; Nives ne corre 7,5 al secondo. Nella Cresta Bianca una lanterna è già stata avvicinata; conviene farlo anche nel Geode.
 - **Posizioni da provare.** Per i punti a terra si è controllato che ci siano pavimento e spazio; nessuno è stato raggiunto giocando.
 
 ## Bastano i segreti per completare l'arma?

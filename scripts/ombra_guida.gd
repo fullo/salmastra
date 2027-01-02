@@ -5,6 +5,7 @@ extends Node2D
 
 const U := 29.0
 const COLORE := Color(1.0, 0.78, 0.42)
+const PALLA := preload("res://assets/montagna/oggetti/valanga_1.png")
 const PASSI := {
 	"rotola": [
 		["ferma", 0.7, 0.0, ""],
@@ -32,6 +33,11 @@ const PASSI := {
 		["balzo", 0.7, 6.4, "Spazio + D"],
 		["ferma", 0.6, 0.0, ""],
 	],
+	"valanga": [
+		["ferma", 0.7, 0.0, ""],
+		["spara", 0.45, 0.0, "J"],
+		["ferma", 1.9, 0.0, ""],
+	],
 	"suona": [
 		["ferma", 0.7, 0.0, ""],
 		["spara", 0.8, 0.0, "J"],
@@ -47,6 +53,7 @@ const PASSI := {
 }
 
 var mossa := "rotola"
+var quando := Callable()  # se c'è, l'ombra compare solo quando restituisce true
 var imparata := Callable()  # quando restituisce true l'ombra se ne va
 
 var _misure := {}
@@ -66,6 +73,8 @@ func _process(delta: float) -> void:
 		_finita = true
 	var nives := get_tree().get_first_node_in_group("giocatrice") as Node2D
 	var vicina := nives != null and absf(nives.global_position.x - global_position.x) < 14.0 * U
+	if quando.is_valid() and not quando.call():
+		vicina = false
 	var prima := _forza
 	_forza = move_toward(_forza, 1.0 if vicina and not _finita else 0.0, delta * 2.5)
 	if _forza <= 0.0:
@@ -96,6 +105,8 @@ func _draw() -> void:
 			continue
 		if mossa == "mina" and (x < 0.0 or p[0] == "corsa"):
 			_disegna_mina(alfa)
+		if mossa == "valanga" and _t_palla(durata) >= 0.0:
+			_disegna_palla(_t_palla(durata), alfa)
 		var su := 0.0
 		if p[0] in ["salto", "balzo"]:  # l'arco del doppio salto
 			su = sin(t / p[1] * PI * 0.5) * 2.4 * U if p[0] == "salto" else 2.4 * U * (1.0 - pow(t / p[1], 2.0)) + sin(t / p[1] * PI) * 1.2 * U
@@ -121,6 +132,20 @@ func _disegna_posa(posa: String, t: float, x: float, a_sinistra: bool, alfa: flo
 	draw_set_transform(Vector2(roundf(x), -roundf(su)), 0.0, Vector2(-1 if a_sinistra else 1, 1))
 	draw_texture_rect_region(_texture(posa), Rect2(Vector2(-m.x * 0.5, alto), m),
 		Rect2(Vector2(i * m.x, 0), m), Color(COLORE, 0.6 * alfa))
+	draw_set_transform(Vector2.ZERO)
+
+
+## Secondi da quando l'ombra ha lanciato la palla, o -1.
+func _t_palla(durata: float) -> float:
+	return fmod(_t, durata) - 0.85
+
+
+## La palla cade a terra poco più avanti e rotola via.
+func _disegna_palla(t: float, alfa: float) -> void:
+	var q := Vector2(0.6 * U + t * 9.0 * U, minf(-1.3 * U + 9.0 * U * t * t * 2.0, -6.0))
+	var tex: Texture2D = PALLA
+	draw_set_transform(q.round(), t * 14.0)
+	draw_texture(tex, -tex.get_size() * 0.5, Color(COLORE, 0.85 * alfa * clampf((1.5 - t) * 3.0, 0.0, 1.0)))
 	draw_set_transform(Vector2.ZERO)
 
 

@@ -185,6 +185,7 @@ func ripristina(d: Dictionary) -> void:
 	if not d.has("rosa_a_cinque"):
 		livelli_armi["rosa"] = livelli_armi["rosa"] * 2 - 1  # I, II e III di allora valgono I, III e V
 	_torcia_per_chi_era_oltre()
+	_valanga_per_chi_era_oltre()
 	vite = maxi(vite, 1)
 	lanterna = lanterna_max
 	cambiato.emit()
@@ -200,6 +201,17 @@ func _torcia_per_chi_era_oltre() -> void:
 		armi_possedute.append(ARMA_FISSA)
 	if armi_portate().size() > ARMI_MAX:
 		arsenale_da_rifare = true
+
+
+## Lo stesso per la Valanga, che apre la strada in fondo alla montagna: chi è già più avanti la riceve.
+func _valanga_per_chi_era_oltre() -> void:
+	var tappa := livello_corrente.get_file()
+	if tappa == "stage_boss_b.tscn" or tappa.left(2) in ["c_", "d_", "e_"] or tappa in ["stage_boss_c.tscn", "stage_boss_d.tscn", "stage_boss_e.tscn"]:
+		armi_da_assemblare.erase("valanga")
+		if not possiede("valanga"):
+			armi_possedute.append("valanga")
+			if armi_portate().size() > ARMI_MAX:
+				arsenale_da_rifare = true
 
 
 static func chiave_preso(tipo: String, posizione: Vector2) -> String:

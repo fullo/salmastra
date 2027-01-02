@@ -26,7 +26,7 @@ func _initialize() -> void:
 	var lanterne := get_nodes_in_group("lanterna_segreta")
 	var con_premio := get_nodes_in_group("lanterna_con_premio")
 	_verifica("%s: lanterne nel livello" % nome, lanterne.size() >= 3 and con_premio.size() < lanterne.size(), [lanterne.size(), con_premio.size()])
-	_verifica("contano fra i segreti", Partita.segreti_totali == con_premio.size() + get_nodes_in_group("segreto").size(), Partita.segreti_totali)
+	_verifica("contano fra i segreti", Partita.segreti_totali == con_premio.size() + get_nodes_in_group("segreto").size() + get_nodes_in_group("vaso_segreto").size(), Partita.segreti_totali)
 	var nomi := {}
 	for l in con_premio:
 		nomi[l.id] = true

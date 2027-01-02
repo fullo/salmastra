@@ -10,6 +10,8 @@ static func togli(livello: Node) -> void:
 
 static func _via(livello: Node) -> void:
 	for n in livello.get_children():
+		if n.is_in_group("vaso_obbligatorio"):
+			n.queue_free()
 		if "scende" in n and "lanterna" in n:  # niente preload di velo.gd: qui Partita può non esserci ancora
 			n.lanterna.queue_free()
 			n.queue_free()

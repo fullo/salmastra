@@ -90,6 +90,9 @@ func _physics_process(delta: float) -> void:
 	if finita:
 		return
 	if not attiva:
+		if _nives.global_position.x >= x_fine:
+			finita = true  # Nives è già oltre (partita ripresa da una lanterna più avanti): tornando indietro la neve è caduta
+			return
 		if Partita.in_gioco() and _nives.global_position.x > x_inizio and _nives.global_position.x < x_fine:
 			parti()
 		return

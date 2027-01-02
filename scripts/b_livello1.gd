@@ -205,6 +205,9 @@ func _zona3() -> void:
 	_rampa(Vector2(254, 14), Vector2(264, 10), 12.0, "ghiaione")
 	_suolo(264, 268, 10, "roccia")
 	_montanaro("riccio", Vector2(259, 12.2))
+	# la lezione della Valanga: dall'alto del ghiaione, il vaso in fondo. Chi non l'ha ancora vede solo un vaso
+	var vaso: WeakRef = weakref(_vaso(Vector2(266.3, 10), "b1_vaso", "lampo"))
+	_lezione_arma("valanga", Vector2(251.5, 14), func() -> bool: return vaso.get_ref() == null)
 	_rampa(Vector2(268, 10), Vector2(284, 17), 12.0, "sentiero")
 	_cassa(Vector2(275, 16), "energia")
 

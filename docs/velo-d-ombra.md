@@ -2,7 +2,7 @@
 
 Un giocatore ha attraversato il gioco di corsa, senza toccare nemici. Richiesta di Francesco (2 gennaio 2027): correre
 deve restare possibile, «ma senza perdere alcune meccaniche principali di gioco». La Torcia è quindi necessaria sempre
-per raggiungere i boss e non si può sostituire con un'altra arma. È l'unica arma obbligatoria.
+per raggiungere i boss e non si può sostituire con un'altra arma. In montagna serve anche la Valanga (docs/armi-di-bioma.md).
 
 - **Dove**: sulla soglia delle venti arene, dove poi si chiude il cancello.
 - **Come si apre**: la Torcia accende la lanterna che pende davanti, 0,35 secondi di luce, e il velo si dissolve. L'Eco,

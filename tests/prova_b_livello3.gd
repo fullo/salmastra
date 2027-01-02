@@ -14,6 +14,7 @@ var Partita: Node:
 
 func _initialize() -> void:
 	liv = load("res://scenes/b_livello3.tscn").instantiate()
+	preload("res://tests/senza_velo.gd").togli(liv)  # il vaso grande ha la sua prova, prova_vasi.gd
 	root.add_child(liv)
 	await _attendi(5)
 	nives = liv.nives

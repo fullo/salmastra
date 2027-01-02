@@ -117,6 +117,21 @@ func _physics_process(delta: float) -> void:
 		luce = maxf(luce - delta * 0.5, 0.0)
 
 
+## Manca l'arma che apre la strada al boss, e questa lanterna può darne un pezzo: si fa notare di più (solo luce, niente
+## suono: Francesco, 2027-01-02).
+func _chiama() -> bool:
+	var arma: Variant = get_parent().get("arma_obbligatoria")
+	return arma != null and arma != "" and mostri.is_empty() and not accesa and not Partita.possiede(arma)
+
+
+func _bagliore() -> void:
+	var k := 0.6 + 0.4 * sin(_t * 2.6)
+	for i in 5:
+		draw_circle(Vector2.ZERO, 16.0 + i * 15.0 + k * 8.0, Color(1.0, 0.82, 0.45, 0.10 - i * 0.014))
+	for i in 6:  # il filo di luce che sale, come sugli scrigni ma più alto: si vede da lontano
+		draw_rect(Rect2(-3 - i * 2, -190, 6 + i * 4, 180), Color(1.0, 0.85, 0.45, (0.13 - i * 0.02) * (0.6 + 0.4 * k)))
+
+
 func _illumina() -> void:
 	if not is_instance_valid(_nives):
 		_nives = get_tree().get_first_node_in_group("giocatrice")
@@ -190,6 +205,8 @@ func _evoca(delta: float) -> void:
 # --- Disegno -------------------------------------------------------------------------------------
 
 func _draw() -> void:
+	if _chiama():
+		_bagliore()
 	if nascosta():
 		_crepe_di_luce()
 		return

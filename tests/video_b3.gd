@@ -45,6 +45,7 @@ func _salvagente() -> void:
 func _dimostrazione() -> void:
 	await _attendi(10)
 	liv = gioco.livello
+	preload("res://tests/senza_velo.gd").togli(liv)
 	nives = liv.nives
 	await _dissolvi(0.0, 40)
 	await _attendi(100)
