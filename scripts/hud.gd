@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Interfaccia di gioco: energia, vite, punteggio, tempo, arma e livello, cariche del Lampo,
+## Interfaccia di gioco: energia, vite, sigla di bioma e tappa (b-2), punteggio, tempo, arma e livello, cariche del Lampo,
 ## carica della lanterna, frammenti della lente. In basso le indicazioni (cartelli) e,
 ## nella zona di prova, i comandi.
 
@@ -11,6 +11,7 @@ var cartelli: Array = []
 var mostra_aiuto := true
 var _pannello: Control
 var _consiglio: Label
+var sigla := ""  # bioma e tappa, a sinistra del punteggio: serve a dire dove ci si trova
 var _punteggio: Label
 var _tempo: Label
 var _arma: Label
@@ -46,6 +47,13 @@ func _ready() -> void:
 	_punteggio.size = Vector2(140, 14)
 	_punteggio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_punteggio)
+	var dove := _etichetta(11, Color(1.0, 0.85, 0.6))
+	dove.name = "sigla"
+	dove.text = sigla
+	dove.position = Vector2(230, 1)
+	dove.size = Vector2(54, 14)
+	dove.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(dove)
 	_tempo = _etichetta(9, Color(1.0, 0.85, 0.6))
 	_tempo.position = Vector2(250, 14)
 	_tempo.size = Vector2(140, 12)
