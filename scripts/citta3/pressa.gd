@@ -10,6 +10,7 @@ const CALA := 0.09
 const RESTA := 0.55
 const RISALE := 0.7
 const MEZZO := 31.0  # mezza larghezza del maglio
+const BLOCCO := 39.0  # pixel dal suolo alla cima del maglio quando è giù
 const DANNO := 24.0
 
 var attesa := 1.5
@@ -87,14 +88,16 @@ func _suona_se_vicina(nome: String, volume: float) -> void:
 		Suoni.suona(nome, volume, 1.1)
 
 
-## Chi è sotto il maglio: conta il bordo più basso del maglio contro la testa.
+## Chi è sotto il maglio: conta il bordo più basso del maglio contro la testa. Ferisce solo il
+## blocco: chi ha i piedi più in alto è all'altezza dello stelo, che si attraversa senza danno.
 func _schiaccia() -> void:
 	var bordo := luce * (1.0 - _giu)
 	var n := _nives()
 	if n:
 		var d := n.global_position - global_position
 		var alta := 32.0 if n.raccolta else (34.0 if n.accovacciata else 56.0)
-		if absf(d.x) < MEZZO + 8.0 and d.y < 8.0 and -d.y < luce and -d.y + alta > bordo:
+		var cima := minf(bordo + BLOCCO, luce)
+		if absf(d.x) < MEZZO + 8.0 and d.y < 8.0 and -d.y < cima and -d.y + alta > bordo:
 			n.ferisci(DANNO, global_position)
 	for b in get_tree().get_nodes_in_group("creatura"):
 		var d: Vector2 = b.global_position - global_position

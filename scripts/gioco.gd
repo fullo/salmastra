@@ -125,6 +125,15 @@ static func livello_richiesto(argomenti: PackedStringArray) -> Dictionary:
 	return r
 
 
+## Bioma e tappa di una scena, per esempio «b-2» (la tappa 4 è lo stage del boss); "" se non è nella sequenza.
+static func sigla(scena: String) -> String:
+	for bioma in ECOSISTEMI.size():
+		var tappa: int = ECOSISTEMI[bioma].find(scena)
+		if tappa >= 0:
+			return "%s-%d" % ["abcde"[bioma], tappa + 1]
+	return ""
+
+
 ## Le armi e la posizione per il livello da provare.
 func _prepara_prova() -> void:
 	Partita.equipaggia_per_livello(da_provare["bioma"], da_provare["tappa"], da_provare["arma"])
