@@ -26,7 +26,7 @@ static func strisce(nomi: Array) -> SpriteFrames:
 			at.atlas = tex
 			at.region = Rect2(i * a["frame_w"], 0, a["frame_w"], a["frame_h"])
 			sf.add_frame(nome, at)
-	return sf
+	return Cicli.chiudi(sf)
 
 
 

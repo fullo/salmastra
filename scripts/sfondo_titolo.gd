@@ -57,6 +57,7 @@ func _polvere() -> CPUParticles2D:
 	p.scale_amount_min = 1.0
 	p.scale_amount_max = 2.0
 	p.color = Color(1.0, 0.95, 0.88, 0.6)
+	p.color_ramp = Cicli.dissolvenza()
 	return p
 
 

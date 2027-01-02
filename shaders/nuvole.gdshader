@@ -24,7 +24,7 @@ void fragment() {
 	float a = n.a * (1.0 - texture(davanti, UV).r);
 	if (stelle) {
 		float s = caso(floor(UV * misura / 4.0));  // tutti i pixel di una stella insieme
-		a *= 0.55 + 0.45 * sin(TIME * (1.0 + 2.5 * s) + s * 40.0);
+		a *= 0.55 + 0.45 * sin(TAU * (TIME * floor(570.0 + 1430.0 * s) / 3600.0 + s * 6.0));
 	}
 	COLOR = vec4(mix(cielo.rgb, n.rgb, a), cielo.a) * tinta;
 }

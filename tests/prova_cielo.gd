@@ -32,6 +32,39 @@ func cicli(nodo: Node, nome: String) -> void:
 		var ultimo: float = salti.pop_back()
 		controlla(ultimo <= salti.max() * 1.05, "%s: ciclo di %d fotogrammi, ripartenza %.0f, passo più grande %.0f" % [nome, n, ultimo, salti.max()])
 
+## Le strisce rimesse in ordine da scripts/cicli.gd si richiudono davvero.
+func strisce_chiuse() -> void:
+	var cicli_gd: GDScript = load("res://scripts/cicli.gd")
+	var ordine: Dictionary = cicli_gd.ORDINE
+	for f in ordine:
+		var tex: Texture2D = load("res://assets/" + f)
+		var n := {"onda_terra": 4, "attratta": 4, "soffio": 3, "fronte": 4, "olio": 4}.get(f.get_file().get_basename(), 6) as int
+		var largo := tex.get_width() / float(n)
+		var sf := SpriteFrames.new()
+		for i in n:
+			var at := AtlasTexture.new()
+			at.atlas = tex
+			at.region = Rect2(i * largo, 0, largo, tex.get_height())
+			sf.add_frame("default", at)
+		cicli_gd.chiudi(sf)
+		controlla(sf.get_frame_count("default") == ordine[f].size(), "%s: %d fotogrammi in ordine" % [f, ordine[f].size()])
+		if f.ends_with("topo/soffia.png"):
+			continue  # non si ripete: il soffio finisce prima
+		var d := []
+		for i in ordine[f].size():
+			d.append(differenza(sf.get_frame_texture("default", i).get_image(), sf.get_frame_texture("default", (i + 1) % ordine[f].size()).get_image()))
+		var ultimo: float = d.pop_back()
+		controlla(ultimo <= d.max() * 1.05, "%s: ripartenza %.0f, passo più grande %.0f" % [f, ultimo, d.max()])
+
+
+## Chi mette nell'aria polvere, sabbia o spore che durano le fa comparire e svanire piano.
+func granelli() -> void:
+	for f in DirAccess.get_files_at("res://scripts"):
+		var t := FileAccess.get_file_as_string("res://scripts/" + f)
+		if f.ends_with(".gd") and "CPUParticles2D.new()" in t and not "one_shot = true" in t and not f == "preparazione.gd":
+			controlla("dissolvenza()" in t, f + ": granelli che svaniscono piano")
+
+
 func _initialize():
 	await process_frame
 	assert(ProjectSettings.get_setting("rendering/limits/time/time_rollover_secs") == 3600.0)
@@ -57,5 +90,7 @@ func _initialize():
 			var vera: float = m.get_shader_parameter("velocita")
 			var giri: float = vera * 3600.0 / m.get_shader_parameter("nuvole").get_width()
 			controlla(absf(giri - roundf(giri)) < 0.001 and absf(vera - v) < 0.25, "%s: %.3f pixel al secondo, %.2f giri in un'ora" % [p, vera, giri])
+	strisce_chiuse()
+	granelli()
 	print("RISULTATO: %s" % ("TUTTO OK" if errori == 0 else "%d ERRORI" % errori))
 	quit(1 if errori else 0)

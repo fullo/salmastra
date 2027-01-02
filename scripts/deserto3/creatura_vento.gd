@@ -92,7 +92,7 @@ static func fotogrammi(nome: String) -> SpriteFrames:
 			at.region = Rect2(i * d["frame_w"], 0, d["frame_w"], d["frame_h"])
 			sf.add_frame(anim, at)
 	_cache[nome] = sf
-	return sf
+	return Cicli.chiudi(sf)
 
 
 func stato() -> String:

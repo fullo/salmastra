@@ -145,7 +145,7 @@ func _ready() -> void:
 			at.atlas = load(CARTELLA + a["file"])
 			at.region = Rect2(i * man["frame_w"], 0, man["frame_w"], man["frame_h"])
 			sf.add_frame(anim, at)
-	_sprite.sprite_frames = sf
+	_sprite.sprite_frames = Cicli.chiudi(sf)
 	_sprite.offset.y = -float(man["frame_h"]) * 0.5 + 4.0
 	add_child(_sprite)
 	_corazza = _zona(Vector2(96, 44), "corazza")

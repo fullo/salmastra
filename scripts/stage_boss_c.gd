@@ -110,6 +110,7 @@ func _vento() -> void:
 	v.initial_velocity_min = 3.0
 	v.initial_velocity_max = 10.0
 	v.color = Color(1.0, 0.85, 0.65, 0.5)
+	v.color_ramp = Cicli.dissolvenza()
 	v.z_index = -2
 	add_child(v)
 

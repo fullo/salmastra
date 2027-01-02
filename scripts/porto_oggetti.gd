@@ -145,6 +145,7 @@ class Sfiato extends Node2D:
 		_getto.scale_amount_min = 2.0
 		_getto.scale_amount_max = 4.0
 		_getto.color = Color(0.98, 0.92, 0.95, 0.85)
+		_getto.color_ramp = Cicli.dissolvenza()
 		_getto.position.y = -10
 		add_child(_getto)
 

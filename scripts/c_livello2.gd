@@ -595,6 +595,7 @@ func _vento() -> void:
 	v.scale_amount_min = 1.0
 	v.scale_amount_max = 2.0
 	v.color = Color(1.0, 0.8, 0.5, 0.45)
+	v.color_ramp = Cicli.dissolvenza()
 	strato.add_child(v)
 
 

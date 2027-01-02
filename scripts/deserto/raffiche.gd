@@ -54,6 +54,7 @@ func _ready() -> void:
 	_sabbia.scale_amount_min = 1.0
 	_sabbia.scale_amount_max = 2.0
 	_sabbia.color = Color(0.98, 0.82, 0.6, 0.6)
+	_sabbia.color_ramp = Cicli.dissolvenza()
 	_sabbia.emitting = false
 	_strato.add_child(_sabbia)
 	for i in 8:

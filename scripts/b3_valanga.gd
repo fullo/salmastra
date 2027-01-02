@@ -42,7 +42,7 @@ func _ready() -> void:
 		at.region = Rect2(i * 128, 0, 128, 128)
 		sf.add_frame("default", at)
 	_fronte = AnimatedSprite2D.new()
-	_fronte.sprite_frames = sf
+	_fronte.sprite_frames = Cicli.chiudi(sf)
 	_fronte.offset = Vector2(-64, -64 + 10)
 	_fronte.play("default")
 	_corpo = Corpo.new()

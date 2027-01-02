@@ -48,6 +48,7 @@ func _ready() -> void:
 	_sabbia.scale_amount_min = 1.0
 	_sabbia.scale_amount_max = 3.0
 	_sabbia.color = Color(0.95, 0.78, 0.55, 0.75)
+	_sabbia.color_ramp = Cicli.dissolvenza()
 	_sabbia.emitting = false
 	strato.add_child(_sabbia)
 	# il velo usa lo shader del buio delle miniere, con il colore della sabbia

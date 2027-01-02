@@ -6,7 +6,7 @@ uniform sampler2D spento : filter_nearest;
 uniform sampler2D polvere : filter_nearest, repeat_enable;
 
 const float ORA = 3600.0;
-const float GIRI = 75.0;  // 30 pixel al secondo sulla striscia di 1440
+const float GIRI = 150.0;  // 60 pixel al secondo sulla striscia di 1440
 
 varying vec4 tinta;
 

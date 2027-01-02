@@ -315,6 +315,7 @@ class Raffiche extends Node2D:
 		_strisce.scale_amount_min = 1.0
 		_strisce.scale_amount_max = 2.0
 		_strisce.color = Color(0.95, 0.93, 1.0, 0.7)
+		_strisce.color_ramp = Cicli.dissolvenza()
 		_strisce.emitting = false
 		strato.add_child(_strisce)
 

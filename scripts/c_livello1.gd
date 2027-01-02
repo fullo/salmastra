@@ -111,6 +111,7 @@ func _vento() -> void:
 	p.initial_velocity_min = 28.0
 	p.initial_velocity_max = 52.0
 	p.color = Color(0.9, 0.85, 1.0, 0.35)
+	p.color_ramp = Cicli.dissolvenza()
 	strato.add_child(p)
 
 

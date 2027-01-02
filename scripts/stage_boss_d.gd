@@ -107,6 +107,7 @@ func _vento() -> void:
 	v.initial_velocity_min = 8.0
 	v.initial_velocity_max = 26.0
 	v.color = Color(1.0, 0.82, 0.58, 0.55)
+	v.color_ramp = Cicli.dissolvenza()
 	v.z_index = -2
 	add_child(v)
 
@@ -279,6 +280,7 @@ func crolla_duna() -> void:
 	cade.scale_amount_min = 1.0
 	cade.scale_amount_max = 3.0
 	cade.color = Color(0.93, 0.72, 0.5, 0.8)
+	cade.color_ramp = Cicli.dissolvenza()
 	cade.z_index = -5
 	add_child(cade)
 	for i in 7:

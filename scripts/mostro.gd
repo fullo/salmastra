@@ -125,7 +125,7 @@ static func _fotogrammi(nome: String) -> SpriteFrames:
 			at.region = Rect2(i * d["frame_w"], 0, d["frame_w"], d["frame_h"])
 			sf.add_frame(anim, at)
 	_cache[nome] = sf
-	return sf
+	return Cicli.chiudi(sf)
 
 
 ## La Corazza senza scudo usa la sua tavola (corazza_senza_scudo): gli stati "ns_*".

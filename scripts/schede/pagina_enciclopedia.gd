@@ -106,7 +106,7 @@ func _ritratto(v: Dictionary) -> Node2D:
 			at.region = Rect2(k * largo, 0, largo, tex.get_height())
 			sf.add_frame("default", at)
 		var s := AnimatedSprite2D.new()
-		s.sprite_frames = sf
+		s.sprite_frames = Cicli.chiudi(sf)
 		s.position = p[1]
 		s.flip_h = p[2]
 		s.play("default")
