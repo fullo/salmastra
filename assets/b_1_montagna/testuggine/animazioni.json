@@ -81,6 +81,14 @@
     "loop": false,
     "frame_w": 44,
     "frame_h": 34
+   },
+   "cammina": {
+    "file": "testuggine/cammina.png",
+    "frames": 8,
+    "fps": 18,
+    "loop": true,
+    "frame_w": 146,
+    "frame_h": 121
    }
   },
   "frame_w": 146,

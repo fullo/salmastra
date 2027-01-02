@@ -26,6 +26,9 @@ Corazza e Sentinella (con e senza scudo), Mantide, Scorpione e Gargolla hanno ad
 di Nives ne hanno 12. Non sono tavole nuove: `tools/rimonta_passi.py` stacca coscia, stinco e piede dai disegni originali,
 alla misura della tavola, li muove con le regole di un passo e solo alla fine riduce tutto alla misura del gioco.
 
+La Testuggine della Frana ha una camminata a 8 pose fatta con `tools/passo_testuggine.py`: zampe tozze, che scorrono riga per riga
+senza ruotare. Va lanciato dopo `prepara_montagna.py`.
+
 - **I due passi devono essere uguali.** La corsa della 0.8.7 usava pose disegnate a mano libera, con un passo più lungo
   dell'altro: Nives sembrava zoppicare. Adesso le gambe fanno lo stesso movimento a mezzo ciclo di distanza
   (lo controlla `tests/prova_fluidita.gd`), e la gamba lontana è più scura.

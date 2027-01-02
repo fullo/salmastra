@@ -45,6 +45,8 @@ var _mossa := 0
 var _vx := 0.0
 var _colpi_fatti := 0
 var _vinta := false
+var _risalite := 0  # una volta rotola, una volta cammina
+const PASSO_RISALITA := 3.0 * U
 
 
 func _ready() -> void:
@@ -81,6 +83,7 @@ func _ready() -> void:
 	_sprite.sprite_frames = sf
 	_sprite.position.y = -float(d["frame_h"]) * 0.5 + 2.0
 	add_child(_sprite)
+	Passo.lega(_sprite, "testuggine")
 	_testa = _zona(Vector2(30, 26), Vector2(-56, -52), "testa")
 	_cuore = _zona(Vector2(56, 34), Vector2(0, -40), "cuore")
 	_corpo = _zona(Vector2(110, 64), Vector2(4, -36), "guscio")
@@ -146,7 +149,7 @@ func _cambia(s: String) -> void:
 
 
 func _aggiorna_zone() -> void:
-	var testa_fuori := stato in ["attesa", "scuote", "ghiaia"]
+	var testa_fuori := stato in ["attesa", "scuote", "ghiaia", "risale"]
 	_testa.set_deferred("monitorable", testa_fuori)
 	_cuore.set_deferred("monitorable", stato == "ribaltata")
 	# ribaltata, il guscio sta sotto: i colpi arrivano dritti al cuore
@@ -221,11 +224,15 @@ func _physics_process(delta: float) -> void:
 		"ribaltata":
 			# il cuore regge al più DANNO_PER_VOLTA a ogni ribaltata, poi si richiude
 			if _t_stato > (2.6 if furia else 3.4):
-				# per risalire si richiude e torna su rotolando: la tavola non ha una camminata,
-				# e far scorrere la posa d'attesa la faceva strisciare sul pendio
-				_cambia("torna")
+				# risale una volta rotolando e una camminando: a piedi è più lenta e lascia la testa fuori dal guscio
+				_risalite += 1
 				_sprite.flip_h = true
-				_anima("abbassa")
+				if _risalite % 2 == 1:
+					_cambia("torna")
+					_anima("abbassa")
+				else:
+					_cambia("risale")
+					_anima("alza")
 				_aggiorna_zone()
 		"torna":
 			if _t_stato > 1.0:
@@ -236,6 +243,17 @@ func _physics_process(delta: float) -> void:
 					position.x = x_casa
 					_cambia("rialza")
 					_anima("alza")
+		"risale":
+			if _sprite.animation == "alza" and _sprite.is_playing():
+				pass
+			else:
+				if _sprite.animation != "cammina":
+					_anima("cammina")
+				position.x += PASSO_RISALITA * delta
+				if position.x >= x_casa:
+					position.x = x_casa
+					_cambia("rialza")  # lo stesso respiro di quando arriva rotolando, poi si volta
+					_anima("attesa")
 		"rialza":
 			if _t_stato > 1.0:
 				_sprite.flip_h = false
@@ -355,7 +373,7 @@ func colpo(zona: String, d: int) -> void:
 					_t_stato = maxf(_t_stato, (2.6 if furia else 3.4) - 0.5)  # mezzo secondo e si rialza
 				return
 		"testa":
-			if stato in ["attesa", "scuote", "ghiaia"]:
+			if stato in ["attesa", "scuote", "ghiaia", "risale"]:
 				# la testa coriacea regge: un terzo del danno, il cuore resta il punto debole
 				_scorta_testa += d / 3.0
 				if _scorta_testa >= 1.0:

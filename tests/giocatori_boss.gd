@@ -195,7 +195,7 @@ func _testuggine(b: Node2D) -> void:
 	var x := _nx()
 	var id := "%s%d" % [_s, b._mossa]
 	var finita: bool = _s == "ribaltata" and (b._danno_ribaltata >= b.DANNO_PER_VOLTA or b._t_stato > (2.0 if b.furia else 2.8))
-	if finita or _s == "torna":
+	if finita or _s in ["torna", "risale"]:
 		_scavalca(b, x)
 		return
 	match _s:
@@ -247,7 +247,7 @@ func _testuggine(b: Node2D) -> void:
 
 var _oltre := 0
 
-## Si richiude e risale rotolando: si corre a monte e poi, con due salti, le si passa sopra.
+## Risale, rotolando o camminando: si corre a monte e poi, con due salti, le si passa sopra.
 func _scavalca(b: Node2D, x: float) -> void:
 	var d: float = x - b.global_position.x
 	if _oltre > 0:
@@ -260,7 +260,7 @@ func _scavalca(b: Node2D, x: float) -> void:
 		_verso(b.global_position.x - 4.0 * U)
 	elif d < 8.0 * U and x < b.x_destra - 2.0 * U or x < (liv.ARENA_X0 + 14.0) * U:
 		_tasti["destra"] = true
-	elif _s == "torna" and d < 7.5 * U and nives.is_on_floor():
+	elif _s in ["torna", "risale"] and d < 7.5 * U and nives.is_on_floor():
 		_oltre = 50
 
 

@@ -124,6 +124,26 @@ func _initialize() -> void:
 	v0 = boss.vita
 	boss.colpo("testa", 3)
 	_verifica("in attesa la testa prende un terzo del danno", boss.vita == v0 - 1, [v0, boss.vita])
+	# la volta dopo risale a piedi: la testa resta fuori e le zampe seguono la strada fatta
+	boss.global_position.x = boss.x_sinistra + boss.RAGGIO_MACINA + 4.0
+	boss._cambia("ribaltata")
+	boss._anima("ribaltata")
+	var pose := {}
+	var testa_ferita := false
+	prima = boss.global_position.x
+	for i in 60 * 16:
+		await physics_frame
+		if boss.stato == "risale" and absf(boss.global_position.x - prima) > 0.1:
+			pose[boss._sprite.animation] = true
+			if not testa_ferita:
+				v0 = boss.vita
+				boss.colpo("testa", 3)
+				testa_ferita = boss.vita == v0 - 1
+		prima = boss.global_position.x
+		if boss.stato == "attesa":
+			break
+	_verifica("la seconda volta risale camminando", pose.size() == 1 and pose.has(&"cammina") and boss.stato == "attesa" and is_equal_approx(boss.global_position.x, boss.x_casa), [pose.keys(), boss.stato])
+	_verifica("mentre cammina la testa si può colpire", testa_ferita, boss.vita)
 	# sconfitta: il livello si chiude
 	boss.vita = 1
 	boss._cambia("ribaltata")

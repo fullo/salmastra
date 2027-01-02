@@ -28,6 +28,7 @@ Sta in alto sulla lastra, e tutto ciò che lancia rotola verso Nives.
 - **Ghiaia**: sputa un ventaglio di sassi.
 - **Macina**: scende rotolando nel guscio e travolge chi resta a terra, anche a sfera; ci si ripara sul cornicione a sinistra.
   Contro la parete si ribalta e scopre il cuore di cristallo, il punto debole; l'urto fa cadere due sassi, annunciati dalla loro ombra.
+  Torna in cima una volta rotolando e una camminando: a piedi è più lenta (circa 7 secondi invece di 4) e la testa resta fuori.
 
 ## Prove
 

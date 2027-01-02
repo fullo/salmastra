@@ -28,6 +28,7 @@ const STRADA := {
 	"mantide/cammina": 37.0,
 	"scorpione/cammina": 33.0,
 	"gargolla/cammina": 17.0,
+	"testuggine/cammina": 37.0,
 }
 ## Fuori da questi limiti l'occhio non legge più un passo: troppo lento va a scatti, troppo svelto sfarfalla.
 const FPS_MIN := 4.0
