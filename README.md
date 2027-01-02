@@ -2,7 +2,7 @@
 
 Salmastra è un run-and-gun esplorativo originale in 2D, in pixel art. Il mare si è prosciugato da secoli e il faro della Salina è spento: Nives Arcà, cercatrice di relitti con una corazza a scaglie che si chiude a sfera, sale verso la lanterna per riaccenderlo.
 
-Il gioco è diviso in biomi; ognuno ha tre livelli, ciascuno con un boss intermedio, e uno stage del boss in più fasi. La versione 0.8 contiene tutti e cinque i biomi e la scena finale:
+Il gioco è diviso in biomi; ognuno ha tre livelli, ciascuno con un boss intermedio, e uno stage del boss in più fasi. I biomi sono cinque, e il gioco è completo fino alla scena finale:
 
 | Bioma | Livello 1 | Livello 2 | Livello 3 | Stage del boss |
 |---|---|---|---|---|
