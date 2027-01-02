@@ -98,7 +98,7 @@ func _zona1() -> void:
 
 func _zona2() -> void:
 	# l'officina: parete di fondo a tubi e tetto di lamiera
-	_fondo(106, 3, 192, 15)
+	_sbreccia(_fondo(106.4, 3, 191.6, 15), true, true)
 	_rett(106, 15, 192, 29, "lamiera_e3")
 	_banchina(106, 122, 3)
 	_salvataggio(Vector2(103, 3))
@@ -196,7 +196,7 @@ func _zona4() -> void:
 	_rett(390, 1.3, 393, 6, "banchina_e3")
 	_rett(395.4, 1.3, 398, 6, "banchina_e3")
 	_rett(390, 0, 393, 1.3, "banchina_e3")
-	_fondo(390, 0, 409, 8.8)
+	_sbreccia(_fondo(390, 0, 408.6, 8.8), false, true)
 	_trave(393, 395.4, 3.1)
 	_trave(406.4, 409, 3.0)
 	_segreto(Vector2(396.6, 6), "e3_saracinesca", "folgore")

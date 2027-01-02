@@ -756,6 +756,18 @@ func _fondo(x0: float, y0: float, x1: float, y1: float, tipo := "miniera", scuro
 	return poli
 
 
+## Rompe il bordo di una parete di fondo sui lati che danno sul cielo: profilo irregolare e contorno scuro, come i
+## fianchi dei blocchi. Senza, la parete finisce con un taglio dritto che sembra un errore di grafica.
+func _sbreccia(poli: Polygon2D, sinistra: bool, destra: bool, quanto := 16.0) -> void:
+	var m := poli.polygon[2]
+	var sx := quanto if sinistra else 0.0
+	var dx := quanto if destra else 0.0
+	poli.polygon = PackedVector2Array([Vector2(-m.x - sx, -m.y), Vector2(m.x + dx, -m.y), Vector2(m.x + dx, m.y), Vector2(-m.x - sx, m.y)])
+	var mat := poli.material as ShaderMaterial
+	mat.set_shader_parameter("mezza", m)
+	mat.set_shader_parameter("margine", Vector3(sx, dx, 0.0))
+
+
 ## Parete falsa: si rivela con la Torcia dal livello II, o cede ai colpi.
 func _falsa(x0: float, y0: float, x1: float, y1: float, tipo := "sale") -> StaticBody2D:
 	var b := _rett(x0, y0, x1, y1, tipo)
