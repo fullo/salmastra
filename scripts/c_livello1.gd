@@ -316,6 +316,7 @@ func _zona4() -> void:
 # --- Arena dell'Opilione ---------------------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
 	_suolo(ARENA_X0, ARENA_X1, ARENA_Y, "roccia")
 	_soffitto(ARENA_X0, ARENA_X1, ARENA_VOLTA)
 	_rett(ARENA_X1, ARENA_Y - 14, ARENA_X1 + 14, ARENA_VOLTA + 14, "roccia")

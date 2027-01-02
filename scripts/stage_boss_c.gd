@@ -58,6 +58,7 @@ func _costruisci() -> void:
 	arrivo.modulate = Color(0.75, 0.68, 0.78)
 	add_child(arrivo)
 	_salvataggio(Vector2(690, PAVIMENTO))
+	_velo(ARENA_X0, PAVIMENTO)
 	_cartello(686, "Il muro di luce. Oltre la parete c'è il giorno; sotto i piedi, qualcosa scava.")
 	cartelli[-1][2] = (ARENA_X0 + 1.0) * U
 	# la sala

@@ -269,10 +269,10 @@ func _prove_regole() -> void:
 	nives.riparti()
 	_verifica("Continua riparte con le vite piene", Partita.in_gioco() and Partita.vite == Partita.VITE_INIZIALI, Partita.vite)
 
-	# Vita extra ogni 50000 punti
+	# Vita extra ogni 25000 punti
 	var v = Partita.vite
-	Partita.punti(50000)
-	_verifica("vita extra a 50000 punti", Partita.vite == v + 1, Partita.vite)
+	Partita.punti(Partita.SOGLIA_VITA_EXTRA)
+	_verifica("vita extra a 25000 punti", Partita.vite == v + 1, Partita.vite)
 
 
 # --- Utilità ---

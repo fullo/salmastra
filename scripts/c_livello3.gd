@@ -284,6 +284,7 @@ func _zona5() -> void:
 # --- Arena del Cervo Volante ----------------------------------------------------------------------------
 
 func _arena() -> void:
+	_velo(ARENA_X0, ARENA_Y)
 	# niente diapason qui: fermerebbe i tiri. Le piattaforme rispondono agli schianti e ai tonfi del Cervo
 	_risonante(ARENA_X0 + 7.5, ARENA_Y + 3.3, "arena")
 	_risonante(ARENA_X1 - 7.5, ARENA_Y + 3.3, "arena")

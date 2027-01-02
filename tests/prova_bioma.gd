@@ -64,7 +64,7 @@ func _initialize() -> void:
 			"segreti": Partita.segreti_trovati, "livelli_armi": Partita.livelli_armi.duplicate()}
 		Partita.vinci()
 		var punti_vinti: int = Partita.punteggio
-		prima["vite"] = Partita.vite  # il bonus del tempo può superare i 50000 punti e dare la vita extra
+		prima["vite"] = Partita.vite  # i punti possono superare la soglia e dare la vita extra
 		# chi salta subito dopo la porta (prima della schermata) non deve far partire il livello dopo
 		for k in 6:
 			await _attendi(15)

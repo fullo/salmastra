@@ -22,7 +22,12 @@ const DURATA_BREVE := 1.2  # quando restano altre vite cade solo in ginocchio
 const DURATA_RIALZARSI := 0.45  # contro un boss: il tempo di rimettersi in piedi
 const DURATA_NEL_VUOTO := 0.8
 const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare; di più nelle modalità dure (tempo_limite)
-const SOGLIA_VITA_EXTRA := 50000
+## Punti (Francesco, 2027-01-02): tre quinti dai mostri, due quinti dal tempo. Il bonus del tempo vale al massimo i due
+## terzi dei mostri comuni della tappa; negli stage dei boss, dove non ce ne sono, i due terzi di quanto vale il boss.
+const TEMPO_SUI_MOSTRI := 2.0 / 3.0
+const PUNTI_MEGA_BOSS := 30000
+## Era 50.000, quando un secondo avanzato valeva 50 punti: dimezzata col bonus, le vite arrivano con lo stesso ritmo.
+const SOGLIA_VITA_EXTRA := 25000
 const CARICHE_LAMPO := 2
 const LANTERNA_MAX := 100.0
 ## «fascio» è la Torcia: fino alla 0.9.2 si chiamava Fascio della lanterna. La chiave resta quella, è nei salvataggi.
@@ -36,6 +41,8 @@ const ARMI_INIZIALI := ["rosa", "dischi"]
 ## Nives porta con sé al massimo quattro armi (Francesco, 2026-12-24). Trovata la quinta, sceglie subito quale mettere
 ## via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate. Vedi docs/arsenale.md.
 const ARMI_MAX := 4
+## La Torcia, una volta trovata, resta sempre con Nives: apre la strada ai boss (Francesco, 2027-01-02). Conta fra le quattro.
+const ARMA_FISSA := "fascio"
 ## La Rosa di schegge ha cinque livelli, uno per colpo; le altre armi tre (Francesco). Nel primo bioma si ferma al
 ## IV: il V, coi cinque colpi, si apre dalla montagna in poi, dove la Rosa vale sempre almeno il III.
 const LIVELLI_ROSA := 5
@@ -96,6 +103,7 @@ var pezzi := {}  # arma -> pezzi trovati finora
 var armi_da_assemblare: Array = []  # armi annunciate dai livelli raggiunti e non ancora complete
 var livello_corrente := ""
 var segreti_livello := {}  # id del segreto -> true, nel livello in corso
+var punti_mostri := 0  # quanto valgono insieme i mostri comuni del livello in corso
 var segreti_totali := 0  # segreti presenti nel livello in corso
 var presi_livello := {}  # premi raccolti e casse aperte nel livello in corso: ricaricandolo non ci sono più
 var _prossima_vita_extra := SOGLIA_VITA_EXTRA
@@ -171,9 +179,22 @@ func ripristina(d: Dictionary) -> void:
 		arsenale_da_rifare = true  # partita salvata prima del limite di quattro armi
 	if not d.has("rosa_a_cinque"):
 		livelli_armi["rosa"] = livelli_armi["rosa"] * 2 - 1  # I, II e III di allora valgono I, III e V
+	_torcia_per_chi_era_oltre()
 	vite = maxi(vite, 1)
 	lanterna = lanterna_max
 	cambiato.emit()
+
+
+## Partite salvate prima del velo d'ombra: oltre il primo livello si poteva arrivare senza la Torcia, o averla messa via.
+func _torcia_per_chi_era_oltre() -> void:
+	if livello_corrente == "" or livello_corrente.get_file() == "livello1.tscn":
+		return
+	armi_da_assemblare.erase(ARMA_FISSA)
+	messe_via.erase(ARMA_FISSA)
+	if not possiede(ARMA_FISSA):
+		armi_possedute.append(ARMA_FISSA)
+	if armi_portate().size() > ARMI_MAX:
+		arsenale_da_rifare = true
 
 
 static func chiave_preso(tipo: String, posizione: Vector2) -> String:
@@ -200,7 +221,7 @@ func equipaggia_per_bioma(n: int) -> void:
 		if not possiede(a):
 			armi_possedute.append(a)
 			if armi_portate().size() > ARMI_MAX:
-				metti_via(armi_possedute.filter(func(x): return porta(x) and not x in ARMI_INIZIALI)[0])
+				metti_via(armi_possedute.filter(func(x): return porta(x) and not x in ARMI_INIZIALI + [ARMA_FISSA])[0])
 		livelli_armi[a] = maxi(livelli_armi[a], LIVELLO_APPENA_TROVATA[a] if a == trovate[n] else livello_massimo(a))
 	arsenale_da_rifare = armi_possedute.size() > ARMI_MAX
 	vite = maxi(vite, VITE_INIZIALI)
@@ -390,7 +411,7 @@ func armi_portate() -> Array:
 
 
 func metti_via(nome: String) -> void:
-	if not porta(nome) or armi_portate().size() <= 1:
+	if nome == ARMA_FISSA or not porta(nome) or armi_portate().size() <= 1:
 		return
 	messe_via.append(nome)
 	if arma == nome:
@@ -488,8 +509,14 @@ func usa_lampo() -> bool:
 	return true
 
 
+## Quanto vale il tempo avanzato, se la tappa finisse adesso.
+func bonus_tempo() -> int:
+	var mostri := punti_mostri if punti_mostri > 0 else PUNTI_MEGA_BOSS
+	return roundi(mostri * TEMPO_SUI_MOSTRI * clampf(tempo / tempo_limite(), 0.0, 1.0) / 10.0) * 10
+
+
 func vinci() -> void:
-	punti(int(tempo) * 50)
+	punti(bonus_tempo())
 	stato = Stato.VINTO
 	livello_superato.emit()
 	cambiato.emit()

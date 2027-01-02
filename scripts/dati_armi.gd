@@ -83,7 +83,7 @@ static func scheda(nome: String) -> Dictionary:
 ## Per i boss la scelta segue una misura: quanto danno fa ogni arma in un minuto a ogni fase, tirata dal giocatore
 ## automatico di tests/prova_armi_boss.gd. La Salamandra non ha un'arma migliore: il suo sacco si prende meglio con la Rosa.
 ## La Rosa non è mai fra le migliori contro un boss: è l'arma che c'è sempre, non quella che risolve.
-## Nessuna arma è mai obbligatoria: chi è riparato si batte anche con mine, colpo a terra o aspettando che si apra.
+## Per battere i mostri nessuna arma è obbligatoria: chi è riparato si batte anche con mine, colpo a terra o aspettando che si apra.
 const CONTRO := {
 	# mare prosciugato
 	"scarabeo": {"bioma": 0, "guscio": "sale", "immuni": ["fascio"]},

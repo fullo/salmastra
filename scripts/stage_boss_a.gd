@@ -31,6 +31,7 @@ func _costruisci() -> void:
 	_rett(690, 21, 696, 60, "pietra")
 	_rett(696, 21, ARENA_X1, 23, "pietra")
 	_salvataggio(Vector2(703, 23))
+	_velo(ARENA_X0, ARENA_Y)
 	_cartello(698, "La porta della lanterna. Dentro, qualcosa respira.")
 	cartelli[-1][2] = (ARENA_X0 - 1.0) * U  # dentro l'arena il cartello sparisce
 	_rett(ARENA_X1, 21, ARENA_X1 + 12, 60, "pietra")

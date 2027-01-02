@@ -47,6 +47,7 @@ func _costruisci() -> void:
 	_rett(660, 18, 676, 60, "sale")
 	_rett(676, 18, PENDIO_SX.x, RIPIANO, "sale")
 	_salvataggio(Vector2(690, RIPIANO))
+	_velo(ARENA_X0, RIPIANO)
 	_cartello(686, "La bocca della grotta. Sopra l'ingresso, un nido enorme.")
 	cartelli[-1][2] = (ARENA_X0 + 1.0) * U
 	# pavimento, pendii e ripiano di destra

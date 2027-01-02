@@ -52,6 +52,7 @@ func _partita(chi: String, seme: int) -> void:
 	Partita.nuova_partita()
 	liv = load("res://scenes/%s.tscn" % SCENE[nome]).instantiate()
 	root.add_child(liv)
+	preload("res://tests/senza_velo.gd").togli(liv)
 	await _attendi(5)
 	nives = liv.nives
 	for c in liv.get_children():

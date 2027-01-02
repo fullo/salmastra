@@ -31,7 +31,7 @@ func _initialize() -> void:
 	Partita.vite = 6
 	_trova("eco")
 	await _attendi(20)
-	_verifica("alla quinta arma il gioco si ferma e chiede", paused and gioco.menu.pagina == "metti_via" and _nomi() == ["rosa", "fascio", "dischi", "valanga", "eco"], _nomi())
+	_verifica("alla quinta arma il gioco si ferma e chiede", paused and gioco.menu.pagina == "metti_via" and _nomi() == ["rosa", "dischi", "valanga", "eco"], _nomi())  # la Torcia non si può mettere via
 	_verifica("è indicata l'arma nuova", _voce() == "eco", _voce())
 	await _premi("conferma")
 	_verifica("un tasto premuto mentre si gioca non sceglie", gioco.menu.pagina == "metti_via", gioco.menu.pagina)
@@ -47,25 +47,26 @@ func _initialize() -> void:
 	await _scegli("continua")
 	await _attendi(80)
 	_verifica("riprendendo la partita la domanda torna", paused and gioco.menu.pagina == "metti_via" and Partita.armi_portate().size() == 5, gioco.menu.pagina)
-	await _scegli("fascio")
-	_verifica("chiede conferma", gioco.menu.pagina == "conferma_via" and Partita.porta("fascio"), gioco.menu.pagina)
+	await _scegli("dischi")
+	_verifica("chiede conferma", gioco.menu.pagina == "conferma_via" and Partita.porta("dischi"), gioco.menu.pagina)
 	await _scegli("indietro")
-	_verifica("col no si torna alla scelta", gioco.menu.pagina == "metti_via" and _voce() == "fascio", _voce())
-	await _scegli("fascio")
+	_verifica("col no si torna alla scelta", gioco.menu.pagina == "metti_via" and _voce() == "dischi", _voce())
+	await _scegli("dischi")
 	await _scegli("via_si")
 	await _attendi(15)
-	_verifica("messa via la Torcia si riprende a giocare", not paused and Partita.in_gioco() and Partita.armi_portate() == ["rosa", "dischi", "valanga", "eco"], Partita.armi_portate())
-	_verifica("la Torcia resta trovata, col suo livello", Partita.possiede("fascio") and Partita.livelli_armi["fascio"] == 3, Partita.livelli_armi)
-	_verifica("la scelta è salvata", Progressi.leggi()["partita"]["messe_via"] == ["fascio"], Progressi.leggi()["partita"]["messe_via"])
+	_verifica("messi via i Dischi si riprende a giocare", not paused and Partita.in_gioco() and Partita.armi_portate() == ["rosa", "fascio", "valanga", "eco"], Partita.armi_portate())
+	_verifica("i Dischi restano trovati", Partita.possiede("dischi") and Partita.livelli_armi["fascio"] == 3, Partita.livelli_armi)
+	_verifica("la scelta è salvata", Progressi.leggi()["partita"]["messe_via"] == ["dischi"], Progressi.leggi()["partita"]["messe_via"])
 	var giro := []
 	for i in 4:
 		giro.append(Partita.arma)
 		Partita.cambia_arma()
 	giro.sort()
-	_verifica("Q gira solo fra le quattro", giro == ["dischi", "eco", "rosa", "valanga"], giro)
+	_verifica("Q gira solo fra le quattro", giro == ["eco", "fascio", "rosa", "valanga"], giro)
 	Partita.arma = "rosa"
 	var livello_rosa: int = Partita.livelli_armi["rosa"]
-	_verifica("la cassa di un'arma messa via potenzia quella in mano", Partita.potenzia("fascio") == "rosa" and Partita.livelli_armi["rosa"] == mini(livello_rosa + 1, 5) and Partita.livelli_armi["fascio"] == 3, Partita.livelli_armi)
+	var livello_dischi: int = Partita.livelli_armi["dischi"]
+	_verifica("la cassa di un'arma messa via potenzia quella in mano", Partita.potenzia("dischi") == "rosa" and Partita.livelli_armi["rosa"] == mini(livello_rosa + 1, 5) and Partita.livelli_armi["dischi"] == livello_dischi, Partita.livelli_armi)
 	Partita.inizia_livello("prova", 5, ["fascio"])
 	_verifica("un'arma messa via non torna da assemblare", not "fascio" in Partita.armi_da_assemblare, Partita.armi_da_assemblare)
 
@@ -84,12 +85,14 @@ func _initialize() -> void:
 	_verifica("prima del bioma nuovo si ricompone l'arsenale", paused and gioco.menu.pagina == "arsenale" and gioco.livello.scene_file_path == seq[4] and _voce() == "armi_scelte", gioco.menu.pagina)
 	_verifica("ci sono tutte le armi trovate", _nomi() == ["rosa", "fascio", "dischi", "valanga", "eco", "armi_scelte"], _nomi())
 	await _scegli("fascio")
-	_verifica("una quinta non entra", not Partita.porta("fascio"), Partita.armi_portate())
+	_verifica("la Torcia non si mette via nemmeno qui", Partita.porta("fascio"), Partita.armi_portate())
+	await _scegli("dischi")
+	_verifica("una quinta non entra", not Partita.porta("dischi"), Partita.armi_portate())
 	await _scegli("rosa")
 	_verifica("tolta la Rosa, in mano c'è un'altra arma", not Partita.porta("rosa") and Partita.porta(Partita.arma), Partita.arma)
 	await _scegli("armi_scelte")
 	_verifica("con tre armi non si riparte", paused and gioco.menu.pagina == "arsenale", Partita.armi_portate())
-	await _scegli("fascio")
+	await _scegli("dischi")
 	await _premi("indietro")
 	_verifica("Esc non chiude l'arsenale", paused and gioco.menu.pagina == "arsenale", gioco.menu.pagina)
 	await _scegli("armi_scelte")
@@ -107,6 +110,22 @@ func _initialize() -> void:
 	vecchia["armi_possedute"] = ["rosa", "dischi", "fascio"]
 	Partita.ripristina(vecchia)
 	_verifica("con tre armi no", Partita.scelta_armi() == "", Partita.armi_portate())
+
+	# --- partite di prima del velo d'ombra: senza la Torcia, o con la Torcia messa via, ci si fermerebbe davanti ai boss
+	vecchia["livello_corrente"] = "res://scenes/b_livello2.tscn"
+	vecchia["armi_possedute"] = ["rosa", "dischi", "valanga"]
+	vecchia["armi_da_assemblare"] = ["fascio"]
+	Partita.ripristina(vecchia)
+	_verifica("chi era oltre il primo livello senza Torcia la riceve", Partita.porta("fascio") and Partita.armi_da_assemblare.is_empty(), Partita.armi_possedute)
+	vecchia["armi_possedute"] = ["rosa", "dischi", "fascio", "valanga", "eco"]
+	vecchia["messe_via"] = ["fascio"]
+	Partita.ripristina(vecchia)
+	_verifica("chi l'aveva messa via la riprende e rifà l'arsenale", Partita.porta("fascio") and Partita.scelta_armi() == "arsenale", Partita.messe_via)
+	vecchia["livello_corrente"] = "res://scenes/livello1.tscn"
+	vecchia["armi_possedute"] = ["rosa", "dischi"]
+	vecchia["messe_via"] = []
+	Partita.ripristina(vecchia)
+	_verifica("nel primo livello la Torcia si cerca ancora", not Partita.possiede("fascio"), Partita.armi_possedute)
 
 	# --- la Torcia ---
 	for l in [1, 2, 3]:

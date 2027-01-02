@@ -4,6 +4,7 @@ extends Area2D
 
 var destinazione := Vector2.ZERO  # in pixel
 var solo_raccolta := true
+var se_manca := ""  # se è il nome di un'arma, la galleria c'è solo finché Nives non la trova
 var _in_corso := false
 
 
@@ -29,7 +30,9 @@ func _draw() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if _in_corso:
+	if se_manca != "":
+		visible = not Partita.possiede(se_manca)
+	if _in_corso or not visible:
 		return
 	for b in get_overlapping_bodies():
 		if b.is_in_group("giocatrice") and (b.raccolta or not solo_raccolta):

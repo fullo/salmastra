@@ -50,6 +50,7 @@ func _costruisci() -> void:
 	_rett(676, VOLTA, ARENA_X0, VOLTA + 6.0, "duna_vetro")
 	_fondo(676, PAVIMENTO, ARENA_X0, VOLTA)
 	_salvataggio(Vector2(690, PAVIMENTO))
+	_velo(ARENA_X0, PAVIMENTO)
 	_cartello(686, "L'ultima duna. Il vetro scivola, la sabbia tiene; e qualcosa di grande striscia là fuori.")
 	cartelli[-1][2] = (ARENA_X0 + 1.0) * U
 	_arredo("lampione", 696.5, false, 0.8)
