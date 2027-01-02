@@ -2216,8 +2216,8 @@ msgstr "A hermit crab grows as big as the shell it finds. This one found the lig
 msgid "Porta sul guscio la lente del faro. Carica, spara mortai di cristallo, colpisce con l'ancora e, alla fine, col raggio della lente."
 msgstr "It carries the lighthouse lens on its shell. It charges, fires crystal mortars, strikes with the anchor and, at the end, with the beam of the lens."
 
-msgid "La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, finiscilo con una mina o un colpo a terra."
-msgstr "The lens can be hurt when it is exposed. In the second phase hit the planted arm, in the third take cover behind the pillars. When it falls, finish it with a mine or a ground slam."
+msgid "La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, usa mina o colpo a terra."
+msgstr "The lens can be hurt when it is exposed. In the second phase hit the planted arm, in the third take cover behind the pillars. When it falls, use a mine or a ground slam."
 
 msgid "Ariete di sale"
 msgstr "Salt ram"

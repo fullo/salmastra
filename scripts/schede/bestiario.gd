@@ -93,7 +93,7 @@ const VOCI := [
 	{"id": "paguro", "nome": "Il Paguro della Lente", "stage": 3, "boss": 2, "script": "res://scripts/paguro.gd", "ritratto": ["a_4_faro/paguro/f1_attesa.png", 4, 6],
 		"storia": "Un paguro cresce quanto il guscio che trova. Lui trovò la lanterna del faro, e da quella notte la luce non è più uscita.",
 		"fa": "Porta sul guscio la lente del faro. Carica, spara mortai di cristallo, colpisce con l'ancora e, alla fine, col raggio della lente.",
-		"batte": "La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, finiscilo con una mina o un colpo a terra."},
+		"batte": "La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, usa mina o colpo a terra."},
 	# --- Montagna ---
 	{"id": "ariete", "nome": "Ariete di sale", "stage": 4, "script": MONTE, "ritratto": ["b_1_montagna/nemici/ariete/cammina.png", 6, 9],
 		"storia": "Lecca il sale dalle rocce da così tanto tempo che ormai ne è fatto. Difende il sentiero come un pascolo.",
