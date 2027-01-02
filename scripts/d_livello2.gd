@@ -558,7 +558,7 @@ class SfondoTemporale extends Sfondo:
 		_sostituisci(0, "tempesta", 0.05, 0.0, 0.0)
 		_sostituisci(1, "folgoriti", 0.25, 0.05, 28.0)
 		_piani[2][0].visible = false
-		_sostituisci(3, "primo_piano", 1.25, 0.0, 292.0)
+		_sostituisci(3, "primo_piano", 1.05, 0.0, 292.0)
 		_quadro(_interno.get_child(0), "arena")
 		_tinte()
 

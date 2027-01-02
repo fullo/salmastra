@@ -8,7 +8,7 @@ extends Sfondo
 var piani: Array = [
 	[-10, "deserto/cielo", 0.03, 0.02, -40.0],
 	[-9, "deserto/dune", 0.18, 0.05, 112.0],
-	[2, "deserto/primo_piano", 1.2, 0.0, 292.0],
+	[2, "deserto/primo_piano", 1.05, 0.0, 292.0],
 ]
 var arena := "deserto/arena"
 var _sala: Sprite2D

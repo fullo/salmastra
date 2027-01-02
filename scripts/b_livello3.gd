@@ -571,7 +571,7 @@ class SfondoCresta extends Sfondo:
 		s.centered = false
 		s.position = Vector2(-400, 0)
 		_sella.add_child(s)
-		_strato(2, "primo_piano", 1.25, 0.0, 300.0)
+		_strato(2, "primo_piano", 1.05, 0.0, 300.0)
 		_piani[-1][0].modulate = Color(0.8, 0.75, 0.85)
 
 	func _strato(livello: int, nome: String, fx: float, fy: float, quota: float) -> void:

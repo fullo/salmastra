@@ -550,7 +550,7 @@ class SfondoCantiere extends Sfondo:
 		s.centered = false
 		s.position.y = -34.0
 		_bacino.add_child(s)
-		_strato(2, "primo_piano", 1.25, 0.0, 0.0)
+		_strato(2, "primo_piano", 1.05, 0.0, 0.0)
 		var h: float = load("res://assets/e3/fondali/primo_piano.png").get_height()
 		_piani[-1][4] = 360.0 - h * 0.42
 		_piani[-1][0].modulate = Color(0.6, 0.55, 0.62)

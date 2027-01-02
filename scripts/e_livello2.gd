@@ -516,7 +516,7 @@ class SfondoCondotte extends Sfondo:
 		_sostituisci(0, "condotte", 0.04, 0.0, 0.0)
 		_sostituisci(1, "tubi", 0.25, 0.05, -30.0)
 		_piani[2][0].visible = false
-		_sostituisci(3, "primo_piano", 1.25, 0.0, 296.0)
+		_sostituisci(3, "primo_piano", 1.05, 0.0, 296.0)
 		var sf := SpriteFrames.new()
 		sf.add_frame("default", load(DIR + "arena.png"))
 		var quadro: AnimatedSprite2D = _interno.get_child(0)

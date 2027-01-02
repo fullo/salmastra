@@ -564,7 +564,7 @@ class SfondoCattedrale extends Sfondo:
 		s.centered = false
 		s.position.y = -32.0
 		_sala.add_child(s)
-		_strato(2, "primo_piano", 1.25, 0.0)
+		_strato(2, "primo_piano", 1.05, 0.0)
 		var h: float = load("res://assets/d3/fondali/primo_piano.png").get_height()
 		_piani[-1][4] = 360.0 - h * 0.5
 		_piani[-1][0].modulate = Color(0.7, 0.6, 0.66)

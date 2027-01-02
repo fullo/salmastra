@@ -34,7 +34,7 @@ func _ready() -> void:
 	pan.texture = load("res://assets/fondali/terrazza.png")
 	pan.centered = false
 	_terrazza.add_child(pan)
-	_piano(2, "primo_piano", 1.25, 0.0, 205.0)
+	_piano(2, "primo_piano", 1.05, 0.0, 205.0)
 
 
 func _animato(strato: int, nome: String) -> CanvasLayer:

@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_child(_terrazza)
 	_piano(-10, "grotta/buio", 0.05, 0.03, -40.0)
 	_piano(-9, "grotta/colonne", 0.2, 0.06, -40.0)
-	_piano(2, "grotta/primo_piano", 1.2, 0.0, DAVANTI_Y)
+	_piano(2, "grotta/primo_piano", 1.05, 0.0, DAVANTI_Y)
 	_davanti = _piani[-1][0]
 	_interno = CanvasLayer.new()
 	_interno.layer = -6

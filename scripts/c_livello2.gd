@@ -613,7 +613,7 @@ class SfondoBosco extends Sfondo:
 		# velati e bui: non devono sembrare cappelli su cui rimbalzare
 		_piani[1][0].modulate = Color(0.4, 0.34, 0.44)
 		_piani[2][0].visible = false
-		_sostituisci(3, "primo_piano", 1.25, 0.0, 292.0)
+		_sostituisci(3, "primo_piano", 1.05, 0.0, 292.0)
 		_piani[3][0].modulate = Color(0.55, 0.5, 0.6)
 		_quadro(_interno.get_child(0), "arena")
 
