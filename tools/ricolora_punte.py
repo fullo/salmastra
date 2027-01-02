@@ -16,8 +16,8 @@ for nome in sys.argv[1:]:
             r, g, b, a = px[x, y]
             h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
             if a and 0.6 < h < 0.95 and s > 0.14:  # viola: i sassi sono grigi
-                # dal rosso cupo delle ombre al corallo delle luci
-                h = 0.975 + 0.05 * v
-                s = min(1.0, s * 1.25 + 0.12)
-                px[x, y] = (*(round(c * 255) for c in colorsys.hsv_to_rgb(h % 1.0, s, v)), a)
+                # un granato spento: "una variante di rosso meno acceso" (Francesco)
+                h = 0.965 + 0.04 * v
+                s = min(1.0, s * 1.05 + 0.08)
+                px[x, y] = (*(round(c * 255) for c in colorsys.hsv_to_rgb(h % 1.0, s, v * 0.9)), a)
     im.save(nome)
