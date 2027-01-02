@@ -22,6 +22,14 @@ const Calamita := preload("res://scripts/calamita.gd")
 @export var gravita := 34.0 * U
 @export var caduta_max := 24.0 * U
 @export var velocita_balzo := 11.5 * U  # secondo salto dei propulsori, in 8 direzioni
+## L'inerzia a terra (docs/inerzia.md): chi corre o si rialza dal rotolamento si ferma un passo dopo, chi cammina si
+## ferma lì, con accel_terra. "partenza" e "freno" in pixel/s²; da difficile in su il peso è quello realistico.
+const INERZIA := {
+	"leggera": {"partenza": 50.0 * U, "freno": 38.0 * U},
+	"realistica": {"partenza": 32.0 * U, "freno": 21.0 * U},
+}
+const FRENO_GIRATA := 1.6  # spingendo dalla parte opposta si frena più forte che lasciando i tasti
+const IN_CORSA := 0.8  # quota di velocita_corsa da cui lo slancio conta
 @export var scivolata_max := 3.0 * U
 @export var spinta_muro := 8.5 * U
 @export var tempo_coyote := 0.1
@@ -104,6 +112,8 @@ var _respiro := 0.0
 var _t_partenza := 0.0
 var _t_atterra := 0.0
 var _correva := false
+var _slancio := false  # correva o rotolava: per fermarsi le serve un passo
+var _frenava := false
 var _gradino := 0.0  # pixel di un gradino appena salito: lo sprite lo recupera piano invece di scattare
 var _t_impatto := 0.0
 var _t_colpita := 0.0
@@ -250,6 +260,8 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	if a_terra and sul_vetro:
 		obiettivo += get_floor_normal().x * vetro_pendio
 		accel = vetro_spinta if absf(ix) > 0.3 and not _mira_ferma and not accovacciata else vetro_freno
+	elif a_terra:
+		accel = minf(accel, _presa(ix))  # minf: le lastre di ghiaccio abbassano accel_terra, e lì comandano loro
 	velocity.x = move_toward(velocity.x, obiettivo, accel * delta)
 	if absf(ix) > 0.3 and Comandi.mira_tocco.x == 0.0:
 		verso = 1 if ix > 0 else -1
@@ -353,6 +365,35 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	var vx_prima := velocity.x
 	move_and_slide()
 	_scalino(vx_prima)
+
+
+## Quanto in fretta cambia la velocità a terra, secondo lo slancio e la modalità.
+func _presa(ix: float) -> float:
+	var peso: Dictionary = INERZIA["realistica" if Partita.modalita != "normale" else "leggera"]
+	var v := absf(velocity.x)
+	var spinge := absf(ix) > 0.3
+	var contro := spinge and v > 0.2 * U and signf(ix) != signf(velocity.x)
+	if spinge and not contro:
+		if v >= velocita_corsa * IN_CORSA:
+			_slancio = true
+		elif v < velocita_corsa * 0.5:
+			_slancio = false  # è tornata al passo
+	elif v < 0.2 * U:
+		_slancio = false
+	if _mira_ferma:
+		return accel_terra  # puntare i piedi per mirare ferma subito, in ogni modalità
+	if spinge and not contro:
+		return peso["partenza"]
+	var freno: float = peso["freno"] * (FRENO_GIRATA if contro else 1.0)
+	if not _slancio or (Partita.modalita == "normale" and _orlo_in_frenata(v, freno)):
+		return accel_terra
+	return freno
+
+
+## Frenando piano finirebbe oltre l'orlo? In normale lì punta i piedi: l'inerzia da sola non la butta di sotto.
+func _orlo_in_frenata(v: float, freno: float) -> bool:
+	var avanti := signf(velocity.x) * v * v / (2.0 * freno)
+	return not _raggio_terra(global_position + Vector2(avanti, -0.5 * U), 1.2 * U)
 
 
 ## Il terreno sotto i piedi è vetro lucido? (gruppo "vetro": si può aggiungere e togliere durante il gioco)
@@ -568,6 +609,7 @@ func _alzati() -> void:
 	floor_stop_on_slope = true
 	floor_snap_length = 0.3 * U
 	_t_alzata = 5.0 / 24.0
+	_slancio = absf(velocity.x) >= velocita_corsa * IN_CORSA
 
 
 ## Il tempo della forma raccolta: scende a sfera, torna in piedi.
@@ -1016,8 +1058,16 @@ func _scegli_animazione() -> void:
 		_correva = corre
 		# in salita: la normale del terreno punta contro il verso della corsa
 		var salita := get_floor_normal().x * velocity.x < -0.15 * U
-		if corre and absf(ix) < 0.3 and absf(velocity.x) > 2.0 * U and not sparando:
+		# frena anche chi spinge dalla parte opposta: il corpo guarda ancora dove sta andando
+		var contro := absf(ix) >= 0.3 and signf(ix) != signf(velocity.x)
+		var frena := corre and (absf(ix) < 0.3 or contro) and absf(velocity.x) > (0.8 if _slancio else 2.0) * U and not sparando
+		if frena and not _frenava and _slancio and not sul_vetro:
+			Effetti.sbuffo(get_parent(), global_position + Vector2(signf(velocity.x) * 8.0, 0.0), signf(velocity.x))
+		_frenava = frena
+		if frena:
 			_mostra("frenata")
+			if contro:
+				_sprite.flip_h = velocity.x < 0.0
 		elif corre and _t_partenza > 0.0 and not sparando:
 			_mostra("partenza")
 		elif corre and not _mira_ferma:

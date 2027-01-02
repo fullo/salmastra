@@ -251,7 +251,7 @@ func _zona2() -> void:
 	_verifica("dietro la parete falsa c'è il segreto", _segreto("parete_falsa").aperto, P())
 	await _vai_a(182.0)
 	Input.action_press("destra")
-	await _attendi(40)
+	await _attendi(36)
 	await _guida(186.0)
 	await _su_lastra(191.6, 1.5, 11.2)
 	await _su_lastra(187.4, 1.0, 14.0)

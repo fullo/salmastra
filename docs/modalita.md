@@ -10,6 +10,7 @@ giocare. Il normale non cambia.
 | Danno subito | come sempre | +25% | ogni ferita è mortale |
 | Segni a terra | fino al colpo | svaniscono dal 55% al 75% del preavviso | come nella difficile |
 | Tempo per tappa | 15 minuti | 30 | 45 |
+| Inerzia di Nives a terra (docs/inerzia.md) | leggera | realistica | realistica |
 
 I numeri stanno in `Partita.MODALITA` (`scripts/partita.gd`).
 
