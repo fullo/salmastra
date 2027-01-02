@@ -406,8 +406,10 @@ class Manica extends Node2D:
 
 ## Contrappeso chiodato (dalla tavola in più di Francesco): pende da un cavo sopra il passaggio,
 ## trema (preavviso), cade di colpo fino al suolo, resta giù un attimo e risale piano.
-## Schiaccia chi sta sotto quando cade o è a terra, anche a sfera: si passa quando è su.
+## Schiaccia chi sta sotto quando cade o è a terra, anche a sfera: si passa quando è su, oppure
+## saltandolo quando è a terra. Ferisce solo il ferro: gancio e cavo si attraversano senza danno.
 class Maglio extends Node2D:
+	const FERRO := 28.0  # pixel: altezza del blocco di ferro, senza gancio e cavo
 	var alto := 4.0  # unità: altezza del contrappeso sopra il suolo quando è su
 	var scarto := 0.0  # 0..1: fase del ciclo
 	const ATTESA := 1.8
@@ -472,12 +474,13 @@ class Maglio extends Node2D:
 			_n.ferisci(20.0, global_position + Vector2(0, -_y - 20.0))
 		Vista.ridisegna(self, 900.0)
 
-	## Nives sotto il contrappeso che cade (o appena caduto): la sagoma del ferro la tocca.
+	## Il blocco di ferro che cade (o appena caduto) tocca Nives. Chi ha i piedi più in alto del
+	## blocco è all'altezza del gancio o del cavo, che non feriscono.
 	func _schiaccia() -> bool:
 		var w := _sp.texture.get_width() * 0.5 - 4.0
 		var dx := absf(_n.global_position.x - global_position.x)
 		var testa: float = global_position.y - _n.global_position.y + (0.9 if _n.raccolta else 1.8) * U
-		return dx < w + 6.0 and _y < testa and _n.global_position.y > global_position.y - _y - 4.0 * U
+		return dx < w + 6.0 and _y < testa and _n.global_position.y > global_position.y - _y - FERRO
 
 	func _draw() -> void:
 		# il cavo che sale fuori dallo schermo

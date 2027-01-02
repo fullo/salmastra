@@ -98,6 +98,33 @@ func _prove() -> void:
 	await _attendi(60)
 	Input.action_release("destra")
 	_verifica("passando quando il contrappeso è su non si viene colpiti", nives.colpi_subiti == colpi and P().x > 32.0, [P(), nives.colpi_subiti - colpi])
+	# a terra ferisce solo il ferro: il gancio e il cavo sopra si attraversano senza danno
+	await _maglio_a_terra(maglio)
+	colpi = nives.colpi_subiti
+	nives._invulnerabile = 0.0
+	for alto in [1.1, 2.0, 3.5]:
+		nives.global_position = Vector2(29.5, -(5.0 + alto)) * U
+		nives.velocity = Vector2.ZERO
+		await physics_frame
+	_verifica("il cavo e il gancio del contrappeso non feriscono", maglio.fase == "giu" and nives.colpi_subiti == colpi, [maglio.fase, nives.colpi_subiti - colpi])
+	await _metti(Vector2(26.0, 5.1))
+	await _maglio_a_terra(maglio)
+	colpi = nives.colpi_subiti
+	nives._invulnerabile = 0.0
+	nives.global_position = Vector2(29.5, -5.5) * U
+	await _attendi(2)
+	_verifica("il ferro a terra ferisce ancora", maglio.fase == "giu" and nives.colpi_subiti == colpi + 1, [maglio.fase, nives.colpi_subiti - colpi])
+	# e saltandolo di corsa quando è a terra si passa illesi, attraverso il cavo
+	await _metti(Vector2(25.0, 5.1))
+	await _maglio_a_terra(maglio)
+	nives._invulnerabile = 0.0
+	colpi = nives.colpi_subiti
+	Input.action_press("destra")
+	await _fino_a(27.2)
+	await _salta(20)
+	await _fino_a(31.5)
+	Input.action_release("destra")
+	_verifica("saltando sopra il contrappeso a terra non si viene colpiti", nives.colpi_subiti == colpi and P().x > 31.0, [P(), maglio.fase, nives.colpi_subiti - colpi])
 
 	# la prima cabina: si sale quando arriva al bordo e porta alla piattaforma di monte
 	var cabina: Node2D = liv.vagoni[0]
@@ -397,6 +424,14 @@ func _rompi_parete(da: Vector2, x_segreto: float, id: String, verso := 1) -> voi
 	await _attendi(20)
 	var s: Node = _segreto(id)
 	_verifica("la parete incrinata si rompe a colpi e dentro c'è «%s»" % id, s != null and s.aperto, P())
+
+
+## Aspetta che il contrappeso sia appena arrivato a terra.
+func _maglio_a_terra(m: Node2D) -> void:
+	for i in 900:
+		if m.fase == "giu" and m._t < 0.05:
+			return
+		await physics_frame
 
 
 func _maglio_vicino(x: float) -> Node2D:
