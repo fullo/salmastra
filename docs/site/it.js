@@ -9,7 +9,7 @@ const TAPPE = [
 const ARMI = [
   { id: "rosa", nome: "Rosa di schegge", testo: "Schegge dritte e veloci. All'inizio una sola, poi un ventaglio." },
   { id: "dischi", nome: "Dischi rimbalzanti", testo: "Rimbalzano su pareti, soffitti e pavimento finché non colpiscono qualcuno." },
-  { id: "torcia", nome: "Torcia", testo: "Un raggio di luce continuo. È in pezzi, nascosta fra i relitti: va ricomposta." },
+  { id: "torcia", nome: "Torcia", testo: "Un raggio di luce continuo, che si usa insieme all'arma in mano. È in pezzi, nascosta fra i relitti: va ricomposta." },
 ];
 const SCHERMATE = [
   ["salina", "Le dune del vento"], ["stiva", "Sul ponte marcio di un relitto"], ["miniera", "Nelle miniere di sale, con la Torcia"],
@@ -30,7 +30,7 @@ const SISTEMI = [
     note: "Apri il file sul telefono e, se richiesto, consenti l'installazione da questa fonte." },
 ];
 const COMANDI = [["", "Tastiera", "Joypad"], ["Correre", "A, D", "levetta"], ["Mirare", "W, S", "levetta"], ["Saltare, due volte", "Spazio", "A"], ["Sparare", "J", "X"], ["Rotolare a sfera", "K", "B"],
-  ["Posare una mina", "S + J", "giù + X"], ["Mira ferma", "L", "dorsale destro"], ["Cambiare arma", "Q", "dorsale sinistro"], ["Lampo del faro", "E", "Y"], ["Pausa", "Esc", "Start"]];
+  ["Posare una mina", "S + J", "giù + X"], ["Mira ferma", "L", "dorsale destro"], ["Cambiare arma", "Q", "dorsale sinistro"], ["Torcia, tenere premuto", "I", "grilletto sinistro"], ["Lampo del faro", "E", "Y"], ["Pausa", "Esc", "Start"]];
 const DIRE = {
   scaricaPer: "Scarica per", versione: "Versione", manca: "non ancora nella versione",
   visore: "Schermata ingrandita", prima: "Precedente", dopo: "Successiva", chiudi: "Chiudi", media: "",

@@ -3,7 +3,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const SITO = new URL(".", document.currentScript.src).href;  // la cartella dei file, uguale per tutte le lingue
 const REPO = "fullo/salmastra", RILASCI = `https://github.com/${REPO}/releases`;
 // L'ultima versione pubblicata, con il peso in MB: i pulsanti portano subito a questi file. Aggiornarla a ogni release.
-const ULTIMA = "0.9.6", PESI = { macos: ["zip", 71], windows: ["zip", 62], linux: ["zip", 57], android: ["apk", 70] };
+const ULTIMA = "0.9.8", PESI = { macos: ["zip", 66], windows: ["zip", 56], linux: ["zip", 51], android: ["apk", 64] };
 const FERMO = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function figura(id, scala = 2) {
