@@ -70,6 +70,20 @@ func _prove_macchine() -> void:
 		await physics_frame
 		ferita = ferita or Partita.energia < 50.0
 	_verifica("la pressa schiaccia chi resta sotto", ferita, Partita.energia)
+	# a terra ferisce solo il blocco: lo stelo sopra si attraversa senza danno
+	await _metti(Vector2(109, 3.1))
+	while p._giu < 1.0:
+		await physics_frame
+	nives._invulnerabile = 0.0
+	var colpi: int = nives.colpi_subiti
+	for alto in [1.5, 2.0, 2.7]:
+		nives.global_position = Vector2(114, -(3.0 + alto)) * U
+		nives.velocity = Vector2.ZERO
+		await physics_frame
+	_verifica("lo stelo della pressa non ferisce", p._giu == 1.0 and nives.colpi_subiti == colpi, [p._giu, nives.colpi_subiti - colpi])
+	nives.global_position = Vector2(114, -3.6) * U
+	await _attendi(2)
+	_verifica("il blocco a terra ferisce ancora", p._giu == 1.0 and nives.colpi_subiti == colpi + 1, [p._giu, nives.colpi_subiti - colpi])
 	await _metti(Vector2(109, 3.1))
 	while p.manca() < 1.6:
 		await physics_frame
