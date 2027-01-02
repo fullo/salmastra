@@ -4,7 +4,7 @@ extends StaticBody2D
 ##   velocita   unità al secondo, positiva verso destra
 
 const U := 29.0
-const TEX := "res://assets/e3/terreno/"
+const TEX := "res://assets/e_3_cantiere/terreno/"
 const ALTO := 50.0  # spessore del nastro disegnato, e della collisione
 
 var larghezza := 6.0 * U

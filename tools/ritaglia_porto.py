@@ -2,15 +2,15 @@
 
 Uso: python3 tools/ritaglia_porto.py
 
-Mostri (assets/porto/originali/*-tavola.jpg, sfondo verde): ogni fila della tavola è divisa
+Mostri (assets/a_2_porto/originali/*-tavola.jpg, sfondo verde): ogni fila della tavola è divisa
 nei suoi fotogrammi cercando le colonne di verde tra una figura e l'altra (le tavole non hanno
 una griglia regolare). Ogni fotogramma si allinea sulla sua figura più grande (centro o base),
 così le schegge della distruzione non spostano il corpo. Poi riduzione alla misura del gioco,
-tavolozza comune per creatura e scrittura in assets/porto/<creatura>/ e in animazioni.json.
+tavolozza comune per creatura e scrittura in assets/a_2_porto/<creatura>/ e in animazioni.json.
 
 Elementi di scena (elementi-terreni.jpg, elementi-oggetti.jpg): riempimenti ripetibili dei
-terreni, cime, bordi laterali, passerelle, decori e oggetti in assets/porto/scena/; carrello,
-lanterna e sfiato animati in assets/porto/oggetti/ (voce "oggetti" di animazioni.json).
+terreni, cime, bordi laterali, passerelle, decori e oggetti in assets/a_2_porto/scena/; carrello,
+lanterna e sfiato animati in assets/a_2_porto/oggetti/ (voce "oggetti" di animazioni.json).
 
 Fondali (sfondo magenta): saline (lontano), porto con le gru (medio), banchina (primo piano),
 in strisce ripetibili come quelle di tools/prepara_fondali.py; il bacino di carenaggio
@@ -25,8 +25,8 @@ from scipy import ndimage as nd
 import importlib.util
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/porto/originali"
-OUT = RADICE / "assets/porto"
+ORIG = RADICE / "assets/a_2_porto/originali"
+OUT = RADICE / "assets/a_2_porto"
 
 _spec = importlib.util.spec_from_file_location("ritaglia_mostri", RADICE / "tools/ritaglia_mostri.py")
 _rm = importlib.util.module_from_spec(_spec)

@@ -4,16 +4,16 @@ class_name Cicli
 # Strisce disegnate come una trasformazione (si accende, sale, si apre) e non come un ciclo: dall'ultimo fotogramma
 # al primo saltavano. Qui l'ordine in cui si giocano, che si richiude.
 const ORDINE := {
-	"mostri/falena/attratta.png": [0, 1, 2, 3, 2, 1],  # s'illumina e si spegne
-	"mostri3/medusa/deriva.png": [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],  # sale e scende
-	"citta/nemici/ragno/scende.png": [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
-	"citta/nemici/topo/soffia.png": [0, 1, 2, 3, 4, 5, 5, 5],  # il soffio dura un po' più della striscia: resta rovente
-	"b3/mostri/soffio/soffio.png": [0, 1, 2, 1],
-	"b3/valanga/fronte.png": [1, 2, 3, 2],  # il primo è il doppio più alto
-	"d3/mostri/libellula/sale.png": [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
-	"deserto/formicaleone/formicaleone/disteso.png": [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],  # chiude e riapre le mandibole
-	"gipeto/gipeto/onda_terra.png": [0, 1, 2, 1],  # la polvere non svanisce mentre corre ancora
-	"piovra/effetti/olio.png": [1, 2, 3, 2],  # la goccia non torna piccola in volo
+	"a_1_salina/mostri/falena/attratta.png": [0, 1, 2, 3, 2, 1],  # s'illumina e si spegne
+	"a_3_tempesta/mostri/medusa/deriva.png": [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],  # sale e scende
+	"e_1_citta/nemici/ragno/scende.png": [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
+	"e_1_citta/nemici/topo/soffia.png": [0, 1, 2, 3, 4, 5, 5, 5],  # il soffio dura un po' più della striscia: resta rovente
+	"b_3_cresta/mostri/soffio/soffio.png": [0, 1, 2, 1],
+	"b_3_cresta/valanga/fronte.png": [1, 2, 3, 2],  # il primo è il doppio più alto
+	"d_3_cattedrale/mostri/libellula/sale.png": [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
+	"d_1_deserto/formicaleone/formicaleone/disteso.png": [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],  # chiude e riapre le mandibole
+	"b_4_gipeto/gipeto/onda_terra.png": [0, 1, 2, 1],  # la polvere non svanisce mentre corre ancora
+	"e_4_piovra/effetti/olio.png": [1, 2, 3, 2],  # la goccia non torna piccola in volo
 }
 
 static var _dissolvenza: Gradient

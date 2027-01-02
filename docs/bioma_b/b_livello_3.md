@@ -79,8 +79,8 @@ si rialza sul posto; lo scontro ricomincia da capo solo quando le vite finiscono
 ## Grafica
 
 Le 18 immagini di Francesco (dai prompt in
-[b_livello_3.md](prompt/b_livello_3.md)) sono in `assets/b3/originali`;
-`tools/ritaglia_b3.py` le ritaglia in `assets/b3` (fondali, strisce dei nemici, pose intere della
+[b_livello_3.md](prompt/b_livello_3.md)) sono in `assets/b_3_cresta/originali`;
+`tools/ritaglia_b3.py` le ritaglia in `assets/b_3_cresta` (fondali, strisce dei nemici, pose intere della
 Salamandra con gola e bocca in `salamandra.json`, valanga, terreno e cornici, oggetti di scena).
 `tools/genera_provvisori_b3.py` disegna ancora la grafica provvisoria con gli stessi nomi: se si
 lancia, va rilanciato dopo `ritaglia_b3.py`.

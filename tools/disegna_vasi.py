@@ -1,9 +1,9 @@
 """Disegna i vasi che solo la Valanga rompe (scripts/vaso.gd): terracotta, orlo incrostato di sale, una palla che rotola
-dipinta sulla pancia. Uso: python3 tools/disegna_vasi.py. Uscite: assets/montagna/oggetti/vaso.png, vaso_grande.png."""
+dipinta sulla pancia. Uso: python3 tools/disegna_vasi.py. Uscite: assets/b_1_montagna/oggetti/vaso.png, vaso_grande.png."""
 import math, random
 from pathlib import Path
 from PIL import Image
-DOVE = Path(__file__).resolve().parent.parent / "assets/montagna/oggetti"
+DOVE = Path(__file__).resolve().parent.parent / "assets/b_1_montagna/oggetti"
 TONI = [(58, 27, 32), (96, 44, 40), (138, 68, 50), (176, 96, 62), (206, 130, 84), (232, 172, 118)]
 SALE = [(150, 142, 160), (196, 190, 204), (236, 232, 238)]
 BORDO = (34, 16, 26)

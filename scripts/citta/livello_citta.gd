@@ -11,8 +11,8 @@ const Creatura := preload("res://scripts/citta/creatura_citta.gd")
 const RuotaSfera := preload("res://scripts/citta/ruota_sfera.gd")
 const Ponte := preload("res://scripts/citta/ponte.gd")
 const Saracinesca := preload("res://scripts/citta/saracinesca.gd")
-const TER := "res://assets/citta/terreno/"
-const OGG := "res://assets/citta/oggetti/"
+const TER := "res://assets/e_1_citta/terreno/"
+const OGG := "res://assets/e_1_citta/oggetti/"
 
 ## materiale -> [cartella, cima, riempimento, righe della cima sopra il bordo]
 var materiali := {
@@ -21,7 +21,7 @@ var materiali := {
 	"fragile": [TER, "fragile", "fragile", 5.0],
 	"muro": [TER, "terrazza", "muro", 5.0],
 	"fondo": [TER, "terrazza", "fondo", 5.0],
-	"sabbia": ["res://assets/deserto/terreno/", "sabbia", "sabbia", 2.0],
+	"sabbia": ["res://assets/d_1_deserto/terreno/", "sabbia", "sabbia", 2.0],
 }
 
 # --- da riempire nelle tappe ---

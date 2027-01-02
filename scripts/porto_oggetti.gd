@@ -6,7 +6,7 @@ extends RefCounted
 
 const U := 29.0
 const CreaturaPorto := preload("res://scripts/creatura_porto.gd")
-const SCENA := "res://assets/porto/scena/"
+const SCENA := "res://assets/a_2_porto/scena/"
 
 
 static func tex(nome: String) -> Texture2D:

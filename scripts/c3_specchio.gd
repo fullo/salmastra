@@ -28,7 +28,7 @@ func _ready() -> void:
 	f.position = centro()
 	add_child(f)
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/c3/oggetti/specchio.png")
+	s.texture = load("res://assets/c_3_geode/oggetti/specchio.png")
 	var w := int(s.texture.get_width() / 3.0)
 	s.region_enabled = true
 	s.region_rect = Rect2(posa * w, 0, w, s.texture.get_height())

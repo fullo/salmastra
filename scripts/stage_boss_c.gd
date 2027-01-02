@@ -90,8 +90,8 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	var mat := super._materiale(tipo, mezza, crosta)
 	if tipo == "terra":
 		mat.set_shader_parameter("usa_tavole", true)
-		mat.set_shader_parameter("tex_cima", load("res://assets/talpa/arena/terra_cima.png"))
-		mat.set_shader_parameter("tex_pieno", load("res://assets/talpa/arena/terra_pieno.png"))
+		mat.set_shader_parameter("tex_cima", load("res://assets/c_4_talpa/arena/terra_cima.png"))
+		mat.set_shader_parameter("tex_pieno", load("res://assets/c_4_talpa/arena/terra_pieno.png"))
 		mat.set_shader_parameter("cima_bordo", 4.0)
 	return mat
 

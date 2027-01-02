@@ -1,6 +1,6 @@
 """Ritaglia la tavola della Sentinella di Sale (boss intermedio del livello 1).
 
-Uso: python3 ritaglia_sentinella.py <tavola.jpg> <cartella assets/mostri>
+Uso: python3 ritaglia_sentinella.py <tavola.jpg> <cartella assets/a_1_salina/mostri>
 
 La tavola ha 10 file con un numero diverso di pose e colonne non regolari, quindi
 le pose si trovano per gruppi di pixel e non con una griglia fissa. Le figure della

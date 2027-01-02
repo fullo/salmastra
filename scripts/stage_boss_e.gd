@@ -104,8 +104,8 @@ func _materiale(tipo: String, mezza: float, crosta := true) -> ShaderMaterial:
 	var mat := super._materiale(tipo, mezza, crosta)
 	if tipo == "metallo":
 		mat.set_shader_parameter("usa_tavole", true)
-		mat.set_shader_parameter("tex_cima", load("res://assets/piovra/arena/metallo_cima.png"))
-		mat.set_shader_parameter("tex_pieno", load("res://assets/piovra/arena/metallo_pieno.png"))
+		mat.set_shader_parameter("tex_cima", load("res://assets/e_4_piovra/arena/metallo_cima.png"))
+		mat.set_shader_parameter("tex_pieno", load("res://assets/e_4_piovra/arena/metallo_pieno.png"))
 		mat.set_shader_parameter("cima_bordo", 4.0)
 	return mat
 
@@ -327,7 +327,7 @@ class Nastro extends Node2D:
 	var livello: Node
 	var _k := 0.0
 	var _corsa := 0.0
-	var _tex: Texture2D = load("res://assets/piovra/arena/nastro.png")
+	var _tex: Texture2D = load("res://assets/e_4_piovra/arena/nastro.png")
 
 	func _ready() -> void:
 		z_index = 0

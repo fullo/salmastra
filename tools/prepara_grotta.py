@@ -1,14 +1,14 @@
 """Prepara la grafica del livello 1 del bioma C («La Gola Buia») dalle tavole approvate da Francesco
-(assets/grotta/originali). I nemici comuni servono a tutto il bioma.
+(assets/c_1_grotta/originali). I nemici comuni servono a tutto il bioma.
 
 Uso: python3 tools/prepara_grotta.py
 
 Uscite:
-- assets/grotta/nemici/<specie>/*.png e animazioni.json (nottola, grillo, chiocciola; verso sinistra)
-- assets/grotta/terreno/: cima e riempimento dei materiali, cornici, soffitto, terreno.json
-- assets/grotta/oggetti/: lanterne, campo, cristalli, stalattiti, colonne, pezzi e colpo dell'Eco
-- assets/grotta/opilione/: pezzi dell'Opilione delle Volte (opilione.json dà gli estremi delle zampe)
-- assets/fondali/grotta/: buio, colonne, primo_piano, arena
+- assets/c_1_grotta/nemici/<specie>/*.png e animazioni.json (nottola, grillo, chiocciola; verso sinistra)
+- assets/c_1_grotta/terreno/: cima e riempimento dei materiali, cornici, soffitto, terreno.json
+- assets/c_1_grotta/oggetti/: lanterne, campo, cristalli, stalattiti, colonne, pezzi e colpo dell'Eco
+- assets/c_1_grotta/opilione/: pezzi dell'Opilione delle Volte (opilione.json dà gli estremi delle zampe)
+- assets/c_1_grotta/fondali/: buio, colonne, primo_piano, arena
 """
 from pathlib import Path
 import importlib.util
@@ -18,8 +18,8 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/grotta/originali"
-OUT = RADICE / "assets/grotta"
+ORIG = RADICE / "assets/c_1_grotta/originali"
+OUT = RADICE / "assets/c_1_grotta"
 
 _spec = importlib.util.spec_from_file_location("prepara_livello3", RADICE / "tools/prepara_livello3.py")
 p3 = importlib.util.module_from_spec(_spec)
@@ -288,7 +288,7 @@ def opilione():
 # --- Fondali ----------------------------------------------------------------------------------------
 
 def fondali():
-    dest = RADICE / "assets/fondali/grotta"
+    dest = RADICE / "assets/c_1_grotta/fondali"
     for nome, h, colori, luce in [("buio", 440, 40, 1.9), ("colonne", 440, 56, 0.52), ("primo-piano", 360, 24, 0.8)]:
         a = np.asarray(Image.open(ORIG / f"fondale-{nome}.jpg").convert("RGB"))
         a = np.dstack([a, np.full(a.shape[:2], 255, np.uint8)]) if nome == "buio" else carica(f"fondale-{nome}.jpg")

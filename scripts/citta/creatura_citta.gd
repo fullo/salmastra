@@ -1,5 +1,5 @@
 extends Area2D
-## Nemici del bioma E (la città riemersa). Sprite in assets/citta/nemici (manifesto animazioni.json, strisce
+## Nemici del bioma E (la città riemersa). Sprite in assets/e_1_citta/nemici (manifesto animazioni.json, strisce
 ## rivolte a sinistra). Stessa interfaccia delle altre creature: gruppi "bersaglio" e "creatura", colpisci(),
 ## urto(), attivo, specie, danno_contatto, premio. I leggeri (`leggero`) li attira la Calamita.
 ##   Piccione d'ottone: a molla. Fermo sul suo appoggio finché Nives non si avvicina, poi vola avanti e indietro
@@ -12,7 +12,7 @@ extends Area2D
 ##     sabbia davanti a sé. Dopo due getti balza verso Nives.
 
 const U := 29.0
-const CARTELLA := "res://assets/citta/nemici/"
+const CARTELLA := "res://assets/e_1_citta/nemici/"
 const Proiettile := preload("res://scripts/proiettile_nemico.gd")
 static var _manifesto := {}
 static var _cache := {}

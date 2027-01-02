@@ -24,7 +24,7 @@ func _costruisci() -> void:
 	armi_da_trovare = ["folgore"]
 	limiti = Rect2(-14 * U, -100000, 200000, 200000)
 	# la bocca della grotta è ancora di roccia viola
-	materiali["roccia"] = ["res://assets/grotta/terreno/", "roccia", "roccia", 6.0]
+	materiali["roccia"] = ["res://assets/c_1_grotta/terreno/", "roccia", "roccia", 6.0]
 	zone_nomi = [[-100.0, "Fuori dalla grotta"], [92.0, "Le onde ferme"], [198.0, "I crinali"], [300.0, "Verso la conca"]]
 	raffiche.zone = [[98.0, 184.0, -1.0], [205.0, 238.0, 0.0], [243.0, 270.0, 1.0], [309.0, 344.0, 1.0]]
 	arena_x0 = ARENA_X0

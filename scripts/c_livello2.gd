@@ -447,7 +447,7 @@ func _creatura(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 
 # --- Terreno: le tavole del bosco -------------------------------------------------------------------------
 # I blocchi nascono coi costruttori comuni; a livello costruito prendono i terreni ritagliati
-# (assets/grotta2/scena): riempimento scuro, una fila di radici chiare sotto la cima, la cima di
+# (assets/c_2_bosco/scena): riempimento scuro, una fila di radici chiare sotto la cima, la cima di
 # micelio che sporge, i fianchi di sassi dove il blocco è scoperto, le radici appese sotto le volte.
 # Le collisioni non cambiano. Stesso metodo del livello 2 della montagna.
 
@@ -602,7 +602,7 @@ func _vento() -> void:
 ## La caverna: fondo buio coi funghi lontani, una fila di funghi giganti velati, radici in primo
 ## piano; nell'arena il quadro della radura.
 class SfondoBosco extends Sfondo:
-	const DIR := "res://assets/grotta2/fondali/"
+	const DIR := "res://assets/c_2_bosco/fondali/"
 
 	func _ready() -> void:
 		super._ready()

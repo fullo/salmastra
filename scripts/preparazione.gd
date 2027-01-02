@@ -7,30 +7,30 @@ extends CanvasLayer
 ## Si controlla con tests/prova_preparazione.gd: mentre si gioca non si deve aprire nessuna immagine nuova.
 
 ## Servono ovunque: mostri comuni a più biomi, colpi, armi, scoppi.
-const COMUNI := ["icone", "apertura/scoppi", "nives", "mostri/effetti", "mostri/cannoniere", "montagna/nemici/sasso"]
-const ARMI := ["grotta/oggetti/eco.png", "grotta/oggetti/eco_impatto.png", "montagna/oggetti/valanga_1.png",
-	"citta/oggetti/calamita.png", "citta/nemici/bullone.png", "deserto/oggetti/arco.png", "deserto/oggetti/arco_impatto.png"]
+const COMUNI := ["icone", "apertura/scoppi", "nives", "a_1_salina/mostri/effetti", "a_1_salina/mostri/cannoniere", "b_1_montagna/nemici/sasso"]
+const ARMI := ["c_1_grotta/oggetti/eco.png", "c_1_grotta/oggetti/eco_impatto.png", "b_1_montagna/oggetti/valanga_1.png",
+	"e_1_citta/oggetti/calamita.png", "e_1_citta/nemici/bullone.png", "d_1_deserto/oggetti/arco.png", "d_1_deserto/oggetti/arco_impatto.png"]
 const TAPPE := {
-	"livello1": ["mostri/rondine", "mostri/corazza_senza_scudo", "mostri/sentinella", "mostri/sentinella_senza_scudo"],
-	"livello2": ["mostri/rondine", "mostri/corazza_senza_scudo", "porto/scena", "porto/scolopendra"],
-	"livello3": ["mostri/rondine", "mostri/corazza_senza_scudo", "mostri3/manta", "mostri3/fanale"],
-	"stage_boss_a": ["mostri/paguro", "mostri/paguro/pezzi", "mostri/falena"],
-	"b_livello1": ["montagna/testuggine", "montagna/oggetti"],
-	"b_livello2": ["monte2/cabina_madre", "monte2/colpi_cabina", "monte2/scena"],
-	"b_livello3": ["b3/terreno", "b3/valanga", "b3/salamandra", "b3/mostri/soffio"],
-	"stage_boss_b": ["gipeto/arena", "gipeto/gipeto"],
-	"c_livello1": ["grotta/opilione", "grotta/oggetti"],
-	"c_livello2": ["grotta2/agarico", "grotta2/oggetti"],
-	"c_livello3": ["c3/cervo", "c3/mostri/onda"],
-	"stage_boss_c": ["talpa/arena", "talpa/talpa", "talpa/effetti"],
-	"d_livello1": ["deserto/formicaleone", "deserto/formicaleone/formicaleone", "deserto/nemici/sfera", "deserto/oggetti"],
-	"d_livello2": ["deserto/nemici/sfera", "vetro2/saetta", "vetro2/aculeo", "vetro2/scorpione", "deserto/oggetti"],
-	"d_livello3": ["deserto/nemici/sfera", "d3/mantide", "d3/oggetti", "deserto/oggetti"],
-	"stage_boss_d": ["vipera/arena", "vipera/vipera", "vipera/effetti"],
-	"e_livello1": ["citta/battitore", "citta/oggetti", "citta/nemici/vapore"],
-	"e_livello2": ["condotte/siluro", "condotte/sbuffo", "condotte/scintilla", "condotte/palla", "citta/terreno"],
-	"e_livello3": ["e3/gru", "e3/oggetti", "citta/nemici/vapore"],
-	"stage_boss_e": ["piovra/arena", "piovra/piovra", "piovra/attrezzi", "piovra/braccio", "piovra/effetti", "piovra/draga"],
+	"livello1": ["a_1_salina/mostri/rondine", "a_1_salina/mostri/corazza_senza_scudo", "a_1_salina/mostri/sentinella", "a_1_salina/mostri/sentinella_senza_scudo"],
+	"livello2": ["a_1_salina/mostri/rondine", "a_1_salina/mostri/corazza_senza_scudo", "a_2_porto/scena", "a_2_porto/scolopendra"],
+	"livello3": ["a_1_salina/mostri/rondine", "a_1_salina/mostri/corazza_senza_scudo", "a_3_tempesta/mostri/manta", "a_3_tempesta/mostri/fanale"],
+	"stage_boss_a": ["a_4_faro/paguro", "a_4_faro/paguro/pezzi", "a_1_salina/mostri/falena"],
+	"b_livello1": ["b_1_montagna/testuggine", "b_1_montagna/oggetti"],
+	"b_livello2": ["b_2_monte/cabina_madre", "b_2_monte/colpi_cabina", "b_2_monte/scena"],
+	"b_livello3": ["b_3_cresta/terreno", "b_3_cresta/valanga", "b_3_cresta/salamandra", "b_3_cresta/mostri/soffio"],
+	"stage_boss_b": ["b_4_gipeto/arena", "b_4_gipeto/gipeto"],
+	"c_livello1": ["c_1_grotta/opilione", "c_1_grotta/oggetti"],
+	"c_livello2": ["c_2_bosco/agarico", "c_2_bosco/oggetti"],
+	"c_livello3": ["c_3_geode/cervo", "c_3_geode/mostri/onda"],
+	"stage_boss_c": ["c_4_talpa/arena", "c_4_talpa/talpa", "c_4_talpa/effetti"],
+	"d_livello1": ["d_1_deserto/formicaleone", "d_1_deserto/formicaleone/formicaleone", "d_1_deserto/nemici/sfera", "d_1_deserto/oggetti"],
+	"d_livello2": ["d_1_deserto/nemici/sfera", "d_2_fulmini/saetta", "d_2_fulmini/aculeo", "d_2_fulmini/scorpione", "d_1_deserto/oggetti"],
+	"d_livello3": ["d_1_deserto/nemici/sfera", "d_3_cattedrale/mantide", "d_3_cattedrale/oggetti", "d_1_deserto/oggetti"],
+	"stage_boss_d": ["d_4_vipera/arena", "d_4_vipera/vipera", "d_4_vipera/effetti"],
+	"e_livello1": ["e_1_citta/battitore", "e_1_citta/oggetti", "e_1_citta/nemici/vapore"],
+	"e_livello2": ["e_2_condotte/siluro", "e_2_condotte/sbuffo", "e_2_condotte/scintilla", "e_2_condotte/palla", "e_1_citta/terreno"],
+	"e_livello3": ["e_3_cantiere/gru", "e_3_cantiere/oggetti", "e_1_citta/nemici/vapore"],
+	"stage_boss_e": ["e_4_piovra/arena", "e_4_piovra/piovra", "e_4_piovra/attrezzi", "e_4_piovra/braccio", "e_4_piovra/effetti", "e_4_piovra/draga"],
 }
 const FOTOGRAMMI := 3  # quanti ne bastano perché la scheda video abbia visto tutto
 const LETTERE := "0123456789 +/%:!?.,'·«»“”ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzàèéìòù"

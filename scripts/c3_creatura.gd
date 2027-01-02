@@ -1,5 +1,5 @@
 extends Area2D
-## Creature del Geode (bioma C, livello 3), con le strisce di assets/c3/mostri (rivolte a sinistra).
+## Creature del Geode (bioma C, livello 3), con le strisce di assets/c_3_geode/mostri (rivolte a sinistra).
 ## Rispondono come le altre: colpisci(), urto(), gruppi "bersaglio" e "creatura", tocca_nemico().
 ##   Lepisma: corre su suolo, pareti e volte. Vista Nives si ferma e inarca il dorso a specchio: finché
 ##     è inarcata rimanda i colpi. Mentre corre è vulnerabile; colpita sotto una volta cade sul dorso e
@@ -81,7 +81,7 @@ func _ready() -> void:
 
 static func _carica() -> Dictionary:
 	if _manifesto.is_empty():
-		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/c3/mostri/animazioni.json"))
+		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/c_3_geode/mostri/animazioni.json"))
 	return _manifesto
 
 
@@ -92,7 +92,7 @@ static func fotogrammi(nome: String) -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	for anim in d["animations"]:
 		var a: Dictionary = d["animations"][anim]
-		var tex: Texture2D = load("res://assets/c3/mostri/" + a["file"])
+		var tex: Texture2D = load("res://assets/c_3_geode/mostri/" + a["file"])
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, a["fps"])
 		sf.set_animation_loop(anim, a["loop"])

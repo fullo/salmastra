@@ -26,7 +26,7 @@ var _tex: Texture2D
 func _ready() -> void:
 	add_to_group("colpo_calamita")
 	z_index = 2
-	_tex = load("res://assets/citta/oggetti/calamita.png")
+	_tex = load("res://assets/e_1_citta/oggetti/calamita.png")
 
 
 func raggio() -> float:

@@ -11,7 +11,7 @@ extends Node2D
 signal sconfitta
 
 const U := 29.0
-const CARTELLA := "res://assets/citta/battitore/"
+const CARTELLA := "res://assets/e_1_citta/battitore/"
 const Proiettile := preload("res://scripts/proiettile_nemico.gd")
 const VITA := 140
 const DANNO_PER_VOLTA := 30

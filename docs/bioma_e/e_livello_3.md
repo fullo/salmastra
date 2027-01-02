@@ -1,7 +1,7 @@
 # Bioma E, livello 3: Il Cantiere
 
 Terza tappa della città riemersa, dopo i Tetti Sepolti e le Condotte. Scena `scenes/e_livello3.tscn`, codice
-`scripts/e_livello3.gd` e `scripts/citta3/`, grafica in `assets/e3` (ritagliata da `tools/ritaglia_e3.py` dalle
+`scripts/e_livello3.gd` e `scripts/citta3/`, grafica in `assets/e_3_cantiere` (ritagliata da `tools/ritaglia_e3.py` dalle
 tavole in `salmastra/bioma-e/livello3` della cartella del progetto), suoni e musiche da
 `tools/genera_suoni_e3.py`. Progetto del bioma: [bioma_e.md](../bioma_e.md).
 

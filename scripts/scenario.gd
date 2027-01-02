@@ -1,5 +1,5 @@
 class_name Scenario
-## Oggetti di scena dalle tavole di Francesco (assets/scenario/oggetti, ritagliati da
+## Oggetti di scena dalle tavole di Francesco (assets/a_1_salina/oggetti, ritagliati da
 ## tools/ritaglia_scenario.py): ogni oggetto è una striscia di pose della stessa misura,
 ## allineate sulla base. disegna() mette la posa i con la base centrata in `piede`.
 
@@ -9,13 +9,13 @@ static var _tex := {}
 
 static func info(nome: String) -> Dictionary:
 	if _info.is_empty():
-		_info = JSON.parse_string(FileAccess.get_file_as_string("res://assets/scenario/oggetti/oggetti.json"))
+		_info = JSON.parse_string(FileAccess.get_file_as_string("res://assets/a_1_salina/oggetti/oggetti.json"))
 	return _info.get(nome, {})
 
 
 static func texture(nome: String) -> Texture2D:
 	if not _tex.has(nome):
-		_tex[nome] = load("res://assets/scenario/oggetti/%s.png" % nome)
+		_tex[nome] = load("res://assets/a_1_salina/oggetti/%s.png" % nome)
 	return _tex[nome]
 
 

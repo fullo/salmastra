@@ -1,5 +1,5 @@
 extends Area2D
-## Creature della Salina, animate con le strisce di assets/mostri (rivolte a sinistra).
+## Creature della Salina, animate con le strisce di assets/a_1_salina/mostri (rivolte a sinistra).
 ##   Scarabeo di sale: cammina, si chiude nella corazza quando è colpito (chiuso è immune);
 ##     travolto rotolando o dal colpo a terra si ribalta.
 ##   Falena lanterna: vola lenta, attratta dalla Torcia; vicina si lancia in picchiata.
@@ -104,7 +104,7 @@ func _ready() -> void:
 
 static func _carica() -> Dictionary:
 	if _manifesto.is_empty():
-		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/mostri/animazioni.json"))
+		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/a_1_salina/mostri/animazioni.json"))
 	return _manifesto
 
 
@@ -115,7 +115,7 @@ static func _fotogrammi(nome: String) -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	for anim in d["animations"]:
 		var a: Dictionary = d["animations"][anim]
-		var tex: Texture2D = load("res://assets/mostri/" + a["file"])
+		var tex: Texture2D = load("res://assets/a_1_salina/mostri/" + a["file"])
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, a["fps"])
 		sf.set_animation_loop(anim, a["loop"])

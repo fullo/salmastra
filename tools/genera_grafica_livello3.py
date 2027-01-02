@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Grafica originale del livello 3 (La flotta nella tempesta), in pixel art disegnata da codice.
 
-Crea in assets/mostri3/:
+Crea in assets/a_3_tempesta/mostri/:
   velaio/, razza/, medusa/, fanale/  strisce di fotogrammi rivolte a sinistra
   manta/                             pezzi della Manta della tempesta (animata a pezzi in Godot)
-  animazioni.json                    stesso formato di assets/mostri/animazioni.json
-e in assets/fondali/tempesta/:
+  animazioni.json                    stesso formato di assets/a_1_salina/mostri/animazioni.json
+e in assets/a_3_tempesta/fondali/:
   cielo.png, flotta_lontana.png, flotta.png   piani di parallasse della bufera
 
 Le forme sono maschere disegnate a 1x; ogni pezzo riceve luce dall'alto a sinistra, ombra in basso a
@@ -20,8 +20,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 RADICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-MOSTRI = os.path.join(RADICE, "assets", "mostri3")
-FONDALI = os.path.join(RADICE, "assets", "fondali", "tempesta")
+MOSTRI = os.path.join(RADICE, "assets", "a_3_tempesta", "mostri")
+FONDALI = os.path.join(RADICE, "assets", "a_3_tempesta", "fondali")
 
 CONTORNO = (42, 24, 30)
 # tavolozze: (chiaro, medio, scuro)

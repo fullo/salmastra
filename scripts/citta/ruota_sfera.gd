@@ -36,12 +36,12 @@ func _ready() -> void:
 	add_to_group("ruota_sfera")
 	process_physics_priority = 10  # dopo Nives: la rimette al centro quando si è già mossa
 	_ruota = Sprite2D.new()
-	_ruota.texture = load("res://assets/citta/oggetti/ruota.png")
+	_ruota.texture = load("res://assets/e_1_citta/oggetti/ruota.png")
 	_ruota.position.y = -RAGGIO
 	_ruota.z_index = -2
 	add_child(_ruota)
 	var telaio := Sprite2D.new()
-	telaio.texture = load("res://assets/citta/oggetti/ruota_telaio.png")
+	telaio.texture = load("res://assets/e_1_citta/oggetti/ruota_telaio.png")
 	telaio.position.y = -RAGGIO + 30.0
 	telaio.z_index = -3
 	add_child(telaio)

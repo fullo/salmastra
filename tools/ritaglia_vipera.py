@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Ritaglia le tavole della Vipera Cornuta e dell'Ultima Duna (assets/vipera/originali, approvate
-da Francesco) in strisce di fotogrammi per Godot, più assets/vipera/vipera.json.
+"""Ritaglia le tavole della Vipera Cornuta e dell'Ultima Duna (assets/d_4_vipera/originali, approvate
+da Francesco) in strisce di fotogrammi per Godot, più assets/d_4_vipera/vipera.json.
 
   python3 tools/ritaglia_vipera.py
 
@@ -16,7 +16,7 @@ import ritaglia_talpa as t
 from ritaglia_gipeto import componenti
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(os.path.dirname(QUI), "assets/vipera")
+OUT = os.path.join(os.path.dirname(QUI), "assets/d_4_vipera")
 ORIG = os.path.join(OUT, "originali")
 t.OUT = OUT
 SCALA = 0.55

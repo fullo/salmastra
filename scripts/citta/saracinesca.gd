@@ -19,7 +19,7 @@ func _ready() -> void:
 	f.position.y = -alta * 0.5
 	add_child(f)
 	_s = Sprite2D.new()
-	_s.texture = load("res://assets/citta/oggetti/saracinesca.png")
+	_s.texture = load("res://assets/e_1_citta/oggetti/saracinesca.png")
 	_s.hframes = 2
 	_s.scale = Vector2(0.62, alta / _s.texture.get_height())
 	_s.position.y = -alta * 0.5

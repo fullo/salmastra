@@ -1,26 +1,26 @@
 class_name Condotte
 extends RefCounted
 ## Oggetti delle Condotte (bioma E, livello 2): getti di vapore, tubi che sparano la sfera, valvole che si
-## girano a colpi, saracinesche. Grafica dalle tavole approvate da Francesco (assets/condotte, ritagliate da
+## girano a colpi, saracinesche. Grafica dalle tavole approvate da Francesco (assets/e_2_condotte, ritagliate da
 ## tools/ritaglia_condotte.py). Sono classi interne: e_livello2.gd le crea coi suoi costruttori.
 ## Misure in pixel, Y in basso. Ciò che una valvola comanda ha il metodo apri() e, se si richiude, chiudi().
 
 const U := 29.0
-const CARTELLA := "res://assets/condotte/"
+const CARTELLA := "res://assets/e_2_condotte/"
 const LONTANO := 17.0 * U  # oltre questa distanza da Nives gli oggetti non si sentono
 static var _manifesto := {}
 static var _cache := {}
 static var _tavole := {}
 
 
-## Un elemento di scena (assets/condotte/scena).
+## Un elemento di scena (assets/e_2_condotte/scena).
 static func tex(nome: String) -> Texture2D:
 	if not _tavole.has(nome):  # tenute in memoria: chi le usa solo in _draw() le perderebbe
 		_tavole[nome] = load(CARTELLA + "scena/" + nome + ".png")
 	return _tavole[nome]
 
 
-## Le animazioni di una creatura o di un gruppo di oggetti (assets/condotte/animazioni.json).
+## Le animazioni di una creatura o di un gruppo di oggetti (assets/e_2_condotte/animazioni.json).
 static func fotogrammi(nome: String) -> SpriteFrames:
 	if _cache.has(nome):
 		return _cache[nome]

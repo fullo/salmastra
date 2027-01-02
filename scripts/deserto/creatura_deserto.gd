@@ -1,6 +1,6 @@
 extends Area2D
 ## Nemici comuni del bioma D (il deserto di vetro), usati da tutti i livelli del bioma.
-## Sprite in assets/deserto/nemici (manifesto animazioni.json, strisce rivolte a sinistra).
+## Sprite in assets/d_1_deserto/nemici (manifesto animazioni.json, strisce rivolte a sinistra).
 ## Stessa interfaccia delle altre creature: gruppi "bersaglio" e "creatura", colpisci(), urto(),
 ## attivo, specie, danno_contatto, premio.
 ##   Stercorario: spinge una sfera di vetro che gli fa da scudo. Quando vede Nives davanti si impunta
@@ -12,7 +12,7 @@ extends Area2D
 ##     (preavviso) e colpisce con la lingua da lontano; Nives a sfera gliela respinge e lo stordisce.
 
 const U := 29.0
-const CARTELLA := "res://assets/deserto/nemici/"
+const CARTELLA := "res://assets/d_1_deserto/nemici/"
 const SferaVetro := preload("res://scripts/deserto/sfera_vetro.gd")
 static var _manifesto := {}
 static var _cache := {}

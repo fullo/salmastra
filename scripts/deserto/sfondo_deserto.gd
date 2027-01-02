@@ -1,16 +1,16 @@
 class_name SfondoDeserto
 extends Sfondo
-## Sfondo del livello 1 del bioma D, dalle tavole approvate da Francesco (assets/deserto/originali,
+## Sfondo del livello 1 del bioma D, dalle tavole approvate da Francesco (assets/d_1_deserto/originali,
 ## preparate da tools/prepara_deserto.py): cielo del mattino, dune come onde ferme e, davanti, una bassa
 ## fila di schegge scure. Nell'arena compare la conca. Gli altri livelli possono passare i loro fondali:
-## [strato, file sotto assets/fondali senza .png, fattore x, fattore y, quota]; l'ultimo è il primo piano.
+## [strato, file sotto assets senza .png, fattore x, fattore y, quota]; l'ultimo è il primo piano.
 
 var piani: Array = [
-	[-10, "deserto/cielo", 0.03, 0.02, -40.0],
-	[-9, "deserto/dune", 0.18, 0.05, 112.0],
-	[2, "deserto/primo_piano", 1.05, 0.0, 292.0],
+	[-10, "d_1_deserto/fondali/cielo", 0.03, 0.02, -40.0],
+	[-9, "d_1_deserto/fondali/dune", 0.18, 0.05, 112.0],
+	[2, "d_1_deserto/fondali/primo_piano", 1.05, 0.0, 292.0],
 ]
-var arena := "deserto/arena"
+var arena := "d_1_deserto/fondali/arena"
 var _sala: Sprite2D
 var _sala_x := 0.0
 var _davanti: Node2D
@@ -28,7 +28,7 @@ func _ready() -> void:
 	_interno.visible = false
 	add_child(_interno)
 	_sala = Sprite2D.new()
-	_sala.texture = load("res://assets/fondali/%s.png" % arena)
+	_sala.texture = load("res://assets/%s.png" % arena)
 	_sala.centered = false
 	_interno.add_child(_sala)
 

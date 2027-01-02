@@ -84,7 +84,7 @@ func _initialize():
 		controlla(faro.material.get_shader_parameter(nome) != null, "Faro: tavola " + nome)
 	faro.sprite_frames = SpriteFrames.new()
 	controlla(faro.material == null, "il quadro di un'altra tappa non prende la polvere del faro")
-	for p in ["fondali/montagna/cielo", "monte2/fondali/cielo", "b3/fondali/cielo", "fondali/citta/cielo", "d3/fondali/tramonto", "fondali/deserto/cielo", "vetro2/fondali/tempesta"]:
+	for p in ["b_1_montagna/fondali/cielo", "b_2_monte/fondali/cielo", "b_3_cresta/fondali/cielo", "e_1_citta/fondali/cielo", "d_3_cattedrale/fondali/tramonto", "d_1_deserto/fondali/cielo", "d_2_fulmini/fondali/tempesta"]:
 		for v in [3.0, 7.0]:
 			var m: ShaderMaterial = s.call("_cielo_mosso", "res://assets/" + p, v)
 			var vera: float = m.get_shader_parameter("velocita")

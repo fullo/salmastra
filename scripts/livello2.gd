@@ -80,11 +80,11 @@ func inizio() -> void:
 
 # --- L'aspetto dei blocchi: le tavole di Francesco -------------------------------------------
 # I blocchi nascono col materiale disegnato da shader di LivelloBase; qui, a livello costruito,
-# prendono i terreni ritagliati da tools/ritaglia_porto.py (assets/porto/scena): riempimento
+# prendono i terreni ritagliati da tools/ritaglia_porto.py (assets/a_2_porto/scena): riempimento
 # ripetuto in due varianti, cima irregolare che sporge e cola, bordi laterali sbriciolati dove
 # il blocco è scoperto, piccoli oggetti sparsi sopra. Le collisioni non cambiano.
 
-const SCENA := "res://assets/porto/scena/"
+const SCENA := "res://assets/a_2_porto/scena/"
 const MATERIALI := {"sale": "sale", "sabbia": "sale", "fragile": "fragile", "pietra": "pietra"}
 const DECORI_SALE := [0, 1, 2, 3, 4, 10, 10, 3, 9]
 const DECORI_PIETRA := [5, 6, 7, 8, 11, 4, 0]
@@ -688,7 +688,7 @@ func _physics_process(delta: float) -> void:
 		_inizia_boss()
 
 
-## Sfondo del porto, dai fondali di Francesco (assets/porto/fondali, preparati da
+## Sfondo del porto, dai fondali di Francesco (assets/a_2_porto/fondali, preparati da
 ## tools/ritaglia_porto.py): sul cielo e sulle mese della Salina, le saline a terrazze al posto
 ## degli scheletri di navi, il porto con le gru al posto dei relitti e la banchina in primo piano.
 ## Il bacino di carenaggio è il quadro fisso dell'arena (al posto dell'interno del faro).
@@ -699,7 +699,7 @@ class SfondoPorto extends Sfondo:
 		_sostituisci(2, "porto_gru", 0.4, 0.2, 90.0)
 		_sostituisci(3, "banchina", 1.25, 0.0, 205.0)
 		var sf := SpriteFrames.new()
-		sf.add_frame("default", load("res://assets/porto/fondali/bacino.png"))
+		sf.add_frame("default", load("res://assets/a_2_porto/fondali/bacino.png"))
 		_interno.get_child(0).sprite_frames = sf
 		_interno.get_child(0).play("default")
 
@@ -707,7 +707,7 @@ class SfondoPorto extends Sfondo:
 	func _sostituisci(i: int, nome: String, fx: float, fy: float, quota: float) -> void:
 		var nodo: Node2D = _piani[i][0]
 		var sp: Sprite2D = nodo.get_child(0)
-		var tex: Texture2D = load("res://assets/porto/fondali/%s.png" % nome)
+		var tex: Texture2D = load("res://assets/a_2_porto/fondali/%s.png" % nome)
 		sp.texture = tex
 		sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
 		_fondo_piano(nodo, tex)

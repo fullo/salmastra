@@ -14,7 +14,7 @@ signal sconfitta
 
 const U := 29.0
 const Stalattite := preload("res://scripts/grotta/stalattite.gd")
-const CARTELLA := "res://assets/grotta/opilione/"
+const CARTELLA := "res://assets/c_1_grotta/opilione/"
 const VITA := 180
 const DANNO_PER_VOLTA := 30
 const ALTO_VOLTA := 2.5 * U  # quanto pende il corpo sotto la volta

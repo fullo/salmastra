@@ -12,8 +12,8 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RADICE = Path(__file__).resolve().parent.parent
-FONDALI = ["assets/fondali/mese_e_faro.png", "assets/fondali/relitti.png", "assets/fondali/primo_piano.png", "assets/fondali/scheletri.png",
-           "assets/porto/fondali/porto_gru.png", "assets/porto/fondali/banchina.png", "assets/porto/fondali/saline.png"]
+FONDALI = ["assets/a_1_salina/fondali/mese_e_faro.png", "assets/a_1_salina/fondali/relitti.png", "assets/a_1_salina/fondali/primo_piano.png", "assets/a_1_salina/fondali/scheletri.png",
+           "assets/a_2_porto/fondali/porto_gru.png", "assets/a_2_porto/fondali/banchina.png", "assets/a_2_porto/fondali/saline.png"]
 
 PRIMI_PIANI = ("primo_piano", "banchina")  # scuri: lì il magenta è rimasto solo sui cristalli
 

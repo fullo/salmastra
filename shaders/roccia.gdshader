@@ -25,7 +25,7 @@ uniform float seme = 0.0;
 uniform float livelli = 10.0;
 uniform vec4 tinta : source_color = vec4(1.0);
 
-// Tavole di Francesco (assets/scenario/terreno): se usa_tavole, la cima e il riempimento
+// Tavole di Francesco (assets/a_1_salina/terreno): se usa_tavole, la cima e il riempimento
 // vengono dalle sue texture invece che dal disegno procedurale.
 uniform bool usa_tavole = false;
 uniform bool piattaforma = false;

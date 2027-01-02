@@ -1,4 +1,4 @@
-"""Ritaglia le tre tavole di elementi scenici di Francesco (assets/scenario/originali) per il gioco.
+"""Ritaglia le tre tavole di elementi scenici di Francesco (assets/a_1_salina/originali) per il gioco.
 
 Uso: python3 tools/ritaglia_scenario.py
 
@@ -16,8 +16,8 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/scenario/originali"
-OUT = RADICE / "assets/scenario"
+ORIG = RADICE / "assets/a_1_salina/originali"
+OUT = RADICE / "assets/a_1_salina"
 
 
 def chiave(a, alone=False):

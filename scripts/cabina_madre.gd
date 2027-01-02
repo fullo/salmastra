@@ -12,7 +12,7 @@ extends Node2D
 ## Il nucleo di cristallo dietro le porte è l'unico punto debole: le placche parano il resto.
 ## La Torcia tenuta sui finestrini la abbaglia: apre le porte e i colpi valgono il doppio
 ## (non è necessario: le porte si aprono comunque dopo la benna e dopo il pendolo).
-## Sprite dalla tavola di Francesco (assets/monte2/cabina_madre e colpi_cabina).
+## Sprite dalla tavola di Francesco (assets/b_2_monte/cabina_madre e colpi_cabina).
 
 signal sconfitto
 

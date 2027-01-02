@@ -1,7 +1,7 @@
 # Bioma C, livello 3: Il Geode
 
 Terza tappa della grotta, dopo la Gola Buia e il Bosco Pallido. Scena `scenes/c_livello3.tscn`, codice
-`scripts/c_livello3.gd`, grafica in `assets/c3` (ritagliata da `tools/ritaglia_c3.py` dalle tavole in
+`scripts/c_livello3.gd`, grafica in `assets/c_3_geode` (ritagliata da `tools/ritaglia_c3.py` dalle tavole in
 `salmastra/bioma-c/livello3` della cartella del progetto). Progetto del bioma: [bioma_c.md](../bioma_c.md).
 
 ## Meccaniche

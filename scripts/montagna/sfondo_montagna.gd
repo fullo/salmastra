@@ -1,6 +1,6 @@
 class_name SfondoMontagna
 extends Sfondo
-## Sfondo del bioma B (montagna), dai fondali di Francesco (assets/montagna/originali, preparati da
+## Sfondo del bioma B (montagna), dai fondali di Francesco (assets/b_1_montagna/originali, preparati da
 ## tools/prepara_montagna.py): cielo di quota con la luna, catena lontana, pendii coi tornanti e i
 ## relitti trascinati a monte, rocce vicine. Nell'arena della Testuggine compare la prima cresta.
 ## Salendo il livello, i piani lontani scendono poco: la montagna resta all'orizzonte.
@@ -13,17 +13,17 @@ func _ready() -> void:
 	_terrazza = CanvasLayer.new()
 	_terrazza.visible = false
 	add_child(_terrazza)
-	_piano(-10, "montagna/cielo", 0.01, 0.0, 0.0)
-	_piano(-9, "montagna/catena", 0.04, 0.03, 140.0)
-	_piano(-8, "montagna/pendii", 0.14, 0.07, 120.0)
-	_piano(-7, "montagna/rocce", 0.38, 0.16, 210.0)
+	_piano(-10, "b_1_montagna/fondali/cielo", 0.01, 0.0, 0.0)
+	_piano(-9, "b_1_montagna/fondali/catena", 0.04, 0.03, 140.0)
+	_piano(-8, "b_1_montagna/fondali/pendii", 0.14, 0.07, 120.0)
+	_piano(-7, "b_1_montagna/fondali/rocce", 0.38, 0.16, 210.0)
 	_piani[-1][0].modulate = Color(0.82, 0.76, 0.84)  # smorzate, per staccarle dal piano di gioco
 	_interno = CanvasLayer.new()
 	_interno.layer = -6
 	_interno.visible = false
 	add_child(_interno)
 	_cresta = Sprite2D.new()
-	_cresta.texture = load("res://assets/fondali/montagna/cresta.png")
+	_cresta.texture = load("res://assets/b_1_montagna/fondali/cresta.png")
 	_cresta.centered = false
 	_interno.add_child(_cresta)
 

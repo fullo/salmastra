@@ -10,7 +10,7 @@ extends Node2D
 signal sconfitta
 
 const U := 29.0
-const CARTELLA := "res://assets/deserto/formicaleone/"
+const CARTELLA := "res://assets/d_1_deserto/formicaleone/"
 const VITA := 150
 const DANNO_PER_VOLTA := 30
 const TRAZIONE := 8.5 * U  # accelerazione verso il centro

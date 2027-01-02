@@ -8,7 +8,7 @@ extends Node2D
 ##   acceso_per > 0  si accende e si spegne a tempo, con un ronzio di preavviso
 
 const U := 29.0
-const TEX := "res://assets/e3/oggetti/"
+const TEX := "res://assets/e_3_cantiere/oggetti/"
 const PREAVVISO := 0.7
 const TIRA := 15.0 * U  # velocità con cui la sfera sale
 

@@ -21,7 +21,7 @@ func _ready() -> void:
 	add_to_group("vela")
 	collision_layer = 4
 	collision_mask = 0
-	_tex = load("res://assets/d3/oggetti/vela.png")
+	_tex = load("res://assets/d_3_cattedrale/oggetti/vela.png")
 	var f := CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	r.size = Vector2(46, 62)

@@ -29,7 +29,7 @@ func _cadenze() -> void:
 
 ## Ogni fotogramma della camminata dello scarabeo somiglia al primo più di quanto somigli al primo specchiato.
 func _scarabeo() -> void:
-	var im: Image = (load("res://assets/mostri/scarabeo/camminata.png") as Texture2D).get_image()
+	var im: Image = (load("res://assets/a_1_salina/mostri/scarabeo/camminata.png") as Texture2D).get_image()
 	im.decompress()
 	var w := im.get_width() / 6
 	for i in range(1, 6):

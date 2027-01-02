@@ -1,8 +1,8 @@
 """Grafica provvisoria del livello 3 del bioma B («La Cresta Bianca»), disegnata a codice.
 Serve finché non arrivano le tavole di Francesco (prompt in prompt-b-livello3.md):
-fondali a piani 4:1 in assets/b3/fondali, strisce dei nemici (rivolti a sinistra) con
-assets/b3/mostri/animazioni.json nello stesso formato di assets/mostri3, pezzi della
-Salamandra di Brina in assets/b3/salamandra e la valanga in assets/b3/valanga.
+fondali a piani 4:1 in assets/b_3_cresta/fondali, strisce dei nemici (rivolti a sinistra) con
+assets/b_3_cresta/mostri/animazioni.json nello stesso formato di assets/a_3_tempesta/mostri, pezzi della
+Salamandra di Brina in assets/b_3_cresta/salamandra e la valanga in assets/b_3_cresta/valanga.
     python3 tools/genera_provvisori_b3.py
 Le tavole sono arrivate: tools/ritaglia_b3.py sovrascrive questi file con la grafica di
 Francesco, quindi va lanciato dopo questo script.
@@ -14,7 +14,7 @@ import random
 
 from PIL import Image, ImageDraw
 
-RADICE = os.path.join(os.path.dirname(__file__), "..", "assets", "b3")
+RADICE = os.path.join(os.path.dirname(__file__), "..", "assets", "b_3_cresta")
 BORDO = (40, 26, 38, 255)
 SALE = (236, 236, 244, 255)
 GELO = (196, 210, 228, 255)

@@ -10,7 +10,7 @@ const X_LANTERNA := 384.0
 const SEDUTA := [2, 3, 4, 5, 4, 3]  # il mantello si muove piano
 var _t := 0.0
 var _paesaggio: Texture2D
-var _nives: Texture2D = preload("res://assets/finale/figure/spalle_seduta.png")
+var _nives: Texture2D = preload("res://assets/e_finale/figure/spalle_seduta.png")
 var _lanterna: Texture2D = preload("res://assets/nives/lanterna_grande.png")
 var _luce := GradientTexture2D.new()
 
@@ -30,7 +30,7 @@ func _ready() -> void:
 func mostra(livello: String) -> void:
 	var scena := livello.get_file()
 	var bioma := scena.trim_prefix("stage_boss_").left(1) if scena.begins_with("stage_boss_") else scena.left(1)
-	_paesaggio = load("res://assets/finale/quadri/%s.png" % PAESAGGI.get(bioma, "salina_asciutta"))
+	_paesaggio = load("res://assets/e_finale/quadri/%s.png" % PAESAGGI.get(bioma, "salina_asciutta"))
 	_t = 0.0
 	visible = true
 	modulate.a = 0.0

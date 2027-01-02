@@ -1,7 +1,7 @@
 # Bioma D, livello 2: Il Bosco dei Fulmini
 
 Scena `scenes/d_livello2.tscn`, script `scripts/d_livello2.gd`, oggetti in `scripts/vetro2/`, grafica in
-`assets/vetro2/` (ritaglio: `tools/ritaglia_vetro2.py`), suoni da `tools/genera_suoni_vetro2.py`.
+`assets/d_2_fulmini/` (ritaglio: `tools/ritaglia_vetro2.py`), suoni da `tools/genera_suoni_vetro2.py`.
 
 - **Idea**: i fulmini sono pericolo e strumento insieme. Dove cadono sulla sabbia la fondono in una lastra
   che regge Nives per pochi secondi; colpendo un albero cavo si chiama il fulmine quando serve.

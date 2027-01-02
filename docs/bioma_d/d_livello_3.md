@@ -1,7 +1,7 @@
 # Bioma D, livello 3: La Cattedrale del Vento
 
 Terza tappa del deserto di vetro, dopo le Dune Lucide e il Bosco dei Fulmini. Scena
-`scenes/d_livello3.tscn`, codice `scripts/d_livello3.gd` e `scripts/deserto3/`, grafica in `assets/d3`
+`scenes/d_livello3.tscn`, codice `scripts/d_livello3.gd` e `scripts/deserto3/`, grafica in `assets/d_3_cattedrale`
 (ritagliata da `tools/ritaglia_d3.py` dalle tavole in `salmastra/bioma-d/livello3` della cartella del
 progetto). Progetto del bioma: [bioma_d.md](../bioma_d.md).
 

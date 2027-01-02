@@ -1,16 +1,16 @@
-"""Prepara per il livello 3 le otto immagini di Francesco (assets/livello3/originali):
+"""Prepara per il livello 3 le otto immagini di Francesco (assets/a_3_tempesta/originali):
 quattro tavole (terreno di sale, scafi, sartiame, oggetti) e quattro fondali della flotta.
 
 Uso: python3 tools/prepara_livello3.py   (dopo tools/genera_grafica_livello3.py, perché
 sostituisce i fanali disegnati da quello script con le lanterne di Francesco)
 
 Uscite:
-- assets/livello3/terreno/<materiale>_cima.png, _pieno.png, _piattaforma.png e terreno.json:
+- assets/a_3_tempesta/terreno/<materiale>_cima.png, _pieno.png, _piattaforma.png e terreno.json:
   stesse regole delle tavole del livello 1 (cima ripetibile in orizzontale, riempimento
   ripetibile nei due sensi, piattaforma in tre parti), lette da shaders/roccia.gdshader.
-- assets/livello3/oggetti/<nome>.png e oggetti.json: oggetti di scena, alberi, catene, vele.
-- assets/fondali/tempesta/*.png: piani della flotta e il ponte dell'ammiraglia (arena).
-- assets/mostri3/fanale/: il fanale spento e acceso dalle lanterne appese.
+- assets/a_3_tempesta/oggetti/<nome>.png e oggetti.json: oggetti di scena, alberi, catene, vele.
+- assets/a_3_tempesta/fondali/*.png: piani della flotta e il ponte dell'ammiraglia (arena).
+- assets/a_3_tempesta/mostri/fanale/: il fanale spento e acceso dalle lanterne appese.
 Le tavole sono griglie di 8 colonne per 6 righe, celle di 292 pixel.
 """
 from pathlib import Path
@@ -20,8 +20,8 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/livello3/originali"
-OUT = RADICE / "assets/livello3"
+ORIG = RADICE / "assets/a_3_tempesta/originali"
+OUT = RADICE / "assets/a_3_tempesta"
 CELLA = 292
 
 TAVOLE = {
@@ -295,9 +295,9 @@ def animazioni(nome, file, colonne, righe, anim, scala, pivot, fps):
     x0, x1 = min(x.min() for x in xs), max(x.max() for x in xs) + 1
     # finestra simmetrica attorno al centro orizzontale (per lo specchio a destra)
     cx = (x0 + x1) / 2
-    cartella = RADICE / "assets/mostri3" / nome
+    cartella = RADICE / "assets/a_3_tempesta/mostri" / nome
     cartella.mkdir(parents=True, exist_ok=True)
-    man = RADICE / "assets/mostri3/animazioni.json"
+    man = RADICE / "assets/a_3_tempesta/mostri/animazioni.json"
     d = json.loads(man.read_text())
     voce = {"pivot": pivot, "animations": {}}
     for a, (r, k) in anim.items():
@@ -333,10 +333,10 @@ def mostri():
     x0, x1 = min(x.min() for x in xs), max(x.max() for x in xs) + 1
     h = max(ys) + 1
     tele = [riduci(t[:h, x0:x1], 0.07, colori=24) for t in tagliate]
-    cart = RADICE / "assets/mostri3/fanale"
+    cart = RADICE / "assets/a_3_tempesta/mostri/fanale"
     Image.fromarray(tele[0], "RGBA").save(cart / "spento.png")
     Image.fromarray(np.concatenate(tele[1:], axis=1), "RGBA").save(cart / "acceso.png")
-    man = RADICE / "assets/mostri3/animazioni.json"
+    man = RADICE / "assets/a_3_tempesta/mostri/animazioni.json"
     d = json.loads(man.read_text())
     d["fanale"]["frame_w"], d["fanale"]["frame_h"] = tele[0].shape[1], tele[0].shape[0]
     man.write_text(json.dumps(d, indent=1))
@@ -357,7 +357,7 @@ S_MANTA = 0.111
 def manta():
     a = np.asarray(Image.open(ORIG / "manta-pezzi.jpg").convert("RGB"))
     rgb, fg = chiave(a, True)
-    cart = RADICE / "assets/mostri3/manta"
+    cart = RADICE / "assets/a_3_tempesta/mostri/manta"
 
     def pezzo(r):
         x0, y0, x1, y1 = r
@@ -419,7 +419,7 @@ FONDALI = {
 
 
 def fondali():
-    cartella = RADICE / "assets/fondali/tempesta"
+    cartella = RADICE / "assets/a_3_tempesta/fondali"
     for nome, (file, h, colori, k, verde) in FONDALI.items():
         a = np.asarray(Image.open(ORIG / file).convert("RGB"))
         if verde:

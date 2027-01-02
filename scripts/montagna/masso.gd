@@ -36,7 +36,7 @@ func _ready() -> void:
 	f.position.y = -_r
 	add_child(f)
 	_sprite = Sprite2D.new()
-	_sprite.texture = load("res://assets/montagna/oggetti/%s.png" % TEX[misura])
+	_sprite.texture = load("res://assets/b_1_montagna/oggetti/%s.png" % TEX[misura])
 	var lato := float(maxi(_sprite.texture.get_width(), _sprite.texture.get_height()))
 	_sprite.scale = Vector2.ONE * (2.0 * _r / lato)
 	_sprite.position.y = -_r

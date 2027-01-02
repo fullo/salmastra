@@ -11,7 +11,7 @@ extends Node2D
 ## Una vescia che gli scoppia addosso lo fa tossire: solleva il cappello prima del tempo. È un aiuto,
 ## non serve per vincere. I due cappelli elastici ai lati della radura permettono di scavalcarlo:
 ## lui non li supera, così non può inchiodare Nives alla parete.
-## Sprite: assets/grotta2/agarico (rivolto a sinistra).
+## Sprite: assets/c_2_bosco/agarico (rivolto a sinistra).
 
 signal sconfitto
 

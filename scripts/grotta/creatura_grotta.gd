@@ -1,6 +1,6 @@
 extends Area2D
 ## Nemici comuni del bioma C (la grotta), usati da tutti i livelli del bioma.
-## Sprite in assets/grotta/nemici (manifesto animazioni.json, strisce rivolte a sinistra).
+## Sprite in assets/c_1_grotta/nemici (manifesto animazioni.json, strisce rivolte a sinistra).
 ## Stessa interfaccia delle altre creature: gruppi "bersaglio" e "creatura", colpisci(), urto(),
 ## attivo, specie, danno_contatto.
 ##   Nottola di quarzo: dorme appesa alla volta (position = punto di aggancio). Un rumore vicino, o
@@ -13,7 +13,7 @@ extends Area2D
 
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
-const CARTELLA := "res://assets/grotta/nemici/"
+const CARTELLA := "res://assets/c_1_grotta/nemici/"
 static var _manifesto := {}
 static var _cache := {}
 

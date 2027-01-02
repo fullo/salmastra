@@ -29,7 +29,7 @@ func _ready() -> void:
 	_parete.position = Vector2(CENTRO * U, -PAVIMENTO * U)
 	_parete.z_index = -8
 	add_child(_parete)
-	var tex := "res://assets/gipeto/fondale.png"
+	var tex := "res://assets/b_4_gipeto/fondale.png"
 	if ResourceLoader.exists(tex):
 		# il fondale di Francesco prende il posto delle cime e della parete: fermo nel mondo,
 		# con la bocca della grotta sul centro dell'arena e il suo pavimento sul pavimento

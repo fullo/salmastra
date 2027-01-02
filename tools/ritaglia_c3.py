@@ -1,4 +1,4 @@
-"""Ritaglia le tavole del livello 3 del bioma C («Il Geode») e scrive assets/c3.
+"""Ritaglia le tavole del livello 3 del bioma C («Il Geode») e scrive assets/c_3_geode.
 
 Uso: python3 tools/ritaglia_c3.py [cartella con originali/ e prime-versioni/]
 (predefinita: /mnt/project-files/salmastra/bioma-c/livello3). Poi: godot --headless --import
@@ -6,12 +6,12 @@ Uso: python3 tools/ritaglia_c3.py [cartella con originali/ e prime-versioni/]
 Le tavole originali restano nella cartella del progetto, non nel repository.
 
 Uscite:
-- assets/c3/fondali/{geode,cristalli,primo_piano,arena}.png
-- assets/c3/mostri/<specie>/<animazione>.png e animazioni.json (Lepisma, Campana, onda; a sinistra)
-- assets/c3/cervo/: strisce del Cervo Volante (cammina, carica, incastrato, aperto, sconfitta),
+- assets/c_3_geode/fondali/{geode,cristalli,primo_piano,arena}.png
+- assets/c_3_geode/mostri/<specie>/<animazione>.png e animazioni.json (Lepisma, Campana, onda; a sinistra)
+- assets/c_3_geode/cervo/: strisce del Cervo Volante (cammina, carica, incastrato, aperto, sconfitta),
   ali, schegge, scoppio e cervo.json (misura, piedi, geode e mandibole nel fotogramma)
-- assets/c3/terreno/: cime, riempimenti, volta e terreno.json
-- assets/c3/oggetti/: piattaforme risonanti (5 stati, 2 misure), diapason, specchi, punte, decori
+- assets/c_3_geode/terreno/: cime, riempimenti, volta e terreno.json
+- assets/c_3_geode/oggetti/: piattaforme risonanti (5 stati, 2 misure), diapason, specchi, punte, decori
 """
 from pathlib import Path
 import json
@@ -26,7 +26,7 @@ from prepara_livello3 import chiave, riduci, ripetibile, affianca, bordo_pieno  
 from ritaglia_b3 import pulisci, riquadro_di, striscia, salva_png, ripetibile_alfa  # noqa: E402
 
 RADICE = Path(__file__).resolve().parent.parent
-C3 = RADICE / "assets/c3"
+C3 = RADICE / "assets/c_3_geode"
 FONTE = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/salmastra/bioma-c/livello3")
 # I disegni delle due tavole sono più fitti di un sesto di tavola: a ogni colonna si trovano più a sinistra di tanti
 # pixel (misura originale). Senza correzione l'animale scivola a ogni giro dell'animazione e poi scatta indietro.

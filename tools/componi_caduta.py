@@ -5,7 +5,7 @@
   il fucile le cade, cede in ginocchio, si distende e la visiera si spegne. Il fucile a terra sta davanti a lei,
   qualche pixel sotto i piedi: "sotto" in animazioni.json.
 - assets/nives/lanterna_grande.png: la lanterna accesa (due pose) per la schermata «Nives è caduta», dove Nives è
-  quella di spalle del finale (assets/finale/figure/spalle_seduta.png).
+  quella di spalle del finale (assets/e_finale/figure/spalle_seduta.png).
 
 Va lanciato dopo ritaglia_sprite.py, ritaglia_pose.py e componi_pose.py.
 """

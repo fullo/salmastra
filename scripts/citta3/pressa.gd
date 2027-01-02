@@ -4,7 +4,7 @@ extends Node2D
 ## La posizione è il punto a terra al centro. `fase` sfasa le presse di una fila.
 
 const U := 29.0
-const TEX := "res://assets/e3/oggetti/"
+const TEX := "res://assets/e_3_cantiere/oggetti/"
 const PREAVVISO := 0.65
 const CALA := 0.09
 const RESTA := 0.55

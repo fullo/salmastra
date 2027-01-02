@@ -1,4 +1,4 @@
-"""Prepara i fondali generati da Francesco (assets/fondali/originali) per il gioco:
+"""Prepara i fondali generati da Francesco (assets/a_1_salina/fondali/originali) per il gioco:
 toglie il magenta e l'alone rosa sui bordi, riduce alla misura del gioco, limita la tavolozza
 e rende ogni striscia ripetibile in orizzontale (dissolvenza sul punto di giunzione).
 Le GIF del cielo e dell'interno del faro le preparano tools/cielo_salina.py e tools/interno_faro.py.
@@ -8,8 +8,8 @@ import numpy as np
 from PIL import Image
 
 RADICE = Path(__file__).resolve().parent.parent
-ORIG = RADICE / "assets/fondali/originali"
-OUT = RADICE / "assets/fondali"
+ORIG = RADICE / "assets/a_1_salina/fondali/originali"
+OUT = RADICE / "assets/a_1_salina/fondali"
 
 # nome: (altezza finale in pixel, colori della tavolozza, scurisci, giunzione in pixel)
 STRISCE = {

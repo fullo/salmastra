@@ -1,5 +1,5 @@
 extends Area2D
-## Creature della flotta nella tempesta (livello 3), animate con le strisce di assets/mostri3
+## Creature della flotta nella tempesta (livello 3), animate con le strisce di assets/a_3_tempesta/mostri
 ## (rivolte a sinistra). Rispondono come quelle del livello 1: colpisci(), urto(), gruppi
 ## "bersaglio" e "creatura", contatto con Nives tramite tocca_nemico().
 ##   Velaio: granchio di sale con un brandello di vela. Con la calma cammina; con la bufera apre
@@ -80,7 +80,7 @@ func _ready() -> void:
 
 static func _carica() -> Dictionary:
 	if _manifesto.is_empty():
-		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/mostri3/animazioni.json"))
+		_manifesto = JSON.parse_string(FileAccess.get_file_as_string("res://assets/a_3_tempesta/mostri/animazioni.json"))
 	return _manifesto
 
 
@@ -91,7 +91,7 @@ static func _fotogrammi(nome: String) -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	for anim in d["animations"]:
 		var a: Dictionary = d["animations"][anim]
-		var tex: Texture2D = load("res://assets/mostri3/" + a["file"])
+		var tex: Texture2D = load("res://assets/a_3_tempesta/mostri/" + a["file"])
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, a["fps"])
 		sf.set_animation_loop(anim, a["loop"])

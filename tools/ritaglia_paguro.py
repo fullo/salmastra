@@ -1,6 +1,6 @@
 """Ritaglia le tavole del Paguro della Lente (boss) e le aggiunge a animazioni.json.
 
-Uso: python3 ritaglia_paguro.py <cartella tavole> <cartella sprite>
+Uso: python3 ritaglia_paguro.py <cartella tavole> assets/a_4_faro
 
 Le tavole del boss non hanno una griglia regolare: per ogni fila sono indicati
 il centro della prima colonna e il passo, oppure i riquadri espliciti.
@@ -71,7 +71,7 @@ def quant(arr, pal):
 
 def run(src, dst):
     cdir = dst / 'paguro'; cdir.mkdir(parents=True, exist_ok=True)
-    man = json.loads((dst / 'animazioni.json').read_text())
+    man = json.loads((dst / 'animazioni.json').read_text()) if (dst / 'animazioni.json').exists() else {}
     boss = dict(animations={}, parts={})
     all_small = []
     for sname, cfg in SHEETS.items():

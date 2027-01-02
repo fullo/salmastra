@@ -1,4 +1,4 @@
-"""Ritaglia le tavole del livello 3 del bioma E («Il Cantiere») e scrive assets/e3.
+"""Ritaglia le tavole del livello 3 del bioma E («Il Cantiere») e scrive assets/e_3_cantiere.
 
 Uso: python3 tools/ritaglia_e3.py [cartella con originali/]
 (predefinita: /mnt/project-files/salmastra/bioma-e/livello3). Poi: godot --headless --path . --import
@@ -6,11 +6,11 @@ Uso: python3 tools/ritaglia_e3.py [cartella con originali/]
 Le tavole originali restano nella cartella del progetto, non nel repository.
 
 Uscite:
-- assets/e3/fondali/{notte,gru,primo_piano,arena}.png
-- assets/e3/mostri/<specie>/<animazione>.png e animazioni.json (Cane tenaglia, Rana pressa; a sinistra)
-- assets/e3/gru/: strisce della Gru, gancio, penna e gru.json (perno, piedi, forno, becco nel fotogramma)
-- assets/e3/terreno/: cime, riempimenti, nastro, trave e terreno.json
-- assets/e3/oggetti/: magnete, pressa a pezzi, piattaforme appese, volano, forni, leve, decori
+- assets/e_3_cantiere/fondali/{notte,gru,primo_piano,arena}.png
+- assets/e_3_cantiere/mostri/<specie>/<animazione>.png e animazioni.json (Cane tenaglia, Rana pressa; a sinistra)
+- assets/e_3_cantiere/gru/: strisce della Gru, gancio, penna e gru.json (perno, piedi, forno, becco nel fotogramma)
+- assets/e_3_cantiere/terreno/: cime, riempimenti, nastro, trave e terreno.json
+- assets/e_3_cantiere/oggetti/: magnete, pressa a pezzi, piattaforme appese, volano, forni, leve, decori
 """
 from pathlib import Path
 import json
@@ -25,7 +25,7 @@ import ritaglia_c3 as base  # noqa: E402
 from prepara_livello3 import riduci, ripetibile, affianca, bordo_pieno  # noqa: E402
 from ritaglia_b3 import pulisci, striscia, salva_png, ripetibile_alfa  # noqa: E402
 
-E3 = Path(__file__).resolve().parent.parent / "assets/e3"
+E3 = Path(__file__).resolve().parent.parent / "assets/e_3_cantiere"
 base.FONTE = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/salmastra/bioma-e/livello3") / "originali"
 
 

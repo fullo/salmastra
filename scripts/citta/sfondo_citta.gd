@@ -6,8 +6,8 @@ extends SfondoDeserto
 
 func _init() -> void:
 	piani = [
-		[-10, "citta/cielo", 0.03, 0.02, -60.0],
-		[-9, "citta/tetti", 0.18, 0.05, 60.0],
-		[2, "citta/primo_piano", 1.05, 0.0, 290.0],
+		[-10, "e_1_citta/fondali/cielo", 0.03, 0.02, -60.0],
+		[-9, "e_1_citta/fondali/tetti", 0.18, 0.05, 60.0],
+		[2, "e_1_citta/fondali/primo_piano", 1.05, 0.0, 290.0],
 	]
-	arena = "citta/arena"
+	arena = "e_1_citta/fondali/arena"

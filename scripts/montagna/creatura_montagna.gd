@@ -1,6 +1,6 @@
 extends Area2D
 ## Nemici comuni del bioma B (la montagna), usati da tutti i livelli del bioma.
-## Sprite in assets/montagna/nemici (manifesto animazioni.json, strisce rivolte a sinistra).
+## Sprite in assets/b_1_montagna/nemici (manifesto animazioni.json, strisce rivolte a sinistra).
 ## Stessa interfaccia delle altre creature: gruppi "bersaglio" e "creatura", colpisci(), urto(),
 ## attivo, specie, danno_contatto.
 ##   Ariete di sale: pascola avanti e indietro. Se vede Nives sulla sua quota raspa il terreno
@@ -15,7 +15,7 @@ extends Area2D
 
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
-const MANIFESTO := "res://assets/montagna/nemici/animazioni.json"
+const MANIFESTO := "res://assets/b_1_montagna/nemici/animazioni.json"
 static var _manifesto := {}
 static var _cache := {}
 
@@ -99,7 +99,7 @@ static func fotogrammi(nome: String) -> SpriteFrames:
 	sf.remove_animation("default")
 	for anim in d["animations"]:
 		var a: Dictionary = d["animations"][anim]
-		var tex: Texture2D = load("res://assets/montagna/nemici/" + a["file"])
+		var tex: Texture2D = load("res://assets/b_1_montagna/nemici/" + a["file"])
 		var fw: int = a.get("frame_w", d["frame_w"])
 		var fh: int = a.get("frame_h", d["frame_h"])
 		sf.add_animation(anim)

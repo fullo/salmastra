@@ -59,7 +59,7 @@ func _ready() -> void:
 	_strato.add_child(_sabbia)
 	for i in 8:
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/deserto/oggetti/vento.png")
+		s.texture = load("res://assets/d_1_deserto/oggetti/vento.png")
 		s.hframes = 6
 		s.visible = false
 		_strato.add_child(s)

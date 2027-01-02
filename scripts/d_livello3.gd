@@ -517,8 +517,8 @@ func _arco(pos: Vector2) -> void:
 	s.modulate = Color(0.42, 0.33, 0.42)
 
 
-const TER_D3 := "res://assets/d3/terreno/"
-const OGG_D3 := "res://assets/d3/oggetti/"
+const TER_D3 := "res://assets/d_3_cattedrale/terreno/"
+const OGG_D3 := "res://assets/d_3_cattedrale/oggetti/"
 static var _info := {}
 
 
@@ -544,7 +544,7 @@ func _physics_process(delta: float) -> void:
 
 
 ## Sfondo: il tramonto, le grandi arcate, le punte in primo piano; nell'arena la navata della cattedrale
-## (assets/d3/fondali, da tools/ritaglia_d3.py).
+## (assets/d_3_cattedrale/fondali, da tools/ritaglia_d3.py).
 class SfondoCattedrale extends Sfondo:
 	var _sala: CanvasLayer
 	var _centro := 0.0
@@ -565,12 +565,12 @@ class SfondoCattedrale extends Sfondo:
 		_sala.visible = false
 		add_child(_sala)
 		var s := Sprite2D.new()
-		s.texture = load("res://assets/d3/fondali/arena.png")
+		s.texture = load("res://assets/d_3_cattedrale/fondali/arena.png")
 		s.centered = false
 		s.position.y = -32.0
 		_sala.add_child(s)
 		_strato(2, "primo_piano", 1.05, 0.0)
-		var h: float = load("res://assets/d3/fondali/primo_piano.png").get_height()
+		var h: float = load("res://assets/d_3_cattedrale/fondali/primo_piano.png").get_height()
 		_piani[-1][4] = 360.0 - h * 0.5
 		_piani[-1][0].modulate = Color(0.7, 0.6, 0.66)
 
@@ -578,7 +578,7 @@ class SfondoCattedrale extends Sfondo:
 		var cl := CanvasLayer.new()
 		cl.layer = livello
 		add_child(cl)
-		var tex: Texture2D = load("res://assets/d3/fondali/%s.png" % nome)
+		var tex: Texture2D = load("res://assets/d_3_cattedrale/fondali/%s.png" % nome)
 		var nodo := Node2D.new()
 		cl.add_child(nodo)
 		var sp := Sprite2D.new()
@@ -588,7 +588,7 @@ class SfondoCattedrale extends Sfondo:
 		sp.region_enabled = true
 		sp.region_rect = Rect2(0, 0, tex.get_width() * 3, tex.get_height())
 		nodo.add_child(sp)
-		muovi_cielo(sp, "res://assets/d3/fondali/" + nome)
+		muovi_cielo(sp, "res://assets/d_3_cattedrale/fondali/" + nome)
 		_piani.append([nodo, fx, 0.0, float(tex.get_width()), quota])
 
 	## La sala della Mantide (k da 0 a 1), centrata su `centro` (pixel del livello).

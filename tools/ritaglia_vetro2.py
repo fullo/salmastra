@@ -2,11 +2,11 @@
 
 Uso: python3 tools/ritaglia_vetro2.py   (poi: godot --headless --path . --import)
 
-Originali in assets/vetro2/originali. Usa gli strumenti di tools/ritaglia_grotta2.py. Scrive:
-- assets/vetro2/<creatura>/<animazione>.png e assets/vetro2/animazioni.json: istrice, lucciola,
+Originali in assets/d_2_fulmini/originali. Usa gli strumenti di tools/ritaglia_grotta2.py. Scrive:
+- assets/d_2_fulmini/<creatura>/<animazione>.png e assets/d_2_fulmini/animazioni.json: istrice, lucciola,
   tarantola, scorpione (rivolti a sinistra) e gli oggetti animati (albero, saette, sabbia fusa, porta).
-- assets/vetro2/scena/*.png: terreno di sabbia, tronchi di folgorite, decori.
-- assets/vetro2/fondali/*.png: tempesta, folgoriti, primo piano, arena.
+- assets/d_2_fulmini/scena/*.png: terreno di sabbia, tronchi di folgorite, decori.
+- assets/d_2_fulmini/fondali/*.png: tempesta, folgoriti, primo piano, arena.
 
 Le scintille delle tavole sfumano nel verde: le righe in `severe` scartano i pixel mescolati. Gli aculei
 in volo dell'istrice sono tolti dalle pose di lancio (nel gioco sono proiettili veri). Le pose dello
@@ -23,8 +23,8 @@ RADICE = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("ritaglia_grotta2", RADICE / "tools/ritaglia_grotta2.py")
 g = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(g)
-g.ORIG = RADICE / "assets/vetro2/originali"
-g.OUT = OUT = RADICE / "assets/vetro2"
+g.ORIG = RADICE / "assets/d_2_fulmini/originali"
+g.OUT = OUT = RADICE / "assets/d_2_fulmini"
 apri, pulisci, rimpicciolisci, scrivi = g.apri, g.pulisci, g.rimpicciolisci, g.scrivi
 
 T = 48 / 230  # le caselle di terreno (230 pixel) diventano di 48

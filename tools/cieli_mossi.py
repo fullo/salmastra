@@ -18,18 +18,18 @@ RADICE = Path(__file__).resolve().parent.parent / "assets"
 # file, riga da cui comincia la terra, riga fin dove si staccano le nuvole (sotto restano dipinte), dischi fermi (x, y, raggio), scarto minimo dal cielo, modo
 #   "nuvole": si staccano dal cielo; "coltre": tutto il cielo è nuvole e scorre intero; "stelle": palpitano ferme
 CIELI = [
-    ("fondali/montagna/cielo", 360, 300, [(312, 122, 40)], 20, "nuvole"),
-    ("monte2/fondali/cielo", 350, 238, [], 11, "nuvole"),
-    ("b3/fondali/cielo", 360, 300, [], 11, "nuvole"),
-    ("fondali/citta/cielo", 285, 128, [(861, 235, 100)], 11, "nuvole"),
-    ("d3/fondali/tramonto", 262, 172, [], 13, "nuvole"),
-    ("fondali/deserto/cielo", 262, 262, [(682, 136, 42)], 0, "coltre"),
-    ("vetro2/fondali/tempesta", 205, 205, [], 0, "coltre"),
-    ("e3/fondali/notte", 130, 130, [], 16, "stelle"),
+    ("b_1_montagna/fondali/cielo", 360, 300, [(312, 122, 40)], 20, "nuvole"),
+    ("b_2_monte/fondali/cielo", 350, 238, [], 11, "nuvole"),
+    ("b_3_cresta/fondali/cielo", 360, 300, [], 11, "nuvole"),
+    ("e_1_citta/fondali/cielo", 285, 128, [(861, 235, 100)], 11, "nuvole"),
+    ("d_3_cattedrale/fondali/tramonto", 262, 172, [], 13, "nuvole"),
+    ("d_1_deserto/fondali/cielo", 262, 262, [(682, 136, 42)], 0, "coltre"),
+    ("d_2_fulmini/fondali/tempesta", 205, 205, [], 0, "coltre"),
+    ("e_3_cantiere/fondali/notte", 130, 130, [], 16, "stelle"),
 ]
-SCURI = {"fondali/citta/cielo": 16, "monte2/fondali/cielo": 30, "d3/fondali/tramonto": 22}
+SCURI = {"e_1_citta/fondali/cielo": 16, "b_2_monte/fondali/cielo": 30, "d_3_cattedrale/fondali/tramonto": 22}
 # soli col loro alone (x, y, raggio dell'alone): le nuvole ci passano davanti, come nella tavola
-SOLI = {"monte2/fondali/cielo": (338, 273, 84), "b3/fondali/cielo": (256, 274, 84)}
+SOLI = {"b_2_monte/fondali/cielo": (338, 273, 84), "b_3_cresta/fondali/cielo": (256, 274, 84)}
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 + 1 / 32
 
 
@@ -95,7 +95,7 @@ def prepara(nome, terra, fino, dischi, scarto, modo):
         sole = SOLI.get(nome)
         if sole:
             cielo &= np.hypot(xx - sole[0], yy - sole[1]) > sole[2]
-        su = 0.01 if nome == "fondali/montagna/cielo" else 0.9  # lì la retinatura cambia da una riga all'altra
+        su = 0.01 if nome == "b_1_montagna/fondali/cielo" else 0.9  # lì la retinatura cambia da una riga all'altra
         fondo = dietro(a, cielo, su)
         for _ in range(4):
             diverso = np.abs(a - fondo).max(-1)

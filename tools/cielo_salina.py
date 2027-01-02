@@ -2,7 +2,7 @@
 gioco muove le nuvole senza mai ricominciare (shaders/cielo_salina.gdshader).
 
 Uso: python3 tools/cielo_salina.py. Poi: godot --headless --path . --import
-Scrive in assets/fondali/cielo/:
+Scrive in assets/a_1_salina/fondali/cielo/:
 - sgombro.png: il cielo col sole intero, senza nuvole
 - nuvole.png: le strisce lontane del primo fotogramma (si ripetono ogni 640 pixel)
 - cumuli.png: le nuvole gonfie degli ultimi fotogrammi (si ripetono ogni 1280 pixel)
@@ -16,7 +16,7 @@ from scipy import ndimage as nd
 
 from cieli_mossi import RADICE, dietro
 
-FUORI = RADICE / "fondali/cielo"
+FUORI = RADICE / "a_1_salina/fondali/cielo"
 SOLE = (494, 261, 59)
 ALONE = 150  # raggio del bagliore
 TERRA = 332
@@ -58,7 +58,7 @@ def scarti(a, fondo, lato=5, modo="nearest"):
 
 
 def main():
-    gif = Image.open(RADICE / "fondali/originali/cielo.gif")
+    gif = Image.open(RADICE / "a_1_salina/fondali/originali/cielo.gif")
     a, z = fotogramma(gif, 0), fotogramma(gif, gif.n_frames - 1)
     h, w, _ = a.shape
     yy, xx = np.mgrid[:h, :w]

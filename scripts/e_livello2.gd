@@ -382,7 +382,7 @@ func _creatura(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 
 # --- Terreno: le tavole delle condotte ------------------------------------------------------------------
 # Stesso metodo del livello 2 del deserto: i blocchi nascono coi costruttori comuni e a livello costruito
-# prendono i terreni ritagliati (assets/condotte/scena). Le collisioni non cambiano.
+# prendono i terreni ritagliati (assets/e_2_condotte/scena). Le collisioni non cambiano.
 
 func _blocco(centro: Vector2, misura: Vector2, tipo := "mattoni", angolo := 0.0) -> StaticBody2D:
 	var corpo := super._blocco(centro, misura, tipo, angolo)
@@ -509,7 +509,7 @@ func _vesti(corpo: StaticBody2D, misura: Vector2, tipo: String) -> void:
 
 ## Cisterne in fondo, tubature velate a metà, rottami in primo piano; nell'arena il quadro della vasca.
 class SfondoCondotte extends Sfondo:
-	const DIR := "res://assets/condotte/fondali/"
+	const DIR := "res://assets/e_2_condotte/fondali/"
 
 	func _ready() -> void:
 		super._ready()

@@ -1,7 +1,7 @@
 extends Node2D
 ## La Salamandra di Brina: boss intermedio della Cresta Bianca (bioma B, livello 3), a una fase.
 ## Una salamandra enorme incrostata di sale gelato, guardiana dell'ultima sella prima della grotta.
-## Animata con le pose intere della tavola di Francesco (assets/b3/salamandra, ritagliate da
+## Animata con le pose intere della tavola di Francesco (assets/b_3_cresta/salamandra, ritagliate da
 ## tools/ritaglia_b3.py): cammina, carica (la gola si accende), soffio, coda, sconfitta; sulla
 ## parete la stessa camminata ruotata di un quarto di giro. Il getto di gelo, le schegge e i
 ## blocchi vengono dalla tavola dei pezzi.
@@ -22,7 +22,7 @@ const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const VITA := 140
 const MOSSE := ["fiato", "coda", "parete", "fiato", "parete", "coda"]
-const PERCORSO := "res://assets/b3/salamandra/"
+const PERCORSO := "res://assets/b_3_cresta/salamandra/"
 const FIATO_LUNGO := 6.0  # unità, dalla bocca
 const FIATO_ALTO := 2.0  # unità sopra il suolo
 ## animazione -> [fotogrammi al secondo, in ciclo]

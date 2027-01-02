@@ -2,7 +2,7 @@ extends StaticBody2D
 ## Cornice di sale gelato sporgente sul vuoto (Cresta Bianca). Regge Nives per poco: appena ci
 ## sale si incrina (in quattro passi, si vede e si sente), poi si stacca e cade; dopo un po'
 ## si riforma. Si attraversa senza fermarsi. Disegno: la cornice intera e quella incrinata della
-## tavola di Francesco (assets/b3/terreno, da tools/ritaglia_b3.py).
+## tavola di Francesco (assets/b_3_cresta/terreno, da tools/ritaglia_b3.py).
 
 const U := 29.0
 const REGGE := 0.75  # secondi da quando ci sale Nives a quando si stacca
@@ -86,7 +86,7 @@ func _stacca() -> void:
 	# zolle di neve che precipitano
 	for i in 3:
 		var z := Sprite2D.new()
-		z.texture = load("res://assets/b3/terreno/zolla_%d.png" % i)
+		z.texture = load("res://assets/b_3_cresta/terreno/zolla_%d.png" % i)
 		get_parent().add_child(z)
 		z.global_position = global_position + Vector2((i - 1) * larghezza * U * 0.3, 4.0)
 		var tw := z.create_tween().set_parallel()
@@ -107,8 +107,8 @@ func _riforma() -> void:
 
 class Disegno extends Node2D:
 	var cornice: Node
-	const INTERA := preload("res://assets/b3/terreno/cornice.png")
-	const INCRINATA := preload("res://assets/b3/terreno/cornice_incrinata.png")
+	const INTERA := preload("res://assets/b_3_cresta/terreno/cornice.png")
+	const INCRINATA := preload("res://assets/b_3_cresta/terreno/cornice_incrinata.png")
 	const ESTREMI := 18.0
 
 	func _process(_d: float) -> void:

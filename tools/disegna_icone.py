@@ -150,8 +150,8 @@ def con_cornice(nome):
         fondo.alpha_composite(s)
         return riduci(fondo)
     im = riduci(fondo)
-    pezzo = {"valanga": ("montagna/oggetti/valanga_1.png", 0, 15, 12), "eco": ("grotta/oggetti/eco.png", 64, 96, 13),
-        "calamita": ("citta/oggetti/calamita.png", 5, 40, 13)}[nome]
+    pezzo = {"valanga": ("b_1_montagna/oggetti/valanga_1.png", 0, 15, 12), "eco": ("c_1_grotta/oggetti/eco.png", 64, 96, 13),
+        "calamita": ("e_1_citta/oggetti/calamita.png", 5, 40, 13)}[nome]
     s = sprite(*pezzo)
     im.alpha_composite(s, ((L - s.width) // 2, (L - s.height) // 2))
     return im

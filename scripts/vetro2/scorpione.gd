@@ -11,7 +11,7 @@ extends Node2D
 ## I due alberi a punta ai lati attirano il fulmine: colpiti in cima (la cima pulsa) mentre lui carica la coda, gliela rubano e
 ## lui resta stordito, col bulbo a terra più a lungo. È un aiuto, non serve per vincere.
 ## Non si avvicina alle pareti: non può inchiodare Nives.
-## Sprite: assets/vetro2/scorpione (rivolto a sinistra).
+## Sprite: assets/d_2_fulmini/scorpione (rivolto a sinistra).
 
 signal sconfitta
 

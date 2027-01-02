@@ -10,7 +10,7 @@ extends LivelloBase
 
 const Testuggine := preload("res://scripts/montagna/testuggine.gd")
 const MassoFrana := preload("res://scripts/montagna/masso.gd")
-const TER := "res://assets/montagna/terreno/"
+const TER := "res://assets/b_1_montagna/terreno/"
 
 const ARENA_X0 := 408.0
 const ARENA_X1 := 436.0
@@ -461,10 +461,10 @@ func _piattaforma(x0: float, x1: float, y: float, tipo := "relitto") -> StaticBo
 	return corpo
 
 
-## Oggetto di scena dalla tavola degli oggetti (assets/montagna/oggetti), appoggiato al suolo in pos.
+## Oggetto di scena dalla tavola degli oggetti (assets/b_1_montagna/oggetti), appoggiato al suolo in pos.
 func _oggetto(nome: String, pos: Vector2, specchia := false, davanti := false) -> Sprite2D:
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/montagna/oggetti/%s.png" % nome)
+	s.texture = load("res://assets/b_1_montagna/oggetti/%s.png" % nome)
 	s.centered = false
 	s.offset = Vector2(-s.texture.get_width() * 0.5, -s.texture.get_height() + 2)
 	s.flip_h = specchia

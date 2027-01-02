@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Sprite PROVVISORI dei nemici comuni del bioma B (montagna): Ariete di sale, Riccio di pietra,
-Gracchio dei sassi. Scrive le strisce in assets/montagna/nemici/<specie>/<animazione>.png e il
-manifesto assets/montagna/nemici/animazioni.json (stesso formato di assets/porto).
+Gracchio dei sassi. Scrive le strisce in assets/b_1_montagna/nemici/<specie>/<animazione>.png e il
+manifesto assets/b_1_montagna/nemici/animazioni.json (stesso formato di assets/a_2_porto).
 Si sostituiscono con le tavole di Francesco (tools/ritaglia_montagna.py) appena arrivano.
 Tutti rivolti a sinistra, come le tavole."""
 import json, math, os
 from PIL import Image, ImageDraw
 
-BASE = os.path.join(os.path.dirname(__file__), "..", "assets", "montagna", "nemici")
+BASE = os.path.join(os.path.dirname(__file__), "..", "assets", "b_1_montagna", "nemici")
 SALE = (236, 232, 240); LILLA = (176, 166, 190); ARDESIA = (104, 100, 120); SCURO = (46, 34, 44)
 VIOLA = (150, 96, 210); VIOLA_S = (86, 52, 130); ROSA = (206, 150, 150); OCRA = (196, 156, 100)
 RUGGINE = (180, 96, 56); OCCHIO = (250, 220, 120)

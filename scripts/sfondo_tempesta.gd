@@ -1,6 +1,6 @@
 class_name SfondoTempesta
 extends Sfondo
-## Sfondo del livello 3, dai fondali di Francesco (assets/livello3/originali, preparati da
+## Sfondo del livello 3, dai fondali di Francesco (assets/a_3_tempesta/originali, preparati da
 ## tools/prepara_livello3.py): cielo al tramonto, tre piani della flotta arenata (il più lontano
 ## quasi sparito nella foschia), la striscia di rocce in primo piano tinta di sabbia.
 ## Sul cassero dell'ammiraglia compare il suo ponte, dietro l'arena della Manta.
@@ -15,20 +15,20 @@ func _ready() -> void:
 	_terrazza = CanvasLayer.new()
 	_terrazza.visible = false
 	add_child(_terrazza)
-	_piano(-10, "tempesta/cielo_tramonto", 0.01, 0.0, 0.0)
-	_piano(-9, "tempesta/flotta_lontanissima", 0.04, 0.03, 175.0)
-	_piano(-8, "tempesta/flotta_lontana", 0.1, 0.06, 150.0)
-	_piano(-7, "tempesta/flotta", 0.25, 0.12, 60.0)
+	_piano(-10, "a_3_tempesta/fondali/cielo_tramonto", 0.01, 0.0, 0.0)
+	_piano(-9, "a_3_tempesta/fondali/flotta_lontanissima", 0.04, 0.03, 175.0)
+	_piano(-8, "a_3_tempesta/fondali/flotta_lontana", 0.1, 0.06, 150.0)
+	_piano(-7, "a_3_tempesta/fondali/flotta", 0.25, 0.12, 60.0)
 	_piani[-1][0].modulate = Color(0.9, 0.84, 0.86)
 	_interno = CanvasLayer.new()
 	_interno.layer = -6
 	_interno.visible = false
 	add_child(_interno)
 	_ammiraglia = Sprite2D.new()
-	_ammiraglia.texture = load("res://assets/fondali/tempesta/ammiraglia.png")
+	_ammiraglia.texture = load("res://assets/a_3_tempesta/fondali/ammiraglia.png")
 	_ammiraglia.centered = false
 	_interno.add_child(_ammiraglia)
-	_piano(2, "primo_piano", 1.05, 0.0, 205.0)
+	_piano(2, "a_1_salina/fondali/primo_piano", 1.05, 0.0, 205.0)
 	_piani[-1][0].modulate = Color(1.0, 0.86, 0.68)
 
 

@@ -2,22 +2,22 @@ class_name Bosco
 extends RefCounted
 ## Oggetti del Bosco Pallido (bioma C, livello 2): cappelli che fanno rimbalzare, nubi di spore da
 ## disperdere, sfiatatoi che le soffiano a cicli, mensole che cedono.
-## Grafica dalle tavole approvate da Francesco (assets/grotta2, ritagliate da
+## Grafica dalle tavole approvate da Francesco (assets/c_2_bosco, ritagliate da
 ## tools/ritaglia_grotta2.py). Sono classi interne: c_livello2.gd le crea coi suoi costruttori.
 ## Misure in pixel, Y in basso.
 
 const U := 29.0
-const CARTELLA := "res://assets/grotta2/"
+const CARTELLA := "res://assets/c_2_bosco/"
 static var _manifesto := {}
 static var _cache := {}
 
 
-## Un elemento di scena (assets/grotta2/scena).
+## Un elemento di scena (assets/c_2_bosco/scena).
 static func tex(nome: String) -> Texture2D:
 	return load(CARTELLA + "scena/" + nome + ".png")
 
 
-## Le animazioni di una creatura o di un gruppo di oggetti (assets/grotta2/animazioni.json).
+## Le animazioni di una creatura o di un gruppo di oggetti (assets/c_2_bosco/animazioni.json).
 static func fotogrammi(nome: String) -> SpriteFrames:
 	if _cache.has(nome):
 		return _cache[nome]

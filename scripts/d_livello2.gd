@@ -422,7 +422,7 @@ func _creatura(specie: String, pos: Vector2, opzioni := {}) -> Node2D:
 
 # --- Terreno: le tavole delle folgoriti -------------------------------------------------------------------------
 # I blocchi nascono coi costruttori comuni; a livello costruito prendono i terreni ritagliati
-# (assets/vetro2/scena): riempimento scuro, una fila di sabbia rossa con le vene di folgorite sotto la
+# (assets/d_2_fulmini/scena): riempimento scuro, una fila di sabbia rossa con le vene di folgorite sotto la
 # cima, la cima di sabbia che sporge, i fianchi di sassi dove il blocco è scoperto, l'orlo sotto le volte.
 # Le collisioni non cambiano. Stesso metodo del livello 2 della grotta.
 
@@ -549,7 +549,7 @@ func _vesti(corpo: StaticBody2D, misura: Vector2, tipo: String) -> void:
 ## Cielo di tempesta che lampeggia piano coi fulmini, bosco di folgoriti velato, radici in primo piano;
 ## nell'arena il quadro dello spiazzo.
 class SfondoTemporale extends Sfondo:
-	const DIR := "res://assets/vetro2/fondali/"
+	const DIR := "res://assets/d_2_fulmini/fondali/"
 	var _luce := 0.0
 
 	func _ready() -> void:

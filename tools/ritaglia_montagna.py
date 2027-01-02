@@ -1,7 +1,7 @@
 """Ritaglia le tavole di Francesco per il bioma B (montagna): nemici comuni (Ariete di sale,
 Riccio di pietra, Gracchio dei sassi), sostituendo gli sprite provvisori di
 tools/genera_provvisori_montagna.py. Usa le stesse funzioni di tools/ritaglia_porto.py
-(file in assets/montagna/originali, uscita in assets/montagna/nemici + animazioni.json).
+(file in assets/b_1_montagna/originali, uscita in assets/b_1_montagna/nemici + animazioni.json).
 
 Uso: python3 tools/ritaglia_montagna.py
 """
@@ -13,8 +13,8 @@ RADICE = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("ritaglia_porto", RADICE / "tools/ritaglia_porto.py")
 rp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rp)
-rp.ORIG = RADICE / "assets/montagna/originali"
-rp.OUT = RADICE / "assets/montagna/nemici"
+rp.ORIG = RADICE / "assets/b_1_montagna/originali"
+rp.OUT = RADICE / "assets/b_1_montagna/nemici"
 
 
 
