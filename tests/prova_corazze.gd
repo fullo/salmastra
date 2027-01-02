@@ -1,10 +1,10 @@
 extends SceneTree
 ## Prove delle Corazze vuote sparse nel bioma A: in ogni punto si può vincere il duello (colpo a terra,
-## poi la Rosa), si può passare oltre rotolando senza combattere, e la Corazza resta sul suo terreno.
+## poi la Rosa) e la Corazza resta sul suo terreno. Passare oltre senza combattere: prova_scudi.gd.
 ##   godot --headless --path . --fixed-fps 60 -s tests/prova_corazze.gd
 
 const U := 29.0
-## [scena, x della Corazza, quota, partenza di Nives, traguardo per chi passa oltre, bordi del terreno]
+## [scena, x della Corazza, quota, partenza di Nives, traguardo, bordi del terreno]
 const PUNTI := [
 	["livello2", 275.0, -5.0, 264.5, 279.0, 263.0, 280.0],
 	["livello3", 88.0, -2.0, 77.0, 98.0, 74.0, 100.0],
@@ -27,8 +27,6 @@ func _initialize() -> void:
 		if c == null:
 			continue
 		await _duello(nome, c)
-		c = await _prepara(p)
-		await _passa_oltre(nome, p)
 		c = await _prepara(p)
 		await _resta_sul_terreno(nome, p, c)
 	print("\nRISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "ERRORI", falliti])
@@ -91,19 +89,6 @@ func _duello(nome: String, c: Node) -> void:
 		Input.action_release(a)
 	_verifica(nome + ": il duello si vince senza perdere vite", (not is_instance_valid(c) or not c.attivo) and Partita.vite == vite, [Partita.vite, Partita.energia])
 	await _attendi(5)
-
-
-func _passa_oltre(nome: String, p: Array) -> void:
-	var vite: int = Partita.vite
-	Input.action_press("rotola")
-	Input.action_press("destra")
-	for i in 600:
-		await physics_frame
-		if nives.global_position.x > p[4] * U:
-			break
-	Input.action_release("rotola")
-	Input.action_release("destra")
-	_verifica(nome + ": rotolando si passa oltre", nives.global_position.x > p[4] * U and Partita.vite == vite, [nives.global_position.x / U, Partita.energia])
 
 
 func _resta_sul_terreno(nome: String, p: Array, c: Node) -> void:

@@ -13,6 +13,21 @@ senza fare nulla. Prima la forma raccolta non aveva limiti.
   bloccato.
 - Rialzandosi dopo una vita persa la corazza è carica. Dentro i tubi delle Condotte il tempo non scorre.
 
+## Contro gli scudi
+
+Regola di Francesco (2 gennaio 2027): chi ha lo scudo fa rimbalzare via Nives raccolta; lui non muore e lei non prende
+danni. Prima la sfera passava attraverso la Corazza, e restandole addosso le consumava lo scudo.
+
+- **Chi respinge**: la Corazza vuota e la Sentinella di Sale finché hanno lo scudo, lo Stercorario finché spinge la sua
+  sfera di vetro. Chi si chiude in un guscio (scarabei, ricci, chiocciole) non ha uno scudo e si travolge come prima.
+- **Il rimbalzo** è più lungo se Nives arriva veloce (`rimbalzo_scudo_*` in `scripts/giocatrice.gd`). Per mezzo secondo
+  nemmeno l'onda che parte dallo scudo la ferisce; dopo, l'onda va saltata.
+- **Il colpo a terra non rimbalza**: resta la mossa che strappa lo scudo, come le mine.
+- **Alle spalle** lo scudo non c'è e la sfera fa danno come sempre. La Corazza però si gira: a sfera non la si oltrepassa
+  più, la si scavalca con un salto. Un mostro nuovo con lo scudo dichiara `para_la_sfera()`.
+
+Prova: `tests/prova_scudi.gd` (rimbalzo e scavalcamento in tutti e sei i punti con una Corazza).
+
 ## I passaggi obbligati
 
 `STAGE=c_livello1 godot --headless --path . --fixed-fps 60 -s tests/misura_cunicoli.gd` cerca tutti i punti di una tappa in

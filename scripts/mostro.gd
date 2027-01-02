@@ -10,6 +10,7 @@ extends Area2D
 ##   Rondini di polvere: arrivano a stormi (vedi stormo.gd), passano in picchiata e se ne vanno.
 ##   Corazza vuota: con lo scudo para i colpi davanti e lancia onde di sale col colpo di scudo;
 ##     il colpo a terra o una mina vicina le strappano lo scudo (anche troppi colpi parati).
+##     Nives a sfera contro lo scudo rimbalza via, senza danni per nessuno.
 ##     Senza scudo è più veloce, tira pugni e lancia dardi di cristallo.
 
 const U := 29.0
@@ -490,7 +491,7 @@ func _lancia_dardo(d: Vector2) -> void:
 # --- Contatti e danni ------------------------------------------------------------
 
 func _su_corpo(corpo: Node) -> void:
-	if sentinella and corpo.get("raccolta"):
+	if sentinella and corpo.get("raccolta") and not para_la_sfera():
 		# la sfera che le rimbalza addosso conta al più un colpo ogni 0,7 s
 		if _t - _ultimo_contatto < 0.7:
 			return
@@ -513,6 +514,11 @@ func guscio_chiuso() -> bool:
 	if specie == "scarabeo":
 		return _stato in ["chiusura", "parata"]
 	return specie == "corazza" and con_scudo and _stato != "scudo_strappato" and _da_davanti()
+
+
+## La sfera di Nives che arriva contro lo scudo rimbalza via: vedi Giocatrice.tocca_nemico().
+func para_la_sfera() -> bool:
+	return specie == "corazza" and guscio_chiuso()
 
 
 func colpisci(danno: int) -> void:

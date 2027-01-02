@@ -116,6 +116,7 @@ godot --headless --path . --fixed-fps 60 -s tests/prova_modalita.gd    # diffici
 godot --headless --path . --fixed-fps 60 -s tests/prova_movimento.gd   # 37 prove del movimento
 godot --headless --path . --fixed-fps 60 -s tests/prova_comandi.gd     # accovacciarsi, secondo salto, origine dei colpi
 godot --headless --path . --fixed-fps 60 -s tests/prova_nemici.gd      # 16 prove delle creature
+godot --headless --path . --fixed-fps 60 -s tests/prova_scudi.gd       # Nives a sfera rimbalza sugli scudi
 godot --headless --path . --fixed-fps 60 -s tests/prova_livello.gd     # 24 passaggi obbligati del livello
 godot --headless --path . --fixed-fps 60 -s tests/prova_sentinella.gd  # 13 prove della Sentinella
 godot --headless --path . --fixed-fps 60 -s tests/prova_boss.gd        # prove del Paguro (stage del boss)

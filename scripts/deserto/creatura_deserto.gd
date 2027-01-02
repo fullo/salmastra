@@ -5,7 +5,7 @@ extends Area2D
 ## attivo, specie, danno_contatto, premio.
 ##   Stercorario: spinge una sfera di vetro che gli fa da scudo. Quando vede Nives davanti si impunta
 ##     (preavviso) e gliela calcia contro; il vento poi la porta dove vuole (vedi sfera_vetro.gd). Da dietro,
-##     dall'alto o senza sfera è indifeso. Mine e colpo a terra spaccano la sfera.
+##     dall'alto o senza sfera è indifeso. Mine e colpo a terra spaccano la sfera; Nives raccolta ci rimbalza.
 ##   Locusta di vetro: sta ferma, si raccoglie (preavviso) e salta addosso a Nives. Durante le raffiche si
 ##     alza in volo e si lascia portare dal vento. Con col_vento = true compare solo con una raffica.
 ##   Geco specchio: immobile si confonde col vetro. Quando Nives è vicina si illumina, apre la bocca
@@ -75,6 +75,9 @@ class Scudo extends Area2D:
 
 	func guscio_chiuso() -> bool:
 		return true
+
+	func para_la_sfera() -> bool:
+		return padrone.ha_sfera()
 
 	func colpisci(d: int) -> void:
 		if DatiArmi.trapassa:
@@ -535,6 +538,12 @@ func _su_corpo(corpo: Node) -> void:
 func colpisci(danno: int) -> void:
 	if attivo and _stato != "attesa":
 		_ferisci(danno)
+
+
+## Nives a sfera rimbalza sul vetro che lui spinge; alle spalle invece è scoperto.
+func para_la_sfera() -> bool:
+	return specie == "stercorario" and ha_sfera() and _nives != null \
+			and (_nives.global_position.x - global_position.x) * verso > 0.0
 
 
 ## Colpo a terra, mine e sfere di vetro.

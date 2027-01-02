@@ -2114,8 +2114,8 @@ msgstr "The armor of a harbor guard. There is nobody inside anymore, but the shi
 msgid "Lo scudo para i colpi davanti; battuto a terra, manda un'onda di sale. Senza scudo è più svelta e lancia dardi."
 msgstr "The shield blocks shots from the front; slammed on the ground, it sends out a wave of salt. Without the shield it is quicker and throws darts."
 
-msgid "Una mina vicina o un colpo a terra le strappano lo scudo. In alternativa passa alle sue spalle rotolando."
-msgstr "A mine nearby or a ground slam tears the shield away. Otherwise, roll past it and get behind."
+msgid "Una mina vicina o un colpo a terra le strappano lo scudo. Lo scudo respinge chi gli rotola contro, senza fargli male: per passare oltre, scavalcala."
+msgstr "A mine nearby or a ground slam tears the shield away. Rolling into the shield bounces you off unharmed: to get past, jump over."
 
 msgid "Doveva impedire a chiunque di salire al faro. Il sale l'ha fatta crescere, un anno dopo l'altro."
 msgstr "It was meant to keep everyone from climbing the lighthouse. The salt has made it grow, year after year."
@@ -2477,8 +2477,8 @@ msgstr "Dung beetle"
 msgid "Fa rotolare la sabbia finché il fulmine non la fonde. Ogni estate la sfera è più grande, e lui cresce quanto basta per spingerla."
 msgstr "It rolls sand until lightning melts it. Every summer the ball is bigger, and the beetle grows just enough to push it."
 
-msgid "Spinge una sfera di vetro che gli fa da scudo. Quando ti vede si impunta e te la calcia contro."
-msgstr "Pushes a glass ball that acts as its shield. When it sees you it digs in its heels and kicks the ball at you."
+msgid "Spinge una sfera di vetro che gli fa da scudo e respinge chi gli rotola contro. Quando ti vede si impunta e te la calcia contro."
+msgstr "Pushes a glass ball that acts as its shield and bounces you off if you roll into it. When it sees you it digs in its heels and kicks the ball at you."
 
 msgid "Colpiscilo da dietro o dall'alto. Senza sfera è indifeso; mine e colpi a terra la spaccano."
 msgstr "Hit it from behind or from above. Without the ball it is defenseless; mines and ground slams break the ball."
