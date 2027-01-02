@@ -1,5 +1,6 @@
 extends SceneTree
-## Brevi riprese per giudicare il movimento dell'inquadratura (docs: parallasse). SCENA = salti, salita o corsa.
+## Brevi riprese per giudicare il movimento dell'inquadratura (docs: parallasse). SCENA = salti, salita, corsa o cielo
+## (Nives ferma: si guardano le nuvole) o faro (l'interno del faro, senza niente davanti).
 ##   SCENA=salti xvfb-run godot --path . --rendering-driver opengl3 --write-movie /tmp/salti.avi --fixed-fps 60 -s tests/clip_parallasse.gd
 ## Stampa a ogni passo la posizione di Nives e dell'inquadratura.
 const U := 29.0
@@ -36,7 +37,7 @@ func _initialize():
 	await physics_frame
 	nives = liv.nives
 	togli_mostri()
-	var x := {"salti": 255.5, "salita": 198.5, "corsa": 104.0}[scena] as float
+	var x := {"salti": 255.5, "salita": 198.5, "corsa": 104.0, "cielo": 104.0, "faro": 104.0}[scena] as float
 	nives.global_position = Vector2(x * U, 3 * U - 2)
 	liv.camera.global_position = nives.global_position + Vector2(0, -46)
 	for i in 50:
@@ -69,6 +70,12 @@ func _initialize():
 			await passi(90)
 			Input.action_release("sinistra")
 			await passi(40)
+		"cielo", "faro":
+			if scena == "faro":
+				liv.visible = false
+				liv.set_process(false)
+				liv.sfondo.interno(1.0)
+			await passi(1080 if scena == "cielo" else 600)
 		"corsa":
 			Input.action_press("destra")
 			await passi(95)
