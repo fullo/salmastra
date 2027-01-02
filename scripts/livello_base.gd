@@ -34,12 +34,14 @@ var _materiali := {}
 var _anticipo := 0.0
 var _camera_vera := Vector2.ZERO  # posizione non arrotondata
 var _camera_scritta := Vector2.INF
-const SALTO_FERMO := 5.0 * U  # fin qui sopra lo stacco (anche col doppio salto) l'inquadratura non sale
+const SEGUE_BASSO := 0.4  # quota del salto seguita appena staccata da terra...
+const SEGUE_ALTO := 0.0025  # ...e quanto cresce a ogni pixel di altezza
 const TEMPO_IN_ARIA := 1.3  # secondi: oltre, non è più un salto (correnti, condotte, magneti) e si torna a seguirla
+var _stacco_y := 0.0  # altezza dei piedi allo stacco del salto
 var _quota := 0.0  # altezza dei piedi a cui si riferisce l'inquadratura
 var _vel_quota := 0.0
 var _t_aria := 0.0
-var _insegue := false  # in aria più su di un salto: la si segue finché non atterra
+var _insegue := false  # in aria senza un salto normale: la si segue per intero finché non atterra
 const PAVIMENTO_A_DITA := 56.0  # distanza minima dei piedi dal fondo dello schermo, coi comandi da toccare
 var _alza := 0.0
 var _alza_meta := 0.0
@@ -124,7 +126,8 @@ func _physics_process(_delta: float) -> void:
 func _segui(delta: float) -> void:
 	if camera.global_position != _camera_scritta:
 		_camera_vera = camera.global_position  # qualcuno l'ha spostata: si riparte da lì
-		_quota = nives.global_position.y
+		_stacco_y = nives.global_position.y
+		_quota = _stacco_y
 		_vel_quota = 0.0
 	_anticipo = lerpf(_anticipo, nives.verso * 2.0 * U + nives.velocity.x * 0.15, delta * 2.0)
 	_camera_vera.x = lerpf(_camera_vera.x, nives.global_position.x + _anticipo, clampf(delta * 6.0, 0.0, 1.0))
@@ -142,26 +145,35 @@ func _segui(delta: float) -> void:
 		Effetti.scossa = maxf(Effetti.scossa - delta * 2.0, 0.0)
 
 
-## Nei salti l'inquadratura resta ferma in verticale: seguirli tutti faceva andare su e giù l'intera scena e dava
-## nausea. Si muove quando Nives atterra a un'altezza diversa, scende sotto lo stacco, salta da un muro o sale più in
-## alto di un doppio salto. Dice se Nives si muove in verticale senza che l'inquadratura la segua.
+## Seguire per intero ogni salto faceva andare su e giù tutta la scena e dava nausea; tenerla ferma toglieva slancio e
+## nascondeva ciò che sta in alto (Francesco). Nei salti l'inquadratura sale quindi solo in parte: circa metà in un
+## salto semplice, di più col doppio, che serve a guardare in alto. Dice se sta seguendo Nives solo in parte.
 func _aggiorna_quota(delta: float) -> bool:
 	var y := nives.global_position.y
 	_t_aria = 0.0 if nives.is_on_floor() else _t_aria + delta
 	if nives.is_on_floor():
 		_insegue = false
-	elif nives._t_salto_muro > 0.0 or _t_aria > TEMPO_IN_ARIA or y < _quota - SALTO_FERMO / camera.zoom.y:
+	elif nives._t_salto_muro > 0.0 or _t_aria > TEMPO_IN_ARIA:
 		_insegue = true
-	if nives.is_on_floor() or _insegue or y > _quota:
+	if nives.is_on_floor() or _insegue or y > _stacco_y:
+		_stacco_y = y
 		_quota = y
 		return false
+	_quota = _stacco_y - quanto_sale(_stacco_y - y)
 	return true
+
+
+## Di quanti pixel sale l'inquadratura quando Nives è `h` pixel sopra lo stacco.
+static func quanto_sale(h: float) -> float:
+	var piena := (1.0 - SEGUE_BASSO) / (2.0 * SEGUE_ALTO)  # da qui in su la segue passo per passo
+	var k := minf(h, piena)
+	return SEGUE_BASSO * k + SEGUE_ALTO * k * k + h - k
 
 
 ## Molla senza rimbalzo: parte e si ferma con dolcezza; in caduta è più pronta.
 func _raggiungi_quota(delta: float) -> void:
 	var meta := _quota - 1.6 * U
-	var w := 2.0 / (0.17 if meta > _camera_vera.y else 0.3)
+	var w := 2.0 / (0.17 if meta > _camera_vera.y else 0.22)
 	var scarto := _camera_vera.y - meta
 	var spinta := (_vel_quota + w * scarto) * delta
 	var e := exp(-w * delta)
