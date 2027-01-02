@@ -206,7 +206,7 @@ func _tocca_arma(a: String) -> void:
 		_entra("conferma_via")
 		return
 	if Partita.serve_qui(a) and Partita.porta(a):
-		scrivi.call("ARSENALE", "La Torcia resta con Nives: apre la strada ai boss." if a == Partita.ARMA_FISSA else "La Valanga resta con Nives finché è in montagna.", PREGI[a], 0.8)
+		scrivi.call("ARSENALE", "La Torcia resta con Nives: apre la strada ai boss." if a == Partita.ARMA_FISSA else "Quest'arma resta con Nives: qui serve per arrivare al boss.", PREGI[a], 0.8)
 		return
 	if Partita.porta(a):
 		if Partita.armi_portate().size() <= 1:

@@ -6,6 +6,9 @@ extends Node2D
 const U := 29.0
 const COLORE := Color(1.0, 0.78, 0.42)
 const PALLA := preload("res://assets/montagna/oggetti/valanga_1.png")
+const ONDA := preload("res://assets/grotta/oggetti/eco.png")
+const ARCO := preload("res://assets/deserto/oggetti/arco.png")
+const CALAMITA := preload("res://assets/citta/oggetti/calamita.png")
 const PASSI := {
 	"rotola": [
 		["ferma", 0.7, 0.0, ""],
@@ -38,6 +41,21 @@ const PASSI := {
 		["spara", 0.45, 0.0, "J"],
 		["ferma", 1.9, 0.0, ""],
 	],
+	"eco": [
+		["ferma", 0.7, 0.0, ""],
+		["spara", 0.5, 0.0, "J"],
+		["ferma", 1.0, 0.0, ""],
+	],
+	"folgore": [
+		["ferma", 0.7, 0.0, ""],
+		["spara", 0.5, 0.0, "J"],
+		["ferma", 1.0, 0.0, ""],
+	],
+	"calamita": [
+		["ferma", 0.7, 0.0, ""],
+		["spara", 0.5, 0.0, "J"],
+		["ferma", 1.5, 0.0, ""],
+	],
 	"suona": [
 		["ferma", 0.7, 0.0, ""],
 		["spara", 0.8, 0.0, "J"],
@@ -54,6 +72,7 @@ const PASSI := {
 
 var mossa := "rotola"
 var quando := Callable()  # se c'è, l'ombra compare solo quando restituisce true
+var soglia: RefCounted  # soglia_arma.gd: con un'arma nuova, dice anche a parole che cosa fare
 var imparata := Callable()  # quando restituisce true l'ombra se ne va
 
 var _misure := {}
@@ -71,6 +90,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not _finita and imparata.is_valid() and imparata.call():
 		_finita = true
+	if soglia and not _finita:
+		soglia.guarda(self)
 	var nives := get_tree().get_first_node_in_group("giocatrice") as Node2D
 	var vicina := nives != null and absf(nives.global_position.x - global_position.x) < 14.0 * U
 	if quando.is_valid() and not quando.call():
@@ -105,8 +126,12 @@ func _draw() -> void:
 			continue
 		if mossa == "mina" and (x < 0.0 or p[0] == "corsa"):
 			_disegna_mina(alfa)
-		if mossa == "valanga" and _t_palla(durata) >= 0.0:
-			_disegna_palla(_t_palla(durata), alfa)
+		if _t_colpo(durata) >= 0.0:
+			match mossa:
+				"valanga": _disegna_palla(_t_colpo(durata), alfa)
+				"eco": _disegna_onda(_t_colpo(durata), alfa)
+				"folgore": _disegna_arco(_t_colpo(durata), alfa)
+				"calamita": _disegna_calamita(_t_colpo(durata), alfa)
 		var su := 0.0
 		if p[0] in ["salto", "balzo"]:  # l'arco del doppio salto
 			su = sin(t / p[1] * PI * 0.5) * 2.4 * U if p[0] == "salto" else 2.4 * U * (1.0 - pow(t / p[1], 2.0)) + sin(t / p[1] * PI) * 1.2 * U
@@ -135,8 +160,8 @@ func _disegna_posa(posa: String, t: float, x: float, a_sinistra: bool, alfa: flo
 	draw_set_transform(Vector2.ZERO)
 
 
-## Secondi da quando l'ombra ha lanciato la palla, o -1.
-func _t_palla(durata: float) -> float:
+## Secondi da quando l'ombra ha sparato: prima è negativo. Solo per le mosse che mostrano un'arma.
+func _t_colpo(durata: float) -> float:
 	return fmod(_t, durata) - 0.85
 
 
@@ -147,6 +172,36 @@ func _disegna_palla(t: float, alfa: float) -> void:
 	draw_set_transform(q.round(), t * 14.0)
 	draw_texture(tex, -tex.get_size() * 0.5, Color(COLORE, 0.85 * alfa * clampf((1.5 - t) * 3.0, 0.0, 1.0)))
 	draw_set_transform(Vector2.ZERO)
+
+
+## L'onda avanza allargandosi e si spegne dopo 6 unità, come quella vera.
+func _disegna_onda(t: float, alfa: float) -> void:
+	if t < 0.4:
+		_fotogramma(ONDA, 4, mini(int(t * 10.0), 3), Vector2((0.8 + t * 15.0) * U, -1.25 * U), 0.9 * alfa)
+
+
+## L'arco scatta e trema per un istante.
+func _disegna_arco(t: float, alfa: float) -> void:
+	if t < 0.35:
+		_fotogramma(ARCO, 4, 1 + int(t * 24.0) % 2, Vector2(2.3 * U, -1.25 * U), 0.95 * alfa)
+
+
+## La palla vola poco, si ferma, attira e scoppia.
+func _disegna_calamita(t: float, alfa: float) -> void:
+	if t > 1.25:
+		return
+	var p := Vector2(minf(0.7 * U + t * 13.0 * U, 3.4 * U), -1.25 * U)
+	var ferma := t > 0.22
+	_fotogramma(CALAMITA, 6, 0 if not ferma else 1 if t < 1.0 else 3, p, 0.9 * alfa)
+	if ferma and t < 1.0:
+		for i in 2:
+			var k := 1.0 - fmod(t * 2.2 + i * 0.5, 1.0)
+			draw_arc(p, 10.0 + 2.0 * U * k, 0, TAU, 32, Color(COLORE, 0.6 * (1.0 - k) * alfa), 1.5)
+
+
+func _fotogramma(tex: Texture2D, quanti: int, i: int, centro: Vector2, alfa: float) -> void:
+	var m := Vector2(tex.get_width() / float(quanti), tex.get_height())
+	draw_texture_rect_region(tex, Rect2((centro - m * 0.5).round(), m), Rect2(Vector2(i * m.x, 0), m), Color(COLORE, alfa))
 
 
 func _disegna_mina(alfa: float) -> void:

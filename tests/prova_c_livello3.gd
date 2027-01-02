@@ -226,6 +226,8 @@ func _cammina_a(x: float) -> void:
 ## Il robot corre a destra, salta ai bordi e fa suonare i diapason passandoci accanto (gli specchi e le
 ## Campane sono provati a parte: qui si aspetta che i cristalli siano accesi).
 func _prove_percorso() -> void:
+	for n in root.get_tree().get_nodes_in_group("vaso_obbligatorio"):  # il passaggio d'arma ha la sua prova: prova_armi_di_bioma.gd
+		n.queue_free()
 	for c in liv.get_children():
 		if c.is_in_group("creatura") and c.get("specie") != "campana":
 			c.process_mode = Node.PROCESS_MODE_DISABLED

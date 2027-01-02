@@ -17,6 +17,8 @@ const Passaggio := preload("res://scripts/passaggio.gd")
 const Stormo := preload("res://scripts/stormo.gd")
 const Segreto := preload("res://scripts/segreto.gd")
 const Velo := preload("res://scripts/velo.gd")
+const PassaggioArma := preload("res://scripts/passaggio_arma.gd")
+const SogliaArma := preload("res://scripts/soglia_arma.gd")
 const Vaso := preload("res://scripts/vaso.gd")
 const Lanterna := preload("res://scripts/lanterna_segreta.gd")
 const BloccoLanterna := preload("res://scripts/blocco_lanterna.gd")
@@ -667,9 +669,10 @@ func _lanterna_mostri(pos: Vector2, mostri: Array, premio := "energia", appesa :
 	return l
 
 
-## Vaso segreto che solo la Valanga rompe (vedi vaso.gd). `pos` è il punto a terra. Conta fra i segreti del livello.
-func _vaso(pos: Vector2, id: String, premio := "energia") -> Node2D:
+## Segreto chiuso in un oggetto che rompe una sola arma: il vaso della Valanga, il cristallo muto dell'Eco (vedi vaso.gd).
+func _vaso(pos: Vector2, id: String, premio := "energia", arma := "valanga") -> Node2D:
 	var v := Vaso.new()
+	v.arma = arma
 	v.id = id
 	v.premio = premio
 	v.position = u(pos.x, pos.y)
@@ -677,12 +680,19 @@ func _vaso(pos: Vector2, id: String, premio := "energia") -> Node2D:
 	return v
 
 
-## Passaggio obbligato: il vaso grande sotto un arco di roccia largo `largo` e troppo alto per scavalcarlo. Chi arriva senza
-## la Valanga rifà il livello al contrario, a piedi: la strada del ritorno deve restare percorribile (tests/prova_vasi.gd).
-func _vaso_grande(pos: Vector2, tipo: String, largo := 2.6) -> Node2D:
-	arma_obbligatoria = Vaso.ARMA
-	_rett(pos.x - largo * 0.5, pos.y + 4.9, pos.x + largo * 0.5, pos.y + 31.0, tipo)
-	return _vaso(pos, "")
+## Passaggio obbligato verso il boss di fine bioma, sotto un arco di roccia alto fino a `cima` e troppo alto per scavalcarlo. Chi
+## arriva senza l'arma rifà il livello al contrario, a piedi: la strada del ritorno deve restare percorribile (tests/prova_vasi.gd).
+func _passaggio_d_arma(arma: String, pos: Vector2, tipo: String, cima := 31.0, largo := 2.6) -> Node2D:
+	arma_obbligatoria = arma
+	var si_rompe := Vaso.FORME.has(arma)
+	_rett(pos.x - largo * 0.5, pos.y + (4.9 if si_rompe else PassaggioArma.ALTO - 0.05), pos.x + largo * 0.5, pos.y + cima, tipo)
+	if si_rompe:
+		return _vaso(pos, "", "", arma)
+	var p := PassaggioArma.new()
+	p.arma = arma
+	p.position = u(pos.x, pos.y)
+	add_child(p)
+	return p
 
 
 ## L'ombra guida che mostra un'arma nuova: compare solo quando Nives l'ha con sé, e sparisce a cosa fatta.
@@ -691,6 +701,8 @@ func _lezione_arma(arma: String, pos: Vector2, imparata: Callable) -> void:
 	o.mossa = arma
 	o.quando = func() -> bool: return Partita.porta(arma)
 	o.imparata = imparata
+	o.soglia = SogliaArma.new()
+	o.soglia.arma = arma
 	o.position = u(pos.x, pos.y)
 	add_child(o)
 

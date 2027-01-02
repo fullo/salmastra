@@ -89,7 +89,7 @@ func _nemici() -> void:
 
 
 func _raggio(da: Vector2, a: Vector2) -> bool:
-	return not nives.get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(da, a, 1)).is_empty()
+	return not nives.get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(da, a, 1 | 8)).is_empty()
 
 
 ## Le due ruote: ci si corre dentro a sfera, poi si aspetta il ponte o il montacarichi. Vero se sta aspettando.

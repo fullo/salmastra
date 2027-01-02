@@ -295,7 +295,7 @@ func _zona5() -> void:
 	_salvataggio(Vector2(537.6, ARENA_Y))
 	_montanaro("ariete", Vector2(536, ARENA_Y))
 	# il passaggio obbligato: chi non ha la Valanga torna indietro a piedi a cercarne i pezzi
-	var vaso: WeakRef = weakref(_vaso_grande(Vector2(540.5, ARENA_Y), "neve"))
+	var vaso: WeakRef = weakref(_passaggio_d_arma("valanga", Vector2(540.5, ARENA_Y), "neve"))
 	_lezione_arma("valanga", Vector2(535.5, ARENA_Y), func() -> bool: return vaso.get_ref() == null)
 	_cassa(Vector2(543, ARENA_Y + 1.8), "energia")
 	_cartello(538, "L'ultima sella. Laggiù, lontana, la bocca della grotta.")

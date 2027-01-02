@@ -75,20 +75,21 @@ func _prova(nome: String, o: Node2D) -> void:
 	await _attendi(15)
 	_verifica("%s: con quattro armi non c'è niente da scegliere" % nome, not paused and not gioco.menu.aperto(), gioco.menu.pagina)
 	_equipaggia(6)
+	var altra := "folgore" if nome.begins_with("c_") else "eco"  # nella grotta l'Eco non si rimette via
 	for giro in 2:
 		await _premi("su")
 		await _attendi(60)
 		_verifica("%s: Su apre l'arsenale (%d)" % [nome, giro + 1], paused and gioco.menu.pagina == "arsenale", gioco.menu.pagina)
 		if gioco.menu.pagina != "arsenale":
 			return
-		for a in (["rosa", "eco"] if giro == 0 else ["eco", "rosa"]):
+		for a in (["rosa", altra] if giro == 0 else [altra, "rosa"]):
 			gioco.menu.indice = gioco.menu.voci.map(func(v): return v[0]).find(a)
 			await _premi("conferma")
 			await _attendi(4)
 		gioco.menu.indice = gioco.menu.voci.size() - 1
 		await _premi("conferma")
 		await _attendi(20)
-		_verifica("%s: cambio fatto (%d)" % [nome, giro + 1], not paused and Partita.porta("eco") == (giro == 0) and Partita.porta("rosa") == (giro == 1) and Partita.armi_portate().size() == 4, Partita.armi_portate())
+		_verifica("%s: cambio fatto (%d)" % [nome, giro + 1], not paused and Partita.porta(altra) == (giro == 0) and Partita.porta("rosa") == (giro == 1) and Partita.armi_portate().size() == 4, Partita.armi_portate())
 
 
 func _rilascia() -> void:

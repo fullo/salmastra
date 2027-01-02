@@ -11,6 +11,7 @@ var _s: Sprite2D
 
 func _ready() -> void:
 	add_to_group("metallo")
+	collision_layer = 8  # ferma Nives ma non gli spari: la tocca solo la Calamita
 	var f := CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	r.size = Vector2(22, alta)

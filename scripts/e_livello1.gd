@@ -212,9 +212,10 @@ func _zona4() -> void:
 	_rett(373, 12.6, 383, 13.3, "tegole")
 	_rett(382, ARENA_Y, 383, 12.6)
 	_fondo(373, ARENA_Y, 382, 12.6)
-	_saracinesca(373.5, ARENA_Y, 12.6)
+	# è anche la lezione della Calamita
+	var saracinesca := _saracinesca(373.5, ARENA_Y, 12.6)
 	_segreto(Vector2(380.4, ARENA_Y), "e1_saracinesca", "calamita")
-	_cartello(368, "Una saracinesca di ferro. Ci vorrebbe qualcosa che tiri il metallo.")
+	_lezione_arma("calamita", Vector2(369.9, ARENA_Y), func() -> bool: return saracinesca.aperta)
 	_della_citta("piccione", Vector2(378, 13.3))
 	_lampione(386, ARENA_Y)
 	_cassa(Vector2(388, ARENA_Y + 3.3), "energia")

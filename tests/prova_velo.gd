@@ -28,6 +28,8 @@ func _initialize() -> void:
 func _prova(scena: String) -> void:
 	var nome := scena.get_file().get_basename()
 	await _carica(scena)
+	for n in get_nodes_in_group("vaso_obbligatorio"):  # il passaggio d'arma, subito prima, ha la sua prova
+		n.queue_free()
 	var veli := get_nodes_in_group("velo")
 	_verifica("%s: c'è un velo" % nome, veli.size() == 1, veli.size())
 	var velo: Node2D = veli[0]

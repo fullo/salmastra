@@ -60,7 +60,7 @@ func _tocca(spazio: PhysicsDirectSpaceState2D) -> void:
 	var q := PhysicsShapeQueryParameters2D.new()
 	q.shape = forma
 	q.transform = Transform2D(rotation, global_position)
-	q.collision_mask = 1 | 4
+	q.collision_mask = 1 | 4 | 32  # 32: i cristalli muti, che tocca solo lei (vaso.gd)
 	q.collide_with_areas = true
 	for r in spazio.intersect_shape(q, 24):
 		var c: Object = r["collider"]

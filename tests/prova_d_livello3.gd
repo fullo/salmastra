@@ -305,6 +305,8 @@ func _via_creature() -> void:
 ## Una corsa sola dalla partenza all'arena, senza mai spostare Nives a mano. Ogni tratto: correnti
 ## [x, arrivo, lato della vela o -1] in ordine, poi corsa fino a x.
 func _prove_percorso() -> void:
+	for n in root.get_tree().get_nodes_in_group("vaso_obbligatorio"):  # il passaggio d'arma ha la sua prova: prova_armi_di_bioma.gd
+		n.queue_free()
 	_via_creature()
 	for l in root.get_tree().get_nodes_in_group("lente"):  # i raggi si provano a parte: qui conta la strada
 		if not l.a_colpo:

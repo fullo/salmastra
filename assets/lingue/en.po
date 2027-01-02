@@ -430,9 +430,6 @@ msgstr "Now the wind pushes toward the void: stop behind the waves and set off a
 msgid "Il vetro qui è incrinato: in aria, a sfera, premi Giù."
 msgstr "The glass is cracked here: in midair, as a ball, press Down."
 
-msgid "Una folgorite spenta. Solo la Folgore può riaccenderla."
-msgstr "A dead fulgurite. Only the Thunderbolt can light it again."
-
 msgid "La sabbia scorre verso il fondo. Se le mandibole tremano, salta: la sacca d'ambra resta scoperta."
 msgstr "The sand flows toward the bottom. If the mandibles tremble, jump: the amber sac is left exposed."
 
@@ -814,9 +811,6 @@ msgstr "Towers over the void. The cracked floors hold for half a second: don't s
 msgid "Questa ruota cala il montacarichi; quando si ferma, il contrappeso lo riporta su."
 msgstr "This wheel lowers the hoist; when it stops, the counterweight pulls it back up."
 
-msgid "Una saracinesca di ferro. Ci vorrebbe qualcosa che tiri il metallo."
-msgstr "An iron gate. You would need something that pulls metal."
-
 msgid "Il Battitore d'Ore. L'onda della campana si attraversa a sfera; quando il martello resta piantato, il petto è aperto."
 msgstr "The Hour Striker. Roll through the bell's wave as a ball; when the hammer gets stuck, its chest is open."
 
@@ -927,8 +921,8 @@ msgstr "A ship that was never launched. Someone still stands guard over her."
 msgid "Le lastre incrinate cedono a una mina o a un colpo a terra."
 msgstr "Cracked slabs give way to a mine or a ground slam."
 
-msgid "Una saracinesca di ferro. La Calamita la piegherebbe, ma un condotto porta sempre da qualche parte."
-msgstr "An iron gate. The Magnet would bend it, but a conduit always leads somewhere."
+msgid "Una saracinesca di ferro. Ma un condotto porta sempre da qualche parte."
+msgstr "An iron gate. But a conduit always leads somewhere."
 
 msgid "La grande gru. In cima c'è ancora corrente."
 msgstr "The great crane. There is still power at the top."
@@ -2923,11 +2917,20 @@ msgstr "Only the light of the Torch dissolves this veil. You have %d of its %d p
 msgid "Fai rotolare la Valanga contro il vaso: è la sola che lo rompe (Q cambia arma)."
 msgstr "Roll the Avalanche into the jar: nothing else can break it (Q switches weapon)."
 
+msgid "Questo cristallo è muto: solo l'onda dell'Eco lo manda in frantumi (Q cambia arma)."
+msgstr "This crystal is mute: only the Echo's wave can shatter it (Q switches weapon)."
+
+msgid "La folgorite è spenta: riaccendila con la Folgore e la porta si aprirà (Q cambia arma)."
+msgstr "The fulgurite is dead: light it again with the Thunderbolt and the door will open (Q switches weapon)."
+
+msgid "Lancia la Calamita vicino alla saracinesca: è la sola che piega il ferro (Q cambia arma)."
+msgstr "Throw the Magnet close to the iron gate: nothing else can bend it (Q switches weapon)."
+
 msgid "Da qui non si passa ancora. Torna indietro: le lanterne spente brillano."
 msgstr "There is no way through yet. Go back: the unlit lanterns are glowing."
 
-msgid "La Valanga resta con Nives finché è in montagna."
-msgstr "The Avalanche stays with Nives while she is in the mountains."
+msgid "Quest'arma resta con Nives: qui serve per arrivare al boss."
+msgstr "This weapon stays with Nives: she needs it here to reach the boss."
 
 msgid "La Torcia resta con Nives: apre la strada ai boss."
 msgstr "The Torch stays with Nives: it opens the way to the bosses."

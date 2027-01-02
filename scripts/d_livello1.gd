@@ -190,8 +190,9 @@ func _zona4() -> void:
 	_cartello(344, "Il vetro qui è incrinato: in aria, a sfera, premi Giù.")
 	_suolo(356, 368, -5, "sabbia")
 	# segreto 5: la porta chiusa da una folgorite spenta
-	_porta_di_folgore(Vector2(358.5, -5), Vector2(362, -5), "d1_porta_di_folgore", "folgore")
-	_cartello(355, "Una folgorite spenta. Solo la Folgore può riaccenderla.")
+	# è anche la lezione della Folgore: chi non l'ha ancora vede solo un tubo di vetro che ogni tanto scintilla
+	var folgorite := _porta_di_folgore(Vector2(358.5, -5), Vector2(362, -5), "d1_porta_di_folgore", "folgore")
+	_lezione_arma("folgore", Vector2(355.2, -5), func() -> bool: return folgorite.accesa_ora)
 	_del_deserto("geco", Vector2(366, -5))
 	# segreto 6: la strada scavalca il lastrone; sotto resta un cunicolo da fare a sfera
 	_suolo(368, 383, -5, "vetro")

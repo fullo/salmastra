@@ -8,6 +8,7 @@ Terza tappa della grotta, dopo la Gola Buia e il Bosco Pallido. Scena `scenes/c_
 
 - **Diapason** (`c3_diapason.gd`): colpito da un'arma qualsiasi, da una mina, da un colpo a terra o
   dall'Eco, risuona per 6-9 secondi. L'arco sopra il cristallo mostra il tempo che resta.
+- Tre diapason servono a chi torna indietro dal boss (docs/armi-di-bioma.md): x 90, 431 e 450.
 - **Piattaforme risonanti** (`c3_piattaforma.gd`): solide solo finché suona il diapason del loro
   gruppo. Spente si vedono a puntini; nell'ultimo secondo e mezzo tremano. Quelle senza gruppo
   rispondono solo alle Campane.

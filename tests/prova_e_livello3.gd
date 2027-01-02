@@ -337,7 +337,7 @@ func _prove_lanterne() -> void:
 	var tutte := {}
 	for l in root.get_tree().get_nodes_in_group("lanterna_segreta"):
 		tutte[l.id if l.id != "" else "mostri"] = l
-	for q in [["e3_lanterna_banchina", 51.5, 0.1], ["e3_lanterna_alta", 305.0, 13.1], ["mostri", 420.0, 6.1]]:
+	for q in [["e3_lanterna_bacino", 521.0, 3.5], ["e3_lanterna_alta", 305.0, 13.1], ["mostri", 420.0, 6.1]]:
 		await _metti(Vector2(q[1], q[2]))
 		_col_fascio()
 		await _tieni(["su", "sparo"], 60)

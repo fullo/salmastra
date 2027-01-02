@@ -216,6 +216,9 @@ func _zona2() -> void:
 	_cavernicolo("chiocciola", Vector2(187, -1.5))
 	_cristallo(191, -1.5)
 	_cavernicolo("grillo", Vector2(194, -1.5))
+	# la lezione dell'Eco: un cristallo che alle altre armi non risponde
+	var muto: WeakRef = weakref(_vaso(Vector2(197.6, -1.5), "c1_cristallo_muto", "lampo", "eco"))
+	_lezione_arma("eco", Vector2(193.2, -1.5), func() -> bool: return muto.get_ref() == null)
 	_punta(185, 5.2, 2)
 	_punta(197, 5.2, 1)
 

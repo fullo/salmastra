@@ -25,6 +25,7 @@ const Mappa := preload("res://scripts/mappa.gd")
 const QuadroCaduta := preload("res://scripts/quadro_caduta.gd")
 const CAUSE := {"energia": "L'energia è finita.", "vuoto": "È precipitata nel vuoto.", "tempo": "Il tempo è scaduto."}
 const Progressi := preload("res://scripts/progressi.gd")
+const Salvataggio := preload("res://scripts/salvataggio.gd")
 const Traguardi := preload("res://scripts/traguardi.gd")
 @export var scena_livello := "res://scenes/livello1.tscn"
 ## Modalità «solo boss», accesa avviando il gioco con --boss: in sequenza restano i cinque stage dei mega boss
@@ -33,6 +34,9 @@ const Traguardi := preload("res://scripts/traguardi.gd")
 static var solo_boss := false
 const MUSICHE_BIOMI := ["salina", "montagna", "grotta", "deserto", "citta"]
 const NOMI_BOSS := ["Paguro della Lente", "Gipeto delle Frane", "Talpa della Stella", "Vipera Cornuta", "Piovra di Ruggine"]
+## Con --livello=b3 «Nuova partita» comincia da quel livello (bioma a-e, tappa 1-4), senza toccare la partita salvata; --da=530 parte
+## dall'ultima lanterna prima di x 530, --arma dà anche l'arma del bioma. Per provare i livelli: docs/provare-un-livello.md.
+static var da_provare := {}
 ## Con --modalita «difficile» e «inferno» si possono scegliere anche senza aver finito il gioco (per provarle).
 static var modalita_aperte := false
 var _modalita_livello := ""  # quella con cui è stato costruito il livello caricato: i mostri ne prendono l'energia
@@ -67,12 +71,15 @@ func _ready() -> void:
 	if primo > 0:
 		solo_boss = true
 		_stage = primo - 1
+	da_provare = livello_richiesto(OS.get_cmdline_args() + OS.get_cmdline_user_args()) if not solo_boss else {}
+	if not da_provare.is_empty():
+		_stage = sequenza().find(da_provare["scena"])
 	modalita_aperte = "--modalita" in OS.get_cmdline_args() + OS.get_cmdline_user_args()
 	if sequenza().is_empty():
 		scena_livello = "res://scenes/palestra.tscn"
 	else:
 		scena_livello = sequenza()[_stage]
-	salva_su_disco = get_tree().get_script() == null and not solo_boss
+	salva_su_disco = get_tree().get_script() == null and not solo_boss and da_provare.is_empty()
 	con_quadri = salva_su_disco
 	_crea_schermate()
 	menu = Menu.new()
@@ -98,6 +105,40 @@ static func boss_richiesto(argomenti: PackedStringArray) -> int:
 	return 0
 
 
+## Il livello chiesto all'avvio (vedi da_provare), {} se non c'è o non si capisce.
+static func livello_richiesto(argomenti: PackedStringArray) -> Dictionary:
+	var r := {}
+	for a in argomenti:
+		if a.begins_with("--livello="):
+			var v := a.trim_prefix("--livello=").to_lower()
+			var bioma := "abcde".find(v.left(1)) if v.length() == 2 else -1
+			var tappa := v.right(1).to_int() - 1
+			if bioma < 0 or tappa < 0 or tappa >= ECOSISTEMI[bioma].size():
+				push_warning("--livello vuole un bioma (a-e) e una tappa (1-4), per esempio --livello=b3")
+				return {}
+			r.merge({"scena": ECOSISTEMI[bioma][tappa], "bioma": bioma, "tappa": tappa, "da": -INF, "arma": false})
+	if not r.is_empty():
+		for a in argomenti:
+			if a.begins_with("--da="):
+				r["da"] = a.trim_prefix("--da=").to_float()
+		r["arma"] = "--arma" in argomenti
+	return r
+
+
+## Le armi e la posizione per il livello da provare.
+func _prepara_prova() -> void:
+	Partita.equipaggia_per_livello(da_provare["bioma"], da_provare["tappa"], da_provare["arma"])
+	var qui: Node2D = null
+	for n in livello.get_children():
+		if n.get_script() == Salvataggio and n.position.x <= da_provare["da"] * 29.0 and (qui == null or n.position.x > qui.position.x):
+			qui = n
+	if qui:
+		nives.punto_ripartenza = qui.global_position + Vector2(0, -2)
+		nives.riparti()
+		livello.camera.global_position = nives.global_position
+		livello.camera.reset_smoothing()
+
+
 ## Gli stage presenti, in ordine (con --boss, solo l'ultimo di ogni bioma).
 static func sequenza() -> Array:
 	var tutti := []
@@ -109,7 +150,9 @@ static func sequenza() -> Array:
 
 
 func _torna_al_primo() -> void:
-	if not solo_boss:  # coi soli boss il menu resta su quello che si stava affrontando
+	if not da_provare.is_empty():
+		_stage = sequenza().find(da_provare["scena"])
+	elif not solo_boss:  # coi soli boss il menu resta su quello che si stava affrontando
 		_stage = 0
 	if finale:
 		finale.queue_free()
@@ -392,6 +435,8 @@ func _nuova_partita() -> void:
 	Partita.nuova_partita()
 	if solo_boss:
 		Partita.equipaggia_per_bioma(_stage)
+	if not da_provare.is_empty():
+		_prepara_prova()
 	if livello.has_method("registra_in_partita"):
 		livello.registra_in_partita()
 	livello.hud.visible = true

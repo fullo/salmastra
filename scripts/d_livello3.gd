@@ -62,7 +62,7 @@ func _costruisci() -> void:
 
 ## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
-	_lanterna(Vector2(54.5, 10.4), "lanterna_arcate", "rosa")
+	_lanterna(Vector2(469, 14.0), "lanterna_vetrata", "rosa")  # la più vicina al boss, per chi torna indietro
 	_lanterna_nel_blocco(Vector2(419.25, 14.2), "lanterna_navata", "dischi", "fragile_d3")
 	_lanterna(Vector2(227, 13.3), "lanterna_vele", "energia")  # in alto, fuori portata
 	_lanterna_mostri(Vector2(278, 18.6), [[_creatura, "libellula", Vector2(281.5, 18.5), {}], [_creatura, "rotolacampo", Vector2(274, 14), {}]], "lampo")
@@ -243,7 +243,11 @@ func _zona5() -> void:
 	_rampa(Vector2(474, 9), Vector2(490, ARENA_Y), 12.0, "vetro_d3")
 	_sabbia(490, ARENA_X0, ARENA_Y)
 	_salvataggio(Vector2(493, ARENA_Y))
-	_cassa(Vector2(496, ARENA_Y + 1.8), "energia")
+	_cassa(Vector2(491.2, ARENA_Y + 1.8), "energia")
+	# il passaggio obbligato: la stessa porta de Le Dune Lucide
+	var porta := _passaggio_d_arma("folgore", Vector2(497.6, ARENA_Y), "vetro_d3")
+	var rif: WeakRef = weakref(porta)
+	_lezione_arma("folgore", Vector2(491.6, ARENA_Y), func() -> bool: return rif.get_ref() == null or rif.get_ref().aperto)
 	_cartello(488, "Dentro la navata qualcosa affila due lame.")
 
 

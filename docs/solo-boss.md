@@ -3,6 +3,8 @@
 Avviando il gioco con `--boss` si affrontano solo i cinque stage dei mega boss, uno dopo l'altro, e poi la scena finale:
 Paguro della Lente, Gipeto delle Frane, Talpa della Stella, Vipera Cornuta, Piovra di Ruggine.
 
+Per cominciare da un livello qualunque c'è `--livello`: docs/provare-un-livello.md.
+
 È un comando segreto: sta solo qui, non nel README né nel `readme.txt` degli zip.
 
 Con `--boss=4` si parte dal quarto (i numeri vanno da 1 a 5, nell'ordine qui sopra); in ogni caso il menu ha la voce

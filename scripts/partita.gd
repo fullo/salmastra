@@ -47,6 +47,7 @@ const ARMI_INIZIALI := ["rosa", "dischi"]
 const ARMI_MAX := 4
 ## La Torcia, una volta trovata, resta sempre con Nives: apre la strada ai boss (Francesco, 2027-01-02). Conta fra le quattro.
 const ARMA_FISSA := "fascio"
+const ARMI_DI_BIOMA := {"valanga": "b_livello", "eco": "c_livello", "folgore": "d_livello", "calamita": "e_livello"}  # docs/armi-di-bioma.md
 ## La Rosa di schegge ha cinque livelli, uno per colpo; le altre armi tre (Francesco). Nel primo bioma si ferma al
 ## IV: il V, coi cinque colpi, si apre dalla montagna in poi, dove la Rosa vale sempre almeno il III.
 const LIVELLI_ROSA := 5
@@ -233,6 +234,21 @@ func equipaggia_per_bioma(n: int) -> void:
 	cambiato.emit()
 
 
+## Per provare un livello (--livello, vedi gioco.gd): le armi dei biomi già passati, come contro i boss. Quella del bioma in corso
+## c'è solo se la si chiede, o nel suo stage del boss; la Torcia anche dal secondo livello.
+func equipaggia_per_livello(bioma: int, tappa: int, con_arma: bool) -> void:
+	if bioma > 0:
+		equipaggia_per_bioma(bioma - 1)
+	var arma_qui: String = PEZZI_ARMI.keys()[bioma]
+	if (con_arma or tappa == 3 or bioma == 0 and tappa > 0) and not possiede(arma_qui):
+		if armi_portate().size() >= ARMI_MAX:
+			metti_via(armi_possedute.filter(func(x): return porta(x) and not x in ARMI_INIZIALI + [ARMA_FISSA])[0])
+		armi_possedute.append(arma_qui)
+		arma = arma_qui
+	arsenale_da_rifare = false
+	cambiato.emit()
+
+
 ## Dopo la fine della partita si riparte dall'ultima lanterna con le vite piene (come in un metroidvania).
 func continua() -> void:
 	var nuovi := valori_continua()
@@ -415,9 +431,9 @@ func armi_portate() -> Array:
 	return ARMI.filter(porta)
 
 
-## Le armi che non si mettono via: la Torcia mai, la Valanga finché si è nei livelli della montagna.
+## Le armi che non si mettono via: la Torcia mai, quella di un bioma finché si è nei suoi tre livelli.
 func serve_qui(nome: String) -> bool:
-	return nome == ARMA_FISSA or nome == "valanga" and livello_corrente.get_file().begins_with("b_livello")
+	return nome == ARMA_FISSA or ARMI_DI_BIOMA.get(nome, "?") == livello_corrente.get_file().left(9)
 
 
 func metti_via(nome: String) -> void:

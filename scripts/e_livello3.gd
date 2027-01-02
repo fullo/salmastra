@@ -203,7 +203,7 @@ func _zona4() -> void:
 	_copertura(393, 0, 404, 1.3)
 	_saracinesca(390.4, 6.0, 8.8)
 	_trave(385.6, 388.6, 8.2)  # il gradino per salire sul tetto
-	_cartello(383, "Una saracinesca di ferro. La Calamita la piegherebbe, ma un condotto porta sempre da qualche parte.")
+	_cartello(383, "Una saracinesca di ferro. Ma un condotto porta sempre da qualche parte.")
 
 
 # --- Zona 5: la grande gru -------------------------------------------------------------------------------
@@ -236,7 +236,11 @@ func _zona5() -> void:
 	_rampa(Vector2(500, 21), Vector2(526, ARENA_Y), 14.0, "rottami_e3")
 	_banchina(526, ARENA_X0, ARENA_Y)
 	_salvataggio(Vector2(531, ARENA_Y))
-	_cassa(Vector2(535, ARENA_Y + 1.8), "energia")
+	_cassa(Vector2(529, ARENA_Y + 1.8), "energia")
+	# il passaggio obbligato: una saracinesca come quella de I Tetti Sepolti
+	var varco := _passaggio_d_arma("calamita", Vector2(537.4, ARENA_Y), "lamiera_e3")
+	var rif: WeakRef = weakref(varco)
+	_lezione_arma("calamita", Vector2(533.6, ARENA_Y), func() -> bool: return rif.get_ref() == null or rif.get_ref().aperto)
 	_cartello(527, "In fondo al bacino una gru volta la testa.")
 
 
@@ -298,7 +302,7 @@ func _physics_process(delta: float) -> void:
 
 ## Tutte facoltative: si accendono solo con la Torcia (docs/lanterne-segrete.md).
 func _lanterne() -> void:
-	_lanterna(Vector2(51.5, 5.2), "e3_lanterna_banchina", "dischi")
+	_lanterna(Vector2(521, 6.6), "e3_lanterna_bacino", "dischi")  # la più vicina al boss, per chi torna indietro
 	_lanterna_nel_blocco(Vector2(171, 9), "e3_lanterna_murata", "rosa", "fragile_e3", 2.0)
 	_lanterna(Vector2(305, 20.2), "e3_lanterna_alta", "energia")  # fuori portata, ma dentro l'inquadratura
 	_lanterna_mostri(Vector2(420, 11.5), [[_creatura, "cane", Vector2(415.5, 6), {}], [_creatura, "rana", Vector2(426, 6), {}]], "energia")

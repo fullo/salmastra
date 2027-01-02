@@ -6,6 +6,7 @@ extends Area2D
 const U := 29.0
 
 var gruppo := ""
+var anche := ""  # un secondo gruppo: le piattaforme alle spalle, per chi torna indietro
 var durata := 6.0
 var attivo := true  # come le creature: i colpi lo vedono come bersaglio
 var _resta := 0.0
@@ -72,7 +73,7 @@ func risuona(_quanto := 0.0) -> void:
 		Rumori.fai(global_position)
 		Effetti.scintille(get_parent(), global_position + Vector2(0, -56), Color(0.9, 0.75, 1.0))
 	for p in get_tree().get_nodes_in_group("piattaforma_risonante"):
-		if p.gruppo == gruppo and gruppo != "":
+		if p.gruppo != "" and p.gruppo in [gruppo, anche]:
 			p.risuona(durata)
 
 

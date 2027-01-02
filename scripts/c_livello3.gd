@@ -63,9 +63,9 @@ func _costruisci() -> void:
 
 ## Lanterne segrete (docs/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
 func _lanterne() -> void:
-	_lanterna(Vector2(50.5, 4.3), "lanterna_crepa", "rosa", "catena", 4.2)
 	_lanterna_nel_blocco(Vector2(121.5, 8.25), "lanterna_murata", "dischi", "fragile_c3")
 	_lanterna(Vector2(97.5, 9.6), "lanterna_alta", "energia", "catena", 3.4)  # in alto, fuori portata
+	_lanterna(Vector2(484, 7.0), "lanterna_discesa", "rosa", "catena", 5.5)  # la più vicina al boss, per chi torna indietro
 	_lanterna_mostri(Vector2(354, 8.7), [[_cavernicolo, "nottola", Vector2(357.5, 11.5), {}], [_cavernicolo, "grillo", Vector2(362, 4), {}]],
 		"lampo", "catena", 2.3)
 
@@ -111,6 +111,7 @@ func _zona1() -> void:
 	_risonante(77, 3.8, "b")
 	_risonante(82.5, 3.4, "b")
 	_suolo(86, 116, 3, "geode")
+	_diapason(90.4, 3, "b", 8.0)  # per chi torna indietro
 	# segreto 1: i puntini che salgono, col tempo che resta
 	_risonante(87.2, 6.0, "b", "piccola")
 	_rett(89.6, 7.6, 94.5, 8.6, "geode")
@@ -255,13 +256,14 @@ func _zona5() -> void:
 	_risonante(425.6, -0.2, "h")
 	_creatura("lepisma", Vector2(424, 9), {"superficie": "volta"})
 	_rett(429.2, -22, 433.2, 0.4, "geode")
-	_diapason(431.4, 0.4, "i", 6.0)
+	_diapason(431.4, 0.4, "i", 6.0, "h")
 	_risonante(436.6, 0.6, "i")
 	_risonante(441.8, 1.4, "i", "piccola")
 	_cavernicolo("nottola", Vector2(438, 9))
 	_volta(446, 500, 13)
 	_suolo(445.4, 466, 1, "geode")
 	_salvataggio(Vector2(447.5, 1))
+	_diapason(450, 1, "i", 6.0)  # per chi torna indietro
 	_creatura("lepisma", Vector2(456, 1))
 	_cavernicolo("chiocciola", Vector2(460, 1))
 	# segreto 6: la parete falsa nel gradino
@@ -277,7 +279,10 @@ func _zona5() -> void:
 	_rampa(Vector2(478, 3.6), Vector2(490, ARENA_Y), 12.0, "agata")
 	_suolo(490, FINE_X + 24, ARENA_Y, "geode")
 	_salvataggio(Vector2(493, ARENA_Y))
-	_cassa(Vector2(496, ARENA_Y + 1.8), "energia")
+	_cassa(Vector2(491.4, ARENA_Y + 1.8), "energia")
+	# il passaggio obbligato: lo stesso cristallo muto de La Gola Buia, grande quanto il varco
+	var muto: WeakRef = weakref(_passaggio_d_arma("eco", Vector2(497.2, ARENA_Y), "geode", 15.0))
+	_lezione_arma("eco", Vector2(492.8, ARENA_Y), func() -> bool: return muto.get_ref() == null)
 	_cartello(488, "La luce scende dall'alto. Qualcosa, là dentro, affila il quarzo.")
 
 
@@ -413,9 +418,10 @@ func _campana(pos: Vector2, torna := true) -> Node2D:
 	return _creatura("campana", pos, {"ricompare": torna, "torna_dopo": 6.0})
 
 
-func _diapason(x: float, y: float, gruppo: String, durata: float) -> Node2D:
+func _diapason(x: float, y: float, gruppo: String, durata: float, anche := "") -> Node2D:
 	var d := Diapason.new()
 	d.gruppo = gruppo
+	d.anche = anche
 	d.durata = durata
 	d.position = u(x, y)
 	add_child(d)

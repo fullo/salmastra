@@ -40,7 +40,7 @@ Danno il pezzo della Calamita (o di un'altra arma) mancante, altrimenti il poten
 | e3_stiva | x 364, sotto le lastre | mina o colpo a terra | Valanga |
 | e3_saracinesca | x 397, dietro la saracinesca | la Calamita, o il condotto dalla fossa a x 407 | Folgore |
 | e3_cima | x 440, quota 33 | restando attaccati al magnete della gru | Rosa |
-| e3_lanterna_banchina | x 51,5, in vista | con la Torcia | Dischi |
+| e3_lanterna_bacino | x 521, in fondo alla discesa nel bacino | con la Torcia | Dischi |
 | e3_lanterna_murata | x 171, tetto dell'officina | si rompe il blocco, poi la Torcia | Rosa |
 | e3_lanterna_alta | x 305, quota 20 | fuori portata dei salti, si accende da terra | energia |
 
