@@ -63,7 +63,8 @@ Tornano i nemici comuni del bioma (Ariete, Riccio, Gracchio).
 
 ## Boss intermedio: la Salamandra di Brina (`scripts/b3_salamandra.gd`)
 
-Una fase, 140 di vita. Punto debole: il sacco di cristallo sotto la gola, colpibile solo quando è
+Una fase, 380 di vita (erano 140 quando molti colpi giusti si fermavano sul muso: la durata dello scontro
+è rimasta quella). Punto debole: il sacco di cristallo sotto la gola, colpibile solo quando è
 acceso (con l'anello di segnale). Mosse a giro, tra un passo e l'altro verso Nives:
 
 - **fiato**: 1,3 s di carica col sacco acceso, poi soffio radente lungo 6 unità. Si colpisce il
@@ -72,6 +73,11 @@ acceso (con l'anello di segnale). Mosse a giro, tra un passo e l'altro verso Niv
   cadono sui punti segnati da freccia e lama di luce (1,3 s di preavviso).
 - **parete**: sale sulla cresta più vicina e sputa schegge mirate col sacco acceso, poi si lascia
   cadere con un'onda d'urto.
+
+Le zampe posate arrivano tutte alla riga del suolo (`appoggia` in `tools/ritaglia_b3.py` allunga quelle
+che la tavola disegna più in alto) e sulla parete la stessa riga coincide col muro. I colpi si fermano su
+sagome che seguono il disegno; col sacco acceso la testa non gli fa da scudo, e sulla parete nemmeno le
+spalle, così un colpo mirato alla gola ci arriva. Il contatto con Nives usa riquadri a parte, come prima.
 
 Sotto metà vita è più veloce, sputa cinque schegge e i blocchi sono cinque. Persa una vita Nives
 si rialza sul posto; lo scontro ricomincia da capo solo quando le vite finiscono.

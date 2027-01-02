@@ -68,6 +68,7 @@ func _initialize() -> void:
 	_verifica("sulla parete il sacco si accende", acceso, acceso)
 	_verifica("dalla parete sputa schegge", sputi > 0, sputi)
 	_verifica("poi torna giù sulla sella", b.stato == "cammina" and absf(b.global_position.y - b.suolo) < 2.0, b.stato)
+	await _figura_e_colpi(b)
 	# furia sotto metà vita
 	b.vita = b.VITA / 2 + 2
 	b._accendi(true)
@@ -102,6 +103,101 @@ func _initialize() -> void:
 	_verifica("giù per la discesa finale il livello è superato", Partita.stato == Partita.Stato.VINTO, P())
 	print("\nRISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "ERRORI", falliti])
 	quit(1 if falliti else 0)
+
+
+## Il disegno e le zone colpibili coincidono: le zampe toccano neve e parete, i colpi non attraversano il corpo
+## e, a sacco acceso, un colpo mirato dal davanti (o in diagonale quando è sulla parete) fa danno.
+func _figura_e_colpi(b: Node2D) -> void:
+	var spr: AnimatedSprite2D = b._sprite
+	for a in ["cammina", "carica", "soffio", "coda"]:
+		var sollevate := 0
+		for i in spr.sprite_frames.get_frame_count(a):
+			var img: Image = spr.sprite_frames.get_frame_texture(a, i).get_image()
+			# la zampa davanti e quella di dietro, le due sempre posate
+			for fascia in [[75, 125], [135, 190]]:
+				var fondo := 0
+				for x in range(fascia[0], fascia[1]):
+					for y in range(img.get_height() - 1, fondo, -1):
+						if img.get_pixel(x, y).a > 0.5:
+							fondo = y
+							break
+				if fondo + spr.offset.y < -1.0:
+					sollevate += 1
+		_verifica("%s: le zampe posate toccano terra" % a, sollevate == 0, sollevate)
+	b.set_physics_process(false)
+	nives.set_physics_process(false)
+	nives.global_position = Vector2(b.x_sinistra + 30.0, b.suolo - 200.0)
+	b.global_position = Vector2((b.x_sinistra + b.x_destra) * 0.5, b.suolo)
+	var spazio := b.get_world_2d().direct_space_state
+	for dir in [-1.0, 1.0]:
+		for a in ["cammina", "soffio", "coda"]:
+			b._dir = dir
+			b._pezzi.scale.x = -dir
+			b._accendi(false)
+			spr.play(a)
+			spr.pause()
+			spr.frame = 0
+			b._aggiorna_sagome()
+			await _attendi(3)
+			var img: Image = spr.sprite_frames.get_frame_texture(a, 0).get_image()
+			var pieni := 0
+			var presi := 0
+			for y in range(0, 140, 5):
+				for x in range(20 if a != "soffio" else 82, img.get_width(), 5):
+					if img.get_pixel(x, y).a < 0.5:
+						continue
+					pieni += 1
+					var q := PhysicsShapeQueryParameters2D.new()
+					var c := CircleShape2D.new()
+					c.radius = 4.0
+					q.shape = c
+					q.transform = Transform2D(0.0, spr.to_global(Vector2(x, y) + spr.offset))
+					q.collision_mask = 4
+					q.collide_with_areas = true
+					q.collide_with_bodies = false
+					if not spazio.intersect_shape(q, 1).is_empty():
+						presi += 1
+			_verifica("%s verso %d: i colpi non attraversano il corpo" % [a, int(dir)], presi >= pieni * 0.93, "%d/%d" % [presi, pieni])
+	b.set_physics_process(true)
+	nives.set_physics_process(true)
+	# il fiato, da in piedi e sparando dritto
+	b._cambia("cammina")
+	b._a.x = 9.0
+	b.vita = b.vita_max  # qui non deve infuriarsi
+	await _davanti(7.5)
+	b._inizia_fiato()
+	await _spara(b, [], "sparando dritto dal davanti il sacco prende danno")
+	# la parete, mirando in diagonale
+	while b.stato == "fiato":
+		await physics_frame
+	for a_destra in [true, false]:
+		b._cambia("cammina")
+		b._a.x = 9.0
+		b.global_position.x = b.x_destra - 120.0 if a_destra else b.x_sinistra + 120.0
+		nives.global_position = Vector2(b.x_destra - 7.0 * U if a_destra else b.x_sinistra + 7.0 * U, b.suolo - 2)
+		b._inizia_parete()
+		while not b.sacco_acceso:
+			await physics_frame
+		nives.global_position = Vector2(b.x_destra - 7.0 * U if a_destra else b.x_sinistra + 7.0 * U, b.suolo - 2)
+		_verifica("sulla parete le zampe toccano il muro", absf(b.global_position.x - (b.x_destra if a_destra else b.x_sinistra)) < 1.0, b.global_position.x)
+		await _spara(b, ["mira_ferma", "su", "destra" if a_destra else "sinistra"], "sulla parete un colpo in diagonale arriva al sacco")
+		while b.stato == "parete":
+			await physics_frame
+	Partita.energia = 50.0
+
+
+func _spara(b: Node2D, tasti: Array, nome: String) -> void:
+	var verso := "destra" if b.global_position.x > nives.global_position.x else "sinistra"
+	Input.action_press(verso)
+	await _attendi(2)
+	Input.action_release(verso)
+	var v: int = b.vita
+	for a in tasti + ["sparo"]:
+		Input.action_press(a)
+	await _attendi(60)
+	for a in tasti + ["sparo"]:
+		Input.action_release(a)
+	_verifica(nome, b.vita < v, v - b.vita)
 
 
 func _entra() -> void:

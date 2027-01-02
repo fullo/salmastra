@@ -408,7 +408,7 @@ Soffia gelo davanti a sé, batte la coda facendo cadere blocchi di sale e sputa 
 |---|---|
 | **Tipo** | Boss di fine livello |
 | **Dove** | La Cresta Bianca |
-| **Punti ferita** | 140 |
+| **Punti ferita** | 380 |
 | **Armi inadatte** | Torcia |
 
 ### Il Gipeto delle Frane
