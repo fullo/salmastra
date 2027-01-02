@@ -210,9 +210,16 @@ void fragment() {
 			vec3 c = colore_pieno(yy);
 			if (crosta > 0.5 && ry < tc.y) {
 				vec4 t = texelFetch(tex_cima, ivec2(int(mod(xx, tc.x)), int(ry)), 0);
-				// in fondo alla cima si passa al riempimento, con una retinatura a scacchi
-				float sfuma = clamp((ry - (tc.y - 10.0)) / 10.0, 0.0, 1.0);
-				float soglia = mod(lp.x + lp.y, 2.0) * 0.5 + 0.25;
+				// in fondo alla cima si passa al riempimento senza una riga: il confine sale e scende a chiazze e segue i
+				// sassi, perché in ogni punto resta davanti il più chiaro dei due (le fessure scure cedono per prime)
+				float fascia = min(18.0, tc.y * 0.45);
+				float sfuma = clamp((ry - (tc.y - fascia)) / fascia, 0.0, 1.0);
+				float soglia = 1.0;
+				if (sfuma > 0.0) {
+					vec2 pp = vec2(floor(xx), floor(ry));
+					float mosso = 0.65 * noise(pp / vec2(11.0, 7.0) + 71.0) + 0.35 * noise(pp / vec2(4.0, 3.0) + 13.0);
+					soglia = clamp(0.5 + 0.9 * (mosso - 0.5) + 0.7 * dot(t.rgb - c, vec3(0.3, 0.59, 0.11)), 0.02, 0.98);
+				}
 				if (t.a > 0.5 && sfuma < soglia) c = t.rgb;
 				else if (ry < cima_bordo) discard;
 			}
