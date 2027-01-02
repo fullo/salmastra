@@ -9,7 +9,7 @@ const TAPPE = [
 const ARMI = [
   { id: "rosa", nome: "Shard Spread", testo: "Fast shards that fly straight. Just one at first, then a whole fan." },
   { id: "dischi", nome: "Bouncing Discs", testo: "They bounce off walls, ceilings and floors until they hit somebody." },
-  { id: "torcia", nome: "Torch", testo: "A steady beam of light. It lies in pieces among the wrecks, waiting to be rebuilt." },
+  { id: "torcia", nome: "Torch", testo: "A steady beam of light you use along with the weapon in hand. It lies in pieces among the wrecks, waiting to be rebuilt." },
 ];
 const SCHERMATE = [
   ["salina", "Down the dune as the storm rolls in"], ["stiva", "On the rotten deck of a wreck"], ["miniera", "In the salt mines, with the Torch"],
@@ -30,7 +30,7 @@ const SISTEMI = [
     note: "Open the file on your phone and, if asked, allow installation from this source." },
 ];
 const COMANDI = [["", "Keyboard", "Gamepad"], ["Run", "A, D", "stick"], ["Aim", "W, S", "stick"], ["Jump, twice", "Space", "A"], ["Shoot", "J", "X"], ["Roll into a ball", "K", "B"],
-  ["Drop a mine", "S + J", "down + X"], ["Hold aim", "L", "right bumper"], ["Switch weapon", "Q", "left bumper"], ["Lighthouse Flash", "E", "Y"], ["Pause", "Esc", "Start"]];
+  ["Drop a mine", "S + J", "down + X"], ["Hold aim", "L", "right bumper"], ["Switch weapon", "Q", "left bumper"], ["Torch, hold", "I", "left trigger"], ["Lighthouse Flash", "E", "Y"], ["Pause", "Esc", "Start"]];
 const DIRE = {
   scaricaPer: "Download for", versione: "Version", manca: "not yet in version",
   visore: "Enlarged screenshot", prima: "Previous", dopo: "Next", chiudi: "Close", media: "en/",
