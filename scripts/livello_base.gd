@@ -96,6 +96,7 @@ func _ready() -> void:
 	hud.layer = 5
 	hud.nives = nives
 	hud.cartelli = cartelli
+	hud.sigla = load("res://scripts/gioco.gd").sigla(scene_file_path)
 	add_child(hud)
 	Preparazione.livello(self)
 

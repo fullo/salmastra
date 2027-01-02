@@ -2,6 +2,7 @@
 
 `--livello=b3` fa cominciare «Nuova partita» da quel livello: la lettera è il bioma (a mare prosciugato, b montagna, c grotta,
 d deserto, e città), il numero la tappa (1-3 i livelli, 4 il boss). La partita salvata non viene letta né toccata.
+È la stessa sigla che si legge in gioco a sinistra del punteggio (`b-3`).
 
 ```sh
 open -n Salmastra.app --args --livello=b3 --da=530    # macOS, dal Terminale, nella cartella dell'app
