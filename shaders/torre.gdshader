@@ -1,7 +1,7 @@
 shader_type canvas_item;
 // Torre del faro vista di lato: un cilindro di mattoni, con la luce ferma.
-// I mattoni scorrono meno del terreno (scorri, in pixel, da livello1.gd), come un muro poco più lontano.
-uniform float scorri = 0.0;
+// Mattoni, macchie, ombre e sale stanno fermi insieme: se i mattoni scorrono sotto le macchie e le ombre, sullo stesso
+// muro si vedono due velocità e viene il mal di mare.
 uniform vec2 misura = vec2(1200.0, 900.0);  // pixel del rettangolo
 uniform vec4 chiaro : source_color = vec4(0.88, 0.7, 0.58, 1.0);
 uniform vec4 medio : source_color = vec4(0.7, 0.52, 0.44, 1.0);
@@ -24,7 +24,7 @@ void fragment() {
 	float x = UV.x * 2.0 - 1.0;
 	float ang = asin(clamp(x, -1.0, 1.0));
 	float raggio = misura.x * 0.5;
-	float u = ang * raggio + scorri;
+	float u = ang * raggio;
 	float alto = 18.0;
 	float riga = floor(px.y / alto);
 	float lungo = 34.0 + 14.0 * hash(vec2(riga, 1.0));

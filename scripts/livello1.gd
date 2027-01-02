@@ -14,7 +14,6 @@ const Buio := preload("res://scripts/buio.gd")
 const OmbraGuida := preload("res://scripts/ombra_guida.gd")
 const Tempesta := preload("res://scripts/tempesta.gd")
 
-const TORRE_SCORRE := 0.7  # quanto scorrono i mattoni della torre rispetto al terreno
 const ARENA_X0 := 686.0  # pianerottolo del faro: arena della Sentinella
 const ARENA_X1 := 712.0  # la porta della lanterna
 const ARENA_Y := 23.0
@@ -599,10 +598,6 @@ func _physics_process(delta: float) -> void:
 	var in_cima := x > 656.0 and x < 724.0 and nives.global_position.y < -19.0 * U
 	sfondo.terrazza(_sfuma_fondale(delta, in_cima), 699.0 * U)
 	camera.zoom = Vector2(_zoom, _zoom)
-	# i mattoni della torre stanno poco più lontano del percorso: girando con Nives correvano il triplo del terreno e
-	# davano il mal di mare (Francesco, 2027-01-02). La quota non li muove.
-	if torre:
-		torre.material.set_shader_parameter("scorri", -roundf(camera.get_screen_center_position().x * (1.0 - TORRE_SCORRE)))
 	var sul_pianerottolo := nives.global_position.y < -20.5 * U
 	_riarmo -= delta
 	if combattimento and (not is_instance_valid(sentinella) or not sentinella.attivo):
