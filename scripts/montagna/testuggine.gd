@@ -369,7 +369,7 @@ func _sconfitta() -> void:
 	_vinta = true
 	_cambia("sconfitta")
 	_anima("sconfitta")
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 	Effetti.scuoti(1.2)
 	Suoni.suona("esplosione")
 	for n in get_tree().get_nodes_in_group("masso"):

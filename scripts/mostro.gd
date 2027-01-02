@@ -613,8 +613,8 @@ func _abbatti() -> void:
 	set_deferred("monitorable", false)
 	if _nives:
 		_nives.bersagli_abbattuti += 1
-	Partita.punti(PUNTI.get(specie, 100))
-	Effetti.testo(get_parent(), global_position + Vector2(0, -20), str(PUNTI.get(specie, 100)))
+	Partita.punti(Partita.vale(PUNTI.get(specie, 100)))
+	Effetti.testo(get_parent(), global_position + Vector2(0, -20), str(Partita.vale(PUNTI.get(specie, 100))))
 	Suoni.suona("abbattuto")
 	if specie == "falena":
 		# scoppio di luce: ferisce le creature vicine

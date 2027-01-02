@@ -462,8 +462,8 @@ func _abbatti() -> void:
 	set_deferred("monitorable", false)
 	if _nives:
 		_nives.bersagli_abbattuti += 1
-	Partita.punti(PUNTI[specie])
-	Effetti.testo(get_parent(), global_position + _sprite.position + Vector2(0, -20), str(PUNTI[specie]))
+	Partita.punti(Partita.vale(PUNTI[specie]))
+	Effetti.testo(get_parent(), global_position + _sprite.position + Vector2(0, -20), str(Partita.vale(PUNTI[specie])))
 	Suoni.suona("abbattuto")
 	if premio != "":
 		var p: Node2D = load("res://scripts/premio.gd").new()

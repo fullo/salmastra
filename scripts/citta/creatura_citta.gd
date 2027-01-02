@@ -553,8 +553,8 @@ func _abbatti() -> void:
 	set_deferred("monitorable", false)
 	if _nives:
 		_nives.bersagli_abbattuti += 1
-	Partita.punti(PUNTI[specie])
-	Effetti.testo(get_parent(), global_position + Vector2(0, -40), str(PUNTI[specie]))
+	Partita.punti(Partita.vale(PUNTI[specie]))
+	Effetti.testo(get_parent(), global_position + Vector2(0, -40), str(Partita.vale(PUNTI[specie])))
 	Suoni.suona("sgretola" if specie == "gargolla" else "ferraglia", -4.0)
 	if specie == "topo":  # la caldaia scoppia e ferisce chi le sta accanto
 		Suoni.suona("esplosione", -9.0, 1.3)

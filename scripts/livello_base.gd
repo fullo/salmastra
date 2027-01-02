@@ -99,7 +99,7 @@ func _ready() -> void:
 ## Dice a Partita quanti segreti ha il livello e quali armi vi si ricompongono.
 ## Va richiamata anche dopo Partita.nuova_partita() (dalla schermata del titolo).
 func registra_in_partita() -> void:
-	Partita.punti_mostri = _valore_dei_mostri()
+	Partita.ripartisci_punti(_valore_dei_mostri(), scene_file_path.get_file().get_basename())
 	var segreti := get_children().filter(func(n): return n.is_in_group("segreto") or n.is_in_group("lanterna_con_premio")).size()
 	Partita.inizia_livello(scene_file_path if scene_file_path != "" else String(name), segreti, armi_da_trovare)
 

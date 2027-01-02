@@ -425,7 +425,7 @@ func _sconfitta() -> void:
 	inclina = 0.0
 	_sprite.rotation = 0.0
 	_sprite.play("sconfitta")
-	Partita.punti(10000)
+	Partita.punti(Partita.vale(10000))
 	for i in 6:
 		Effetti.esplosione(get_parent(), centro() + Vector2(randf_range(-2, 2), randf_range(-1, 1)) * U, Color(0.8, 0.6, 1.0), 0.7)
 		Effetti.scuoti(0.4)

@@ -446,7 +446,7 @@ func _sconfitta() -> void:
 	_testa.sprite.play("testa_vinta")
 	Suoni.musica("")
 	Suoni.suona("stridio", 0.0, 0.7)
-	Partita.punti(10000)
+	Partita.punti(Partita.vale(10000))
 	# le placche scoppiano una dopo l'altra, dalla coda alla testa
 	for i in range(SEGMENTI - 1, -1, -1):
 		var p := _parti[i]

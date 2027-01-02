@@ -279,8 +279,8 @@ func _abbatti() -> void:
 	set_deferred("monitorable", false)
 	if _nives:
 		_nives.bersagli_abbattuti += 1
-	Partita.punti(PUNTI[specie])
-	Effetti.testo(get_parent(), global_position + Vector2(0, -20), str(PUNTI[specie]))
+	Partita.punti(Partita.vale(PUNTI[specie]))
+	Effetti.testo(get_parent(), global_position + Vector2(0, -20), str(Partita.vale(PUNTI[specie])))
 	if specie == "medusa":
 		Suoni.suona("medusa", -2.0)
 		# lo scoppio ferisce le creature vicine e Nives, se non è raccolta

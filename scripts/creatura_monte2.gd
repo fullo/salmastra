@@ -325,9 +325,9 @@ func _abbatti() -> void:
 		_colpo.set_deferred("monitoring", false)
 	if _nives:
 		_nives.bersagli_abbattuti += 1
-	Partita.punti(PUNTI[specie])
+	Partita.punti(Partita.vale(PUNTI[specie]))
 	var centro := global_position + _forma.position
-	Effetti.testo(get_parent(), centro + Vector2(0, -20), str(PUNTI[specie]))
+	Effetti.testo(get_parent(), centro + Vector2(0, -20), str(Partita.vale(PUNTI[specie])))
 	Effetti.esplosione(get_parent(), centro, Color(1.0, 0.6, 0.35), 0.6)
 	Suoni.suona("abbattuto")
 	if premio != "":

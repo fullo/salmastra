@@ -612,7 +612,7 @@ func ferisci(danno: int, parte: String) -> void:
 
 
 func _fine_fase() -> void:
-	Partita.punti(5000)
+	Partita.punti(Partita.vale(5000))
 	lente_aperta = false
 	corpo_vulnerabile = false
 	for n in get_tree().get_nodes_in_group("proiettile_nemico"):
@@ -647,7 +647,7 @@ func _finale() -> void:
 	Suoni.musica("")
 	Suoni.suona("vittoria")
 	Effetti.scuoti(1.0)
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 	await get_tree().create_timer(1.4).timeout
 	# la lente torna al faro: vola verso l'alto, poi tutto si illumina
 	var l := Sprite2D.new()

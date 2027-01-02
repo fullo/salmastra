@@ -16,14 +16,19 @@ per raggiungere i boss e non si può sostituire con un'altra arma. È l'unica ar
 
 ## Punti
 
-Tre quinti dai mostri, due quinti dal tempo (Francesco, 2 gennaio 2027). Prima ogni secondo avanzato valeva 50 punti: un
-livello finito in 200 secondi ne dava 35.000, tutti i suoi mostri circa 10.000.
+Tre quinti dai mostri, boss compreso, e due quinti dal tempo, con lo stesso totale di prima in ogni tappa (Francesco,
+2 gennaio 2027). Nel primo livello, finito in 200 secondi: prima 20.550 punti dai mostri e 35.000 dal tempo; ora circa
+33.300 e 22.200.
 
-- Il bonus del tempo vale al massimo i due terzi dei punti dei mostri comuni della tappa, in proporzione al tempo
-  avanzato (`Partita.bonus_tempo`). Nel primo livello: mostri 10.550, tempo fino a 7.030.
-- Negli stage dei boss, dove i mostri comuni non ci sono, si conta il boss: 30.000, tempo fino a 20.000.
-- I boss di fine livello e i segreti restano fuori dal conto: sono uguali per chi corre e per chi combatte.
-- La vita in più resta ogni 50.000 punti (Francesco, 2 gennaio 2027): con meno punti dal tempo ne arrivano circa la metà.
+- `Partita.ripartisci_punti`, all'inizio della tappa, calcola per quanto si moltiplicano i punti di base dei mostri
+  (`valore_mostri`, da 1,1 a 2,2) e quanto vale il tempo. Lo stesso mostro può quindi valere un po' di più o di meno in un altro livello.
+- I punti di un mostro o di un boss passano sempre da `Partita.vale(base)`, anche quelli scritti sullo schermo. Un boss
+  che non vale 20.000 va messo in `Partita.PUNTI_BOSS`.
+- Il conto si fa su chi finisce in 200 secondi. Chi ci mette di più prende meno dal tempo, e per lui i mostri pesano oltre i tre quinti.
+- Fuori dal conto, e uguali a prima: segreti, casse, premi e i punti per ogni colpo ai boss.
+- La vita in più resta ogni 50.000 punti.
+
+Prova: `tests/prova_punti.gd`.
 
 ## Nel codice
 

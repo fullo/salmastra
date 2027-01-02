@@ -511,7 +511,7 @@ func _sentinella_vinta() -> void:
 	vinto = true
 	combattimento = false
 	hud.boss = null
-	Partita.punti(10000)
+	Partita.punti(Partita.vale(10000))
 	Suoni.musica("")
 	Suoni.suona("segreto")
 	hud.avviso("La porta della lanterna è aperta", 3.0)

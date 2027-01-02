@@ -445,7 +445,7 @@ func _cede() -> void:
 	_bersagli.clear()
 	for n in get_tree().get_nodes_in_group("boss_pezzo"):
 		n.queue_free()
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 	Effetti.testo(get_parent(), global_position + Vector2(0, -110), "20000")
 	Suoni.suona("ruggito", 0.0, 0.7)
 	Suoni.suona("geode", 0.0, 0.7)

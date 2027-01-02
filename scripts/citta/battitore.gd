@@ -423,7 +423,7 @@ func _sconfitta() -> void:
 	_aggiorna_zone()
 	for z in get_tree().get_nodes_in_group("proiettile_nemico") + get_tree().get_nodes_in_group("onda_campana"):
 		z.queue_free()
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 	Effetti.scuoti(1.0)
 	Suoni.suona("esplosione")
 	Effetti.esplosione(get_parent(), global_position + _punto(16, -80), Color(1.0, 0.6, 0.25), 1.1, "boss_grande")

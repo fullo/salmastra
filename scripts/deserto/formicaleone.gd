@@ -422,7 +422,7 @@ func _sconfitta() -> void:
 		raffiche.spinta_extra = 0.0
 	for z in get_tree().get_nodes_in_group("proiettile_nemico"):
 		z.queue_free()
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 	Effetti.scuoti(1.2)
 	Suoni.suona("esplosione")
 	Suoni.suona("vetro_rotto", 0.0, 0.8)

@@ -294,7 +294,7 @@ func _sconfitta() -> void:
 		n.queue_free()
 	Suoni.musica("")
 	Suoni.suona("ruggito", 0.0, 0.5)
-	Partita.punti(10000)
+	Partita.punti(Partita.vale(10000))
 	_sprite.modulate = Color.WHITE
 	_sprite.play("sconfitta")
 	for i in 5:

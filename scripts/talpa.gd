@@ -830,7 +830,7 @@ func urto(danno: int, parte: String) -> void:
 
 
 func _fine_fase() -> void:
-	Partita.punti(5000)
+	Partita.punti(Partita.vale(5000))
 	cristallo_aperto = false
 	_contatto = false
 	_togli_segno()
@@ -863,7 +863,7 @@ func _finale() -> void:
 	Suoni.musica("")
 	Suoni.suona("colpo_boss")
 	Effetti.scuoti(0.8)
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 
 
 func _volo_finale() -> void:

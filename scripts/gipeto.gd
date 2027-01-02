@@ -847,7 +847,7 @@ func ferisci(danno: int, parte: String) -> void:
 
 
 func _fine_fase() -> void:
-	Partita.punti(5000)
+	Partita.punti(Partita.vale(5000))
 	cristallo_aperto = false
 	_nives.vento = 0.0
 	for n in get_tree().get_nodes_in_group("proiettile_nemico"):
@@ -879,7 +879,7 @@ func _finale() -> void:
 	Suoni.suona("sgretola")
 	Effetti.scuoti(1.0)
 	Effetti.lampo_schermo(get_parent())
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 	for i in 8:
 		Effetti.polvere(livello, global_position + Vector2(randf_range(-60, 60), randf_range(-60, 0)))
 	await get_tree().create_timer(1.8).timeout

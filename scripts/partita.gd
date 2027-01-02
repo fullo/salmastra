@@ -22,10 +22,15 @@ const DURATA_BREVE := 1.2  # quando restano altre vite cade solo in ginocchio
 const DURATA_RIALZARSI := 0.45  # contro un boss: il tempo di rimettersi in piedi
 const DURATA_NEL_VUOTO := 0.8
 const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare; di più nelle modalità dure (tempo_limite)
-## Punti (Francesco, 2027-01-02): tre quinti dai mostri, due quinti dal tempo. Il bonus del tempo vale al massimo i due
-## terzi dei mostri comuni della tappa; negli stage dei boss, dove non ce ne sono, i due terzi di quanto vale il boss.
-const TEMPO_SUI_MOSTRI := 2.0 / 3.0
-const PUNTI_MEGA_BOSS := 30000
+## Punti (Francesco, 2027-01-02): ogni tappa vale quanto prima, ma tre quinti li danno i mostri, boss compreso, e due
+## quinti il tempo. «Prima» sono i punti di base più 50 al secondo avanzato, per chi finisce in TEMPO_DI_RIFERIMENTO.
+const QUOTA_MOSTRI := 3.0 / 5.0
+const TEMPO_DI_RIFERIMENTO := 200.0
+const PUNTI_AL_SECONDO_PRIMA := 50.0
+## Punti di base dei boss, cristalli delle fasi compresi; chi non è nell'elenco ne vale 20.000.
+const PUNTI_BOSS := {"livello1": 10000, "livello2": 10000, "b_livello2": 10000, "c_livello2": 10000, "d_livello2": 10000,
+	"e_livello2": 10000, "stage_boss_a": 35000, "stage_boss_b": 35000, "stage_boss_c": 35000, "stage_boss_d": 35000,
+	"stage_boss_e": 48000}
 const SOGLIA_VITA_EXTRA := 50000
 const CARICHE_LAMPO := 2
 const LANTERNA_MAX := 100.0
@@ -102,7 +107,8 @@ var pezzi := {}  # arma -> pezzi trovati finora
 var armi_da_assemblare: Array = []  # armi annunciate dai livelli raggiunti e non ancora complete
 var livello_corrente := ""
 var segreti_livello := {}  # id del segreto -> true, nel livello in corso
-var punti_mostri := 0  # quanto valgono insieme i mostri comuni del livello in corso
+var valore_mostri := 1.0  # per quanto si moltiplicano i punti di base di mostri e boss nella tappa in corso
+var bonus_massimo := 0.0  # il bonus di chi finisse la tappa in zero secondi
 var segreti_totali := 0  # segreti presenti nel livello in corso
 var presi_livello := {}  # premi raccolti e casse aperte nel livello in corso: ricaricandolo non ci sono più
 var _prossima_vita_extra := SOGLIA_VITA_EXTRA
@@ -508,10 +514,23 @@ func usa_lampo() -> bool:
 	return true
 
 
+## Divide fra mostri e tempo i punti della tappa che comincia. `mostri`: i punti di base dei mostri comuni.
+func ripartisci_punti(mostri: int, tappa: String) -> void:
+	var base := float(mostri + PUNTI_BOSS.get(tappa, 20000))
+	var avanzato := TEMPO_LIMITE - TEMPO_DI_RIFERIMENTO
+	var totale := base + PUNTI_AL_SECONDO_PRIMA * avanzato
+	valore_mostri = totale * QUOTA_MOSTRI / base
+	bonus_massimo = totale * (1.0 - QUOTA_MOSTRI) * TEMPO_LIMITE / avanzato
+
+
+## I punti di un mostro o di un boss in questa tappa, a partire da quelli di base.
+func vale(base: int) -> int:
+	return roundi(base * valore_mostri / 10.0) * 10
+
+
 ## Quanto vale il tempo avanzato, se la tappa finisse adesso.
 func bonus_tempo() -> int:
-	var mostri := punti_mostri if punti_mostri > 0 else PUNTI_MEGA_BOSS
-	return roundi(mostri * TEMPO_SUI_MOSTRI * clampf(tempo / tempo_limite(), 0.0, 1.0) / 10.0) * 10
+	return roundi(bonus_massimo * clampf(tempo / tempo_limite(), 0.0, 1.0) / 10.0) * 10
 
 
 func vinci() -> void:

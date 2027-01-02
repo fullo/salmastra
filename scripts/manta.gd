@@ -348,7 +348,7 @@ func _sconfitta_inizia() -> void:
 			n.colpisci(9)
 	for p in get_tree().get_nodes_in_group("proiettile_nemico"):
 		p.queue_free()
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 	Effetti.testo(get_parent(), global_position + Vector2(0, -50), "20000")
 	Suoni.suona("manta_grido", 0.0, 0.7)
 	Effetti.scuoti(0.8)

@@ -216,9 +216,9 @@ func _abbatti() -> void:
 	_nives = get_tree().get_first_node_in_group("giocatrice")
 	if _nives:
 		_nives.bersagli_abbattuti += 1
-	Partita.punti(PUNTI[specie])
+	Partita.punti(Partita.vale(PUNTI[specie]))
 	var centro := global_position + Vector2(0, -18).rotated(posa)
-	Effetti.testo(get_parent(), centro + Vector2(0, -18), str(PUNTI[specie]))
+	Effetti.testo(get_parent(), centro + Vector2(0, -18), str(Partita.vale(PUNTI[specie])))
 	Effetti.esplosione(get_parent(), centro, Color(1.0, 0.7, 0.35), 0.5, "macchina")
 	Suoni.suona("abbattuto")
 	if premio != "":

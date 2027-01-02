@@ -427,7 +427,7 @@ func _sconfitta_inizia() -> void:
 	_da = global_position
 	for n in get_tree().get_nodes_in_group("boss_pezzo"):
 		n.queue_free()
-	Partita.punti(20000)
+	Partita.punti(Partita.vale(20000))
 	Effetti.testo(get_parent(), global_position + Vector2(0, -60), "20000")
 	Suoni.suona("ruggito", 0.0, 0.6)
 	Effetti.scuoti(0.8)

@@ -1002,7 +1002,7 @@ func urto(danno: int, parte: String) -> void:
 
 
 func _fine_fase() -> void:
-	Partita.punti(6000)
+	Partita.punti(Partita.vale(6000))
 	cristallo_aperto = false
 	_contatto = false
 	_togli_segno()
@@ -1060,7 +1060,7 @@ func _finale() -> void:
 	livello.svuota_nastro()
 	Suoni.musica("")
 	Suoni.suona("colpo_boss")
-	Partita.punti(30000)
+	Partita.punti(Partita.vale(30000))
 
 
 ## Dove finisce appesa: le braccia, nell'angolo in alto a destra del disegno, arrivano al perno.
