@@ -273,10 +273,10 @@ func _falena(delta: float) -> void:
 					_anima("picchiata")
 					_vel = d.normalized() * 9.0 * U
 					_ricarica = 3.0
-			position += _vel * delta
+			position += _vel * delta if boss else Volo.passo(self, _vel * delta, Vector2(10, 10))
 			_dir = signf(_vel.x) if absf(_vel.x) > 2.0 else _dir
 		"picchiata":
-			position += _vel * delta
+			position += _vel * delta if boss else Volo.passo(self, _vel * delta, Vector2(10, 10))
 			_vel *= 1.0 - delta * 1.2
 			if _finita() and _vel.length() < 3.0 * U:
 				_anima("volo")

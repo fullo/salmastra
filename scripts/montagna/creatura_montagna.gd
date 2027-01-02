@@ -39,6 +39,7 @@ var _ricarica := 0.0
 var _t := 0.0
 var _vx := 0.0
 var _vy := 0.0
+const MEZZO_GRACCHIO := Vector2(14, 10)
 var _origine := Vector2.ZERO
 var _nives: Node2D
 var _ombra := 0.0  # gracchio: tempo di preavviso del sasso
@@ -360,8 +361,8 @@ func _gracchio(delta: float) -> void:
 			if absf(d.x) < 10.0 * U and d.y > 0.0:
 				meta_x = _nives.global_position.x + _nives.velocity.x * 0.35
 			var vx := clampf((meta_x - global_position.x) * 2.0, -4.0 * U, 4.0 * U)
-			global_position.x += vx * delta
-			global_position.y = move_toward(global_position.y, _origine.y + sin(_t * 2.2) * 4.0, 3.0 * U * delta)
+			var su := move_toward(global_position.y, _origine.y + sin(_t * 2.2) * 4.0, 3.0 * U * delta) - global_position.y
+			global_position += Volo.passo(self, Vector2(vx * delta, su), MEZZO_GRACCHIO)
 			if absf(vx) > 4.0:
 				verso = 1 if vx > 0 else -1
 				_gira()
@@ -396,7 +397,7 @@ func _gracchio(delta: float) -> void:
 				_anima("volo")
 				_ricarica = 0.8
 		"picchiata":
-			global_position += Vector2(_vx, _vy) * delta
+			global_position += Volo.passo(self, Vector2(_vx, _vy) * delta, MEZZO_GRACCHIO)
 			_vy -= 9.0 * U * delta  # risale in arco
 			if _attesa <= 0.0:
 				_anima("volo")

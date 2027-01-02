@@ -53,6 +53,8 @@ qualsiasi arma, e la Torcia serve solo a vedere meglio nel velo.
   con la bufera apre la vela e corre nel verso del vento. Si abbatte anche travolgendolo.
 - **Razza di sabbia**: plana sinuosa; con la bufera si lascia portare dal vento e si lancia
   su Nives in picchiata.
+  Dopo il tuffo torna alla sua quota; il terreno la ferma (`scripts/volo.gd`, usato anche da Falena e
+  Gracchio; prova `tests/prova_mostri_nel_terreno.gd`).
 - **Medusa di polvere**: sfera gonfia che va alla deriva col vento e sale e scende piano;
   se tocca Nives o viene colpita scoppia e ferisce chi è vicino (anche le altre creature).
 
