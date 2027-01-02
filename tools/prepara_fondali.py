@@ -1,7 +1,7 @@
 """Prepara i fondali generati da Francesco (assets/fondali/originali) per il gioco:
 toglie il magenta e l'alone rosa sui bordi, riduce alla misura del gioco, limita la tavolozza
 e rende ogni striscia ripetibile in orizzontale (dissolvenza sul punto di giunzione).
-Le GIF animate (cielo e interno del faro) diventano fotogrammi PNG.
+La GIF dell'interno del faro diventa fotogrammi PNG; quella del cielo la prepara tools/cielo_salina.py.
 Uso: python3 tools/prepara_fondali.py"""
 from pathlib import Path
 import numpy as np
@@ -82,7 +82,7 @@ for nome, (h, colori, scuro, k) in STRISCE.items():
     img.save(OUT / f"{nome}.png")
     print(nome, img.size)
 
-for nome in ("cielo", "interno_faro"):
+for nome in ("interno_faro",):  # il cielo lo prepara tools/cielo_salina.py
     gif = Image.open(ORIG / f"{nome}.gif")
     cartella = OUT / nome
     cartella.mkdir(exist_ok=True)

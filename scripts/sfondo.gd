@@ -1,7 +1,7 @@
 class_name Sfondo
 extends Node
 ## Sfondo della Salina a piani di parallasse, dai fondali di Francesco (assets/fondali,
-## preparati da tools/prepara_fondali.py). Dal più lontano: cielo al tramonto animato,
+## preparati da tools/prepara_fondali.py). Dal più lontano: cielo al tramonto con le nuvole che scorrono,
 ## orizzonte con le mese e il faro spento, scheletri di navi, relitti di bronzo con cristalli,
 ## e la striscia di rocce con catene in primo piano, bassa e scura.
 ## Ogni piano si sposta di una frazione del movimento della telecamera e si ripete in orizzontale.
@@ -17,7 +17,7 @@ var _terrazza_x := 0.0  # punto del livello (pixel) in cui il sole sta al centro
 
 
 func _ready() -> void:
-	var cielo := _animato(-10, "cielo")
+	var cielo := _cielo()
 	cielo.get_child(0).position.y = -70.0  # il sole resta sopra l'orizzonte delle mese
 	_piano(-9, "mese_e_faro", 0.02, 0.03, -110.0)
 	_piano(-8, "scheletri", 0.16, 0.08, -55.0)
@@ -37,6 +37,27 @@ func _ready() -> void:
 	_piano(2, "primo_piano", 1.05, 0.0, 205.0)
 
 
+## Il cielo fermo, con le nuvole che scorrono senza mai ricominciare (tavole di tools/cielo_salina.py).
+func _cielo() -> CanvasLayer:
+	const DIR_CIELO := "res://assets/fondali/cielo/"
+	var cl := CanvasLayer.new()
+	cl.layer = -10
+	add_child(cl)
+	var sf := SpriteFrames.new()
+	sf.add_frame("default", load(DIR_CIELO + "sgombro.png"))
+	var a := AnimatedSprite2D.new()  # non uno Sprite2D: le altre tappe ne cambiano i fotogrammi
+	a.sprite_frames = sf
+	a.centered = false
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/cielo_salina.gdshader")
+	for nome in ["nuvole", "cumuli", "davanti"]:
+		m.set_shader_parameter(nome, load(DIR_CIELO + nome + ".png"))
+	a.material = m
+	cl.add_child(a)
+	return cl
+
+
+## I fotogrammi vanno avanti e poi tornano indietro: ripartendo dal primo, polvere e cristalli cambiavano di colpo.
 func _animato(strato: int, nome: String) -> CanvasLayer:
 	var cl := CanvasLayer.new()
 	cl.layer = strato
@@ -47,6 +68,8 @@ func _animato(strato: int, nome: String) -> CanvasLayer:
 	while ResourceLoader.exists("res://assets/fondali/%s/%02d.png" % [nome, i]):
 		sf.add_frame("default", load("res://assets/fondali/%s/%02d.png" % [nome, i]))
 		i += 1
+	for k in range(i - 2, 0, -1):
+		sf.add_frame("default", sf.get_frame_texture("default", k))
 	var a := AnimatedSprite2D.new()
 	a.sprite_frames = sf
 	a.centered = false
@@ -87,7 +110,9 @@ static func _cielo_mosso(percorso: String, velocita: float, stelle := false) -> 
 	m.set_shader_parameter("sgombro", load(percorso + "_sgombro.png"))
 	m.set_shader_parameter("nuvole", load(percorso + "_nuvole.png"))
 	m.set_shader_parameter("davanti", load(percorso + "_davanti.png"))
-	m.set_shader_parameter("velocita", velocita)
+	# un numero intero di giri nell'ora dopo cui Godot riporta TIME a zero: così nemmeno lì le nuvole saltano
+	var giro: float = m.get_shader_parameter("nuvole").get_width() / 3600.0
+	m.set_shader_parameter("velocita", roundf(velocita / giro) * giro)
 	m.set_shader_parameter("stelle", stelle)
 	return m
 
