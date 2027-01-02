@@ -17,7 +17,7 @@ Apertura e mappa si accendono con `con_quadri` in `scripts/gioco.gd`: spente nel
 - `tools/disegna_icone.py`: icone di armi e premi e pezzi dell'interfaccia (`assets/icone`).
 - `tools/cieli_mossi.py` e `shaders/nuvole.gdshader`: nuvole che si muovono davanti al cielo fermo; la tavola resta intera.
 - `tools/cielo_salina.py` e `shaders/cielo_salina.gdshader`: il cielo del mare prosciugato (livelli 1 e 2). Era un ciclo di 30 fotogrammi che ogni 3 secondi ripartiva di colpo; ora strisce lontane e cumuli scorrono a due velocità diverse, e intanto si sfilacciano e si rigonfiano.
-- Regola: nessuno sfondo deve ripartire di colpo. Le nuvole fanno un numero intero di giri in un'ora (dopo un'ora Godot riporta `TIME` a zero); i cicli di fotogrammi che non si chiudono vanno avanti e poi tornano indietro (interno del faro). Lo controlla `tests/prova_cielo.gd`.
+- Regola: nessuno sfondo deve ripartire di colpo. Le nuvole fanno un numero intero di giri in un'ora (dopo un'ora Godot riporta `TIME` a zero); una nuvola entra da un lato ed esce dall'altro, mai avanti e indietro come un nastro riavvolto (scelta di Francesco, 2027-01-02). L'interno del faro: `tools/interno_faro.py` e `shaders/interno_faro.gdshader`. Lo controlla `tests/prova_cielo.gd`.
 - `tools/componi_vittoria.py`: la posa di Nives a livello superato.
 - `shaders/roccia.gdshader`, funzione `colore_pieno`: chiaroscuro largo e strati ondulati, contro la ripetizione delle pareti.
 - `scripts/caratteri.gd`: Jersey (licenza OFL) per titoli e nomi delle zone; i testi piccoli restano col carattere normale.

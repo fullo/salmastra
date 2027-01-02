@@ -1,7 +1,7 @@
 """Prepara i fondali generati da Francesco (assets/fondali/originali) per il gioco:
 toglie il magenta e l'alone rosa sui bordi, riduce alla misura del gioco, limita la tavolozza
 e rende ogni striscia ripetibile in orizzontale (dissolvenza sul punto di giunzione).
-La GIF dell'interno del faro diventa fotogrammi PNG; quella del cielo la prepara tools/cielo_salina.py.
+Le GIF del cielo e dell'interno del faro le preparano tools/cielo_salina.py e tools/interno_faro.py.
 Uso: python3 tools/prepara_fondali.py"""
 from pathlib import Path
 import numpy as np
@@ -81,16 +81,6 @@ for nome, (h, colori, scuro, k) in STRISCE.items():
     img = tavolozza(img, colori, scuro)
     img.save(OUT / f"{nome}.png")
     print(nome, img.size)
-
-for nome in ("interno_faro",):  # il cielo lo prepara tools/cielo_salina.py
-    gif = Image.open(ORIG / f"{nome}.gif")
-    cartella = OUT / nome
-    cartella.mkdir(exist_ok=True)
-    for i in range(gif.n_frames):
-        gif.seek(i)
-        f = gif.convert("RGB").quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
-        f.save(cartella / f"{i:02d}.png")
-    print(nome, gif.n_frames, "fotogrammi", gif.size)
 
 # Terrazza del faro (pianerottolo prima della Sentinella): un panorama unico, non ripetuto,
 # alto quanto lo schermo. La GIF è una panoramica della stessa immagine: nel gioco lo

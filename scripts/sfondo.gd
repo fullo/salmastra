@@ -5,7 +5,7 @@ extends Node
 ## orizzonte con le mese e il faro spento, scheletri di navi, relitti di bronzo con cristalli,
 ## e la striscia di rocce con catene in primo piano, bassa e scura.
 ## Ogni piano si sposta di una frazione del movimento della telecamera e si ripete in orizzontale.
-## L'interno del faro (animato) compare nell'arena del boss.
+## L'interno del faro (con la polvere che lo attraversa) compare nell'arena del boss.
 
 var camera: Camera2D
 var _piani: Array = []  # [nodo, fattore x, fattore y, larghezza, quota]
@@ -17,14 +17,14 @@ var _terrazza_x := 0.0  # punto del livello (pixel) in cui il sole sta al centro
 
 
 func _ready() -> void:
-	var cielo := _cielo()
+	var cielo := _vivo(-10, "cielo", "sgombro", "cielo_salina", ["nuvole", "cumuli", "davanti"])
 	cielo.get_child(0).position.y = -70.0  # il sole resta sopra l'orizzonte delle mese
 	_piano(-9, "mese_e_faro", 0.02, 0.03, -110.0)
 	_piano(-8, "scheletri", 0.16, 0.08, -55.0)
 	_piano(-7, "relitti", 0.4, 0.2, 80.0)
 	_piani[-1][0].modulate = Color(0.86, 0.8, 0.84)  # un po' smorzati, per staccarli dal piano di gioco
 	_dietro = get_children()
-	_interno = _animato(-6, "interno_faro")
+	_interno = _vivo(-6, "interno_faro", "fermo", "interno_faro", ["spento", "polvere"])
 	_interno.visible = false
 	_terrazza = CanvasLayer.new()
 	_terrazza.layer = -6
@@ -37,43 +37,24 @@ func _ready() -> void:
 	_piano(2, "primo_piano", 1.05, 0.0, 205.0)
 
 
-## Il cielo fermo, con le nuvole che scorrono senza mai ricominciare (tavole di tools/cielo_salina.py).
-func _cielo() -> CanvasLayer:
-	const DIR_CIELO := "res://assets/fondali/cielo/"
-	var cl := CanvasLayer.new()
-	cl.layer = -10
-	add_child(cl)
-	var sf := SpriteFrames.new()
-	sf.add_frame("default", load(DIR_CIELO + "sgombro.png"))
-	var a := AnimatedSprite2D.new()  # non uno Sprite2D: le altre tappe ne cambiano i fotogrammi
-	a.sprite_frames = sf
-	a.centered = false
-	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/cielo_salina.gdshader")
-	for nome in ["nuvole", "cumuli", "davanti"]:
-		m.set_shader_parameter(nome, load(DIR_CIELO + nome + ".png"))
-	a.material = m
-	cl.add_child(a)
-	return cl
-
-
-## I fotogrammi vanno avanti e poi tornano indietro: ripartendo dal primo, polvere e cristalli cambiavano di colpo.
-func _animato(strato: int, nome: String) -> CanvasLayer:
+## Un quadro fermo che uno shader anima senza mai farlo ricominciare: assets/fondali/<nome>/<base>.png e le altre
+## `tavole`, preparate da tools/cielo_salina.py e tools/interno_faro.py.
+func _vivo(strato: int, nome: String, base: String, ombra: String, tavole: Array) -> CanvasLayer:
+	var dir := "res://assets/fondali/%s/" % nome
 	var cl := CanvasLayer.new()
 	cl.layer = strato
 	add_child(cl)
 	var sf := SpriteFrames.new()
-	sf.set_animation_speed("default", 10.0)
-	var i := 0
-	while ResourceLoader.exists("res://assets/fondali/%s/%02d.png" % [nome, i]):
-		sf.add_frame("default", load("res://assets/fondali/%s/%02d.png" % [nome, i]))
-		i += 1
-	for k in range(i - 2, 0, -1):
-		sf.add_frame("default", sf.get_frame_texture("default", k))
-	var a := AnimatedSprite2D.new()
+	sf.add_frame("default", load(dir + base + ".png"))
+	var a := AnimatedSprite2D.new()  # non uno Sprite2D: le altre tappe ne cambiano i fotogrammi
 	a.sprite_frames = sf
 	a.centered = false
-	a.play("default")
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/%s.gdshader" % ombra)
+	for t in tavole:
+		m.set_shader_parameter(t, load(dir + t + ".png"))
+	a.material = m
+	a.sprite_frames_changed.connect(func() -> void: a.material = null)  # il quadro di un'altra tappa
 	cl.add_child(a)
 	return cl
 

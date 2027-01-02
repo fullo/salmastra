@@ -75,7 +75,7 @@ func _initialize():
 				liv.visible = false
 				liv.set_process(false)
 				liv.sfondo.interno(1.0)
-			await passi(1080 if scena == "cielo" else 600)
+			await passi(1080 if scena == "cielo" else 2040)
 		"corsa":
 			Input.action_press("destra")
 			await passi(95)

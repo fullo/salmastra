@@ -45,6 +45,12 @@ func _initialize():
 	controlla(cielo.sprite_frames.get_frame_count("default") == 1 and cielo.material is ShaderMaterial, "Salina: cielo fermo, nuvole nello shader")
 	for nome in ["nuvole", "cumuli", "davanti"]:
 		controlla(cielo.material.get_shader_parameter(nome) != null, "Salina: tavola " + nome)
+	var faro: AnimatedSprite2D = s._interno.get_child(0)
+	controlla(faro.sprite_frames.get_frame_count("default") == 1 and faro.material is ShaderMaterial, "Faro: sala ferma, polvere e cristalli nello shader")
+	for nome in ["spento", "polvere"]:
+		controlla(faro.material.get_shader_parameter(nome) != null, "Faro: tavola " + nome)
+	faro.sprite_frames = SpriteFrames.new()
+	controlla(faro.material == null, "il quadro di un'altra tappa non prende la polvere del faro")
 	for p in ["fondali/montagna/cielo", "monte2/fondali/cielo", "b3/fondali/cielo", "fondali/citta/cielo", "d3/fondali/tramonto", "fondali/deserto/cielo", "vetro2/fondali/tempesta"]:
 		for v in [3.0, 7.0]:
 			var m: ShaderMaterial = s.call("_cielo_mosso", "res://assets/" + p, v)
