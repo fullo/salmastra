@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa dei segreti</title>
+<meta name="claude:search" content="Mappa interattiva dei 15 livelli di Salmastra, disegnati dal gioco stesso, con i segreti di oggi e i posti proposti per quelli nuovi, compresi quelli da aprire con le armi a gioco finito. Si filtra per arma, si approva, si scarta, si sposta o si aggiunge un segreto sulla mappa. Atlante di livelli in pixel art, editor di livelli.">
+<style>
+@font-face{font-family:Titoli;src:url(caratteri/BigShouldersDisplay-800.woff2);font-weight:800}
+@font-face{font-family:Testo;src:url(caratteri/AlegreyaSans-400.woff2);font-weight:400}
+@font-face{font-family:Testo;src:url(caratteri/AlegreyaSans-700.woff2);font-weight:700}
+:root{color-scheme:dark;--notte:#24131f;--prugna:#3d2136;--chiaro:#5b3550;--arancio:#e59350;--sole:#ffd98f;--sale:#f6eadb;--lato:max(16px,3vw)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--notte);color:var(--sale);font:17px/1.45 Testo,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Titoli,Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:30px}h3{font-size:24px}p{margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:2px solid var(--chiaro);background:none;border-radius:6px;padding:4px 14px}
+button:hover{border-color:var(--sole)}button[aria-pressed=true]{background:var(--sole);border-color:var(--sole);color:var(--notte);font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{padding:22px var(--lato) 16px;display:grid;gap:6px}header p{max-width:78ch}
+#livelli{display:flex;gap:22px;overflow-x:auto;padding:4px var(--lato) 14px}
+#livelli div{flex:none}#livelli b{display:block;font-size:15px;font-weight:400;opacity:.85;margin-bottom:4px}
+#livelli span{display:flex;gap:6px}#livelli button{white-space:nowrap}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px var(--lato);background:var(--prugna)}
+.barra h2{margin-right:auto}
+.barra[hidden]{display:none}#tipi{background:var(--chiaro)}#tipi button{border-color:var(--sale)}
+.filtri button{display:flex;align-items:center;gap:7px;padding:4px 11px;opacity:.55}
+.filtri button[aria-pressed=true]{opacity:1;background:var(--chiaro);border-color:var(--arancio);color:var(--sale);font-weight:400}
+.filtri i{position:static;transform:none;width:24px;height:24px;flex:none}
+#vista{overflow:auto;background:linear-gradient(#6d3a55,#b9694f);height:min(62vh,640px);touch-action:pan-x pan-y;position:relative}
+#vista.metti{cursor:crosshair}
+#mappa{position:relative;transform-origin:0 0}
+#mappa>img{display:block;width:100%;height:100%;image-rendering:auto;user-select:none;-webkit-user-drag:none}
+.zona{position:absolute;top:0;bottom:0;border-left:2px dashed rgb(255 255 255/.28);padding:6px 8px;font:800 19px Titoli,Impact,sans-serif;pointer-events:none;white-space:nowrap;text-shadow:0 1px 3px #24131f}
+i{position:absolute;display:block;font-style:normal;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#24131f center/24px no-repeat;image-rendering:pixelated;border:2px solid #fff}
+.spillo{position:absolute;width:44px;height:44px;min-height:0;padding:0;border:0;transform:translate(-50%,-62%);touch-action:none;background:none}
+.spillo i{left:50%;top:50%}.spillo:hover i,.spillo.su i{box-shadow:0 0 0 4px #fff}.spillo.su{z-index:5}
+.spillo.fisso{touch-action:auto}
+i.segreto{background:#ffd23f;border-color:#24131f;border-radius:4px;transform:translate(-50%,-50%) rotate(45deg);width:20px;height:20px}
+i.lanterna,i.lanterna_mostri{background-image:url(icone/lanterna.png);border-color:#ff9a4a}i.lanterna_mostri{border-color:#ff4d6d}
+i.nuovo{background:#24131f;border:3px dashed #ffd23f;border-radius:4px;transform:translate(-50%,-50%) rotate(45deg);width:22px;height:22px}
+.filtri i.segreto,.filtri i.nuovo{transform:rotate(45deg) scale(.8)}
+i.riferimento,i.salvataggio,i.officina,i.velo{width:16px;height:16px;border-color:#24131f;background:#fff}i.officina{background:#6fe39a}i.velo{background:#b48cff}
+i.arma{border-color:#fff;width:32px;height:32px}i.dopo{border-color:#4fe3ff;border-width:3px}i.l,i.p{border-radius:5px;border:4px solid #58d68d;width:38px;height:38px}i.p{border-color:#ff5d5d}.filtri i.l,.filtri i.p{width:28px;height:28px}.risposta{border-top:1px solid var(--chiaro);padding-top:10px}
+.filtri i.arma{width:28px;height:28px}
+.no i{opacity:.4;outline:4px solid #ff5d5d}
+#sotto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:22px var(--lato) 34px}
+#lista{display:grid;margin-top:8px}
+#lista button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--chiaro);border-radius:0;padding:8px 4px}
+#lista button:hover,#lista .su{background:var(--prugna)}#lista i{position:static;transform:none;margin:auto}#lista i.nuovo{transform:rotate(45deg)}
+#lista em{font-style:normal;font-weight:700}
+#scheda{background:var(--prugna);padding:20px;border-radius:8px;align-self:start;position:sticky;top:12px;display:grid;gap:12px}
+#scheda .r{display:flex;flex-wrap:wrap;gap:8px}#scheda label{display:grid;gap:4px}
+textarea{width:100%;min-height:76px;background:var(--notte);border:2px solid var(--chiaro);border-radius:6px;padding:8px;font-size:16px}
+#stanza img{max-width:100%;display:block;margin-top:8px;background:#6d3a55}
+#stanza .f{position:relative;width:fit-content;max-width:100%}#stato{font-size:15px;opacity:.9}
+#tutti{background:var(--prugna);padding:30px var(--lato) 44px}
+#tutti .riga{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--chiaro);border-radius:0;text-align:left;padding:7px 4px}
+#tutti .riga:hover{background:var(--chiaro)}
+.pezzi{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.pezzi i{position:static;transform:none;width:28px;height:28px;flex:none}
+.pezzi u{text-decoration:none;display:block;width:12px;height:22px;background:#ffd23f}.pezzi u.n{background:none;border:2px dashed #ffd23f}.pezzi s{width:10px}
+#copia{margin-top:18px}
+@media(max-width:760px){.filtri{flex-wrap:nowrap;overflow-x:auto;padding-top:0}.filtri button{flex:none}#sotto{grid-template-columns:minmax(0,1fr)}#scheda{order:-1;position:static}#tutti .riga{grid-template-columns:minmax(0,1fr)}#vista{height:56vh}}
+</style></head><body>
+<header><h1>Mappa dei segreti</h1>
+<p>Le piante sono ricavate dal gioco. I rombi gialli pieni sono i segreti di oggi, quelli tratteggiati sono segreti normali da aggiungere, le icone delle armi sono segreti da aprire con quell’arma. Bordo azzurro: solo ricominciando a gioco finito. Bordo bianco: già alla prima partita. Il riquadro verde è la lezione di un’arma nuova, quello rosso il passaggio obbligato verso il boss.</p></header>
+<nav id="livelli" aria-label="Livelli"></nav>
+<div class="barra"><h2 id="nome"></h2><button id="meno" aria-label="Rimpicciolisci">−</button><button id="piu" aria-label="Ingrandisci">+</button><button id="tutto">Tutto il livello</button><button id="aggiungi" aria-pressed="false">Aggiungi un segreto</button><button id="annulla" disabled>Annulla</button></div>
+<div class="barra filtri" id="filtri" role="group" aria-label="Che cosa mostrare"></div>
+<div class="barra" id="tipi" role="group" aria-label="Che cosa aggiungere" hidden></div>
+<div id="vista" tabindex="0" aria-label="Pianta del livello, scorre in orizzontale"><div id="mappa"></div></div>
+<main id="sotto"><section><h3>Nuovi segreti in questo livello</h3><div id="lista"></div><div id="stanza"></div></section>
+<aside id="scheda" aria-live="polite"></aside></main>
+<section id="tutti"><h2>Tutti i livelli a confronto</h2><p>Barre piene: segreti di oggi. Barre tratteggiate: normali proposti. Icone: segreti legati a un’arma, con gli stessi bordi della mappa. Gli scartati non ci sono.</p><div id="righe"></div><button id="copia">Copia le mie scelte</button> <span id="stato"></span></section>
+<script src="livelli.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const ARMI = {valanga:['Valanga','Vaso pesante'],eco:['Eco','Scala di cristallo'],folgore:['Folgore','Meccanismo spento'],calamita:['Calamita','Grata di ferro'],dischi:['Dischi','Campana dietro l’angolo'],rosa:['Rosa','Bersagli insieme'],fascio:['Torcia','Specchi e lanterna']};
+const NOMI = {segreto:'Segreto di oggi',lanterna:'Lanterna segreta',lanterna_mostri:'Lanterna che sveglia mostri',officina:'Officina',salvataggio:'Lanterna di ripartenza',velo:'Velo davanti al boss',nuovo:'Segreto normale proposto'};
+const PREMI = {rosa:'potenziamento della Rosa',dischi:'potenziamento dei Dischi',fascio:'potenziamento della Torcia',valanga:'potenziamento della Valanga',eco:'potenziamento dell’Eco',folgore:'potenziamento della Folgore',calamita:'potenziamento della Calamita',lampo:'un Lampo',vita:'una vita',energia:'energia',lanterna:'carica della lanterna'};
+const BIOMI = {A:'Mare prosciugato',B:'Montagna',C:'Grotta',D:'Deserto di vetro',E:'Città riemersa'};
+const FILTRI = [['oggi','Segreti di oggi','segreto'],['lanterne','Lanterne segrete','lanterna'],['nuovo','Normali proposti','nuovo'],...Object.keys(ARMI).map(a => [a, ARMI[a][0], a]),['l','Lezioni delle armi','valanga'],['p','Passaggi obbligati','valanga'],['no','Scartati','rosa'],['rif','Ripartenze, officine, boss','salvataggio']];
+const px = 29/3, acceso = new Set(FILTRI.map(f => f[0]).filter(f => f !== 'rif' && f !== 'no'));
+const icona = (t, p = {}) => ARMI[t] ? `<i class="arma ${p.ruolo || ''} ${p.dopo ? 'dopo' : ''}" style="background-image:url(icone/${t}.png)"></i>` : `<i class="${t}"></i>`;
+const filtroDi = t => t === 'segreto' ? 'oggi' : t.startsWith('lanterna') ? 'lanterne' : ARMI[t] || t === 'nuovo' ? t : 'rif';
+const visibile = p => acceso.has(filtroDi(p.t)) && (p.voto !== 'no' || acceso.has('no') || p.k === scelto) || p.ruolo && acceso.has(p.ruolo) && p.voto !== 'no';
+const titolo = p => p.ruolo === 'l' ? `Lezione: ${ARMI[p.t][0]}` : p.ruolo === 'p' ? `Passaggio obbligato: ${ARMI[p.t][0]}` : ARMI[p.t] ? `${ARMI[p.t][1]} (${ARMI[p.t][0]})` : NOMI[p.t];
+
+let L = LIVELLI[0], zoom = .5, scelto = null, metti = false, db = null, storia = [], salvo = {};
+// modifiche: chiave -> {liv,t,x,y,d,voto,nota,via}; il resto viene da livelli.js
+const mod = {};
+const nuovi = l => {
+  const base = l.pr.map(p => ({...p, liv:l.id, ...mod[p.k]}));
+  const miei = Object.entries(mod).filter(([k,m]) => m.mio && m.liv === l.id).map(([k,m]) => ({...m, k}));
+  return [...base, ...miei].filter(p => !p.via && (ARMI[p.t] || p.t === 'nuovo') && isFinite(p.x) && isFinite(p.y)).sort((a,b) => a.x - b.x);
+};
+
+async function scrivi(k) {
+  if (!db) return;
+  if (salvo[k]) { salvo[k] = 2; return; }
+  salvo[k] = 1;
+  try {
+    if (mod[k]) await db.doc('segni/' + k).set({...mod[k]}); else await db.doc('segni/' + k).delete();
+    $('stato').textContent = 'Modifiche salvate.';
+  } catch { $('stato').textContent = 'Salvataggio non riuscito: usa «Copia le mie scelte» per non perderle.'; }
+  const ancora = salvo[k] === 2; delete salvo[k]; if (ancora) scrivi(k);
+}
+function cambia(p, cosa, ricorda = true) {
+  if (ricorda) { storia.push([p.k, mod[p.k] && {...mod[p.k]}]); $('annulla').disabled = false; }
+  mod[p.k] = {liv:L.id, t:p.t, x:p.x, y:p.y, d:p.d, voto:p.voto || '', nota:p.nota || '', ...(p.mio && {mio:true}), ...mod[p.k], ...cosa};
+  scrivi(p.k);
+}
+
+function spilli() {
+  const m = $('mappa'), [x0,,,y1] = L.r;
+  m.querySelectorAll('.spillo').forEach(e => e.remove());
+  const tutti = [...L.o.map((p,i) => ({...p, k:'o'+i, fisso:true})), ...nuovi(L)];
+  for (const p of tutti) {
+    if (!visibile(p) || p.fisso && p.x > L.r[2]) continue;
+    const b = document.createElement('button');
+    b.className = 'spillo ' + (p.fisso ? 'fisso ' : '') + (p.voto || '') + (scelto === p.k ? ' su' : '');
+    b.dataset.k = p.k; b.innerHTML = icona(p.t, p); b.setAttribute('aria-label', titolo(p) + (p.n ? ': ' + p.n : ''));
+    b.style.left = (p.x - x0) * px * zoom + 'px'; b.style.top = (y1 - p.y) * px * zoom + 'px';
+    b.onclick = () => scegli(p.k);
+    if (!p.fisso) trascina(b, p);
+    m.append(b);
+  }
+}
+function trascina(b, p) {
+  b.onpointerdown = e => {
+    if (e.button) return;
+    const sx = e.clientX, sy = e.clientY, l0 = parseFloat(b.style.left), t0 = parseFloat(b.style.top); let mosso = false;
+    b.setPointerCapture(e.pointerId);
+    b.onpointermove = f => {
+      if (!mosso && Math.hypot(f.clientX - sx, f.clientY - sy) < 5) return;
+      mosso = true; b.style.left = l0 + f.clientX - sx + 'px'; b.style.top = t0 + f.clientY - sy + 'px';
+    };
+    b.onpointerup = b.onpointercancel = () => {
+      b.onpointermove = b.onpointerup = b.onpointercancel = null;
+      if (!mosso) return;
+      scelto = p.k;
+      cambia(p, {x:+(parseFloat(b.style.left)/px/zoom + L.r[0]).toFixed(1), y:+(L.r[3] - parseFloat(b.style.top)/px/zoom).toFixed(1)});
+      aggiorna();
+    };
+  };
+}
+function misura(z, centro) {
+  const v = $('vista'), m = $('mappa'), [x0,y0,x1,y1] = L.r, w = (x1-x0)*px, h = (y1-y0)*px;
+  const c = centro ?? (v.scrollLeft + v.clientWidth/2) / (w*zoom), cy = (v.scrollTop + v.clientHeight/2) / (h*zoom);
+  zoom = Math.max(v.clientWidth/w, Math.min(1.6, z));
+  v.style.height = ''; v.style.height = Math.max(220, Math.min(v.offsetHeight, h*zoom + 18)) + 'px';
+  m.style.width = w*zoom + 'px'; m.style.height = h*zoom + 'px';
+  m.querySelectorAll('.zona').forEach((e,i) => e.style.left = ((i < L.zone.length ? L.zone[i][0] : L.arena) - x0)*px*zoom + 'px');
+  spilli();
+  v.scrollLeft = c*w*zoom - v.clientWidth/2; v.scrollTop = cy*h*zoom - v.clientHeight/2;
+}
+function apri(id) {
+  L = LIVELLI.find(l => l.id === id) || LIVELLI[0]; scelto = null;
+  $('nome').textContent = L.nome;
+  $('mappa').innerHTML = `<img src="img/${L.id}_main.webp" alt="Pianta di ${esc(L.nome)}" draggable="false">` + [...L.zone.map(z => z[1]), 'Il boss'].map(n => `<div class="zona">${esc(n)}</div>`).join('');
+  document.querySelectorAll('#livelli button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === L.id));
+  const att = $('livelli').querySelector('[aria-pressed=true]'); $('livelli').scrollLeft = att.getBoundingClientRect().left - $('livelli').getBoundingClientRect().left + $('livelli').scrollLeft - 60;
+  const v = $('vista'); v.style.height = ''; misura(v.clientHeight / ((L.r[3]-L.r[1])*px), 0); v.scrollLeft = 0;
+  const s = $('stanza'); s.innerHTML = '';
+  if (L.stanza) {
+    const [a,b,c,d] = L.stanza, q = (x,y) => `left:${(x-a)/(c-a)*100}%;top:${(d-y)/(d-b)*100}%`;
+    s.innerHTML = `<h3 style="margin-top:22px">La stanza nascosta, lontana dal resto</h3><div class="f"><img src="img/${L.id}_stanza.webp" alt="Stanza nascosta">${L.o.filter(o => o.x > L.r[2]).map(o => `<i class="${o.t}" style="${q(o.x,o.y+.8)}"></i>`).join('')}</div>`;
+  }
+  aggiorna(false);
+}
+function scegli(k) { scelto = k; aggiorna(); }
+function lista() {
+  $('lista').innerHTML = nuovi(L).filter(visibile).map(p => `<button data-k="${esc(p.k)}" class="${p.k === scelto ? 'su' : ''}">${icona(p.t, p)}<span><em>${esc(titolo(p))}</em><br>${esc(p.d || 'Aggiunto da te')}</span><span>${p.voto === 'si' ? 'Mi piace' : p.voto === 'no' ? 'Scartato' : ''}</span></button>`).join('');
+}
+function scheda() {
+  const s = $('scheda');
+  const p = scelto && (scelto[0] === 'o' && L.o[+scelto.slice(1)] || nuovi(L).find(q => q.k === scelto));
+  if (!p) { const n = nuovi(L).filter(x => x.voto !== 'no'), a = n.filter(x => ARMI[x.t] && !x.ruolo).length, c = n.filter(x => x.ruolo).length, re = n.filter(x => x.dopo).length; s.innerHTML = `<h3>${esc(L.nome)}</h3><p>Oggi ha ${L.segreti} segreti. Le proposte ne aggiungono ${n.length - a - c} ${n.length - a - c === 1 ? 'normale' : 'normali'} e ${a} legati a un’arma, di cui ${re || 'nessuno'} solo per chi ricomincia.</p><p>Tocca un punto sulla mappa o nell’elenco: puoi dire se ti piace, scartarlo o lasciarmi una nota.</p>`; return; }
+  if (!p.k) { s.innerHTML = `<h3>${esc(p.n || NOMI[p.t])}</h3><p>${NOMI[p.t]}${p.m ? ', murata in un blocco' : ''}.</p>${p.p ? `<p>Dà ${esc(PREMI[p.p] || p.p)}${p.t === 'lanterna_mostri' ? ' quando i mostri sono battuti' : ', o il pezzo d’arma che manca'}.</p>` : ''}${p.g ? '<p>Deciso: se a Nives mancano pezzi dell’arma del bioma, questa lanterna manda un bagliore per farsi notare.</p>' : ''}${p.a ? `<p>Si apre già oggi con l’arma ${ARMI[p.a][0]}.</p>` : ''}`; return; }
+  s.innerHTML = `<h3>${esc(titolo(p))}</h3><p>${esc(p.d || 'Aggiunto da te.')}</p>${ARMI[p.t] && !p.ruolo ? `<p>${p.dopo ? 'Solo per chi ricomincia: alla prima partita qui l’arma non c’è ancora. Premio: il pezzo di un’arma che manca, oppure energia e punti.' : p.mio ? '' : 'Si può aprire già alla prima partita.'}</p>` : ''}<div class="r"><button data-v="si" aria-pressed="${p.voto === 'si'}">Mi piace</button><button data-v="no" aria-pressed="${p.voto === 'no'}">Scarta</button>${p.mio ? '<button data-v="via">Elimina</button>' : ''}</div><label>Nota<textarea id="nota" placeholder="Che cosa cambieresti?"></textarea></label>${p.r ? `<div class="risposta"><b>Risposta</b><p>${esc(p.r)}</p></div>` : ''}`;
+  $('nota').value = p.nota || ''; $('nota').onchange = e => { cambia(p, {nota:e.target.value}); };
+}
+function righe() {
+  $('righe').innerHTML = LIVELLI.map(l => { const n = nuovi(l).filter(p => p.voto !== 'no'); return `<button class="riga" data-id="${l.id}"><span>${esc(l.nome)}</span><span class="pezzi">${'<u></u>'.repeat(l.segreti)}${n.filter(p => p.t === 'nuovo').map(() => '<u class="n"></u>').join('')}<s></s>${n.filter(p => ARMI[p.t]).map(p => icona(p.t, p)).join('')}</span></button>`; }).join('');
+}
+function aggiorna(vai = true) {
+  spilli(); lista(); scheda(); righe();
+  const b = vai && scelto && $('mappa').querySelector('.su'), v = $('vista');
+  if (b) { const x = parseFloat(b.style.left), y = parseFloat(b.style.top);
+    if (x < v.scrollLeft + 30 || x > v.scrollLeft + v.clientWidth - 30) v.scrollLeft = x - v.clientWidth/2;
+    if (y < v.scrollTop + 30 || y > v.scrollTop + v.clientHeight - 30) v.scrollTop = y - v.clientHeight/2; }
+}
+const tipi = () => { $('tipi').hidden = !metti; $('tipi').innerHTML = '<span>Scegli il tipo, poi tocca il punto sulla mappa:</span>' + ['nuovo',...Object.keys(ARMI)].map(t => `<button data-t="${t}" aria-pressed="${metti === t}">${t === 'nuovo' ? 'Segreto normale' : ARMI[t][0]}</button>`).join(''); };
+const fineMetti = () => { metti = false; tipi(); $('aggiungi').setAttribute('aria-pressed', false); $('vista').classList.remove('metti'); };
+
+$('livelli').innerHTML = Object.keys(BIOMI).map(b => `<div><b>${BIOMI[b]}</b><span>${LIVELLI.filter(l => l.b === b).map(l => `<button data-id="${l.id}">${esc(l.nome)}</button>`).join('')}</span></div>`).join('');
+$('filtri').innerHTML = FILTRI.map(([f,n,t]) => `<button data-f="${f}" aria-pressed="${acceso.has(f)}">${icona(t, f === 'l' || f === 'p' ? {ruolo:f} : {})}${n}</button>`).join('');
+const vaiA = id => { if (location.hash === '#' + id) apri(id); else location.hash = id; };
+$('livelli').onclick = e => { const b = e.target.closest('button'); if (b) vaiA(b.dataset.id); };
+$('righe').onclick = e => { const b = e.target.closest('button'); if (b) { vaiA(b.dataset.id); $('nome').scrollIntoView(); } };
+$('filtri').onclick = e => { const b = e.target.closest('button'); if (!b) return; const f = b.dataset.f; acceso.has(f) ? acceso.delete(f) : acceso.add(f); b.setAttribute('aria-pressed', acceso.has(f)); spilli(); lista(); };
+$('lista').onclick = e => { const b = e.target.closest('button'); if (!b) return; const p = nuovi(L).find(q => q.k === b.dataset.k); if (p && !visibile(p)) $('filtri').querySelector(`[data-f="${filtroDi(p.t)}"]`).click(); scegli(b.dataset.k); };
+$('scheda').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = nuovi(L).find(q => q.k === scelto); if (!p) return;
+  if (b.dataset.v === 'via') { cambia(p, {via:true}); scelto = null; } else cambia(p, {voto:p.voto === b.dataset.v ? '' : b.dataset.v});
+  aggiorna(false);
+};
+$('aggiungi').onclick = () => { if (metti) fineMetti(); else { metti = 'nuovo'; $('aggiungi').setAttribute('aria-pressed', true); $('vista').classList.add('metti'); tipi(); } };
+$('tipi').onclick = e => { const b = e.target.closest('button'); if (b) { metti = b.dataset.t; tipi(); } };
+$('mappa').addEventListener('click', e => {
+  if (!metti) return;
+  e.stopPropagation();
+  const r = $('mappa').getBoundingClientRect(), k = 'm' + Math.random().toString(36).slice(2, 12);
+  const p = {k, liv:L.id, t:metti, mio:true, d:'', x:+((e.clientX - r.left)/px/zoom + L.r[0]).toFixed(1), y:+(L.r[3] - (e.clientY - r.top)/px/zoom).toFixed(1)};
+  cambia(p, {}); fineMetti(); acceso.add(p.t); scelto = k; aggiorna();
+}, true);
+$('annulla').onclick = () => { const [k, prima] = storia.pop(); if (prima) mod[k] = prima; else delete mod[k]; $('annulla').disabled = !storia.length; scrivi(k); aggiorna(false); };
+$('piu').onclick = () => misura(zoom*1.4); $('meno').onclick = () => misura(zoom/1.4); $('tutto').onclick = () => misura(0);
+$('copia').onclick = async () => {
+  const t = Object.entries(mod).filter(([,m]) => !m.via).map(([k,m]) => `${LIVELLI.find(l => l.id === m.liv)?.nome}: ${titolo(m)} a ${m.x}, ${m.y}${m.mio ? ', aggiunto' : ''}${m.voto ? m.voto === 'si' ? ', mi piace' : ', scartato' : ''}${m.nota ? '. ' + m.nota : ''}`).join('\n');
+  try { await navigator.clipboard.writeText(t || 'Nessuna scelta ancora.'); $('stato').textContent = 'Copiato.'; } catch { $('stato').textContent = 'Il browser non permette la copia.'; }
+};
+addEventListener('hashchange', () => apri(location.hash.slice(1)));
+addEventListener('resize', () => misura(zoom));
+apri(location.hash.slice(1));
+
+(async () => {
+  try { db = await window.claude?.use?.('db') ?? null; } catch {}
+  if (!db) { $('stato').textContent = 'Qui le modifiche non si salvano: usa «Copia le mie scelte».'; return; }
+  db.collection('segni').onSnapshot(s => {
+    const visti = new Set();
+    for (const d of s.docs) { visti.add(d.id); if (!salvo[d.id]) mod[d.id] = {...d.data()}; }
+    if (!s.metadata?.fromCache) for (const k in mod) if (!visti.has(k) && !salvo[k]) delete mod[k];
+    if (document.activeElement?.id === 'nota') { spilli(); lista(); righe(); } else aggiorna(false);
+  }, () => { $('stato').textContent = 'Non riesco a leggere le modifiche salvate.'; });
+})();
+}
+</script></body></html>

@@ -6,6 +6,7 @@ exclude:
   - "*.md"
   - armi
   - mostri
+  - mappa-segreti
   - boss.jpg
   - mira-diagonale.jpg
   - riferimento-stile.png
