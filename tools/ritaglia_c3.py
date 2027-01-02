@@ -357,7 +357,7 @@ def oggetti():
                        ("telescopio", (1105, 770, 1310, 980), 0.22)):
         out = riduci(t.pezzo(*q), s, colori=32)
         salva_png(out, cart / f"{nome}.png")
-        print(nome, out.shape[1], out.shape[0])
+        print(nome, out.shape[1], out.shape[0])  # per le punte poi serve tools/disegna_punte.py, che le rifà rosse
     (cart / "oggetti.json").write_text(json.dumps(dati, indent=1))
 
 

@@ -14,7 +14,8 @@ Terza tappa della grotta, dopo la Gola Buia e il Bosco Pallido. Scena `scenes/c_
   rispondono solo alle Campane.
 - **Specchi** (`c3_specchio.gd`): un colpo che li raggiunge ne esce come raggio verso un punto fisso,
   mostrato da un filo di puntini di luce. Il raggio suona i diapason e passa da uno specchio all'altro.
-- **Punte** (`c3_punte.gd`): feriscono anche a sfera. **Agata**: rampe lisce da scendere a sfera.
+- **Punte** (`c3_punte.gd`): feriscono anche a sfera. Aghi rossi e sottili che pulsano, perché non si
+  confondano coi cristalli viola, innocui (Francesco, 2 gennaio 2027; `tools/disegna_punte.py`). **Agata**: rampe lisce da scendere a sfera.
 
 Tutto si supera con le armi di partenza.
 

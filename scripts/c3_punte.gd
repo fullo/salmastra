@@ -1,10 +1,12 @@
 extends Area2D
 ## Punte di cristallo sul terreno o sotto la volta: feriscono chi le tocca, anche raccolto a sfera.
+## Rosse, sottili e con un bagliore che pulsa: i cristalli viola larghi sono innocui (tools/disegna_punte.py).
 
 var larghezza := 116.0  # pixel
 var volta := false
 const DANNO := 14.0
 var _tex: Texture2D
+var _t := 0.0
 
 
 func _ready() -> void:
@@ -21,6 +23,11 @@ func _ready() -> void:
 	z_index = 1
 
 
+func _process(delta: float) -> void:
+	_t += delta
+	Vista.ridisegna(self)
+
+
 func _physics_process(_delta: float) -> void:
 	for b in get_overlapping_bodies():
 		if b.is_in_group("giocatrice"):
@@ -30,6 +37,16 @@ func _physics_process(_delta: float) -> void:
 func _draw() -> void:
 	var w := float(_tex.get_width())
 	var h := float(_tex.get_height())
+	var luce := 0.5 + 0.5 * sin(_t * 3.5)
+	var verso := 1.0 if volta else -1.0
+	# alone caldo: pieno a terra, svanisce in alto e ai lati
+	var m := larghezza * 0.5
+	var alto := Vector2(0, 46.0 if volta else -46.0)
+	var pieno := Color(1.0, 0.25, 0.15, 0.2 + 0.2 * luce)
+	var nulla := Color(pieno, 0.0)
+	draw_polygon([Vector2(-m, 0), Vector2(m, 0), Vector2(m, 0) + alto, Vector2(-m, 0) + alto], [pieno, pieno, nulla, nulla])
+	for v in [-1.0, 1.0]:
+		draw_polygon([Vector2(v * m, 0), Vector2(v * (m + 8.0), 0), Vector2(v * m, 0) + alto], [pieno, nulla, nulla])
 	var x := -larghezza * 0.5
 	while x < larghezza * 0.5:
 		var pezzo := minf(w, larghezza * 0.5 - x)
