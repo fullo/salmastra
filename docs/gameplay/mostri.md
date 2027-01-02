@@ -230,7 +230,7 @@ Attraversa l'arena a mezz'altezza, lascia cadere meduse e batte le ali per sping
 
 Un paguro cresce quanto il guscio che trova. Lui trovò la lanterna del faro, e da quella notte la luce non è più uscita.
 
-Porta sul guscio la lente del faro. Carica, spara mortai di cristallo, colpisce con l'ancora e, alla fine, col raggio della lente. La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, chiudi con un colpo a terra.
+Porta sul guscio la lente del faro. Carica, spara mortai di cristallo, colpisce con l'ancora e, alla fine, col raggio della lente. La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, chiudi con una mina o un colpo a terra sulla lente.
 
 | | |
 |---|---|

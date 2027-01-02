@@ -198,6 +198,16 @@ func _prove() -> void:
 	_verifica("a vita finita il paguro cade a terra", b.stato == "appiglio", b.stato)
 	b.ferisci(50, "lente")
 	_verifica("nell'ultimo appiglio gli spari non bastano", not b._vinto, b._vinto)
+	_verifica("appena caduto l'aiuto non c'è ancora", b._guida == null, b._t)
+	for i in 2:
+		await _attendi(5)
+		b.ferisci(50, "lente")
+	await _attendi(3)
+	_verifica("dopo tre spari a vuoto compaiono ombra e scritta", b._guida != null and liv.hud._consiglio.text == root.get_node("/root/Comandi").adatta(b.AIUTO_FINALE), liv.hud._consiglio.text)
+	_verifica("gli spari a vuoto non tolgono vita al paguro", b.vita == 1 and not b._vinto, b.vita)
+	# la mina posata esattamente dove la posa l'ombra arriva alla lente
+	var punto := Vector2(b.lente_globale().x - b._lato * 2.2 * U + b._lato * 0.6 * U, b.suolo - 8)
+	_verifica("la mina dell'ombra arriva alla lente", punto.distance_to(b.lente_globale()) < 2.6 * U + 0.8 * U, punto.distance_to(b.lente_globale()) / U)
 	var lente: Vector2 = b.lente_globale()
 	await _metti(Vector2(lente.x / U, -lente.y / U + 2.5))
 	await _colpo_a_terra()

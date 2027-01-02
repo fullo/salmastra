@@ -9,13 +9,18 @@ extends Node2D
 ##     a lanterna spenta, volano contro la sua lente.
 ##   Fase 3, la torre: il guscio si spacca, il paguro sale sulla parete. Raggio della lente
 ##     (ripararsi dietro i pilastri; dopo il raggio la lente è fragile), detriti.
-##     Ultimo appiglio: cade a terra stordito, e un colpo a terra sulla lente lo sconfigge.
+##     Ultimo appiglio: cade a terra stordito, e una mina o un colpo a terra accanto alla lente lo sconfigge.
+##     Chi non trova la mossa la vede fare dall'ombra guida, con i tasti (_insegna_finale).
 
 signal sconfitto
 
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
 const Mostro := preload("res://scripts/mostro.gd")
+const OmbraGuida := preload("res://scripts/ombra_guida.gd")
+const AIUTO_FINALE := "Gli spari non bastano: accanto alla lente tieni Giù e dai un tocco a J per posare una mina, oppure fai un colpo a terra."
+const ATTESA_AIUTO := 4.0  # secondi nell'ultimo appiglio prima che arrivi l'aiuto
+const SPARI_A_VUOTO := 3  # o tanti spari sulla lente, se arrivano prima
 
 var nome_boss := "Il Paguro della Lente"
 var livello: Node  # Livello1
@@ -54,6 +59,8 @@ var _scala := 1.0
 var _ultimo_colpo := {}
 var _orologio := 0.0
 var _segnale: Segnale
+var _a_vuoto := 0  # spari andati a vuoto nell'ultimo appiglio
+var _guida: Node2D
 
 const OFFSET_LENTE := {1: Vector2(1, -112), 2: Vector2(-3, -96), 3: Vector2(-17, -46)}
 
@@ -559,9 +566,26 @@ func _fase3(delta: float) -> void:
 				_cambia("appiglio")
 				_anima("f3_aggrappato", 0.5)
 				lente_aperta = true
-				livello.hud.avviso("Colpo a terra sulla lente!", 3.0)
+				livello.hud.avviso("Finiscilo: una mina o un colpo a terra sulla lente!", 3.0)
 		"appiglio":
-			pass
+			if _t > ATTESA_AIUTO or _a_vuoto >= SPARI_A_VUOTO:
+				_insegna_finale()
+
+
+## L'aiuto per il colpo finale: la scritta resta finché serve, e l'ombra posa una mina nel punto giusto,
+## dalla parte del centro dell'arena.
+func _insegna_finale() -> void:
+	livello.hud.suggerisci(AIUTO_FINALE, 0.3)
+	if _guida:
+		return
+	_guida = OmbraGuida.new()
+	_guida.mossa = "mina_ferma"
+	_guida.verso = _lato
+	_guida.tinta = Color(2.2, 1.7, 0.9, 0.9)  # il paguro è ocra come lei: qui deve spiccare
+	_guida.position = Vector2(lente_globale().x - _lato * 2.2 * U, suolo)
+	_guida.imparata = func() -> bool: return _vinto
+	_guida.add_to_group("boss_pezzo")
+	get_parent().add_child(_guida)
 
 
 ## Dove stanno i piedi del paguro su un cornicione (1 destra, -1 sinistra).
@@ -584,12 +608,15 @@ func _presa_corda(ang: float) -> Vector2:
 func ferisci(danno: int, parte: String) -> void:
 	if _vinto or stato in ["ingresso", "ritiro", "guscio", "salita", "caduta", "balzo", "atterraggio"]:
 		return
-	if stato == "appiglio":
-		return  # ora conta solo il colpo a terra sulla lente
 	# ogni parte accusa al più un colpo ogni 0,05 s: la Rosa al massimo non lo scioglie in un attimo
 	if parte != "falena" and _orologio - float(_ultimo_colpo.get(parte, -1.0)) < 0.05:
 		return
 	_ultimo_colpo[parte] = _orologio
+	if stato == "appiglio":  # ora contano solo la mina e il colpo a terra: gli spari rimbalzano, e si vede
+		_a_vuoto += 1
+		Suoni.suona("parata", -6.0)
+		_segnale.parata(_lente.global_position)
+		return
 	var vale := 0
 	if parte == "lente" and lente_aperta:
 		vale = danno * (2 if stato == "fragile" else 1)

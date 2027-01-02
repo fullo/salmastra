@@ -29,6 +29,12 @@ const PASSI := {
 		["corsa", 0.7, -4.5, "A"],
 		["ferma", 1.1, 0.0, ""],
 	],
+	"mina_ferma": [  # la mina posata accanto a un bersaglio, senza allontanarsi: a Nives non fa male
+		["ferma", 0.7, 0.0, ""],
+		["accovacciata", 0.5, 0.0, "S"],
+		["lascia_mina", 0.35, 0.0, "S + J"],
+		["ferma", 1.6, 0.0, ""],
+	],
 	"vento": [
 		["ferma", 0.6, 0.0, ""],
 		["corsa", 0.45, 3.4, "D"],
@@ -71,6 +77,8 @@ const PASSI := {
 }
 
 var mossa := "rotola"
+var verso := 1.0  # -1: la mina la posa verso sinistra (solo "mina_ferma")
+var tinta := Color(COLORE, 0.6)  # più chiara e piena dove lo sfondo ha gli stessi colori
 var quando := Callable()  # se c'è, l'ombra compare solo quando restituisce true
 var soglia: RefCounted  # soglia_arma.gd: con un'arma nuova, dice anche a parole che cosa fare
 var imparata := Callable()  # quando restituisce true l'ombra se ne va
@@ -124,7 +132,7 @@ func _draw() -> void:
 			t -= p[1]
 			x += p[2] * U
 			continue
-		if mossa == "mina" and (x < 0.0 or p[0] == "corsa"):
+		if mossa == "mina" and (x < 0.0 or p[0] == "corsa") or mossa == "mina_ferma" and fmod(_t, durata) > durata - 1.6:
 			_disegna_mina(alfa)
 		if _t_colpo(durata) >= 0.0:
 			match mossa:
@@ -135,7 +143,7 @@ func _draw() -> void:
 		var su := 0.0
 		if p[0] in ["salto", "balzo"]:  # l'arco del doppio salto
 			su = sin(t / p[1] * PI * 0.5) * 2.4 * U if p[0] == "salto" else 2.4 * U * (1.0 - pow(t / p[1], 2.0)) + sin(t / p[1] * PI) * 1.2 * U
-		_disegna_posa(p[0], t, x + p[2] * U * t / p[1], p[2] < 0.0, alfa, su)
+		_disegna_posa(p[0], t, x + p[2] * U * t / p[1], p[2] < 0.0 or verso < 0.0, alfa, su)
 		if p[3] != "":
 			_disegna_tasti(Comandi.adatta_tasti(p[3]), x + p[2] * U * t / p[1], alfa)
 		return
@@ -156,7 +164,7 @@ func _disegna_posa(posa: String, t: float, x: float, a_sinistra: bool, alfa: flo
 	var alto: float = -18.0 - m.y * 0.5 if d["sfera"] else -m.y
 	draw_set_transform(Vector2(roundf(x), -roundf(su)), 0.0, Vector2(-1 if a_sinistra else 1, 1))
 	draw_texture_rect_region(_texture(posa), Rect2(Vector2(-m.x * 0.5, alto), m),
-		Rect2(Vector2(i * m.x, 0), m), Color(COLORE, 0.6 * alfa))
+		Rect2(Vector2(i * m.x, 0), m), Color(tinta, tinta.a * alfa))
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -206,7 +214,7 @@ func _fotogramma(tex: Texture2D, quanti: int, i: int, centro: Vector2, alfa: flo
 
 func _disegna_mina(alfa: float) -> void:
 	var tex: Texture2D = _texture("mina")
-	draw_texture_rect(tex, Rect2(Vector2(roundf(0.6 * U - tex.get_width() * 0.5), -tex.get_height() + 2), tex.get_size()), false, Color(1, 1, 1, 0.85 * alfa))
+	draw_texture_rect(tex, Rect2(Vector2(roundf(verso * 0.6 * U - tex.get_width() * 0.5), -tex.get_height() + 2), tex.get_size()), false, Color(1, 1, 1, 0.85 * alfa))
 
 
 func _disegna_tasti(testo: String, x: float, alfa: float) -> void:

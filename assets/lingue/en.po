@@ -1721,8 +1721,11 @@ msgstr "The shell cracks!"
 msgid "La lente si carica: riparati dietro un pilastro!"
 msgstr "The lens is charging: take cover behind a pillar!"
 
-msgid "Colpo a terra sulla lente!"
-msgstr "Ground slam on the lens!"
+msgid "Finiscilo: una mina o un colpo a terra sulla lente!"
+msgstr "Finish it: a mine or a ground slam on the lens!"
+
+msgid "Gli spari non bastano: accanto alla lente tieni Giù e dai un tocco a J per posare una mina, oppure fai un colpo a terra."
+msgstr "Shots are not enough: next to the lens, hold Down and tap J to lay a mine, or do a ground slam."
 
 #. palestra.gd
 msgid "1. Corri, salta (tieni premuto per saltare più in alto), spara. Tieni Mira ferma per mirare in 8 direzioni da fermo."
@@ -2213,8 +2216,8 @@ msgstr "A hermit crab grows as big as the shell it finds. This one found the lig
 msgid "Porta sul guscio la lente del faro. Carica, spara mortai di cristallo, colpisce con l'ancora e, alla fine, col raggio della lente."
 msgstr "It carries the lighthouse lens on its shell. It charges, fires crystal mortars, strikes with the anchor and, at the end, with the beam of the lens."
 
-msgid "La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, chiudi con un colpo a terra."
-msgstr "The lens can be hurt when it is exposed. In the second phase hit the planted arm, in the third take cover behind the pillars. When it falls, finish it with a ground slam."
+msgid "La lente si ferisce quando è scoperta. Nella seconda fase colpisci il braccio piantato, nella terza riparati dietro i pilastri. Quando cade, chiudi con una mina o un colpo a terra sulla lente."
+msgstr "The lens can be hurt when it is exposed. In the second phase hit the planted arm, in the third take cover behind the pillars. When it falls, finish it with a mine or a ground slam on the lens."
 
 msgid "Ariete di sale"
 msgstr "Salt ram"
