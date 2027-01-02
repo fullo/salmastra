@@ -8,7 +8,8 @@ in unità (U = 29 px).
 
 1. **Le pendici dei relitti** (x -14..110): prime salite, la discesa lunga e il salto del crepaccio.
 2. **I tornanti** (x 110..176): rampe a zig-zag, massi che rotolano giù dalla cima.
-3. **La frana** (x 176..284): ghiaione che cede sotto i piedi, sassi dal costone.
+3. **La frana** (x 176..284): ghiaione che cede sotto i piedi, sassi dal costone (un'ombra a ellisse sul pendio li annuncia e
+   all'impatto è larga quanto il sasso).
 4. **Le prime creste** (x 284..408): ponti di corda, creste strette, l'ultimo pianerottolo.
 
 Poi l'arena (x 408..436), una lastra di roccia che sale a destra.

@@ -47,6 +47,22 @@ func _initialize() -> void:
 	await _attendi(70)
 	_verifica("la lastra di ghiaione cede e si cade", nives.global_position.y > -6.0 * U, nives.global_position / U)
 
+	# --- i sassi dal costone: l'ombra resta fino all'impatto e all'ultimo è larga quanto il sasso ---
+	var costone = get_nodes_in_group("costone")[0]
+	nives.global_position = Vector2(218.0 * U, -8.2 * U)
+	nives.velocity = Vector2.ZERO
+	var ombra_max := 0.0
+	var ombra_in_volo := true
+	var caduti := 0
+	for i in 60 * 5:
+		await physics_frame
+		if is_instance_valid(costone._sasso) and not costone._sasso.is_queued_for_deletion():
+			ombra_max = maxf(ombra_max, costone.ombra())
+			ombra_in_volo = ombra_in_volo and costone.ombra() >= 0.5
+			caduti = 1
+	_verifica("l'ombra del sasso resta finché cade e arriva alla sua larghezza", caduti == 1 and ombra_in_volo and ombra_max > 0.93, [caduti, ombra_in_volo, ombra_max])
+	_verifica("l'ombra segue il pendio", absf(costone._pendio) > 0.2, costone._pendio)
+
 	# --- la Testuggine ---
 	Partita.nuova_partita()
 	Partita.armi_possedute = ["rosa", "dischi"]

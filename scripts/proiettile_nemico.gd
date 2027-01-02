@@ -12,6 +12,7 @@ var gravita := 0.0
 var durata := 3.0
 var danno := 12.0
 var raso_terra := false  # l'onda scorre sul terreno e si ferma solo contro i muri
+var masso := false  # il sasso grande dei costoni: largo quanto l'ombra che lo annuncia
 var _sprite: AnimatedSprite2D
 
 
@@ -21,7 +22,7 @@ func _ready() -> void:
 	collision_mask = 2 if raso_terra else 1 | 2
 	var f := CollisionShape2D.new()
 	var c := CircleShape2D.new()
-	c.radius = 9.0 if aspetto == "onda" else 5.0
+	c.radius = 9.0 if aspetto == "onda" or masso else 5.0
 	f.shape = c
 	add_child(f)
 	body_entered.connect(_su_corpo)
@@ -37,6 +38,12 @@ func _ready() -> void:
 		add_child(b)
 		create_tween().set_loops().tween_property(b, "rotation", TAU, 0.6).from(0.0)
 		return
+	if masso:
+		var m := Sprite2D.new()
+		m.texture = load("res://assets/b_1_montagna/oggetti/masso_piccolo_1.png")
+		add_child(m)
+		create_tween().set_loops().tween_property(m, "rotation", TAU, 1.6).from(0.0)
+		return  # cade in silenzio: il preavviso è l'ombra a terra
 	_sprite = AnimatedSprite2D.new()
 	_sprite.speed_scale = Partita.ritmo
 	_sprite.sprite_frames = _frames() if aspetto != "sasso" else load("res://scripts/montagna/creatura_montagna.gd").fotogrammi("sasso")
@@ -125,7 +132,7 @@ func _muro_davanti() -> bool:
 func _fine() -> void:
 	if is_queued_for_deletion():
 		return
-	Effetti.scintille(get_parent(), global_position, Color(1.0, 0.6, 0.85))
+	Effetti.scintille(get_parent(), global_position, Color(0.78, 0.66, 0.5) if masso else Color(1.0, 0.6, 0.85))
 	if aspetto == "sasso":
 		Suoni.suona("sgretola", -10.0, 1.4)
 	if aspetto == "bullone":
