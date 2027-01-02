@@ -13,6 +13,9 @@ lanterne e segreti in alto) e ha scelto che segua sempre Nives, spostandosi meno
   serve ancora a guardare in alto.
 - Sotto lo stacco, dopo un salto dal muro o dopo 1,3 secondi in aria (correnti, condotte, magneti) la si segue per intero.
 - Le rocce in primo piano scorrono in orizzontale il 5% più del terreno, non più il 20-25%.
+- I mattoni della torre del faro (livello 1) giravano con Nives e correvano quasi il triplo del terreno: Francesco, "fa venire
+  mal di mare". Ora scorrono al 70% del terreno (`TORRE_SCORRE`) e i salti non li muovono. Regola: niente dietro al percorso
+  scorre più del terreno.
 - **Per tappe nuove**: col doppio salto si vede fino a circa 290 pixel (10 unità) sopra l'appoggio. Lanterne e segreti
   da scoprire vanno tenuti sotto questa altezza; oggi il più alto sta a 261 pixel.
 

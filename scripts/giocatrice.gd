@@ -76,6 +76,10 @@ const ALTEZZA_BASSA := 34.0  # da accovacciata
 ## margine su cui gli scontri sono stati tarati, per avere il tempo di impararne le mosse (Francesco).
 ## Vale per i grandi boss e per il bioma A; quelli di fine livello dei biomi B-E hanno la loro `durezza`.
 const DANNO_COI_BOSS := 0.5
+## La levetta si legge dall'angolo, non dai due assi separati: il pollice non è mai perfettamente dritto.
+const LEVETTA_MINIMA := 0.5  # sotto questa spinta (da 0 a 1) la levetta non mira e non accovaccia
+const GIU_LARGO := 50.0  # gradi dalla verticale entro cui la levetta vale Giù (accovacciarsi, mina)
+const MIRA_DRITTA := 28.0  # gradi da una parte e dall'altra delle quattro mire dritte; il resto è diagonale
 const TOCCO_MINA := 0.16  # Giù + Sparo: un tocco posa la mina, tenendo premuto si spara da accovacciata
 const SPINTA_ALTA := 0.8  # quota di velocita_balzo verso l'alto quando si preme solo avanti
 const SALITA_LIBERA := 4.5 * U  # salendo più in fretta di così il secondo salto vince sul salto dal muro
@@ -266,7 +270,10 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 
 	_mira_ferma = Input.is_action_pressed("mira_ferma") and a_terra
 	# Giù da ferma: si accovaccia. Premendo Giù in corsa si continua a correre.
-	var giu := a_terra and iy < -0.5 and not _mira_ferma and _salto_in_memoria <= 0.0
+	var spinta := _spinta_comandi()
+	if _blocco_input > 0.0:
+		spinta.x = 0.0  # appena staccata dal muro i lati non contano
+	var giu := a_terra and _spinge_giu(spinta) and not _mira_ferma and _salto_in_memoria <= 0.0
 	_accovaccia(giu and (accovacciata or absf(ix) < 0.4))
 	var obiettivo := 0.0 if _mira_ferma or accovacciata else ix * velocita_corsa
 	# il vento della tempesta: in piedi frena (o spinge) la corsa
@@ -346,10 +353,11 @@ func _fisica_in_piedi(delta: float, ix: float, iy: float) -> void:
 	velocity.y = minf(velocity.y, caduta_max)
 
 	# Mira in 8 direzioni. A terra, giù da solo non mira in basso (serve Mira ferma).
-	var my := iy
-	if a_terra and my < 0.0 and not _mira_ferma:
-		my = 0.0
-	mira = _direzione_8(ix, my)
+	mira = _mira_ad_angolo(spinta)
+	if a_terra and mira.y < 0.0 and not _mira_ferma:
+		mira = _direzione_8(mira.x, 0.0)
+	if giu and absf(ix) <= 0.3:
+		mira = Vector2.ZERO  # accovacciata, un po' di inclinazione all'indietro non la gira
 	if Comandi.mira_tocco != Vector2.ZERO and not (a_terra and giu):
 		mira = _mira_a_dito(Comandi.mira_tocco, ix, a_terra)
 	if mira == Vector2.ZERO:
@@ -446,6 +454,25 @@ func _direzione_8(x: float, y: float) -> Vector2:
 	var sx := 0.0 if absf(x) < 0.4 else signf(x)
 	var sy := 0.0 if absf(y) < 0.4 else signf(y)
 	return Vector2(sx, sy).normalized()
+
+
+## Dove spingono i comandi (y in su), senza la zona morta dei singoli assi. Con i tasti ogni verso vale 1.
+func _spinta_comandi() -> Vector2:
+	return Vector2(Input.get_action_raw_strength("destra") - Input.get_action_raw_strength("sinistra"),
+			Input.get_action_raw_strength("su") - Input.get_action_raw_strength("giu"))
+
+
+func _spinge_giu(v: Vector2) -> bool:
+	return v.length() >= LEVETTA_MINIMA and v.y < 0.0 and absf(v.x) <= -v.y * tan(deg_to_rad(GIU_LARGO))
+
+
+## Una delle 8 direzioni secondo l'angolo della spinta, o zero se è troppo debole.
+func _mira_ad_angolo(v: Vector2) -> Vector2:
+	if v.length() < LEVETTA_MINIMA:
+		return Vector2.ZERO
+	var stretto := tan(deg_to_rad(MIRA_DRITTA))
+	return Vector2(0.0 if absf(v.x) < absf(v.y) * stretto else signf(v.x),
+			0.0 if absf(v.y) < absf(v.x) * stretto else signf(v.y)).normalized()
 
 
 ## Sul telefono si mira senza muoversi e si corre da una parte sparando dall'altra. Correndo a terra valgono le
