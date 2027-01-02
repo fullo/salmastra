@@ -69,6 +69,13 @@ static func polvere(padre: Node, pos: Vector2) -> void:
 	p.spread = 80.0
 
 
+## La polvere sollevata dai piedi che frenano, lanciata nel verso della corsa.
+static func sbuffo(padre: Node, pos: Vector2, verso: float) -> void:
+	var p := _scoppio(padre, pos, [Color(0.9, 0.78, 0.58), Color(0.7, 0.55, 0.38)], 7, 70.0, 0.35, 2.5, 160.0)
+	p.direction = Vector2(verso, -0.6)
+	p.spread = 25.0
+
+
 static func crollo(padre: Node, blocco: Node2D) -> void:
 	var forma: RectangleShape2D = blocco.get_child(0).shape
 	var p := _scoppio(padre, blocco.global_position, [Color(0.93, 0.9, 0.85), Color(0.78, 0.62, 0.48), Color(0.6, 0.42, 0.3)], 40, 260.0, 1.0, 6.0, 900.0)
