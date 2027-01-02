@@ -185,7 +185,7 @@ func _segreti() -> void:
 	await _tieni(["sinistra"], 14)
 	await _tieni(["destra"], 60)
 	_trovato("e1_balcone")
-	await _tieni(["sinistra"], 42)
+	await _tieni(["sinistra"], 46)
 	await _tieni(["salto", "sinistra"], 18)
 	await _attendi(3)
 	await _tieni(["salto"], 14)
