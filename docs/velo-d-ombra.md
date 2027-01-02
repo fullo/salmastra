@@ -23,8 +23,7 @@ livello finito in 200 secondi ne dava 35.000, tutti i suoi mostri circa 10.000.
   avanzato (`Partita.bonus_tempo`). Nel primo livello: mostri 10.550, tempo fino a 7.030.
 - Negli stage dei boss, dove i mostri comuni non ci sono, si conta il boss: 30.000, tempo fino a 20.000.
 - I boss di fine livello e i segreti restano fuori dal conto: sono uguali per chi corre e per chi combatte.
-- La vita in più arriva ogni 25.000 punti e non più ogni 50.000: con meno punti dal tempo, chi combatte ne avrebbe
-  ricevute circa la metà.
+- La vita in più resta ogni 50.000 punti (Francesco, 2 gennaio 2027): con meno punti dal tempo ne arrivano circa la metà.
 
 ## Nel codice
 

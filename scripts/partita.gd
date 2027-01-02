@@ -26,8 +26,7 @@ const TEMPO_LIMITE := 900.0  # 15 minuti, generoso per esplorare; di più nelle 
 ## terzi dei mostri comuni della tappa; negli stage dei boss, dove non ce ne sono, i due terzi di quanto vale il boss.
 const TEMPO_SUI_MOSTRI := 2.0 / 3.0
 const PUNTI_MEGA_BOSS := 30000
-## Era 50.000, quando un secondo avanzato valeva 50 punti: dimezzata col bonus, le vite arrivano con lo stesso ritmo.
-const SOGLIA_VITA_EXTRA := 25000
+const SOGLIA_VITA_EXTRA := 50000
 const CARICHE_LAMPO := 2
 const LANTERNA_MAX := 100.0
 ## «fascio» è la Torcia: fino alla 0.9.2 si chiamava Fascio della lanterna. La chiave resta quella, è nei salvataggi.
