@@ -709,7 +709,7 @@ func _scava(x0: float, y0: float, x1: float, y1: float) -> void:
 						mat.set_shader_parameter(k, poli.material.get_shader_parameter(k))
 					poli.material = mat
 		return
-	push_error("Niente da scavare in %s, %s" % [x0, y0])
+	push_warning("Niente da scavare in %s, %s" % [x0, y0])
 
 
 ## I livelli che tengono un loro elenco dei blocchi tolgono da lì quello scavato.

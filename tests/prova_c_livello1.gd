@@ -122,7 +122,7 @@ func _guida() -> void:
 # --- Segreti ---------------------------------------------------------------------------------------
 
 func _segreti() -> void:
-	var tutti := get_nodes_in_group("segreto")
+	var tutti := get_nodes_in_group("segreto").filter(func(n): return not n.is_in_group("solo_ripartenza"))
 	_verifica("il livello ha almeno 5 segreti", tutti.size() >= 5 and Partita.segreti_totali == tutti.size() + 4, tutti.size())
 	_verifica("nel livello si assembla l'Eco", Partita.armi_da_assemblare == ["eco"], Partita.armi_da_assemblare)
 	for c in get_nodes_in_group("creatura"):

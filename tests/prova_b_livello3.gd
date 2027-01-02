@@ -36,7 +36,7 @@ func _initialize() -> void:
 func _prove_segreti() -> void:
 	var ids := []
 	for s in liv.get_children():
-		if s.is_in_group("segreto"):
+		if s.is_in_group("segreto") and not s.is_in_group("solo_ripartenza"):
 			ids.append(s.id)
 	_verifica("almeno cinque segreti", ids.size() >= 5, ids)
 	_verifica("i segreti hanno nomi diversi", ids.size() == _unici(ids).size(), ids)

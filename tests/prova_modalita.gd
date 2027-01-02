@@ -111,7 +111,7 @@ func _menu() -> void:
 	await _attendi(5)
 	_verifica("gioco mai finito: si comincia subito, in normale", Partita.in_gioco() and Partita.modalita == "normale", gioco.menu.pagina)
 	gioco._partita_completata()
-	_verifica("finito il gioco si apre la scelta, già su «difficile»", gioco.menu.pagina == "modalita" and _voce() == "modo_difficile", [gioco.menu.pagina, _voce()])
+	_verifica("finito il gioco si apre la scelta, già su «con le tue armi»", gioco.menu.pagina == "modalita" and _voce() == "ricomincia_con_armi", [gioco.menu.pagina, _voce()])
 	_verifica("la partita finita è cancellata, il traguardo resta", Progressi.leggi().is_empty() and Traguardi.finite() == ["normale"], Traguardi.finite())
 	await _attendi(30)
 	await _premi("indietro")
@@ -146,7 +146,7 @@ func _menu() -> void:
 	await _attendi(5)
 	_verifica("ricominciando si può scegliere l'inferno", Partita.in_gioco() and Partita.modalita == "inferno" and Progressi.leggi()["partita"]["modalita"] == "inferno", Partita.modalita)
 	gioco._partita_completata()
-	_verifica("l'inferno finito resta segnato", Traguardi.finite() == ["normale", "inferno"] and "completata" in gioco.menu.voci[2][1], gioco.menu.voci)
+	_verifica("l'inferno finito resta segnato", Traguardi.finite() == ["normale", "inferno"] and "completata" in gioco.menu.voci[3][1], gioco.menu.voci)
 
 
 func _voce() -> String:
