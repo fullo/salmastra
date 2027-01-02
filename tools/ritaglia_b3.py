@@ -225,6 +225,49 @@ def mostri():
 # --- Salamandra di Brina -----------------------------------------------------------------
 
 S_SAL = 0.6
+SUOLO_SAL = 173  # la riga del suolo nel fotogramma ridotto: lì arrivano tutte le zampe posate
+
+
+def appoggia(p, da_x=0):
+    """Porta a terra tutte le zampe posate. Nella tavola la bestia è vista un po' dall'alto: le zampe
+    lontane e quelle di dietro finiscono 4-9 pixel più su di quella davanti, e sulla neve, che in gioco
+    è una linea dritta, sembrano sospese. Si allungano solo le zampe, sotto il ventre; il corpo, la
+    gola e le zampe alzate a metà passo restano dove sono. da_x: prima di lì non ci sono zampe ma schizzi.
+    Lavora sul disegno grande, prima della riduzione, così i bordi restano sfumati come gli altri."""
+    suolo = SUOLO_SAL / S_SAL
+    m = p[..., 3] > 127
+    h, w = m.shape
+    fondo = np.where(m.any(0), h - np.argmax(m[::-1], axis=0), 0).astype(float)
+    fondo[:int(da_x / S_SAL)] = 0
+    if fondo.max() < suolo - 1:  # posa disegnata tutta più su (la sconfitta)
+        giu = int(round(suolo - fondo.max()))
+        p = np.concatenate([np.zeros((giu, w, 4), np.uint8), p[:h - giu]])
+        fondo = np.where(fondo > 0, fondo + giu, 0)
+    posata = fondo > suolo - 12 / S_SAL
+    lab, n = nd.label(nd.binary_closing(np.pad(posata, 9), iterations=4)[9:-9])
+    px, pd = [], []
+    for i in range(1, n + 1):
+        xs = np.nonzero((lab == i) & posata)[0]
+        if len(xs) < 12:
+            continue
+        # zampe vicine si toccano nel profilo: un tratto lungo si divide dove cambia la quota
+        for t in np.array_split(xs, max(1, round(len(xs) / (22 / S_SAL)))):
+            x = t[np.argmax(fondo[t])]
+            px.append(x)
+            pd.append(max(suolo - fondo[x], 0.0))
+    if not px:
+        return p
+    d = np.interp(np.arange(w), px, pd)
+    d = nd.gaussian_filter1d(d, 4 / S_SAL, mode="nearest")
+    su, giu = 142 / S_SAL, 163 / S_SAL  # fra queste quote la zampa si allunga, sotto scende intera
+    fuori = np.empty_like(p)
+    righe = np.arange(h, dtype=float)
+    for x in range(w):
+        k = np.clip((righe - su) / (giu - su), 0, 1)
+        arrivo = righe + d[x] * k
+        da = np.clip(np.interp(righe, arrivo, righe).round().astype(int), 0, h - 1)
+        fuori[:, x] = p[da, x]
+    return fuori
 
 
 def salamandra():
@@ -240,7 +283,9 @@ def salamandra():
     cart = B3 / "salamandra"
     info = {}
     for a, celle in anim.items():
-        pose = [riduci(p[y0:y1, x0:x1], S_SAL, colori=40) for p in celle]
+        # nelle ultime due pose della coda davanti c'è lo schizzo di ghiaccio, non una zampa
+        pose = [riduci(appoggia(p[y0:y1, x0:x1], 85 if a == "coda" and i >= 2 else 0), S_SAL, colori=40)
+                for i, p in enumerate(celle)]
         salva_png(striscia(pose), cart / f"{a}.png")
         info[a] = len(pose)
         fh, fw = pose[0].shape[:2]
@@ -256,9 +301,8 @@ def salamandra():
     xs_c = np.nonzero(m.any(0))[0]
     testa_x = int(xs_c.min())
     righe = np.nonzero(m[:, testa_x:testa_x + 4].any(1))[0]
-    piedi = int(np.nonzero(m.any(1))[0].max())
     info.update({"frame_w": fw, "frame_h": fh, "gola": [round(float(xs.mean()), 1), round(float(ys.mean()), 1)],
-                 "bocca": [testa_x, int(righe.mean())], "piedi": piedi})
+                 "bocca": [testa_x, int(righe.mean())], "piedi": SUOLO_SAL - 1})
     # pezzi: fiato (3 pose), schegge, blocchi (riquadri sull'originale 2336x1752)
     rgb, fg = leggi("salamandra-pezzi.jpg")
 

@@ -20,11 +20,19 @@ signal sconfitta
 
 const U := 29.0
 const ProiettileNemico := preload("res://scripts/proiettile_nemico.gd")
-const VITA := 140
+const VITA := 380  # era 140, quando metà dei colpi giusti si fermava sul muso: lo scontro dura quanto prima
 const MOSSE := ["fiato", "coda", "parete", "fiato", "parete", "coda"]
 const PERCORSO := "res://assets/b_3_cresta/salamandra/"
 const FIATO_LUNGO := 6.0  # unità, dalla bocca
 const FIATO_ALTO := 2.0  # unità sopra il suolo
+const LUNGA := 105.0  # pixel dal centro al muso (e alla coda): a terra non si avvicina di più alla parete
+const PRESA := 4.0 * U  # quota del centro quando è aggrappata alla parete
+## Sagome che fermano i colpi, sul fotogramma rivolto a sinistra. Seguono il disegno, spine comprese. Il danno da
+## contatto invece ha i suoi riquadri, un po' più stretti del corpo.
+const SAGOMA_TESTA := [Vector2(8, 128), Vector2(28, 102), Vector2(62, 94), Vector2(80, 86), Vector2(80, 160), Vector2(26, 160), Vector2(16, 142)]
+const SAGOMA_SPALLE := [Vector2(80, 86), Vector2(100, 68), Vector2(114, 66), Vector2(132, 84), Vector2(132, 158), Vector2(112, 172), Vector2(82, 172), Vector2(80, 142)]
+const SAGOMA_TRONCO := [Vector2(132, 84), Vector2(160, 102), Vector2(186, 114), Vector2(198, 110), Vector2(204, 92), Vector2(216, 98), Vector2(218, 120), Vector2(206, 138), Vector2(184, 146), Vector2(182, 172), Vector2(150, 172), Vector2(132, 158)]
+const SAGOMA_CLAVA := [Vector2(170, 24), Vector2(204, 24), Vector2(216, 66), Vector2(216, 98), Vector2(204, 92), Vector2(198, 88), Vector2(170, 80)]
 ## animazione -> [fotogrammi al secondo, in ciclo]
 const ANIMAZIONI := {"cammina": [9.0, true], "carica": [2.4, false], "soffio": [10.0, true], "coda": [6.5, false], "sconfitta": [2.2, false]}
 
@@ -52,8 +60,9 @@ var _pezzi: Node2D
 var _sprite: AnimatedSprite2D
 var _fiato: Sprite2D
 var _bocca := Vector2(-101, -45)  # nel disegno rivolto a sinistra, piedi in (0, 0)
-var _area_corpo: Area2D
-var _area_coda: Area2D
+var _testa: Area2D
+var _spalle: Area2D
+var _clava: Area2D
 var _area_sacco: Area2D
 var _segni: Array = []  # [x, tempo] dei blocchi in arrivo
 var _onde: Array = []  # [x, verso] delle onde d'urto
@@ -102,12 +111,19 @@ func _ready() -> void:
 	_fiato.visible = false
 	_fiato.position = _bocca + Vector2(8, 4)
 	_pezzi.add_child(_fiato)
-	_area_corpo = _area(Vector2(140, 56), Vector2(-14, -36))
-	_area_corpo.body_entered.connect(_su_contatto)
-	_area_coda = _area(Vector2(46, 60), Vector2(80, -60))
-	_area_coda.body_entered.connect(_su_contatto)
-	_area_sacco = _area(Vector2(30, 28), gola)
-	_area_sacco.set_meta("parte", "sacco")
+	_contatto(Vector2(140, 56), Vector2(-14, -36))
+	_contatto(Vector2(46, 60), Vector2(80, -60))
+	_testa = _sagoma(SAGOMA_TESTA, centro)
+	_spalle = _sagoma(SAGOMA_SPALLE, centro)
+	_sagoma(SAGOMA_TRONCO, centro)
+	_clava = _sagoma(SAGOMA_CLAVA, centro)
+	# il sacco è grande quanto la gola accesa nel disegno
+	_area_sacco = _bersaglio(gola, "sacco")
+	var r := RectangleShape2D.new()
+	r.size = Vector2(56, 56)
+	var f := CollisionShape2D.new()
+	f.shape = r
+	_area_sacco.add_child(f)
 	_cambia("entrata")
 	_dir = -1.0
 	global_position = Vector2(x_destra + 2.0 * U, suolo - 9.0 * U)
@@ -126,11 +142,10 @@ func _pezzo(file: String, pos: Vector2, tinta := Color.WHITE, centrato := true, 
 	return s
 
 
-func _area(misura: Vector2, pos: Vector2) -> Area2D:
+## Riquadro che fa male a Nives se lo tocca; i colpi non lo vedono.
+func _contatto(misura: Vector2, pos: Vector2) -> void:
 	var a := Area2D.new()
-	a.set_script(Bersaglio)
-	a.boss = self
-	a.collision_layer = 4
+	a.collision_layer = 0
 	a.collision_mask = 2
 	var f := CollisionShape2D.new()
 	var r := RectangleShape2D.new()
@@ -138,9 +153,40 @@ func _area(misura: Vector2, pos: Vector2) -> Area2D:
 	f.shape = r
 	a.add_child(f)
 	a.position = pos
-	a.set_meta("parte", "corpo")
+	a.body_entered.connect(_su_contatto)
+	_pezzi.add_child(a)
+
+
+func _bersaglio(pos: Vector2, parte: String) -> Area2D:
+	var a := Area2D.new()
+	a.set_script(Bersaglio)
+	a.boss = self
+	a.collision_layer = 4
+	a.collision_mask = 0
+	a.position = pos
+	a.set_meta("parte", parte)
 	_pezzi.add_child(a)
 	return a
+
+
+## Bersaglio a forma di sagoma (punti nel fotogramma); la sua posizione è il centro della sagoma.
+func _sagoma(punti: Array, centro: Vector2) -> Area2D:
+	var mezzo := Vector2.ZERO
+	for p in punti:
+		mezzo += p / punti.size()
+	var a := _bersaglio(mezzo - centro, "corpo")
+	var c := CollisionPolygon2D.new()
+	c.polygon = PackedVector2Array(punti.map(func(p): return p - mezzo))
+	a.add_child(c)
+	return a
+
+
+## Col sacco acceso la testa non gli fa da scudo, e sulla parete, dove dà la schiena all'arena, nemmeno le spalle:
+## un colpo mirato alla gola accesa ci arriva. La clava ferma i colpi solo quando è alzata.
+func _aggiorna_sagome() -> void:
+	_testa.collision_layer = 0 if sacco_acceso else 4
+	_spalle.collision_layer = 0 if sacco_acceso and _parete > 0.0 else 4
+	_clava.collision_layer = 4 if _sprite.animation in [&"coda", &"soffio"] else 0
 
 
 func _cambia(s: String) -> void:
@@ -166,6 +212,7 @@ func _physics_process(delta: float) -> void:
 	_aggiorna_segni(delta)
 	_aggiorna_onde(delta)
 	_anima_pezzi(delta)
+	_aggiorna_sagome()
 	queue_redraw()
 
 
@@ -191,7 +238,7 @@ func _cammina(delta: float) -> void:
 	if absf(dx) > 2.0 * U:
 		_dir = signf(dx)
 	var v := (3.4 if furia else 2.4) * U
-	global_position.x = clampf(global_position.x + _dir * v * delta, x_sinistra + 3.5 * U, x_destra - 3.5 * U)
+	global_position.x = clampf(global_position.x + _dir * v * delta, x_sinistra + LUNGA, x_destra - LUNGA)
 	_passo += delta * 6.0
 	if _tempo_stato >= _a.x:
 		var m: String = MOSSE[_mossa % MOSSE.size()]
@@ -323,22 +370,22 @@ func _inizia_parete() -> void:
 	_cambia("parete")
 	var a_destra := global_position.x > (x_sinistra + x_destra) * 0.5
 	_dir = 1.0 if a_destra else -1.0  # corre verso la parete
-	_a = Vector2(x_destra - 1.2 * U if a_destra else x_sinistra + 1.2 * U, suolo)
+	_a = Vector2(x_destra if a_destra else x_sinistra, suolo)
 	_sputi = 0
 
 
 func _parete_stato(delta: float) -> void:
-	var muro := _a.x
-	var verso_muro := signf(muro - global_position.x)
-	if _parete <= 0.0 and absf(global_position.x - muro) > 4.0:
-		global_position.x += verso_muro * 5.0 * U * delta
+	# corre finché tocca la parete col muso
+	var arrivo := _a.x - _dir * LUNGA
+	if _parete <= 0.0 and absf(global_position.x - arrivo) > 1.0:
+		global_position.x = move_toward(global_position.x, arrivo, 5.0 * U * delta)
 		_passo += delta * 10.0
 		_tempo_stato = 0.0
 		return
-	# arrampicata: il corpo si raddrizza sulla parete, la testa in alto, il ventre verso l'arena
+	# arrampicata: il corpo si raddrizza, la testa in alto, le zampe sulla parete
 	if _tempo_stato < 0.7:
 		_parete = clampf(_tempo_stato / 0.5, 0.0, 1.0)
-		global_position.y = suolo - _parete * 4.0 * U
+		_aggrappa()
 		_passo += delta * 10.0
 		return
 	var colpi := 5 if furia else 3
@@ -354,15 +401,19 @@ func _parete_stato(delta: float) -> void:
 	# si lascia cadere
 	_accendi(false)
 	_parete = maxf(_parete - delta * 4.0, 0.0)
-	global_position.y = minf(global_position.y + 18.0 * U * delta, suolo)
-	if global_position.y >= suolo and _parete <= 0.0:
-		global_position.y = suolo
-		global_position.x = clampf(global_position.x, x_sinistra + 3.5 * U, x_destra - 3.5 * U)
+	_aggrappa()
+	if _parete <= 0.0:
 		Suoni.suona("colpo_a_terra", 0.0, 0.7)
 		Effetti.scuoti(0.6)
 		_onda(global_position.x)
 		_dir = -_dir
 		_vai_a_camminare()
+
+
+## Posizione fra il suolo (_parete 0) e la parete (1): il muso e le zampe scorrono sul muro senza entrarci.
+func _aggrappa() -> void:
+	var giro := _parete * PI * 0.5
+	global_position = Vector2(_a.x - _dir * LUNGA * cos(giro), suolo - PRESA * sin(giro))
 
 
 func _sputa() -> void:
@@ -434,8 +485,11 @@ func _sconfitta_inizia() -> void:
 
 
 func _sconfitta() -> void:
-	_parete = maxf(_parete - Partita.passo(get_physics_process_delta_time()) * 3.0, 0.0)
-	global_position.y = lerpf(global_position.y, suolo, 0.2)
+	if _parete > 0.0:
+		_parete = maxf(_parete - Partita.passo(get_physics_process_delta_time()) * 3.0, 0.0)
+		_aggrappa()
+	else:
+		global_position.y = lerpf(global_position.y, suolo, 0.2)
 	_anima("sconfitta")
 	if _tempo_stato > 0.8 and _tempo_stato < 3.0:
 		_pezzi.position = Vector2(randf_range(-2, 2), randf_range(-1, 1))
@@ -467,17 +521,21 @@ func _anima_pezzi(_delta: float) -> void:
 		"entrata", "cammina":
 			_anima("cammina")
 		"parete":
-			# corre e si arrampica; ferma, aggrappata, mentre sputa
-			_anima("cammina")
-			if _parete >= 1.0 and global_position.y <= suolo - 3.9 * U:
-				_sprite.pause()
+			# corre e si arrampica; ferma, aggrappata e con la gola accesa, mentre sputa
+			if sacco_acceso:
+				_anima("carica", 0.0)
+				_sprite.frame = 2
+			else:
+				_anima("cammina")
+				if _parete >= 1.0:
+					_sprite.pause()
 
 
 func _draw() -> void:
 	# anello di segnale attorno al sacco acceso
 	if sacco_acceso and stato != "sconfitta":
 		var c := to_local(sacco_globale())
-		var r := 24.0 + 4.0 * sin(_t * 8.0)
+		var r := 32.0 + 4.0 * sin(_t * 8.0)
 		draw_arc(c, r, 0.0, TAU, 32, Color(1.0, 0.85, 0.4, 0.75), 2.0)
 		draw_arc(c, r + 5.0, 0.0, TAU, 32, Color(1.0, 0.6, 0.2, 0.35), 1.0)
 	# segni a terra dei blocchi in arrivo: freccia e lama di luce, come per i mortai del Paguro
