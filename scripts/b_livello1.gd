@@ -102,18 +102,17 @@ func _zona1() -> void:
 	_suolo(34, 44, 4, "roccia")
 	_montanaro("riccio", Vector2(40, 4))
 	_rampa(Vector2(44, 4), Vector2(52, 7), 12.0, "sentiero")
-	_suolo(52, 64, 7, "roccia")
+	_suolo(52, 69.1, 7, "roccia")
 	_cassa(Vector2(56, 10), "rosa")
 	_oggetto("ometto_basso", Vector2(53.5, 7))
 	_oggetto("cespuglio", Vector2(61, 7))
 	# segreto 1: il gradino di roccia ha il fronte incrinato (colpi, mina o colpo a terra);
 	# il sentiero passa sopra, con un salto
 	_rett(64, 9.2, 69, 9.6, "roccia")
-	_rett(69, 7, 74, 9.6, "roccia")
+	_rett(69, -7, 74, 9.6, "roccia")
 	_falsa(64, 7, 65, 9.2, "roccia")
 	_fondo(65, 7, 69, 9.2, "roccia", 0.4)
 	_segreto(Vector2(67, 7), "b1_cumulo", "rosa")
-	_suolo(64, 69, 7, "roccia", 4.0)
 	_montanaro("gracchio", Vector2(72, 7), {"quota_volo": 6.0})
 	# la discesa lunga: in sfera si arriva al crepaccio con lo slancio per saltarlo
 	_rampa(Vector2(74, 9.6), Vector2(92, -1), 12.0, "ghiaione")
@@ -293,13 +292,14 @@ func _zona4() -> void:
 	_piattaforma(381, 384, 14.5, "relitto")
 	_segreto(Vector2(382.5, 14.5), "b1_sotto_il_ponte", "rosa")
 	_suolo(388, 392, 18, "roccia")
+	# il gradino di roccia per il segreto 6: il piede sta dentro la salita, se no resta sospeso
+	_rett(398, 21, 400, 26, "roccia")
 	_rampa(Vector2(392, 18), Vector2(400, 23), 12.0, "sentiero")
 	# segreto 6: in cima al cairn del pianerottolo, un balzo dalla roccia
 	_suolo(400, ARENA_X0, 23, "roccia")
 	_salvataggio(Vector2(402, 23))
 	_oggetto("ometto_alto", Vector2(405.5, 23))
 	_oggetto("cristalli_1", Vector2(401, 23))
-	_rett(398, 23, 400, 26, "roccia")
 	_piattaforma(396, 399.5, 29.0, "relitto")
 	_segreto(Vector2(397.5, 29.0), "b1_ometto", "energia")
 	_cartello(404, "La prima cresta. Sulla lastra in alto c'è un mucchio di massi che respira.")
