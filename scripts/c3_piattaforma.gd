@@ -8,6 +8,7 @@ const PREAVVISO := 1.5  # secondi di tremito prima di sparire
 enum { SPENTA, SI_FORMA, SOLIDA, TREMA, SI_ROMPE }
 
 var gruppo := ""
+var muta := false  # non c'è un diapason: la fa suonare solo l'Eco
 var misura := "grande"  # "grande" (3,5 unità) o "piccola" (2,3)
 var _stato := SPENTA
 var _resta := 0.0
@@ -76,6 +77,9 @@ func _physics_process(delta: float) -> void:
 	match _stato:
 		SPENTA:
 			_sprite.modulate.a = 0.55 + 0.25 * sin(_t * 2.0)
+			if muta and Partita.porta("eco") and Partita.livello_arma("eco") >= 2:
+				# nessun diapason qui: a chi ha l'Eco i cristalli si fanno notare, gli altri vedono solo dei cristalli spenti
+				_sprite.modulate = Color(1.35, 1.25, 1.5, 1.0) if fmod(_t, 2.6) < 0.35 else Color(1, 1, 1, 0.9)
 		SI_FORMA:
 			if _tempo > 0.14:
 				_posa(SOLIDA)

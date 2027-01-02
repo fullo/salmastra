@@ -19,7 +19,8 @@ stanno nel [README](../README.md).
 ## Segreti
 
 - [Lanterne segrete](gameplay/lanterne-segrete.md): si accendono con la Torcia, dove sono e come si usano.
-- [Mappa dei segreti](gameplay/mappa-segreti.md): progetto dei segreti nuovi e della ripartenza a gioco finito.
+- [Ripartenza](gameplay/ripartenza.md): ricominciare a gioco finito con le armi trovate, e che cosa si apre solo allora.
+- [Mappa dei segreti](gameplay/mappa-segreti.md): progetto dei segreti nuovi.
 
 ## Mostri e difficoltà
 

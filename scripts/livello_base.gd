@@ -19,6 +19,8 @@ const Segreto := preload("res://scripts/segreto.gd")
 const Velo := preload("res://scripts/velo.gd")
 const PassaggioArma := preload("res://scripts/passaggio_arma.gd")
 const SogliaArma := preload("res://scripts/soglia_arma.gd")
+const Argano := preload("res://scripts/argano.gd")
+const Grata := preload("res://scripts/grata.gd")
 const Vaso := preload("res://scripts/vaso.gd")
 const Lanterna := preload("res://scripts/lanterna_segreta.gd")
 const BloccoLanterna := preload("res://scripts/blocco_lanterna.gd")
@@ -105,7 +107,7 @@ func _ready() -> void:
 ## Va richiamata anche dopo Partita.nuova_partita() (dalla schermata del titolo).
 func registra_in_partita() -> void:
 	Partita.ripartisci_punti(_valore_dei_mostri(), scene_file_path.get_file().get_basename())
-	var segreti := get_children().filter(func(n): return n.is_in_group("segreto") or n.is_in_group("lanterna_con_premio") or n.is_in_group("vaso_segreto")).size()
+	var segreti := get_children().filter(func(n): return n.is_in_group("segreto") or n.is_in_group("lanterna_con_premio") or n.is_in_group("vaso_segreto")).filter(func(n): return Partita.ripartenza > 0 or not n.is_in_group("solo_ripartenza")).size()
 	Partita.inizia_livello(scene_file_path if scene_file_path != "" else String(name), segreti, armi_da_trovare)
 
 
@@ -615,15 +617,108 @@ func _segreto(pos: Vector2, id: String, premio := "rosa") -> Node2D:
 
 ## Segreto dell'Eco: tre piattaforme di cristallo a scala sopra un punto piano, e in cima una mensola col premio. Sono
 ## solide solo finché suonano, e qui non c'è un diapason: le fa suonare l'onda dell'Eco, dal livello II. La mensola sta
-## più in alto di un doppio salto. Sempre facoltativo. `pos` è il punto a terra, al centro della scala.
-func _scala_d_eco(pos: Vector2, id: String, tipo := "legno", premio := "eco") -> Node2D:
+## più in alto di un doppio salto. Sempre facoltativo. `pos` è il punto a terra, al centro della scala; con `verso` -1 la
+## mensola sta a sinistra.
+func _scala_d_eco(pos: Vector2, id: String, tipo := "legno", premio := "eco", verso := 1.0) -> Node2D:
 	for i in 3:
 		var p: Node2D = load("res://scripts/c3_piattaforma.gd").new()
 		p.misura = "piccola"
+		p.muta = true
 		p.position = u(pos.x + (1.3 if i % 2 == 0 else -1.3), pos.y + 2.3 * (i + 1))
 		add_child(p)
-	_piattaforma(pos.x - 0.2, pos.x + 3.0, pos.y + 9.1, tipo)
-	return _segreto(Vector2(pos.x + 2.0, pos.y + 9.1), id, premio)
+	_piattaforma(pos.x + (-0.2 if verso > 0.0 else -3.0), pos.x + (3.0 if verso > 0.0 else 0.2), pos.y + 9.1, tipo)
+	return _segreto(Vector2(pos.x + 2.0 * verso, pos.y + 9.1), id, premio)
+
+
+# --- Segreti della ripartenza (docs/gameplay/ripartenza.md) ------------------------------------------
+# Chi gioca la prima volta li vede ma non può aprirli: l'arma che serve si trova più avanti. Nel conto del livello entrano
+# solo per chi ha ricominciato.
+
+func _per_chi_riparte(segreto: Node2D) -> Node2D:
+	segreto.add_to_group("solo_ripartenza")
+	return segreto
+
+
+## Meccanismo della Folgore (argano.gd). `pos` è il piede dell'argano, le altre posizioni sono in unità.
+func _argano(forma: String, pos: Vector2, da: Vector2, a: Vector2, aggancio: Vector2, id: String, scrigno: Variant = null, rinvii := []) -> Node2D:
+	var m := Argano.new()
+	m.forma = forma
+	m.position = u(pos.x, pos.y)
+	m.da = u(da.x, da.y)
+	m.a = u(a.x, a.y)
+	m.aggancio = u(aggancio.x, aggancio.y)
+	m.rinvii = rinvii.map(func(r): return u(r.x, r.y))
+	m.segreto = _per_chi_riparte(_segreto(scrigno if scrigno != null else a, id, "folgore"))
+	add_child(m)
+	return m
+
+
+## Palo con un braccio a cui appendere ciò che l'argano muove: da `x` a `fino`, alto `alto` unità sopra `y`. È solo disegno.
+func _forca(x: float, fino: float, y: float, alto: float) -> void:
+	var palo: Texture2D = load("res://assets/a_3_tempesta/oggetti/fusto.png")
+	var r := PortoOggetti.tre_pezzi(self, palo, u(x, y + alto) - Vector2(10, 6), Vector2(21, alto * U + 8.0), 8, true)
+	r.z_index = -2
+	_trave_di_forca(x, fino, y + alto)
+
+
+func _trave_di_forca(x: float, fino: float, y: float) -> void:
+	var trave: Texture2D = load("res://assets/a_2_porto/scena/trave_bassa.png")
+	var b := PortoOggetti.tre_pezzi(self, trave, u(minf(x, fino) - 0.5, y) - Vector2(0, 10), Vector2((absf(fino - x) + 1.0) * U, 20), 12)
+	b.z_index = -2
+
+
+## Vano chiuso da una grata, per la Calamita (grata.gd). `pos` è il centro in alto del vano: a filo del pavimento, o del soffitto
+## del vano se questo si apre sul fianco sinistro di un gradino (`di_fianco`).
+func _grata(pos: Vector2, id: String, tipo: String, misura := Vector2(2.4, 1.75), di_fianco := false) -> Node2D:
+	var x0 := pos.x - misura.x * 0.5
+	_scava(x0, pos.y - misura.y, x0 + misura.x, pos.y)
+	_fondo(x0, pos.y - misura.y, x0 + misura.x, pos.y, tipo, 0.35)
+	_per_chi_riparte(_segreto(Vector2(pos.x, pos.y - misura.y), id, "calamita"))
+	var g := Grata.new()
+	g.misura = misura * U
+	g.di_fianco = di_fianco
+	g.position = u(pos.x, pos.y)
+	add_child(g)
+	return g
+
+
+## Toglie un rettangolo dal blocco dritto che lo contiene, rifacendolo a pezzi.
+func _scava(x0: float, y0: float, x1: float, y1: float) -> void:
+	# a pixel interi e pari, se no fra un pezzo e l'altro resta una fessura chiara
+	x0 = snappedf(x0, 2.0 / U)
+	x1 = snappedf(x1, 2.0 / U)
+	y0 = snappedf(y0, 2.0 / U)
+	y1 = snappedf(y1, 2.0 / U)
+	for n in get_children():
+		if not n is StaticBody2D or not n.has_meta("blocco") or n.rotation != 0.0:
+			continue
+		var m: Vector2 = n.get_child(0).shape.size * 0.5 / U
+		var b := Rect2(Vector2(n.position.x / U - m.x, -n.position.y / U - m.y), m * 2.0)
+		if not b.grow(0.01).encloses(Rect2(x0, y0, x1 - x0, y1 - y0)):
+			continue
+		var tipo: String = n.get_meta("tipo")
+		_dimentica_blocco(n)
+		n.free()
+		for r in [[b.position.x, b.position.y, x0, b.end.y], [x1, b.position.y, b.end.x, b.end.y], [x0, b.position.y, x1, y0], [x0, y1, x1, b.end.y]]:
+			if r[2] - r[0] > 0.02 and r[3] - r[1] > 0.02:
+				var pezzo := _rett(r[0], r[1], r[2], r[3], tipo)
+				if is_equal_approx(r[3], y0) and not "_blocchi" in self:  # il fondo del vano è roccia viva, senza la crosta di sale del terreno
+					var poli: Polygon2D = pezzo.get_meta("blocco")
+					var mat: ShaderMaterial = _materiale(tipo, (r[3] - r[1]) * 0.5 * U, false).duplicate()
+					for k in ["mezza", "seme"]:
+						mat.set_shader_parameter(k, poli.material.get_shader_parameter(k))
+					poli.material = mat
+		return
+	push_error("Niente da scavare in %s, %s" % [x0, y0])
+
+
+## I livelli che tengono un loro elenco dei blocchi tolgono da lì quello scavato.
+func _dimentica_blocco(corpo: Node) -> void:
+	var elenco = get("_blocchi")
+	if elenco is Array:
+		for i in range(elenco.size() - 1, -1, -1):
+			if elenco[i][0] == corpo:
+				elenco.remove_at(i)
 
 
 ## Lanterna segreta: la accendono la Torcia e, da vicino, l'Eco (vedi lanterna_segreta.gd). `pos` è il centro del vetro.
@@ -700,7 +795,7 @@ func _passaggio_d_arma(arma: String, pos: Vector2, tipo: String, cima := 31.0, l
 func _lezione_arma(arma: String, pos: Vector2, imparata: Callable) -> void:
 	var o: Node2D = load("res://scripts/ombra_guida.gd").new()
 	o.mossa = arma
-	o.quando = func() -> bool: return Partita.porta(arma)
+	o.quando = func() -> bool: return Partita.porta(arma) and Partita.ripartenza == 0  # chi ricomincia la conosce già
 	o.imparata = imparata
 	o.soglia = SogliaArma.new()
 	o.soglia.arma = arma

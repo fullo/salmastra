@@ -39,6 +39,8 @@ const NOMI_BOSS := ["Paguro della Lente", "Gipeto delle Frane", "Talpa della Ste
 static var da_provare := {}
 ## Con --modalita «difficile» e «inferno» si possono scegliere anche senza aver finito il gioco (per provarle).
 static var modalita_aperte := false
+## Con --riparti «Nuova partita» è una ripartenza con tutte le armi al massimo (anche insieme a --livello), per provarla.
+static var da_ripartire := false
 var _modalita_livello := ""  # quella con cui è stato costruito il livello caricato: i mostri ne prendono l'energia
 var _stage := 0
 var livello: Node
@@ -75,11 +77,12 @@ func _ready() -> void:
 	if not da_provare.is_empty():
 		_stage = sequenza().find(da_provare["scena"])
 	modalita_aperte = "--modalita" in OS.get_cmdline_args() + OS.get_cmdline_user_args()
+	da_ripartire = "--riparti" in OS.get_cmdline_args() + OS.get_cmdline_user_args() and not solo_boss
 	if sequenza().is_empty():
 		scena_livello = "res://scenes/palestra.tscn"
 	else:
 		scena_livello = sequenza()[_stage]
-	salva_su_disco = get_tree().get_script() == null and not solo_boss and da_provare.is_empty()
+	salva_su_disco = get_tree().get_script() == null and not solo_boss and da_provare.is_empty() and not da_ripartire
 	con_quadri = salva_su_disco
 	_crea_schermate()
 	menu = Menu.new()
@@ -136,7 +139,8 @@ static func sigla(scena: String) -> String:
 
 ## Le armi e la posizione per il livello da provare.
 func _prepara_prova() -> void:
-	Partita.equipaggia_per_livello(da_provare["bioma"], da_provare["tappa"], da_provare["arma"])
+	if not da_ripartire:
+		Partita.equipaggia_per_livello(da_provare["bioma"], da_provare["tappa"], da_provare["arma"])
 	var qui: Node2D = null
 	for n in livello.get_children():
 		if n.get_script() == Salvataggio and n.position.x <= da_provare["da"] * 29.0 and (qui == null or n.position.x > qui.position.x):
@@ -282,7 +286,21 @@ func _mostra_titolo() -> void:
 	livello.camera.reset_smoothing()
 	Suoni.musica("titolo")
 	menu.apri("titolo", {"salvata": _nome_salvata, "boss": NOMI_BOSS if solo_boss else [], "scelto": _stage,
-		"modalita": _scelta_modalita(), "finite": _finite()})
+		"modalita": _scelta_modalita(), "finite": _finite(), "riparti": "" if _eredita().is_empty() else _modalita_dopo()})
+
+
+## Le armi con cui si è già finito il gioco, {} se non si può ricominciare tenendole.
+func _eredita() -> Dictionary:
+	return Traguardi.eredita() if salva_su_disco else {}
+
+
+## A chi ricomincia con le armi tocca la modalità dopo la più dura che ha finito.
+func _modalita_dopo() -> String:
+	var tutte := Partita.MODALITA.keys()
+	var n := -1
+	for m in _finite():
+		n = maxi(n, tutte.find(m))
+	return tutte[mini(n + 1, tutte.size() - 1)]
 
 
 ## Le modalità in cui il gioco è già stato finito. Chi l'ha finito prima che esistessero si riconosce
@@ -362,6 +380,7 @@ func _su_scelta(voce: String) -> void:
 		return
 	match voce:
 		"nuova": _racconta()
+		"ricomincia_con_armi": _ricomincia_con_le_armi()
 		"continua": _continua_salvata()
 		"riprendi": _riprendi()
 		"armi_scelte":
@@ -438,12 +457,23 @@ func _mostra_quadro(q: CanvasLayer) -> void:
 	q.queue_free()
 
 
-func _nuova_partita() -> void:
-	if Partita.modalita != _modalita_livello:
+## Da capo, a un livello superiore, con le armi trovate. Il livello si ricostruisce perché i premi dipendono dalle armi.
+func _ricomincia_con_le_armi() -> void:
+	Partita.modalita = _modalita_dopo()
+	_nuova_partita(_eredita())
+
+
+func _nuova_partita(eredita := {}) -> void:
+	if Partita.modalita != _modalita_livello and eredita.is_empty():  # con le armi di prima si ricarica qui sotto
 		_carica_livello()
 	Partita.nuova_partita()
 	if solo_boss:
 		Partita.equipaggia_per_bioma(_stage)
+	if da_ripartire:
+		eredita = {"armi_possedute": Partita.ARMI, "livelli_armi": {"rosa": 5, "fascio": 3, "dischi": 3, "valanga": 3, "eco": 3, "folgore": 3, "calamita": 3}}
+	if not eredita.is_empty():
+		Partita.riparti(eredita)
+		_carica_livello(true)
 	if not da_provare.is_empty():
 		_prepara_prova()
 	if livello.has_method("registra_in_partita"):
@@ -536,6 +566,7 @@ func _partita_completata() -> void:
 func _segna_finito() -> void:
 	if salva_su_disco:
 		Traguardi.segna(Partita.modalita)
+		Traguardi.lascia(Partita.eredita())
 
 
 func _notification(cosa: int) -> void:

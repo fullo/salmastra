@@ -14,6 +14,7 @@ var _chiave := ""
 var _potenziata := ""  # l'arma che ha ricevuto il potenziamento (quella in mano, se Nives non ha con sé questa)
 var certo := false  # potenzia la sua arma anche se Nives ne ha in mano un'altra
 var almeno := 0  # porta l'arma almeno a questo livello
+var ricco := false  # energia e punti al posto del potenziamento
 var segue: Node2D  # premio delle lanterne segrete: vola da Nives, ovunque sia
 
 const COLORI := {
@@ -22,6 +23,7 @@ const COLORI := {
 	"energia": Color(0.55, 0.8, 1.0), "lampo": Color(1.0, 0.98, 0.85), "vita": Color(1.0, 0.78, 0.3),
 	"punti": Color(0.8, 0.65, 1.0), "lente": Color(0.7, 0.95, 1.0), "lanterna": Color(1.0, 0.7, 0.3), "mine": Color(1.0, 0.6, 0.4),
 }
+const PUNTI_RICCO := 1000  # al posto di un potenziamento che non serve più (Partita.sprecato)
 const PUNTI := {"punti": 500, "lente": 2000, "vita": 1000}
 
 
@@ -30,6 +32,7 @@ func _ready() -> void:
 	collision_mask = 2
 	add_to_group("premio")
 	_chiave = Partita.chiave_preso(tipo, position)
+	_cambia_se_sprecato()
 	var f := CollisionShape2D.new()
 	var c := CircleShape2D.new()
 	c.radius = 12.0
@@ -37,6 +40,12 @@ func _ready() -> void:
 	add_child(f)
 	body_entered.connect(_su_corpo)
 	z_index = 1
+
+
+func _cambia_se_sprecato() -> void:
+	if Partita.sprecato(tipo):
+		tipo = "energia"
+		ricco = true
 
 
 ## Uscita da una cassa: un piccolo balzo, poi resta sospeso dove si ferma.
@@ -68,6 +77,7 @@ func _physics_process(delta: float) -> void:
 func _su_corpo(corpo: Node) -> void:
 	if not corpo.is_in_group("giocatrice") or is_queued_for_deletion():
 		return
+	_cambia_se_sprecato()  # può essere arrivata al massimo intanto
 	match tipo:
 		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
 			_potenziata = Partita.potenzia(tipo, certo, almeno)
@@ -90,7 +100,7 @@ func _su_corpo(corpo: Node) -> void:
 			corpo.mine_max += 2
 	if tipo != "mine":  # le mine in più non si conservano: se si ricarica, il premio torna
 		Partita.presi_livello[_chiave] = true
-	Partita.punti(PUNTI.get(tipo, 100))
+	Partita.punti(PUNTI_RICCO if ricco else PUNTI.get(tipo, 100))
 	Suoni.suona("premio")
 	Effetti.scintille(get_parent(), global_position, COLORI.get(tipo, Color.WHITE))
 	Effetti.testo(get_parent(), global_position + Vector2(0, -12), _nome())
@@ -102,7 +112,7 @@ func _nome() -> String:
 		"rosa", "fascio", "dischi", "valanga", "eco", "folgore", "calamita":
 			var vale: int = Partita.livello_arma(_potenziata)
 			return tr(Partita.NOMI_ARMI[_potenziata]) + " " + Partita.ROMANI[vale] + (tr(": il V si apre in montagna") if vale < Partita.livelli_armi[_potenziata] else "")
-		"energia": return "Energia"
+		"energia": return tr("Energia") + ("  +%d" % PUNTI_RICCO if ricco else "")
 		"lampo": return "Lampo +1"
 		"vita": return "Vita +1"
 		"lente": return tr("Frammento di lente %d/5") % Partita.frammenti_lente

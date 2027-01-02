@@ -14,6 +14,7 @@ godot --path . --livello=b3 --da=530                  # dal progetto
 
 | Che cosa | Senza l'arma | Con l'arma |
 |---|---|---|
+| Segreti di chi ricomincia | `--livello=a1 --da=640` | `--riparti`: tutte le armi al massimo, si scelgono all'inizio (vale per ogni livello) |
 | Lezione della Valanga | `--livello=b1 --da=245` | aggiungere `--arma` |
 | Passaggio della Valanga | `--livello=b3 --da=538` | aggiungere `--arma` |
 | Lezione dell'Eco | `--livello=c1 --da=180` | aggiungere `--arma` |

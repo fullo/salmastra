@@ -36,6 +36,8 @@ const TESTI_MODALITA := {
 	"inferno": "Mostri veloci come nella difficile, con il triplo dell'energia.\nBasta un tocco per morire.",
 }
 
+const TESTO_RIPARTI := "Da capo, con le armi che hai trovato e i loro potenziamenti.\nQualcosa, lungo la strada, prima non potevi aprirlo."
+
 var scrivi: Callable  # gioco._schermata(titolo, testo, sotto, velo)
 var pagina := ""
 var voci: Array = []  # [nome, testo]
@@ -76,7 +78,7 @@ func chiudi() -> void:
 func scegli_modalita(poi: String) -> void:
 	_poi = poi
 	var finite: Array = _dati["finite"]
-	_entra("modalita", clampi(finite.size(), 0, 2) if poi == "nuova" else Partita.MODALITA.keys().find(Partita.modalita))
+	_entra("modalita", (0 if _dati.get("riparti", "") != "" else clampi(finite.size(), 0, 2)) if poi == "nuova" else Partita.MODALITA.keys().find(Partita.modalita))
 
 
 func aperto() -> bool:
@@ -119,6 +121,8 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			scrivi.call("SALMASTRA", "Solo boss: i cinque mostri più grandi, uno dopo l'altro.\nLa partita salvata non viene toccata." if not boss.is_empty() else "Il mare si è prosciugato da secoli. Il faro della Salina è spento.\nNives Arcà, cercatrice di relitti,\nsale verso la lanterna per riaccenderla.", _aiuto(), 0.45)
 		"modalita":
 			voci = Partita.MODALITA.keys().map(func(m): return ["modo_" + m, tr(Partita.MODALITA[m]["nome"]) + (tr("  (completata)") if m in dati["finite"] else "")])
+			if _poi == "nuova" and dati.get("riparti", "") != "":
+				voci.push_front(["ricomincia_con_armi", tr("Con le tue armi  ·  %s") % tr(Partita.MODALITA[dati["riparti"]]["nome"])])
 			voci.append(["indietro", "Indietro"])
 			_descrivi(clampi(da, 0, voci.size() - 1))
 		"scegli_boss":
@@ -190,7 +194,7 @@ func _riga_conferma() -> String:
 ## Testi delle schermate che cambiano con la voce indicata: per le armi, in basso, i loro pregi.
 func _descrivi(i: int) -> void:
 	if pagina == "modalita":
-		scrivi.call("MODALITÀ", TESTI_MODALITA.get(voci[i][0].trim_prefix("modo_"), ""), "Tocca di nuovo per scegliere" if Comandi.tocco else "", 0.7)
+		scrivi.call("MODALITÀ", TESTO_RIPARTI if voci[i][0] == "ricomincia_con_armi" else TESTI_MODALITA.get(voci[i][0].trim_prefix("modo_"), ""), "Tocca di nuovo per scegliere" if Comandi.tocco else "", 0.7)
 		return
 	var pregio: String = PREGI.get(voci[i][0], "Quelle messe via conservano i potenziamenti: d'ora in poi si riprendono solo in un'officina nascosta." if Partita.ultimo_bioma else "Quelle messe via conservano i potenziamenti: si riprendono dopo il boss del bioma o in un'officina nascosta.")
 	if pagina == "arsenale":

@@ -113,6 +113,7 @@ Le cartelle di `assets/` si chiamano `bioma_tappa_nome`, con le tappe da 1 a 3 p
 ```
 godot --headless --path . --fixed-fps 60 -s tests/prova_menu.gd        # menu, opzioni e salvataggio
 godot --headless --path . --fixed-fps 60 -s tests/prova_modalita.gd    # difficile e inferno
+godot --headless --path . --fixed-fps 60 -s tests/prova_ripartenza.gd  # ricominciare con le armi trovate, e i segreti che si aprono solo allora
 godot --headless --path . --fixed-fps 60 -s tests/prova_movimento.gd   # 37 prove del movimento
 godot --headless --path . --fixed-fps 60 -s tests/prova_comandi.gd     # accovacciarsi, mina, levetta inclinata, secondo salto, origine dei colpi
 godot --headless --path . --fixed-fps 60 -s tests/prova_nemici.gd      # 16 prove delle creature

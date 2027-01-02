@@ -62,6 +62,16 @@ func _costruisci() -> void:
 	_arena()
 	_decori()
 	_lanterne()
+	_segreti_della_ripartenza()
+
+
+## Ciò che si apre solo ricominciando con le armi trovate più avanti (docs/gameplay/ripartenza.md).
+func _segreti_della_ripartenza() -> void:
+	_per_chi_riparte(_scala_d_eco(Vector2(245.2, 0), "r_scala_delle_lastre", "neve"))
+	_grata(Vector2(277.3, 3.7), "r_grata_del_gradino", "neve", Vector2(2.6, 1.7), true)
+	_forca(302.6, 302.6, 9, 9.0)
+	_piattaforma(299.3, 302.3, 16.2, "neve")
+	_argano("passerella", Vector2(303.6, 9), Vector2(302.9, 12.6), Vector2(305.9, 12.6), Vector2(302.9, 15.6), "r_argano_della_cima", Vector2(300.6, 16.2))
 
 
 ## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.

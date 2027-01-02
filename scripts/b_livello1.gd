@@ -66,6 +66,16 @@ func _costruisci() -> void:
 	_zona4()
 	_arena()
 	_lanterne()
+	_segreti_della_ripartenza()
+
+
+## Ciò che si apre solo ricominciando con le armi trovate più avanti (docs/gameplay/ripartenza.md).
+func _segreti_della_ripartenza() -> void:
+	_per_chi_riparte(_scala_d_eco(Vector2(155, 21), "r_scala_del_pianoro", "relitto"))
+	# sotto l'orlo, prima del ponte di corda: una nicchia chiusa da un ponte levatoio
+	_scava(376.6, 14.5, 380, 16.7)
+	_fondo(376.6, 14.5, 380, 16.7, "roccia", 0.35).modulate = Color(0.55, 0.5, 0.56)
+	_argano("ponte", Vector2(374.6, 18), Vector2(380, 14.5), Vector2(382.2, 14.5), Vector2(380.4, 18.1), "r_ponte_levatoio", Vector2(378, 14.5), [Vector2(379, 19.9)])
 
 
 ## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.

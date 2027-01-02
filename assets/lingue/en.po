@@ -1857,6 +1857,13 @@ msgstr ": V unlocks in the mountain"
 msgid "Energia"
 msgstr "Energy"
 
+#. menu.gd: ricominciare a gioco finito con le armi trovate
+msgid "Con le tue armi  ·  %s"
+msgstr "With your weapons  ·  %s"
+
+msgid "Da capo, con le armi che hai trovato e i loro potenziamenti.\nQualcosa, lungo la strada, prima non potevi aprirlo."
+msgstr "From the start, with the weapons you found and their upgrades.\nSome things along the way could not be opened before."
+
 msgid "Lampo +1"
 msgstr "Flash +1"
 

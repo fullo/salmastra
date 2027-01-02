@@ -64,6 +64,16 @@ func _costruisci() -> void:
 	_zona4()
 	_arena()
 	_lanterne()
+	_segreti_della_ripartenza()
+
+
+## Ciò che si apre solo ricominciando con le armi trovate più avanti (docs/gameplay/ripartenza.md).
+func _segreti_della_ripartenza() -> void:
+	# al campo: una lampada su un palo, e accanto una nicchia che al buio non si vede
+	var palo := _oggetto("../../b_1_montagna/oggetti/palo", Vector2(5.2, 0))
+	palo.z_index = -2
+	_argano("nicchia", Vector2(5.9, 0.6), Vector2.ZERO, Vector2(8.2, 0), Vector2.ZERO, "r_lampada_del_campo")
+	_grata(Vector2(248, -10), "r_grata_della_gola", "roccia")
 
 
 ## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.

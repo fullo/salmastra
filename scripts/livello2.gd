@@ -52,6 +52,14 @@ func _costruisci() -> void:
 	_zona3()
 	_arena()
 	_lanterne()
+	_segreti_della_ripartenza()
+
+
+## Ciò che si apre solo ricominciando con le armi trovate più avanti (docs/gameplay/ripartenza.md).
+func _segreti_della_ripartenza() -> void:
+	_per_chi_riparte(_vaso(Vector2(102.5, 1), "r_vaso_delle_terrazze", "valanga"))
+	_argano("cassa", Vector2(313.1, 0), Vector2(317.3, 6.5), Vector2(317.3, 0), Vector2(317.3, 10.5), "r_gru_ferma", null, [Vector2(315.5, 10.5)])
+	_grata(Vector2(383, 0), "r_grata_del_molo", "pietra")
 
 
 ## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.

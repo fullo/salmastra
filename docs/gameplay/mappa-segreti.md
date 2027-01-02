@@ -1,8 +1,9 @@
 # Mappa dei segreti: progetto
 
 Dove mettere i segreti nuovi nei 15 livelli, quelli da aprire con le armi e quelli per chi ricomincia a gioco finito.
-Votata da Francesco il 2 gennaio 2027. **È un progetto: nel gioco ci sono solo le lezioni, i passaggi
-obbligati e il ritorno a piedi, descritti in [armi-di-bioma.md](armi-di-bioma.md).** Lì ci sono anche i posti definitivi, a volte diversi da questi.
+Votata da Francesco il 2 gennaio 2027. **Nel gioco ci sono le lezioni, i passaggi
+obbligati e il ritorno a piedi ([armi-di-bioma.md](armi-di-bioma.md)) e i 20 segreti «solo ripartenza» ([ripartenza.md](ripartenza.md)).** Lì ci sono
+i posti definitivi, a volte un po' diversi da questi. I segreti normali e quelli d'arma della prima partita sono ancora un progetto.
 
 Versione da esplorare, con filtri e ingrandimento: [mappa-segreti/index.html](mappa-segreti/index.html), da aprire in locale.
 

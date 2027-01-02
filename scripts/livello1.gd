@@ -57,6 +57,15 @@ func _costruisci() -> void:
 	_decori()
 	_arena()
 	_lanterne()
+	_segreti_della_ripartenza()
+
+
+## Ciò che si apre solo ricominciando con le armi trovate più avanti (docs/gameplay/ripartenza.md).
+func _segreti_della_ripartenza() -> void:
+	_per_chi_riparte(_vaso(Vector2(68.6, -5), "r_vaso_delle_dune", "valanga"))
+	_per_chi_riparte(_scala_d_eco(Vector2(138, -3), "r_scala_della_pianura", "relitto"))
+	_forca(644, 639.5, -10, 10.4)
+	_argano("mensola", Vector2(645.4, -10), Vector2(640, -2.8), Vector2(640, -9), Vector2(640, 0.4), "r_argano_della_torre", null, [Vector2(644, 0.4)])
 
 
 ## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.
@@ -177,6 +186,8 @@ func _lezione_mina() -> void:
 
 
 func _ombra(mossa: String, pos: Vector2, imparata: Callable) -> void:
+	if Partita.ripartenza > 0:
+		return  # chi ricomincia le mosse le conosce
 	var o := OmbraGuida.new()
 	o.mossa = mossa
 	o.imparata = imparata

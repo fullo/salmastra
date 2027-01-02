@@ -50,6 +50,15 @@ func _costruisci() -> void:
 	_arena()
 	_vesti_tutto()
 	_lanterne()
+	_segreti_della_ripartenza()
+
+
+## Ciò che si apre solo ricominciando con le armi trovate più avanti (docs/gameplay/ripartenza.md).
+func _segreti_della_ripartenza() -> void:
+	_grata(Vector2(148, 4), "r_grata_della_stazione", "roccia", Vector2(2.4, 1.7))
+	_trave_di_forca(180, 185.4, 9.7)
+	_argano("cabina", Vector2(178.1, 5.8), Vector2(185.4, -1.2), Vector2(185.4, 5.8), Vector2(185.4, 9.7), "r_cabina_in_piu", null, [Vector2(180, 9.7)])
+	_per_chi_riparte(_scala_d_eco(Vector2(353, -0.4), "r_scala_del_pilone", "relitto", "eco", -1.0))
 
 
 ## Lanterne segrete (docs/gameplay/lanterne-segrete.md): le accende solo la Torcia e sono tutte facoltative.

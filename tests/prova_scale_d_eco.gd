@@ -4,7 +4,10 @@ extends SceneTree
 
 const U := 29.0
 const SCALE := [["d_livello1", "d1_scala_d_eco", Vector2(188.6, 1)], ["d_livello2", "scala_d_eco", Vector2(216.6, 11.5)],
-	["e_livello1", "e1_scala_d_eco", Vector2(108.6, 3.4)], ["e_livello3", "e3_scala_d_eco", Vector2(89.6, 3)]]
+	["e_livello1", "e1_scala_d_eco", Vector2(108.6, 3.4)], ["e_livello3", "e3_scala_d_eco", Vector2(89.6, 3)],
+	# quelle per chi ricomincia
+	["livello1", "r_scala_della_pianura", Vector2(138, -3)], ["livello3", "r_scala_dell_ammiraglia", Vector2(486, -2)], ["b_livello1", "r_scala_del_pianoro", Vector2(155, 21)],
+	["b_livello2", "r_scala_del_pilone", Vector2(353, -0.4), -1.0], ["b_livello3", "r_scala_delle_lastre", Vector2(245.2, 0), 1.0, 10.0]]
 var falliti := 0
 var liv
 var nives
@@ -14,8 +17,12 @@ var Partita: Node:
 
 
 func _initialize() -> void:
+	await process_frame
+	var solo := OS.get_cmdline_user_args()
 	for s in SCALE:
-		await _scala(s[0], s[1], s[2])
+		if not solo.is_empty() and not s[0] in solo:
+			continue
+		await _scala(s[0], s[1], s[2], s[3] if s.size() > 3 else 1.0, s[4] if s.size() > 4 else 12.0)
 	await _lanterne()
 	print("\nRISULTATO: %s (%d prove fallite)" % ["OK" if falliti == 0 else "ERRORI", falliti])
 	quit(1 if falliti else 0)
@@ -32,7 +39,7 @@ func _apri(scena: String) -> void:
 	Partita.arma = "eco"
 
 
-func _scala(scena: String, id: String, p: Vector2) -> void:
+func _scala(scena: String, id: String, p: Vector2, verso: float, largo: float) -> void:
 	print("\n", scena)
 	await _apri(scena)
 	var gradini := []
@@ -44,7 +51,7 @@ func _scala(scena: String, id: String, p: Vector2) -> void:
 	# lo spazio attorno è libero: niente muri da cui saltare, niente appoggi per aggirare la scala
 	var q := PhysicsShapeQueryParameters2D.new()
 	var r := RectangleShape2D.new()
-	r.size = Vector2(12.0, 8.2) * U
+	r.size = Vector2(largo, 8.2) * U
 	q.shape = r
 	q.transform = Transform2D(0.0, Vector2(p.x, -p.y - 4.3) * U)
 	q.collision_mask = 1
@@ -77,7 +84,7 @@ func _scala(scena: String, id: String, p: Vector2) -> void:
 	for g in gradini:
 		g.risuona(6.0)
 	var mete := gradini.map(func(g): return g.global_position)
-	mete.append(Vector2(p.x + 1.9, -p.y - 9.1) * U)
+	mete.append(Vector2(p.x + 1.9 * verso, -p.y - 9.1) * U)
 	await _porta(p + Vector2(-1.3, 0))
 	var saliti := 0
 	for m in mete:

@@ -114,6 +114,7 @@ var bonus_massimo := 0.0  # il bonus di chi finisse la tappa in zero secondi
 var segreti_totali := 0  # segreti presenti nel livello in corso
 var presi_livello := {}  # premi raccolti e casse aperte nel livello in corso: ricaricandolo non ci sono più
 var _prossima_vita_extra := SOGLIA_VITA_EXTRA
+var ripartenza := 0  # quante volte si è ricominciato a gioco finito tenendo le armi (docs/gameplay/ripartenza.md)
 var rosa_a_cinque := true  # manca nelle partite salvate prima della 0.8.3, quando la Rosa aveva tre livelli
 var causa := ""  # dell'ultima caduta: "energia", "vuoto" o "tempo"
 var sul_posto := false  # l'ultima caduta è contro un boss e restano vite: non si torna alla lanterna
@@ -122,7 +123,7 @@ var _t_caduta := -1.0  # secondi che restano prima della schermata (-1: nessuna 
 ## Ciò che si conserva su disco. Energia, cariche e lanterna di Nives ripartono piene.
 const DA_CONSERVARE := ["modalita", "vite", "punteggio", "tempo", "arma", "livelli_armi", "lampi", "lanterna_max", "frammenti_lente",
 	"segreti_trovati", "armi_possedute", "messe_via", "arsenale_da_rifare", "pezzi", "armi_da_assemblare", "livello_corrente", "segreti_livello",
-	"presi_livello", "_prossima_vita_extra", "rosa_a_cinque"]
+	"presi_livello", "_prossima_vita_extra", "rosa_a_cinque", "ripartenza"]
 
 
 ## La prima parola del nome, dove c'è poco posto: «Rosa», «Torcia», «Dischi».
@@ -159,7 +160,32 @@ func nuova_partita() -> void:
 	segreti_totali = 0
 	presi_livello = {}
 	_prossima_vita_extra = SOGLIA_VITA_EXTRA
+	ripartenza = 0
 	stato = Stato.GIOCO
+	cambiato.emit()
+
+
+## Ciò che passa a chi ricomincia a gioco finito: le armi trovate, i loro livelli e i pezzi di quelle incomplete.
+func eredita() -> Dictionary:
+	return {"armi_possedute": armi_possedute.duplicate(), "livelli_armi": livelli_armi.duplicate(), "pezzi": pezzi.duplicate(),
+		"lanterna_max": lanterna_max, "ripartenza": ripartenza}
+
+
+## Da chiamare dopo nuova_partita(): si riparte da capo con le armi di prima. Vite, punti e segreti sono quelli di una partita nuova;
+## se le armi sono più di quattro si sceglie subito quali portare.
+func riparti(d: Dictionary) -> void:
+	armi_possedute = ARMI.filter(func(a): return a in ARMI_INIZIALI or a in d.get("armi_possedute", []))
+	for a in livelli_armi:
+		livelli_armi[a] = clampi(int(d.get("livelli_armi", {}).get(a, 1)), 1, livello_massimo(a))
+	for a in d.get("pezzi", {}):
+		if PEZZI_ARMI.has(a) and not possiede(a):
+			pezzi[a] = int(d["pezzi"][a])
+	lanterna_max = maxf(float(d.get("lanterna_max", LANTERNA_MAX)), LANTERNA_MAX)
+	lanterna = lanterna_max
+	ripartenza = int(d.get("ripartenza", 0)) + 1
+	arsenale_da_rifare = armi_fra_cui_scegliere().size() > ARMI_MAX
+	if arsenale_da_rifare:
+		messe_via = armi_fra_cui_scegliere().slice(ARMI_MAX)  # una proposta: la schermata dell'arsenale si apre subito
 	cambiato.emit()
 
 
@@ -473,6 +499,10 @@ func inizia_livello(id: String, totali: int, armi_nuove: Array) -> void:
 		livello_corrente = id
 		segreti_livello = {}
 		presi_livello = {}
+		# chi ricomincia può arrivare in un bioma con la sua arma messa via: lì serve, quindi la riprende
+		for a in messe_via.duplicate():
+			if serve_qui(a):
+				messe_via.erase(a)
 	segreti_totali = totali
 	for a in armi_nuove:
 		if not possiede(a) and not a in armi_da_assemblare:
@@ -521,11 +551,19 @@ func potenzia(nome: String, certo := false, almeno := 0) -> String:
 	return nome
 
 
+## Chi ricomincia e trova un potenziamento per un'arma già al massimo riceve energia e punti al suo posto.
+func sprecato(tipo: String) -> bool:
+	if ripartenza == 0 or not livelli_armi.has(tipo):
+		return false
+	var a := tipo if porta(tipo) else arma
+	return livelli_armi[a] >= livello_massimo(a)
+
+
 ## Il livello che un'arma ha davvero qui: vale quello raggiunto, tranne la Rosa (vedi LIVELLI_ROSA).
 func livello_arma(nome: String) -> int:
 	var l: int = livelli_armi[nome]
 	if nome == "rosa":
-		return mini(l, LIVELLI_ROSA - 1) if nel_primo_bioma() else maxi(l, 3)
+		return mini(l, LIVELLI_ROSA - 1) if nel_primo_bioma() and ripartenza == 0 else maxi(l, 3)
 	return l
 
 
