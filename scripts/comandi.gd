@@ -10,6 +10,7 @@ const TASTI := {
 	"salto": [KEY_SPACE],
 	"sparo": [KEY_J, KEY_Z],
 	"rotola": [KEY_K, KEY_SHIFT, KEY_X],
+	"torcia": [KEY_I, KEY_F],
 	"mira_ferma": [KEY_L, KEY_C],
 	"ricomincia": [KEY_R],
 	"cambia_arma": [KEY_Q, KEY_TAB],
@@ -31,12 +32,13 @@ const PULSANTI := {
 	"giu": [JOY_BUTTON_DPAD_DOWN],
 }
 
-## Levetta sinistra: [asse, verso]
+## Levetta sinistra e grilletto: [asse, verso]
 const LEVETTA := {
 	"sinistra": [JOY_AXIS_LEFT_X, -1.0],
 	"destra": [JOY_AXIS_LEFT_X, 1.0],
 	"su": [JOY_AXIS_LEFT_Y, -1.0],
 	"giu": [JOY_AXIS_LEFT_Y, 1.0],
+	"torcia": [JOY_AXIS_TRIGGER_LEFT, 1.0],
 }
 
 
@@ -73,6 +75,7 @@ const A_DITA := [
 	["tieni Giù e dai un tocco a J, oppure J mentre sei a sfera", "leva in giù e un tocco al fuoco, oppure fuoco mentre sei a sfera"],
 	["tieni Giù e dai un tocco a J", "tieni la leva in giù e dai un tocco al fuoco"],
 	["(Q cambia arma)", "(si sceglie in basso)"],
+	["tieni premuto I", "tieni premuto il pulsante con la lanterna"],
 	[" (K)", ""],
 	["premi Giù", "porta la leva in giù"],
 	["premi Su", "porta la leva in su"],
@@ -93,6 +96,7 @@ const A_DITA_EN := [
 	["hold Down and tap J, or press J while you are a ball", "stick down and tap fire, or tap fire while you are a ball"],
 	["hold Down and tap J", "hold the stick down and tap fire"],
 	["(Q switches weapon)", "(pick it at the bottom)"],
+	["hold I", "hold the lantern button"],
 	[" (K)", ""],
 	["press Down", "push the stick down"],
 	["press Up", "push the stick up"],

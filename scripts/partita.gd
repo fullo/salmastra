@@ -45,7 +45,8 @@ const ARMI_INIZIALI := ["rosa", "dischi"]
 ## Nives porta con sé al massimo quattro armi (Francesco, 2026-12-24). Trovata la quinta, sceglie subito quale mettere
 ## via; dopo il boss di ogni bioma ricompone l'arsenale fra tutte quelle trovate. Vedi docs/gameplay/arsenale.md.
 const ARMI_MAX := 4
-## La Torcia, una volta trovata, resta sempre con Nives: apre la strada ai boss (Francesco, 2027-01-02). Conta fra le quattro.
+## La Torcia, una volta trovata, resta sempre con Nives: apre la strada ai boss. Ha un tasto suo e non conta fra le
+## quattro (Francesco, 2027-01-02).
 const ARMA_FISSA := "fascio"
 const ARMI_DI_BIOMA := {"valanga": "b_livello", "eco": "c_livello", "folgore": "d_livello", "calamita": "e_livello"}  # docs/gameplay/armi-di-bioma.md
 ## La Rosa di schegge ha cinque livelli, uno per colpo; le altre armi tre (Francesco). Nel primo bioma si ferma al
@@ -181,6 +182,8 @@ func ripristina(d: Dictionary) -> void:
 				livelli_armi.merge(d[k], true)
 			else:
 				set(k, d[k])
+	while armi_portate().size() < ARMI_MAX and not messe_via.is_empty():
+		messe_via.pop_back()  # partite di quando la Torcia occupava un posto: quello che avanza lo riprende un'arma
 	if not d.has("messe_via") and armi_portate().size() > ARMI_MAX:
 		arsenale_da_rifare = true  # partita salvata prima del limite di quattro armi
 	if not d.has("rosa_a_cinque"):
@@ -229,7 +232,7 @@ func equipaggia_per_bioma(n: int) -> void:
 			if armi_portate().size() > ARMI_MAX:
 				metti_via(armi_possedute.filter(func(x): return porta(x) and not x in ARMI_INIZIALI + [ARMA_FISSA])[0])
 		livelli_armi[a] = maxi(livelli_armi[a], LIVELLO_APPENA_TROVATA[a] if a == trovate[n] else livello_massimo(a))
-	arsenale_da_rifare = armi_possedute.size() > ARMI_MAX
+	arsenale_da_rifare = armi_fra_cui_scegliere().size() > ARMI_MAX
 	vite = maxi(vite, VITE_INIZIALI)
 	cambiato.emit()
 
@@ -427,8 +430,13 @@ func porta(nome: String) -> bool:
 	return possiede(nome) and not nome in messe_via
 
 
+## Quelle che Nives ha con sé, al massimo quattro. La Torcia è a parte.
 func armi_portate() -> Array:
-	return ARMI.filter(porta)
+	return armi_fra_cui_scegliere().filter(porta)
+
+
+func armi_fra_cui_scegliere() -> Array:
+	return ARMI.filter(func(a): return possiede(a) and a != ARMA_FISSA)
 
 
 ## Le armi che non si mettono via: la Torcia mai, quella di un bioma finché si è nei suoi tre livelli.
@@ -490,7 +498,8 @@ func scopri_segreto(id: String, premio: String, sempre_premio := false) -> Dicti
 		if completa:
 			armi_da_assemblare.erase(a)
 			armi_possedute.append(a)
-			arma = a
+			if a != ARMA_FISSA:
+				arma = a
 		cambiato.emit()
 		da_salvare.emit()
 		return {"tipo": "pezzo", "arma": a, "n": mini(pezzi[a], tot), "di": tot, "completa": completa}
@@ -500,13 +509,14 @@ func scopri_segreto(id: String, premio: String, sempre_premio := false) -> Dicti
 
 
 ## Ritorna l'arma che ha ricevuto il potenziamento. Di solito cresce solo l'arma in mano, altrimenti la si impugna;
-## `certo`: cresce comunque. `almeno`: arriva come minimo a quel livello.
+## La Torcia cresce sempre e non si impugna. `certo`: cresce comunque. `almeno`: arriva come minimo a quel livello.
 func potenzia(nome: String, certo := false, almeno := 0) -> String:
 	if not porta(nome):
 		nome = arma  # cassa di un'arma che Nives non ha con sé: potenzia quella in mano
-	if arma == nome or certo:
+	if arma == nome or certo or nome == ARMA_FISSA:
 		livelli_armi[nome] = mini(maxi(livelli_armi[nome] + 1, almeno), livello_massimo(nome))
-	arma = nome
+	if nome != ARMA_FISSA:
+		arma = nome
 	cambiato.emit()
 	return nome
 

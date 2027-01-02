@@ -1,7 +1,8 @@
 # Le armi di Nives
 
-Nives porta quattro armi alla volta e ne può trovare sette. La Rosa e i Dischi ci sono dall'inizio, le altre si
-ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo il suo premio mentre la si ha in mano.
+Nives porta quattro armi alla volta e ne può trovare sei, più la Torcia, che ha un tasto suo. La Rosa e i Dischi ci sono dall'inizio, le altre si
+ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo il suo premio mentre la si ha in mano (la
+Torcia sempre).
 
 - Le distanze sono in unità: Nives è alta 2, lo schermo è largo 22. I disegni sono tutti nella stessa scala.
 - «Boss»: undici boss su venti accettano un colpo alla volta, quindi le raffiche che arrivano insieme contano come un
@@ -45,7 +46,7 @@ Dischi che rimbalzano su pareti, soffitti e pavimento, finché non colpiscono qu
 
 ## Torcia
 
-Un raggio di luce continuo, da girare in ogni direzione tenendo premuto Sparo. Consuma la carica della lanterna. Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene. Alcuni mostri sono immuni alla luce.
+Un raggio di luce continuo, da girare in ogni direzione. Ha un comando suo e si usa insieme all'arma in mano. Consuma la carica della lanterna. Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene. Alcuni mostri sono immuni alla luce.
 
 ![Torcia ai diversi livelli](armi/fascio.png)
 

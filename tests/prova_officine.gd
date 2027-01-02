@@ -22,7 +22,7 @@ func _initialize() -> void:
 	var seq: Array = gioco.sequenza()
 	for i in seq.size():
 		var nome: String = seq[i].get_file().get_basename()
-		_equipaggia(4)
+		_equipaggia(5)
 		gioco._vai_allo_stage(i)
 		await _attendi(15)
 		var officine := get_nodes_in_group("officina").filter(func(n): return not n.is_queued_for_deletion())
@@ -35,7 +35,7 @@ func _initialize() -> void:
 
 func _equipaggia(n: int) -> void:
 	Partita.armi_possedute = Partita.ARMI.slice(0, n)
-	Partita.messe_via = Partita.ARMI.slice(4, n)
+	Partita.messe_via = Partita.ARMI.slice(5, n)
 	Partita.arma = "rosa"
 	Partita.arsenale_da_rifare = false
 
@@ -74,8 +74,8 @@ func _prova(nome: String, o: Node2D) -> void:
 	await _premi("su")
 	await _attendi(15)
 	_verifica("%s: con quattro armi non c'è niente da scegliere" % nome, not paused and not gioco.menu.aperto(), gioco.menu.pagina)
-	_equipaggia(6)
-	var altra := "folgore" if nome.begins_with("c_") else "eco"  # nella grotta l'Eco non si rimette via
+	_equipaggia(7)
+	var altra := "calamita" if nome.begins_with("d_") else "folgore"  # nel deserto la Folgore non si rimette via
 	for giro in 2:
 		await _premi("su")
 		await _attendi(60)

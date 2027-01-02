@@ -83,11 +83,11 @@ func _premi(azione: String) -> void:
 	await process_frame
 
 
-## Dalla grotta in poi le armi trovate sono più di quattro: prima dello scontro si sceglie l'arsenale.
+## Dal deserto in poi le armi trovate sono più di quattro: prima dello scontro si sceglie l'arsenale.
 func _arsenale(gioco: Node, i: int) -> void:
 	await _attendi(70)
-	if i < 2:
-		_verifica("boss %d: con al massimo quattro armi non si sceglie" % (i + 1), not gioco.menu.aperto() and Partita.armi_portate().size() == i + 3, Partita.armi_portate())
+	if i < 3:
+		_verifica("boss %d: con al massimo quattro armi non si sceglie" % (i + 1), not gioco.menu.aperto() and Partita.armi_portate().size() == i + 2, Partita.armi_portate())
 		return
 	_verifica("boss %d: si sceglie l'arsenale, con la proposta già pronta" % (i + 1), gioco.menu.pagina == "arsenale" and paused and Partita.armi_portate().size() == 4 and Partita.porta(ARMI[i + 2]), Partita.armi_portate())
 	await _voce("armi_scelte")

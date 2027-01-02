@@ -21,6 +21,7 @@ COMANDI (si vedono anche nel menu)
   J          sparare            K          rotolare
   S          accovacciarsi      S + J      mina
   L          mira ferma         Q          cambiare arma
+  I          Torcia (tenere premuto)
   E          Lampo del faro     Esc        pausa
 Funziona anche con un joypad.
 
@@ -50,6 +51,7 @@ CONTROLS (they are also shown in the menu)
   J          shoot              K          roll
   S          crouch             S + J      mine
   L          hold aim           Q          switch weapon
+  I          Torch (hold)
   E          Lighthouse Flash   Esc        pause
 It also works with a gamepad.
 

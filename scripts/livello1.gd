@@ -294,7 +294,7 @@ func _zona3() -> void:
 	_mostro("scarabeo", Vector2(360, -12))
 	_mostro("falena", Vector2(368, -8))
 	_cartello(338, "Una lanterna spenta, appesa alla volta. Solo la luce della Torcia può accenderla.")
-	_cartello(352, "Al buio la lanterna illumina poco. Se hai ricomposto la Torcia (Q cambia arma), fa luce lontano, ma attira le falene.")
+	_cartello(352, "Al buio la lanterna illumina poco. Se hai ricomposto la Torcia, tieni premuto I: fa luce lontano, ma attira le falene.")
 	# cunicolo basso: si passa solo rotolando
 	_cartello(378, "Cunicolo basso: tieni premuto K e rotola.")
 	_rett(380, -10.7, 392, -1, "miniera")

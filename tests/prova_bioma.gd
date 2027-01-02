@@ -74,8 +74,8 @@ func _initialize() -> void:
 		_verifica("stage %d: schermata di livello superato" % i, paused and Partita.stato == Partita.Stato.VINTO, Partita.stato)
 		await _premi("salto")
 		await _attendi(10)
-		# dalla grotta in poi le armi trovate sono più di quattro: battuto il boss si ricompone l'arsenale
-		if seq[i - 1].contains("stage_boss_") and Partita.armi_possedute.size() > 4:
+		# dal deserto in poi le armi trovate, Torcia a parte, sono più di quattro: battuto il boss si ricompone l'arsenale
+		if seq[i - 1].contains("stage_boss_") and Partita.armi_fra_cui_scegliere().size() > 4:
 			await _attendi(60)
 			_verifica("stage %d: prima di ripartire si ricompone l'arsenale" % (i + 1), paused and gioco.menu.pagina == "arsenale", gioco.menu.pagina)
 			await _premi("salto")
@@ -102,7 +102,8 @@ func _initialize() -> void:
 			for k in 3:
 				Partita.scopri_segreto("prova_c%d" % k, "rosa")
 			_verifica("tre segreti della grotta ricompongono l'Eco", "eco" in Partita.armi_possedute, Partita.pezzi)
-			await _metti_via_la_nuova(gioco)
+			await _attendi(20)
+			_verifica("nella grotta le armi stanno tutte nei quattro posti", not paused and Partita.armi_portate().size() == 4, Partita.armi_portate())
 		if seq[i].ends_with("d_livello1.tscn"):
 			_verifica("le Dune Lucide annunciano la Folgore", "folgore" in Partita.armi_da_assemblare, Partita.armi_da_assemblare)
 			for k in 3:

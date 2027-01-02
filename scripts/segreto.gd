@@ -63,6 +63,8 @@ static func annuncio(esito: Dictionary) -> String:
 		var nome: String = Partita.tr(Partita.NOMI_ARMI[esito["arma"]])
 		if esito["completa"]:
 			testo += Partita.tr("\n%s: arma completa!") % nome
+			if esito["arma"] == Partita.ARMA_FISSA:
+				testo += "\n" + Comandi.adatta("Mira e tieni premuto I per fare luce.")
 			Suoni.suona("premio")
 		else:
 			testo += Partita.tr("\nPezzo %s %d/%d") % [Partita.tr(Partita.DI_ARMI[esito["arma"]]), esito["n"], esito["di"]]

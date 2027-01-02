@@ -42,7 +42,7 @@ func _testi() -> void:
 	comandi.tocco = true
 	var chiamata := RegEx.create_from_string("(?:_cartello|avviso|suggerisci|_schermata)\\(.*")
 	var scritta := RegEx.create_from_string("\"((?:[^\"\\\\]|\\\\.)*)\"")
-	var tasto := RegEx.create_from_string("(?<![\\w'])(Spazio|Esc|Shift|[JKLQ])(?![\\wì'\\\\])|\\b[Pp]remi\\b")
+	var tasto := RegEx.create_from_string("(?<![\\w'])(Spazio|Esc|Shift|[JKLQ])(?![\\wì'\\\\])|premuto I\\b|\\b[Pp]remi\\b")
 	var restano := []
 	var viste := 0
 	var cartelle := ["res://scripts"]
@@ -157,6 +157,18 @@ func _armi_e_pausa() -> void:
 	var i := armi.find("dischi")
 	await _giu(2, c._casella(i, armi.size()).get_center()); await _su(2)
 	_verifica("toccando un'arma la si impugna", Partita.arma == "dischi", Partita.arma)
+	_verifica("senza la Torcia il suo pulsante non c'è", c._che_cosa_c_e(c._centri["torcia"]) != "torcia" and not "fascio" in c._armi(), c._armi())
+	Partita.armi_possedute.append("fascio")
+	await _giu(2, c._centri["torcia"]); await _attendi(4)
+	_verifica("il pulsante della Torcia la accende, coi Dischi in mano", nives._fascio.visible and Partita.arma == "dischi", Partita.arma)
+	await _su(2); await _attendi(3)
+	_verifica("e lasciandolo si spegne", not nives._fascio.visible, "")
+	armi = c._armi()
+	await _giu(2, c._casella(armi.find("fascio"), armi.size()).get_center()); await _su(2)
+	await _giu(1, c._centri["fuoco"]); await _attendi(4)
+	_verifica("scelta fra le caselle, la accende il fuoco", Partita.arma == "fascio" and nives._fascio.visible, Partita.arma)
+	await _su(1)
+	Partita.prendi_arma("dischi")
 	var lampi: int = Partita.lampi
 	await _giu(2, c._centri["lampo"]); await _attendi(3); await _su(2)
 	_verifica("il Lampo usa una carica", Partita.lampi == lampi - 1, Partita.lampi)

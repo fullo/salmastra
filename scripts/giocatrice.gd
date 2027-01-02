@@ -227,8 +227,15 @@ func _physics_process(delta: float) -> void:
 		# caduta nel vuoto: si perde una vita e si torna all'ultima lanterna
 		if not Partita.precipita():
 			riparti()  # partita già finita o fuori gioco: almeno non continua a cadere
-	_fascio.attivo = not raccolta and _tocco < 0.0 and Partita.arma == "fascio" and Input.is_action_pressed("sparo") and Partita.lanterna > 0.0 and _t_posa <= 0.0
+	_fascio.attivo = not raccolta and _tocco < 0.0 and _tiene_la_torcia() and Partita.lanterna > 0.0 and _t_posa <= 0.0
 	_scegli_animazione()
+
+
+## La Torcia ha un tasto suo e si usa insieme all'arma in mano (Francesco, 2027-01-02). Sui telefoni si può anche
+## impugnare dalle caselle in basso: allora la accende il fuoco.
+func _tiene_la_torcia() -> bool:
+	return Partita.porta(Partita.ARMA_FISSA) and Input.is_action_pressed("torcia") \
+			or Partita.arma == Partita.ARMA_FISSA and Input.is_action_pressed("sparo")
 
 
 # --- In piedi ----------------------------------------------------------------
@@ -1033,7 +1040,7 @@ func _scegli_animazione() -> void:
 			_sprite.speed_scale = clampf(absf(velocity.x) / (9.0 * U), 0.0, 3.0)
 		return
 	var a_terra := is_on_floor()
-	var sparando := Input.is_action_pressed("sparo")
+	var sparando: bool = Input.is_action_pressed("sparo") or _fascio.attivo
 	if _t_alzata > 0.0:
 		_mostra("raccolta", clampi(int(_t_alzata / (5.0 / 24.0) * 5.0), 0, 4))
 	elif _t_colpita > 0.0:

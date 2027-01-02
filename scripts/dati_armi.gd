@@ -27,7 +27,7 @@ const ARMI := {
 		"livelli": ["Un disco, 2 rimbalzi", "Due dischi più forti, 4 rimbalzi", "Tre dischi ancora più forti, 8 rimbalzi"],
 		"tiri": ["3,5", "3,5", "3,5"], "mostri": [7, 21, 42], "boss": [7, 11, 14]},
 	"fascio": {
-		"cosa_fa": "Un raggio di luce continuo, da girare in ogni direzione tenendo premuto Sparo. Consuma la carica della lanterna.",
+		"cosa_fa": "Un raggio di luce continuo, da girare in ogni direzione. Ha un comando suo e si usa insieme all'arma in mano. Consuma la carica della lanterna.",
 		"particolare": "Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene. Alcuni mostri sono immuni alla luce.",
 		"gittata": ["10", "15", "18"], "danno": ["continuo", "continuo", "continuo"], "area": ["raggio", "raggio", "raggio"],
 		"livelli": ["Dura 4,5 secondi, si ricarica in 5,6", "Rivela le pareti false", "Dura 5,7 secondi, si ricarica in 3,7"],

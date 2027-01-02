@@ -22,7 +22,7 @@ lezione, come all'inizio del gioco. Nel mare prosciugato lo fa la Torcia ([velo-
 - **Il ritorno**: in ogni terzo livello una delle tre lanterne è stata spostata vicino alla fine (x 504, 484, 469 e 521). Ne La Cresta
   Bianca la valanga non riparte alle spalle di chi è già passato; ne Il Geode ci sono diapason anche dal lato del ritorno. Senza nemici si
   arriva alla lanterna più lontana in circa un minuto.
-- **Arsenale**: nel suo bioma l'arma non si può mettere via. Dalla grotta in poi, con la Torcia, occupa due dei quattro posti.
+- **Arsenale**: nel suo bioma l'arma non si può mettere via. Occupa uno dei quattro posti; la Torcia ha un tasto suo.
 
 ## Nel codice
 

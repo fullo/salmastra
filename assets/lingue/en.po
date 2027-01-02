@@ -628,8 +628,8 @@ msgstr "Two stronger discs, 4 bounces"
 msgid "Tre dischi ancora più forti, 8 rimbalzi"
 msgstr "Three even stronger discs, 8 bounces"
 
-msgid "Un raggio di luce continuo, da girare in ogni direzione tenendo premuto Sparo. Consuma la carica della lanterna."
-msgstr "A continuous beam of light you can turn in any direction while holding Shoot. It uses up the lantern's charge."
+msgid "Un raggio di luce continuo, da girare in ogni direzione. Ha un comando suo e si usa insieme all'arma in mano. Consuma la carica della lanterna."
+msgstr "A continuous beam of light you can turn in any direction. It has its own button and works together with the weapon in hand. It uses up the lantern's charge."
 
 msgid "Fa poco danno, ma da lontano è la sola che accende le lanterne segrete. Attira le falene. Alcuni mostri sono immuni alla luce."
 msgstr "Does little damage, but it is the only one that lights secret lanterns from afar. Attracts moths. Some monsters are immune to light."
@@ -1235,8 +1235,8 @@ msgid "L'Agarico Vecchio"
 msgstr "The Old Agaric"
 
 #. hud.gd
-msgid "A/D corri  W/S mira  Spazio salta  J spara  S accovacciati  S+J mina (tocco) o tiro basso  K rotola  L mira ferma  Q arma  E Lampo  Esc pausa"
-msgstr "A/D run  W/S aim  Space jump  J shoot  S crouch  S+J mine (tap) or low shot  K roll  L hold aim  Q weapon  E Flash  Esc pause"
+msgid "A/D corri  W/S mira  Spazio salta  J spara  I Torcia  S giù  S+J mina o tiro basso  K rotola  L mira ferma  Q arma  E Lampo  Esc pausa"
+msgstr "A/D run  W/S aim  Space jump  J shoot  I Torch  S crouch  S+J mine or low shot  K roll  L hold aim  Q weapon  E Flash  Esc pause"
 
 msgid "TEMPO %d:%02d"
 msgstr "TIME %d:%02d"
@@ -1303,8 +1303,8 @@ msgstr "The keeper's diary: “The hermit crab has taken the lens. Without the l
 msgid "Una lanterna spenta, appesa alla volta. Solo la luce della Torcia può accenderla."
 msgstr "An unlit lantern, hanging from the vault. Only the light of the Torch can light it."
 
-msgid "Al buio la lanterna illumina poco. Se hai ricomposto la Torcia (Q cambia arma), fa luce lontano, ma attira le falene."
-msgstr "In the dark, the lantern doesn't light much. If you have rebuilt the Torch (Q switches weapon), it shines far, but attracts moths."
+msgid "Al buio la lanterna illumina poco. Se hai ricomposto la Torcia, tieni premuto I: fa luce lontano, ma attira le falene."
+msgstr "In the dark, the lantern doesn't light much. If you have rebuilt the Torch, hold I: it shines far, but attracts moths."
 
 msgid "Cunicolo basso: tieni premuto K e rotola."
 msgstr "A low tunnel: hold K and roll."
@@ -1452,11 +1452,11 @@ msgid "Prima tappa: %s"
 msgstr "First stop: %s"
 
 #. menu.gd
-msgid "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   E Lampo del faro   Esc pausa"
-msgstr "A/D run   W/S aim   Space jump (twice in midair)   J shoot\nK roll   S+J mine   L hold aim   Q switch weapon   E Lighthouse Flash   Esc pause"
+msgid "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   I Torcia   E Lampo   Esc pausa"
+msgstr "A/D run   W/S aim   Space jump (twice in midair)   J shoot\nK roll   S+J mine   L hold aim   Q switch weapon   I Torch   E Flash   Esc pause"
 
-msgid "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   Y Lampo del faro   Start pausa"
-msgstr "stick or d-pad: run and aim   A jump (twice in midair)   X shoot\nB roll   down+X mine   RB hold aim   LB switch weapon   Y Lighthouse Flash   Start pause"
+msgid "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   LT Torcia   Y Lampo   Start pausa"
+msgstr "stick or d-pad: run and aim   A jump (twice in midair)   X shoot\nB roll   down+X mine   RB hold aim   LB switch weapon   LT Torch   Y Flash   Start pause"
 
 msgid "Comandi"
 msgstr "Controls"
@@ -1475,9 +1475,6 @@ msgstr "Encyclopedia"
 
 msgid "Schegge veloci, buone a ogni distanza."
 msgstr "Fast shards, good at any distance."
-
-msgid "Raggio continuo: fa poco danno, ma è la sola luce che accende le lanterne segrete."
-msgstr "Continuous beam: does little damage, but it is the only light that lights secret lanterns."
 
 msgid "Rimbalzano su pareti e soffitti: arrivano anche dietro gli angoli."
 msgstr "They bounce off walls and ceilings: they even reach around corners."
@@ -1650,8 +1647,8 @@ msgstr "%s: complete! But Nives carries only four weapons.\nWhich one do you put
 msgid "Ne porti già quattro: prima mettine via una."
 msgstr "You already carry four: put one away first."
 
-msgid "\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, RB mira ferma, Start pausa"
-msgstr "\nGamepad: A jump, X shoot, B roll, Y Flash, LB weapon, RB hold aim, Start pause"
+msgid "\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, LT Torcia, RB mira ferma, Start pausa"
+msgstr "\nGamepad: A jump, X shoot, B roll, Y Flash, LB weapon, LT Torch, RB hold aim, Start pause"
 
 #. mostro.gd
 msgid "Lo scudo si ricompone"
@@ -1709,8 +1706,8 @@ msgstr "It is about to charge: curl into a ball (K) and roll through it!"
 msgid "Il paguro si ritira nella tempesta"
 msgstr "The hermit crab retreats into the storm"
 
-msgid "Guida le falene sulla lente con la Torcia (Q cambia arma)"
-msgstr "Guide the moths onto the lens with the Torch (Q switches weapon)"
+msgid "Guida le falene sulla lente: tieni premuto I per la Torcia"
+msgstr "Guide the moths onto the lens: hold I for the Torch"
 
 msgid "Abbatti le falene e colpisci la lente scoperta"
 msgstr "Defeat the moths and hit the exposed lens"
@@ -2907,8 +2904,8 @@ msgid "La corazza non regge a lungo: rialzati, o perderai energia. In piedi si r
 msgstr "Your armour can't hold for long: stand up, or you'll lose energy. It recharges in 5 seconds while you stand."
 
 #. velo.gd
-msgid "Un velo d'ombra chiude la strada: accendi la sua lanterna con la Torcia (Q cambia arma)."
-msgstr "A veil of shadow blocks the way: light its lantern with the Torch (Q switches weapon)."
+msgid "Un velo d'ombra chiude la strada: tieni premuto I e accendi la sua lanterna con la Torcia."
+msgstr "A veil of shadow blocks the way: hold I and light its lantern with the Torch."
 
 msgid "Solo la luce della Torcia scioglie questo velo. Ne hai %d pezzi su %d: gli altri sono nei segreti, alle tue spalle."
 msgstr "Only the light of the Torch dissolves this veil. You have %d of its %d pieces: the rest are in the secrets behind you."
@@ -2932,5 +2929,5 @@ msgstr "There is no way through yet. Go back: the unlit lanterns are glowing."
 msgid "Quest'arma resta con Nives: qui serve per arrivare al boss."
 msgstr "This weapon stays with Nives: she needs it here to reach the boss."
 
-msgid "La Torcia resta con Nives: apre la strada ai boss."
-msgstr "The Torch stays with Nives: it opens the way to the bosses."
+msgid "Mira e tieni premuto I per fare luce."
+msgstr "Aim and hold I to shine it."

@@ -10,9 +10,8 @@ per raggiungere i boss e non si può sostituire con un'altra arma. Negli altri b
 - **Chi non ha la Torcia** legge quanti pezzi gli mancano. Può succedere solo nel primo livello: da lì in poi ce l'hanno tutti.
 - **Il ritorno**: accanto al velo della Sentinella, solo per chi è senza Torcia, c'è una galleria (ci si entra a sfera)
   che riporta alla rupe. Da lì in avanti ci sono quattro segreti, e per la Torcia bastano tre pezzi: nessuno resta bloccato.
-- **Arsenale**: la Torcia conta fra le quattro armi e non si mette via ([arsenale.md](arsenale.md)).
-- **Partite salvate prima**: chi era oltre il primo livello senza la Torcia la riceve; chi l'aveva messa via la riprende e,
-  se le armi diventano cinque, ricompone l'arsenale.
+- **Arsenale**: la Torcia ha un tasto suo e non conta fra le quattro armi ([arsenale.md](arsenale.md)).
+- **Partite salvate prima**: chi era oltre il primo livello senza la Torcia la riceve; chi l'aveva messa via la riprende.
 
 ## Punti
 

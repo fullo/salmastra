@@ -10,8 +10,9 @@ const RIGHE := [["Gittata", "gittata"], ["Danno per colpo", "danno"], ["Area", "
 	["Danno al secondo, mostri", "mostri"], ["Danno al secondo, boss", "boss"], ["Effetto", "livelli"]]
 const INIZIO := """# Le armi di Nives
 
-Nives porta quattro armi alla volta e ne può trovare sette. La Rosa e i Dischi ci sono dall'inizio, le altre si
-ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo il suo premio mentre la si ha in mano.
+Nives porta quattro armi alla volta e ne può trovare sei, più la Torcia, che ha un tasto suo. La Rosa e i Dischi ci sono dall'inizio, le altre si
+ricompongono coi pezzi nascosti nei segreti. Ogni arma si potenzia raccogliendo il suo premio mentre la si ha in mano (la
+Torcia sempre).
 
 - Le distanze sono in unità: Nives è alta 2, lo schermo è largo 22. I disegni sono tutti nella stessa scala.
 - «Boss»: undici boss su venti accettano un colpo alla volta, quindi le raffiche che arrivano insieme contano come un

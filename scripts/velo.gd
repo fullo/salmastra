@@ -63,7 +63,7 @@ func _di_che_cosa_manca() -> void:
 	if hud == null:
 		return
 	if Partita.porta("fascio"):
-		hud.suggerisci("Un velo d'ombra chiude la strada: accendi la sua lanterna con la Torcia (Q cambia arma).")
+		hud.suggerisci("Un velo d'ombra chiude la strada: tieni premuto I e accendi la sua lanterna con la Torcia.")
 	else:
 		hud.suggerisci(tr("Solo la luce della Torcia scioglie questo velo. Ne hai %d pezzi su %d: gli altri sono nei segreti, alle tue spalle.") % [
 			Partita.pezzi.get("fascio", 0), Partita.PEZZI_ARMI["fascio"]], 9.0)

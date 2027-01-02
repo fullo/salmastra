@@ -233,7 +233,10 @@ func _prove_regole() -> void:
 	await _tieni(["sparo"], 40)
 	_verifica("la Torcia consuma la lanterna", Partita.lanterna < carica - 10.0, Partita.lanterna)
 	Partita.cambia_arma()
-	_verifica("Q passa all'arma successiva", Partita.arma == "dischi", Partita.arma)
+	_verifica("Q passa alle altre armi, non alla Torcia", Partita.arma == "rosa", Partita.arma)
+	carica = Partita.lanterna
+	await _tieni(["torcia"], 40)
+	_verifica("la Torcia si accende col suo tasto, con la Rosa in mano", Partita.lanterna < carica - 10.0 and Partita.arma == "rosa", Partita.lanterna)
 	Partita.arma = "rosa"
 
 	# Energia e vite

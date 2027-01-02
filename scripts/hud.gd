@@ -70,7 +70,7 @@ func _ready() -> void:
 	_avviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_avviso)
 	_aiuto = _etichetta(9)
-	_aiuto.text = "A/D corri  W/S mira  Spazio salta  J spara  S accovacciati  S+J mina (tocco) o tiro basso  K rotola  L mira ferma  Q arma  E Lampo  Esc pausa"
+	_aiuto.text = "A/D corri  W/S mira  Spazio salta  J spara  I Torcia  S giù  S+J mina o tiro basso  K rotola  L mira ferma  Q arma  E Lampo  Esc pausa"
 	_aiuto.anchor_top = 1.0
 	_aiuto.anchor_bottom = 1.0
 	_aiuto.offset_top = -16

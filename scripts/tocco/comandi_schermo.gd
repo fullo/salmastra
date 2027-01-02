@@ -15,6 +15,7 @@ const PULSANTI := {
 	"salto": [Vector2(-34, -50), 26.0],
 	"rotola": [Vector2(-38, -108), 21.0],
 	"lampo": [Vector2(-92, -138), 19.0],
+	"torcia": [Vector2(-156, -108), 19.0],
 }
 const FONDO := Color(0.12, 0.05, 0.1, 0.5)
 const BRONZO := Color(0.9, 0.62, 0.38, 0.75)
@@ -191,6 +192,8 @@ func _che_cosa_c_e(p: Vector2) -> String:
 	var meglio := ""
 	var vicino := 1.0
 	for b in _centri:
+		if b == "torcia" and not _ha_torcia():
+			continue
 		var d: float = p.distance_to(_centri[b]) / (_raggi[b] + MARGINE)
 		if d < vicino:
 			vicino = d
@@ -223,6 +226,7 @@ func _applica() -> void:
 	_tieni("salto", 1.0 if "salto" in _dita.values() else 0.0)
 	_tieni("rotola", 1.0 if _rotola else 0.0)
 	_tieni("lampo", 1.0 if "lampo" in _dita.values() else 0.0)
+	_tieni("torcia", 1.0 if "torcia" in _dita.values() else 0.0)
 	if "fuoco" in _dita.values():
 		Comandi.mira_tocco = direzione_mira((_fuoco_a - _fuoco_da) / (RAGGIO_LEVA * _s))
 	elif not _spara_col_salto and _t - _fuoco_lasciato >= PASSA:
@@ -292,7 +296,7 @@ func _process(delta: float) -> void:
 	# si ridisegna solo quando qualcosa cambia
 	var ora := [modo, _uscita(), col_joypad]
 	if modo == "gioco" and not col_joypad:
-		ora += [_dita.values(), _leva_a - _leva_da, _leva_da, _fuoco_a - _fuoco_da, _fuoco_da, _rotola, Partita.lampi, Partita.arma, _armi(), _posa_mina()]
+		ora += [_dita.values(), _leva_a - _leva_da, _leva_da, _fuoco_a - _fuoco_da, _fuoco_da, _rotola, Partita.lampi, Partita.arma, _armi(), _posa_mina(), _ha_torcia()]
 	if ora != _ultimo_disegno:
 		_ultimo_disegno = ora
 		queue_redraw()
@@ -300,8 +304,15 @@ func _process(delta: float) -> void:
 
 # --- Disegno ---------------------------------------------------------------------------------
 
+func _ha_torcia() -> bool:
+	return Partita.porta(Partita.ARMA_FISSA)
+
+
+## Le caselle in basso. La Torcia, che ha anche il suo pulsante, qui si può impugnare: così il fuoco la orienta (Francesco, 2027-01-02).
 func _armi() -> Array:
 	var armi: Array = Partita.armi_portate()
+	if _ha_torcia():
+		armi.append(Partita.ARMA_FISSA)
 	return armi if armi.size() > 1 else []
 
 
@@ -369,6 +380,13 @@ func _draw() -> void:
 	draw_texture(ico, (c - ico.get_size() * 0.5).round())
 	if Partita.lampi > 0:
 		_scritta(c + Vector2(_raggi["lampo"] - 9.0, _raggi["lampo"] + 1.0), str(Partita.lampi), 10, 14.0)
+	# Torcia
+	if _ha_torcia():
+		c = _centri["torcia"]
+		_cerchio(c, _raggi["torcia"], "torcia" in premuti)
+		draw_set_transform(c)
+		Premio.gemma(self, Partita.ARMA_FISSA)
+		draw_set_transform(Vector2.ZERO)
 	# pausa
 	c = _centri["pausa"]
 	_cerchio(c, _raggi["pausa"], false)

@@ -9,8 +9,8 @@ const PASSO := 18.0
 const SPOSTA_TITOLO := -88.0  # nella pagina del titolo voci e testi stanno a sinistra, sotto la scritta
 const COLORE := Color(0.86, 0.74, 0.66)
 const COLORE_SCELTA := Color(1.0, 0.85, 0.5)
-const AIUTO_TASTIERA := "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   E Lampo del faro   Esc pausa"
-const AIUTO_JOYPAD := "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   Y Lampo del faro   Start pausa"
+const AIUTO_TASTIERA := "A/D corri   W/S mira   Spazio salta (due volte in aria)   J spara\nK rotola   S+J mina   L mira ferma   Q cambia arma   I Torcia   E Lampo   Esc pausa"
+const AIUTO_JOYPAD := "levetta o croce: corri e mira   A salta (due volte in aria)   X spara\nB rotola   giù+X mina   RB mira ferma   LB cambia arma   LT Torcia   Y Lampo   Start pausa"
 const OPZIONI := {"comandi": "Comandi", "musica": "Musica", "effetti": "Effetti sonori", "tutto_schermo": "Schermo", "pulsanti": "Pulsanti da toccare", "lingua": "Lingua / Language"}  # la lingua la deve trovare anche chi non legge quella in uso
 const SOLO_COMPUTER := ["comandi", "tutto_schermo"]
 const SOLO_DITA := ["pulsanti"]
@@ -23,7 +23,6 @@ const ENCICLOPEDIA := ["enciclopedia", "Enciclopedia"]
 const Premio := preload("res://scripts/premio.gd")
 const PREGI := {
 	"rosa": "Schegge veloci, buone a ogni distanza.",
-	"fascio": "Raggio continuo: fa poco danno, ma è la sola luce che accende le lanterne segrete.",
 	"dischi": "Rimbalzano su pareti e soffitti: arrivano anche dietro gli angoli.",
 	"valanga": "Palla pesante che rotola lungo i pendii e travolge i nemici.",
 	"eco": "Onda corta e larga: attraversa i nemici e le pareti sottili.",
@@ -146,7 +145,7 @@ func _mostra(nome: String, da: int, dati: Dictionary, attesa := 0.1) -> void:
 			scrivi.call("RICOMINCIARE?", tr("La partita salvata (%s) sarà cancellata:\npunteggio, armi e segreti trovati andranno persi.") % _testo_di("salvata"), "", 0.7)
 		"arsenale":
 			y = 153.0
-			voci = Partita.ARMI.filter(Partita.possiede).map(func(a): return [a, _riga_arma(a)])
+			voci = Partita.armi_fra_cui_scegliere().map(func(a): return [a, _riga_arma(a)])
 			voci.append(["armi_scelte", _riga_conferma()])
 			if da < 0:
 				da = voci.size() - 1
@@ -206,7 +205,7 @@ func _tocca_arma(a: String) -> void:
 		_entra("conferma_via")
 		return
 	if Partita.serve_qui(a) and Partita.porta(a):
-		scrivi.call("ARSENALE", "La Torcia resta con Nives: apre la strada ai boss." if a == Partita.ARMA_FISSA else "Quest'arma resta con Nives: qui serve per arrivare al boss.", PREGI[a], 0.8)
+		scrivi.call("ARSENALE", "Quest'arma resta con Nives: qui serve per arrivare al boss.", PREGI[a], 0.8)
 		return
 	if Partita.porta(a):
 		if Partita.armi_portate().size() <= 1:
@@ -226,7 +225,7 @@ func _aiuto() -> String:
 	match Opzioni.comandi:
 		"tastiera": return tr(AIUTO_TASTIERA)
 		"joypad": return tr(AIUTO_JOYPAD)
-	return tr(AIUTO_TASTIERA) + tr("\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, RB mira ferma, Start pausa")
+	return tr(AIUTO_TASTIERA) + tr("\nJoypad: A salta, X spara, B rotola, Y Lampo, LB arma, LT Torcia, RB mira ferma, Start pausa")
 
 
 func _disegna(y: float, passo := PASSO) -> void:

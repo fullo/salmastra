@@ -1,5 +1,5 @@
 extends Node2D
-## Torcia: raggio continuo che si orienta a 360 gradi tenendo premuto Sparo.
+## Torcia: raggio continuo che si orienta a 360 gradi. Ha un tasto suo e si usa insieme all'arma in mano.
 ## Consuma la carica della lanterna, che si ricarica da sola. A ogni livello arriva più lontano. Dal livello II rivela le pareti
 ## false; al livello III la carica dura il 25% in più e si ricarica più in fretta.
 

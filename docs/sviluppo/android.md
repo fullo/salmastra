@@ -11,7 +11,7 @@ Dei due giochi si riprende solo la disposizione; pulsanti e icone sono disegnati
   A sfera o da accovacciata un tocco posa una mina, e sul pulsante compare la mina.
 - **Salto**: se il pollice ci arriva dal fuoco entro 0,35 secondi, Nives continua a sparare mentre salta.
 - **Sfera**: un tocco breve resta premuto fino al successivo, uno lungo vale finché dura.
-- **Lampo**, col numero di cariche; **armi** in basso al centro, una casella per ognuna; **pausa** in alto a destra.
+- **Lampo**, col numero di cariche; **armi** in basso al centro, una casella per ognuna, Torcia compresa (che ha anche il suo pulsante, a sinistra del Lampo); **pausa** in alto a destra.
 - Il tasto Indietro del telefono vale come Esc. Fuori dalla partita basta un tocco qualsiasi per proseguire.
 - Con un joypad i pulsanti spariscono, e tornano al primo tocco. La loro misura si sceglie nelle Opzioni.
 

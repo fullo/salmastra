@@ -45,7 +45,7 @@ func _accogli(nives: Node2D) -> void:
 		set_meta("intensita", 0.9)
 		Suoni.suona("segreto")
 		Effetti.testo(get_parent(), global_position + Vector2(0, -52), "Officina nascosta!", Color(1.0, 0.92, 0.6))
-	var serve: bool = Partita.armi_possedute.size() > Partita.ARMI_MAX
+	var serve: bool = Partita.armi_fra_cui_scegliere().size() > Partita.ARMI_MAX
 	var hud: Variant = get_parent().get("hud")
 	if hud:
 		hud.suggerisci("Officina: premi Su per cambiare le armi che porti." if serve else "Officina: qui si cambiano le armi, ma per ora le porti già tutte con te.", 0.2)

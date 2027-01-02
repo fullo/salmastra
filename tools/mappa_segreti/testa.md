@@ -24,7 +24,7 @@ Versione da esplorare, con filtri e ingrandimento: [mappa-segreti/index.html](ma
 
 ## Conseguenze da ricordare nello sviluppo
 
-- L'arma del bioma non si può mettere via fino alla fine del bioma. Dalla grotta in poi, con la Torcia, occupa due posti su quattro.
+- L'arma del bioma non si può mettere via fino alla fine del bioma. Occupa uno dei quattro posti; la Torcia ha un tasto suo.
 - Le lezioni devono funzionare con l'arma al livello I. Oggi le scale di cristallo rispondono all'Eco solo dal II.
 - Le partite salvate prima di questa regola non hanno un trattamento speciale (Francesco, 2 gennaio 2027: i giocatori sono pochissimi).
 - Alla ripartenza, un'arma del bioma lasciata fra quelle messe via va ripresa entrando nel suo bioma.

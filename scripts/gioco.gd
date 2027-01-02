@@ -629,7 +629,7 @@ func _su_livello_superato() -> void:
 	# finito un bioma si ricompone l'arsenale: la schermata compare all'inizio dello stage seguente (anche
 	# riprendendo più tardi la partita salvata)
 	if not solo_boss and ECOSISTEMI.any(func(eco): return eco[-1] == scena_livello):
-		Partita.arsenale_da_rifare = Partita.armi_possedute.size() > Partita.ARMI_MAX
+		Partita.arsenale_da_rifare = Partita.armi_fra_cui_scegliere().size() > Partita.ARMI_MAX
 	_salva_stage_seguente()
 	var vinto := livello
 	await get_tree().create_timer(2.5).timeout

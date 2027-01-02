@@ -38,7 +38,7 @@ func _initialize() -> void:
 		await _tocca(nives, segreti[i])
 		if i < 2:
 			_verifica("segreto %d: pezzo %d/3" % [i + 1, i + 1], Partita.pezzi.get("fascio", 0) == i + 1 and not Partita.possiede("fascio"), Partita.pezzi)
-	_verifica("al terzo pezzo la Torcia è ricomposta e in mano", Partita.possiede("fascio") and Partita.arma == "fascio", [Partita.armi_possedute, Partita.arma])
+	_verifica("al terzo pezzo la Torcia è ricomposta, e in mano resta l'arma di prima", Partita.possiede("fascio") and Partita.arma == "rosa", [Partita.armi_possedute, Partita.arma])
 	# il quarto dà il premio suo
 	var lanterna_prima: float = Partita.lanterna_max
 	await _tocca(nives, segreti[3])
